@@ -1,5 +1,6 @@
 package com.ghostchu.quickshop.util.paste;
 
+import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.common.util.JsonUtil;
 import kong.unirest.HttpResponse;
 import kong.unirest.Unirest;
@@ -16,11 +17,21 @@ import java.util.Objects;
  */
 public class LuckoPastebinPaster implements PasteInterface {
 
+  private static final String CONTACT_URL = "https://github.com/QuickShop-Community/QuickShop-Hikari";
+
+  private static String userAgent() {
+
+    final QuickShop plugin = QuickShop.getInstance();
+    final String version = (plugin == null? "unknown" : plugin.getVersion());
+    return "QuickShop-Hikari/" + version + " (" + CONTACT_URL + ")";
+  }
+
   @Override
   @NotNull
   public String pasteTheText(@NotNull final String text) throws IOException {
 
     final HttpResponse<String> response = Unirest.post("https://bytebin.lucko.me/post")
+            .headerReplace("User-Agent", userAgent())
             .body(text)
             .asString();
     if(response.isSuccess()) {
@@ -37,6 +48,7 @@ public class LuckoPastebinPaster implements PasteInterface {
   public String pasteTheTextJson(@NotNull final String text) throws Exception {
 
     final HttpResponse<String> response = Unirest.post("https://bytebin.lucko.me/post")
+            .headerReplace("User-Agent", userAgent())
             .body(JsonUtil.getGson().toJson(new JsonPadding(text)))
             .asString();
     if(response.isSuccess()) {
