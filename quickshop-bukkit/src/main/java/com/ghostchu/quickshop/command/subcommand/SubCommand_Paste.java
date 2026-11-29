@@ -18,8 +18,6 @@ import org.jetbrains.annotations.NotNull;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -93,9 +91,8 @@ public class SubCommand_Paste implements CommandHandler<CommandSender> {
     plugin.getPrivacyController().privacyReview(MetricDataType.DIAGNOSTIC, "Debug Paste", "User request to create a online debug paste", ()->{
       final String string = Paste.paste(new PasteGenerator(sender).render());
       if(string != null) {
-        final String url = "https://ghost-chu.github.io/quickshop-hikari-paste-viewer/?remote=" + URLEncoder.encode(string, StandardCharsets.UTF_8);
-        Component component = plugin.text().of(sender, "paste-created", url).forLocale();
-        component = component.clickEvent(ClickEvent.openUrl(url));
+        Component component = plugin.text().of(sender, "paste-created", string).forLocale();
+        component = component.clickEvent(ClickEvent.openUrl(string));
         MsgUtil.sendDirectMessage(sender, component);
         if("zh_cn".equalsIgnoreCase(MsgUtil.getDefaultGameLanguageCode()) || Locale.getDefault().equals(Locale.CHINA)) {
           plugin.text().of(sender, "paste-451").send();
