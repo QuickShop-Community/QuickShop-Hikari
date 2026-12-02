@@ -25,6 +25,7 @@ public class ConfigCollectorItem implements SubPasteItem {
     file.add(new File(QuickShop.getInstance().getDataFolder(), "group.yml"));
     file.add(new File(QuickShop.getInstance().getDataFolder(), "interaction.yml"));
     file.add(new File(QuickShop.getInstance().getDataFolder(), "price-restriction.yml"));
+    file.add(new File(QuickShop.getInstance().getDataFolder(), "gui.yml"));
     file.add(new File("server.properties"));
     file.add(new File("bukkit.yml"));
     file.add(new File("spigot.yml"));

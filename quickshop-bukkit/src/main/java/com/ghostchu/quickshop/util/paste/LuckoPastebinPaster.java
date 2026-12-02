@@ -1,5 +1,6 @@
 package com.ghostchu.quickshop.util.paste;
 
+import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.common.util.JsonUtil;
 import kong.unirest.HttpResponse;
 import kong.unirest.Unirest;
@@ -9,43 +10,53 @@ import java.io.IOException;
 import java.util.Objects;
 
 /**
- * Paste the paste through <a href="https://bytebin.lucko.me/post">https://bytebin.lucko.me/post</a>
+ * Paste the paste through <a href="https://pastes.dev/">https://pastes.dev/</a>
+ * API: <a href="https://api.pastes.dev/">https://api.pastes.dev/</a>
  * Website Author: Lucko (<a href="https://github.com/lucko">https://github.com/lucko</a>)
  *
  * @author Ghost_chu
  */
 public class LuckoPastebinPaster implements PasteInterface {
 
+  private static final String API_URL = "https://api.pastes.dev";
+  private static final String CONTACT_URL = "https://github.com/QuickShop-Community/QuickShop-Hikari";
+  private static final String CONTENT_TYPE = "text/html";
+
+  private static String userAgent() {
+
+    final QuickShop plugin = QuickShop.getInstance();
+    final String version = (plugin == null? "unknown" : plugin.getVersion());
+    return "QuickShop-Hikari/" + version + " (" + CONTACT_URL + ")";
+  }
+
   @Override
   @NotNull
-  public String pasteTheText(@NotNull final String text) throws IOException {
+  public String pasteTheText(@NotNull final String text) throws Exception {
 
-    final HttpResponse<String> response = Unirest.post("https://bytebin.lucko.me/post")
-            .body(text)
-            .asString();
-    if(response.isSuccess()) {
-      final String json = response.getBody();
-      final Response req = JsonUtil.getGson().fromJson(json, Response.class);
-      return req.getKey();
-    } else {
-      throw new IOException(response.getStatus() + " " + response.getStatusText() + ": " + response.getBody());
-    }
-
+    return upload(text);
   }
 
   @Override
   public String pasteTheTextJson(@NotNull final String text) throws Exception {
 
-    final HttpResponse<String> response = Unirest.post("https://bytebin.lucko.me/post")
-            .body(JsonUtil.getGson().toJson(new JsonPadding(text)))
+    return upload(text);
+  }
+
+  private String upload(@NotNull final String text) throws Exception {
+
+    final HttpResponse<String> response = Unirest.post(API_URL + "/post")
+            .headerReplace("User-Agent", userAgent())
+            .headerReplace("Content-Type", CONTENT_TYPE)
+            .body(text)
             .asString();
-    if(response.isSuccess()) {
-      final String json = response.getBody();
-      final Response req = JsonUtil.getGson().fromJson(json, Response.class);
-      return "https://bytebin.lucko.me/" + req.getKey();
-    } else {
+    if(!response.isSuccess()) {
       throw new IOException(response.getStatus() + " " + response.getStatusText() + ": " + response.getBody());
     }
+    final Response req = JsonUtil.getGson().fromJson(response.getBody(), Response.class);
+    if(req == null || req.getKey() == null) {
+      throw new IOException("Invalid paste response: " + response.getBody());
+    }
+    return API_URL + "/" + req.getKey();
   }
 
   static class Response {
@@ -54,7 +65,7 @@ public class LuckoPastebinPaster implements PasteInterface {
 
     public Response() {
 
-  }
+    }
 
     public String getKey() {
 
@@ -87,47 +98,4 @@ public class LuckoPastebinPaster implements PasteInterface {
       return "LuckoPastebinPaster.Response(key=" + this.getKey() + ")";
     }
   }
-
-  static class JsonPadding {
-
-    private static final String _paster = "QuickShop";
-    private String data;
-
-    public JsonPadding(final String data) {
-
-      this.data = data;
-    }
-
-    public String getData() {
-
-      return this.data;
-    }
-
-    public void setData(final String data) {
-
-      this.data = data;
-    }
-
-    @Override
-    public boolean equals(final Object o) {
-
-      if(o == this) return true;
-      if(!(o instanceof LuckoPastebinPaster.JsonPadding)) return false;
-      final LuckoPastebinPaster.JsonPadding other = (LuckoPastebinPaster.JsonPadding)o;
-      return Objects.equals(this.getData(), other.getData());
-    }
-
-    @Override
-    public int hashCode() {
-
-      return Objects.hash(this.getData());
-    }
-
-    @Override
-    public String toString() {
-
-      return "LuckoPastebinPaster.JsonPadding(data=" + this.getData() + ")";
-    }
-  }
 }
-
