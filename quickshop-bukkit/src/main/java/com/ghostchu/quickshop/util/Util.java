@@ -23,6 +23,7 @@ import com.ghostchu.quickshop.shop.SimpleInfo;
 import com.ghostchu.quickshop.shop.display.AbstractDisplayItem;
 import com.ghostchu.quickshop.util.logger.Log;
 import dev.dejvokep.boostedyaml.route.Route;
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -1175,7 +1176,7 @@ public class Util {
 
       name = name.append(Component.text(" " + RomanNumber.toRoman(effect.getAmplifier() + 1)));
 
-      name = name.append(Component.text(" " + formatDuration(effect)));
+      name = name.append(Component.text(" " + formatDuration(effect, item)));
 
       if(item.getType() == Material.SPLASH_POTION) {
 
@@ -1210,12 +1211,30 @@ public class Util {
 
   public static String formatDuration(final PotionEffect effect) {
 
+    return formatDuration(effect, null);
+  }
+
+  @SuppressWarnings("UnstableApiUsage")
+  public static String formatDuration(final PotionEffect effect, final @Nullable ItemStack itemStack) {
+
     if(effect.isInfinite()) {
 
       return "∞";
     }
 
-    final int totalSeconds = effect.getDuration() / 20;
+    float durationScale = 1.0F;
+    if(itemStack != null) {
+
+      try {
+        final Float scale = itemStack.getData(DataComponentTypes.POTION_DURATION_SCALE);
+        if(scale != null && Float.isFinite(scale)) {
+
+          durationScale = scale;
+        }
+      } catch(Throwable ignored) {}
+    }
+
+    final int totalSeconds = (int) (effect.getDuration() * durationScale) / 20;
     final int minutes = totalSeconds / 60;
     final int seconds = totalSeconds % 60;
 

@@ -73,7 +73,7 @@ public class LevelRenderComponent implements RenderComponent {
     final PotionEffect effect = Util.getFirstPotionEffect(item);
     if(effect != null) {
 
-      return plugin.text().of("signs.item-duration", Util.getPotionDuration(effect)).forLocale(locale.getLocale());
+      return plugin.text().of("signs.item-duration", Util.formatDuration(effect, item)).forLocale(locale.getLocale());
     }
 
     final Map.Entry<Enchantment, Integer> enchantment = Util.getFirstEnchantment(item);
