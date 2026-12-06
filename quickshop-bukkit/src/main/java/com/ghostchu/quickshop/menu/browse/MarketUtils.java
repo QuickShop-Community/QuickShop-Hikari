@@ -1,7 +1,7 @@
 package com.ghostchu.quickshop.menu.browse;
 /*
  * QuickShop-Hikari
- * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
+ * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -21,6 +21,8 @@ import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.shop.ItemMatcher;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
+import com.ghostchu.quickshop.menu.browse.data.MarketItemData;
+import com.ghostchu.quickshop.menu.browse.data.MarketShopData;
 import com.ghostchu.quickshop.shop.ContainerShop;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -55,18 +57,21 @@ public final class MarketUtils {
    * @return List of MarketItemGroups
    */
   @NotNull
-  public static List<MarketItemGroup> groupShopsByItem(@NotNull final List<Shop> shops) {
+  public static List<MarketItemGroup> groupShopsByItem(@NotNull final List<MarketShopData> shops) {
 
     final List<MarketItemGroup> groups = new ArrayList<>();
     final Map<Material, List<MarketItemGroup>> groupsByMat = new EnumMap<>(Material.class);
     final ItemMatcher matcher = QuickShop.getInstance().getItemMatcher();
 
-    for(final Shop shop : shops) {
+    for(final MarketShopData shop : shops) {
+
       MarketItemGroup matchingGroup = null;
-      final List<MarketItemGroup> matGroups = groupsByMat.computeIfAbsent(shop.getItem().getType(), k->new ArrayList<>());
+      final MarketItemData stack = shop.item();
+      final List<MarketItemGroup> matGroups = groupsByMat.computeIfAbsent(stack.material(), k->new ArrayList<>());
       // Find existing group that matches this shop's item
+
       for(final MarketItemGroup group : matGroups) {
-        if(matcher.matches(group.getRepresentativeItem(), shop.getItem())) {
+        if(matcher.matches(group.getRepresentativeItem().template(), stack.template())) {
           matchingGroup = group;
           break;
         }
@@ -74,7 +79,7 @@ public final class MarketUtils {
 
       // Create new group if no match found
       if(matchingGroup == null) {
-        matchingGroup = new MarketItemGroup(shop.getItem());
+        matchingGroup = new MarketItemGroup(stack);
         matGroups.add(matchingGroup);
         groups.add(matchingGroup);
       }
@@ -99,19 +104,18 @@ public final class MarketUtils {
    * @return Filtered list of shops
    */
   @NotNull
-  public static List<Shop> filterShops(@NotNull final List<Shop> shops,
-                                       @NotNull final BrowseFilterMode filterMode) {
+  public static List<MarketShopData> filterShops(@NotNull final List<MarketShopData> shops, @NotNull final BrowseFilterMode filterMode) {
 
     final boolean disableUnlimitedBrowse = QuickShop.getInstance().getConfig().getBoolean("shop.disable-unlimited-browse", false);
     return switch(filterMode) {
-      case ALL -> new ArrayList<>(shops.stream().filter(shop -> !disableUnlimitedBrowse || !shop.isUnlimited()).toList());
+      case ALL -> new ArrayList<>(shops.stream().filter(shop -> !disableUnlimitedBrowse || !shop.unlimited()).toList());
       case BUYING -> shops.stream()
-              .filter(shop -> !disableUnlimitedBrowse || !shop.isUnlimited())
-              .filter(Shop::isBuying)
+              .filter(shop -> !disableUnlimitedBrowse || !shop.unlimited())
+              .filter(MarketShopData::buying)
               .toList();
       case SELLING -> shops.stream()
-              .filter(shop -> !disableUnlimitedBrowse || !shop.isUnlimited())
-              .filter(Shop::isSelling)
+              .filter(shop -> !disableUnlimitedBrowse || !shop.unlimited())
+              .filter(MarketShopData::selling)
               .toList();
     };
   }
@@ -126,20 +130,20 @@ public final class MarketUtils {
    * @return Filtered list of shops
    */
   @NotNull
-  public static List<Shop> filterByStock(@NotNull final List<Shop> shops, final boolean stockOnly) {
+  public static List<MarketShopData> filterByStock(@NotNull final List<MarketShopData> shops, final boolean stockOnly) {
 
     if(!stockOnly) {
       return new ArrayList<>(shops);
     }
     return shops.stream()
             .filter(shop->{
-              if(shop.isUnlimited()) return true;
+              if(shop.unlimited()) return true;
               // For selling shops, check stock; for buying shops, check space
               // Use database cache to avoid Folia cross-region block access
-              if(shop.isSelling()) {
-                return getStockFromCache(shop) > 0;
+              if(shop.selling()) {
+                return shop.stock() > 0;
               } else {
-                return getSpaceFromCache(shop) > 0;
+                return shop.space() > 0;
               }
             })
             .toList();
@@ -189,11 +193,11 @@ public final class MarketUtils {
               // Check if any shop in the group has stock/space
               // Use database cache to avoid Folia cross-region block access
               return group.getShops().stream().anyMatch(shop->{
-                if(shop.isUnlimited()) return true;
-                if(shop.isSelling()) {
-                  return getStockFromCache(shop) > 0;
+                if(shop.unlimited()) return true;
+                if(shop.selling()) {
+                  return shop.stock() > 0;
                 } else {
-                  return getSpaceFromCache(shop) > 0;
+                  return shop.space() > 0;
                 }
               });
             })
@@ -210,16 +214,15 @@ public final class MarketUtils {
    * @return Sorted list of shops
    */
   @NotNull
-  public static List<Shop> sortShops(@NotNull final List<Shop> shops,
-                                     @NotNull final BrowseSortMode sortMode) {
+  public static List<MarketShopData> sortShops(@NotNull final List<MarketShopData> shops, @NotNull final BrowseSortMode sortMode) {
 
-    final List<Shop> sorted = new ArrayList<>(shops);
+    final List<MarketShopData> sorted = new ArrayList<>(shops);
 
     switch(sortMode) {
-      case PRICE_ASC -> sorted.sort((a, b) -> a.comparePrice(b.price(), false));
-      case PRICE_DESC -> sorted.sort((a, b) -> a.comparePrice(b.price(), true));
-      case STOCK -> sorted.sort(Comparator.comparingInt(MarketUtils::getStockFromCache).reversed());
-      case NAME -> sorted.sort(Comparator.comparing(shop->CommonUtil.prettifyText(shop.getItem().getType().name())));
+      case PRICE_ASC -> sorted.sort(Comparator.comparingDouble(MarketShopData::price));
+      case PRICE_DESC -> sorted.sort(Comparator.comparingDouble(MarketShopData::price).reversed());
+      case STOCK -> sorted.sort(Comparator.comparingInt(MarketShopData::stock).reversed());
+      case NAME -> sorted.sort(Comparator.comparing(shop->CommonUtil.prettifyText(shop.item().template().getType().name())));
     }
 
     return sorted;
@@ -270,8 +273,7 @@ public final class MarketUtils {
    * @return List of shops matching the search query
    */
   @NotNull
-  public static List<Shop> searchShops(@NotNull final List<Shop> shops,
-                                       @Nullable final String searchQuery) {
+  public static List<MarketShopData> searchShops(@NotNull final List<MarketShopData> shops, @Nullable final String searchQuery) {
 
     if(searchQuery == null || searchQuery.trim().isEmpty()) {
       return new ArrayList<>(shops);
@@ -279,9 +281,7 @@ public final class MarketUtils {
 
     final String query = searchQuery.toLowerCase(Locale.ROOT).trim();
 
-    return shops.stream()
-            .filter(shop->matchesSearch(shop.getItem(), query))
-            .toList();
+    return shops.stream().filter(shop->matchesSearch(shop.item().template(), query)).toList();
   }
 
   /**
@@ -293,8 +293,7 @@ public final class MarketUtils {
    * @return List of groups matching the search query
    */
   @NotNull
-  public static List<MarketItemGroup> searchGroups(@NotNull final List<MarketItemGroup> groups,
-                                                   @Nullable final String searchQuery) {
+  public static List<MarketItemGroup> searchGroups(@NotNull final List<MarketItemGroup> groups, @Nullable final String searchQuery) {
 
     if(searchQuery == null || searchQuery.trim().isEmpty()) {
       return new ArrayList<>(groups);
@@ -302,9 +301,7 @@ public final class MarketUtils {
 
     final String query = searchQuery.toLowerCase(Locale.ROOT).trim();
 
-    return groups.stream()
-            .filter(group->matchesSearch(group.getRepresentativeItem(), query))
-            .toList();
+    return groups.stream().filter(group->matchesSearch(group.getRepresentativeItem().template(), query)).toList();
   }
 
   /**
@@ -349,13 +346,13 @@ public final class MarketUtils {
    * @return Processed list of shops
    */
   @NotNull
-  public static List<Shop> processShops(@NotNull final List<Shop> shops,
+  public static List<MarketShopData> processShops(@NotNull final List<MarketShopData> shops,
                                         @NotNull final BrowseFilterMode filterMode,
                                         @NotNull final BrowseSortMode sortMode,
                                         @Nullable final String searchQuery,
                                         final boolean stockOnly) {
 
-    List<Shop> result = new ArrayList<>(shops);
+    List<MarketShopData> result = new ArrayList<>(shops);
     result = filterShops(result, filterMode);
     result = filterByStock(result, stockOnly);
     result = searchShops(result, searchQuery);
@@ -375,13 +372,13 @@ public final class MarketUtils {
    * @return Processed list of item groups
    */
   @NotNull
-  public static List<MarketItemGroup> processGroups(@NotNull final List<Shop> shops,
+  public static List<MarketItemGroup> processGroups(@NotNull final List<MarketShopData> shops,
                                                     @NotNull final BrowseFilterMode filterMode,
                                                     @NotNull final BrowseSortMode sortMode,
                                                     @Nullable final String searchQuery,
                                                     final boolean stockOnly) {
     // First filter shops, then group them
-    List<Shop> filteredShops = filterShops(shops, filterMode);
+    List<MarketShopData> filteredShops = filterShops(shops, filterMode);
     filteredShops = filterByStock(filteredShops, stockOnly);
     filteredShops = searchShops(filteredShops, searchQuery);
 
