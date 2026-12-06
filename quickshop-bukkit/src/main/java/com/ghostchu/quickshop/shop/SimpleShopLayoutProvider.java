@@ -453,7 +453,7 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
     final PotionEffect effect = Util.getFirstPotionEffect(clone);
     if(effect != null) {
 
-      return plugin.text().of("signs.item-duration", Util.getPotionDuration(effect)).forLocale(locale.getLocale());
+      return plugin.text().of("signs.item-duration", Util.formatDuration(effect, clone)).forLocale(locale.getLocale());
     }
 
     final Map.Entry<Enchantment, Integer> enchantment = Util.getFirstEnchantment(clone);
