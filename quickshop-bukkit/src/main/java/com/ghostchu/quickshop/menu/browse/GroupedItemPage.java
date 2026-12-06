@@ -1,7 +1,7 @@
 package com.ghostchu.quickshop.menu.browse;
 /*
  * QuickShop-Hikari
- * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
+ * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -21,6 +21,7 @@ import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.config.GuiConfig;
+import com.ghostchu.quickshop.menu.browse.data.MarketShopData;
 import com.ghostchu.quickshop.menu.shared.ClearSearchAction;
 import com.ghostchu.quickshop.menu.shared.GuiChatAction;
 import net.kyori.adventure.text.Component;
@@ -37,12 +38,15 @@ import net.tnemc.menu.core.icon.action.impl.SwitchPageAction;
 import net.tnemc.menu.core.manager.MenuManager;
 import net.tnemc.menu.core.viewer.MenuViewer;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -116,7 +120,13 @@ public class GroupedItemPage {
     final int page = (Integer)viewer.dataOrDefault(SHOPS_PAGE, 1);
 
     @SuppressWarnings("unchecked")
-    final List<Shop> allShops = (ArrayList<Shop>)shopsData.get();
+    final List<MarketShopData> allShops = (List<MarketShopData>)shopsData.get();
+
+    final Map<Material, List<MarketShopData>> shopsByMaterial = new EnumMap<>(Material.class);
+    for(final MarketShopData shop : allShops) {
+
+      shopsByMaterial.computeIfAbsent(shop.item().material(), key->new ArrayList<>()).add(shop);
+    }
 
     // Process shops into groups with current filters/sort/search
     final List<MarketItemGroup> groups = MarketUtils.processGroups(allShops, filterMode, sortMode, searchQuery, stockOnly);
@@ -124,7 +134,7 @@ public class GroupedItemPage {
     // Calculate pagination (same pattern as MainPage)
     final int offset = 9;
     final int items = (menuRows - 2) * offset;
-    final int start = ((page - 1) * offset);
+    final int start = ((page - 1) * items);
     final int maxPages = (groups.size() / items) + (((groups.size() % items) > 0)? 1 : 0);
     final int prev = (page <= 1)? maxPages : page - 1;
     final int next = (page >= maxPages)? 1 : page + 1;
@@ -265,18 +275,15 @@ public class GroupedItemPage {
       final List<Component> lore = buildGroupLore(id, player.getWorld().getName(), group);
 
       // Get display name for the item
-      final String itemName = CommonUtil.prettifyText(group.getRepresentativeItem().getType().name());
+      final String itemName = CommonUtil.prettifyText(group.getRepresentativeItem().materialName());
 
       final AbstractItemStack<ItemStack> stack = new BukkitItemStack()
-              .of(group.getRepresentativeItem().getType().key().asString(), 1)
+              .of(group.getRepresentativeItem().materialKey(), 1)
               .customName(getConfigDisplay(id, groupedConfig, "<yellow>{0}</yellow>", itemName))
               .lore(lore);
 
       // Find ALL shops for this item type from unfiltered list (so filter can be changed on ShopListPage)
-      final ItemStack representativeItem = group.getRepresentativeItem();
-      final List<Shop> allShopsForItem = allShops.stream()
-              .filter(s->s.getItem().getType() == representativeItem.getType())
-              .toList();
+      final List<MarketShopData> allShopsForItem = shopsByMaterial.getOrDefault(group.getRepresentativeItem().material(), List.of());
 
       menuPage.addIcon(new IconBuilder(stack)
                                .withSlot(listStartSlot + (i - start))

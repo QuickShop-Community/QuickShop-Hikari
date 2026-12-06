@@ -1,7 +1,7 @@
 package com.ghostchu.quickshop.menu.browse;
 /*
  * QuickShop-Hikari
- * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
+ * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,6 +19,9 @@ package com.ghostchu.quickshop.menu.browse;
 
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
+import com.ghostchu.quickshop.menu.browse.data.MarketItemData;
+import com.ghostchu.quickshop.menu.browse.data.MarketShopData;
+import com.ghostchu.quickshop.menu.browse.data.MarketShopDataFactory;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -33,11 +36,10 @@ import java.util.List;
  * @since 6.2.0.8
  */
 public class MarketItemGroup {
-
-  private final ItemStack representativeItem;
-  private final List<Shop> shops;
-  private final List<Shop> sellingShops;
-  private final List<Shop> buyingShops;
+  private final MarketItemData representativeItem;
+  private final List<MarketShopData> shops = new ArrayList<>();
+  private final List<MarketShopData> sellingShops = new ArrayList<>();
+  private final List<MarketShopData> buyingShops = new ArrayList<>();
 
   // Price statistics for selling shops
   private double sellingMinPrice;
@@ -53,12 +55,9 @@ public class MarketItemGroup {
   private double buyingMedianPrice;
   private int buyingTotalSpace;
 
-  public MarketItemGroup(@NotNull final ItemStack representativeItem) {
+  public MarketItemGroup(@NotNull final MarketItemData representativeItem) {
 
-    this.representativeItem = representativeItem.clone();
-    this.shops = new ArrayList<>();
-    this.sellingShops = new ArrayList<>();
-    this.buyingShops = new ArrayList<>();
+    this.representativeItem = representativeItem;
   }
 
   /**
@@ -66,12 +65,11 @@ public class MarketItemGroup {
    *
    * @param shop The shop to add
    */
-  public void addShop(@NotNull final Shop shop) {
-
+  public void addShop(@NotNull final MarketShopData shop) {
     shops.add(shop);
-    if(shop.isSelling()) {
+    if(shop.selling()) {
       sellingShops.add(shop);
-    } else if(shop.isBuying()) {
+    } else if(shop.buying()) {
       buyingShops.add(shop);
     }
   }
@@ -84,7 +82,7 @@ public class MarketItemGroup {
     // Calculate selling shop statistics
     if(!sellingShops.isEmpty()) {
       final List<Double> sellingPrices = sellingShops.stream()
-              .map(Shop::getPrice)
+              .map(MarketShopData::price)
               .toList();
 
       sellingMinPrice = CommonUtil.min(sellingPrices);
@@ -92,23 +90,20 @@ public class MarketItemGroup {
       sellingAvgPrice = CommonUtil.avg(sellingPrices);
       sellingMedianPrice = CommonUtil.med(sellingPrices);
       sellingTotalStock = sellingShops.stream()
-              .mapToInt(shop->Math.max(0, MarketUtils.getStockFromCache(shop)))
+              .mapToInt(shop->Math.max(0, shop.stock()))
               .sum();
     }
 
     // Calculate buying shop statistics
     if(!buyingShops.isEmpty()) {
-      final List<Double> buyingPrices = buyingShops.stream()
-              .map(Shop::getPrice)
-              .toList();
+
+      final List<Double> buyingPrices = buyingShops.stream().map(MarketShopData::price).toList();
 
       buyingMinPrice = CommonUtil.min(buyingPrices);
       buyingMaxPrice = CommonUtil.max(buyingPrices);
       buyingAvgPrice = CommonUtil.avg(buyingPrices);
       buyingMedianPrice = CommonUtil.med(buyingPrices);
-      buyingTotalSpace = buyingShops.stream()
-              .mapToInt(shop->Math.max(0, MarketUtils.getSpaceFromCache(shop)))
-              .sum();
+      buyingTotalSpace = buyingShops.stream().mapToInt(shop->Math.max(0, shop.space())).sum();
     }
   }
 
@@ -137,25 +132,25 @@ public class MarketItemGroup {
   // Getters
 
   @NotNull
-  public ItemStack getRepresentativeItem() {
+  public MarketItemData getRepresentativeItem() {
 
-    return representativeItem.clone();
+    return representativeItem;
   }
 
   @NotNull
-  public List<Shop> getShops() {
+  public List<MarketShopData> getShops() {
 
     return new ArrayList<>(shops);
   }
 
   @NotNull
-  public List<Shop> getSellingShops() {
+  public List<MarketShopData> getSellingShops() {
 
     return new ArrayList<>(sellingShops);
   }
 
   @NotNull
-  public List<Shop> getBuyingShops() {
+  public List<MarketShopData> getBuyingShops() {
 
     return new ArrayList<>(buyingShops);
   }
@@ -257,9 +252,6 @@ public class MarketItemGroup {
   @NotNull
   public String getItemDisplayName() {
 
-    if(representativeItem.hasItemMeta() && representativeItem.getItemMeta().hasDisplayName()) {
-      return representativeItem.getItemMeta().getDisplayName();
-    }
-    return CommonUtil.prettifyText(representativeItem.getType().name());
+    return representativeItem.displayName();
   }
 }
