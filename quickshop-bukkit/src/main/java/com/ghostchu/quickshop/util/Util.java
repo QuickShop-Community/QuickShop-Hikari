@@ -1889,11 +1889,7 @@ public class Util {
 
   public static boolean checkIfBungee() {
 
-    if(plugin.getConfig().getBoolean("proxy.force-bungeecord", false)) {
-      return true;
-    }
-
-    return Bukkit.getServer().spigot().getConfig().getBoolean("settings.bungeecord");
+    return plugin.getConfig().getBoolean("proxy.force-bungeecord", false);
   }
 
   public static void setPlugin(final QuickShop plugin) {
