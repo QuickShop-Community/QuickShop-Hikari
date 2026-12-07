@@ -980,9 +980,18 @@ public class Util {
       }
     }
 
-    if(usePotionForPotionItem() && meta instanceof PotionMeta) {
+    if(meta instanceof PotionMeta) {
 
-      return getFirstPotionEffectName(itemStack, locale);
+      if(usePotionForPotionItem()) {
+        final Component effectName = getFirstPotionEffectName(itemStack, locale);
+        if(effectName != null) {
+          return effectName;
+        }
+      }
+      try {
+        return itemStack.effectiveName().color(null);
+      } catch(final NoSuchMethodError ignored) {
+      }
     }
 
     if(useSongForDiscItem() && MaterialTags.MUSIC_DISCS.isTagged(itemStack.getType())) {
