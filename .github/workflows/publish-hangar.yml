@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-java@v5
         with:
-          java-version: "21"
+          java-version: "25"
           distribution: temurin
 
       - uses: gradle/actions/setup-gradle@v4
@@ -45,6 +45,6 @@ jobs:
           game-version-filter: releases
 
           java: |
-            21
+            25
 
           version-type: release
