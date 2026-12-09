@@ -11,7 +11,6 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        mavenLocal()
         exclusiveContent {
             forRepository {
                 maven("https://repo.momirealms.net/releases")
