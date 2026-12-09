@@ -25,6 +25,7 @@ public enum GameVersion {
   v26_1(new String[]{ "26.1", "26.1.1", "26.1.2" }, true, false, true, true, true),
   v26_2(new String[]{ "26.2" }, true, false, true, true, true),
   v26_3(new String[]{ "26.3" }, true, false, true, true, true),
+  v26_4(new String[]{ "26.4" }, true, false, true, true, true),
   UNKNOWN(new String[0], true, false, false, true, true);
   private final String[] mcVersion;
   /**

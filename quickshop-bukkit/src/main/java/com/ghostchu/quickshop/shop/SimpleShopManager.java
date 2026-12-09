@@ -237,7 +237,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
     try {
       this.dateTimeFormatter = DateTimeFormatter.ofPattern(pattern);
       this.dateTimeFormatter.format(LocalDateTime.now()); // Test it out
-    } catch (Throwable throwable) {
+    } catch (final Throwable throwable) {
       this.dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
       plugin.logger().warn("Invalid date time pattern configured '{}'", pattern);
     }
@@ -581,11 +581,11 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
 
     QuickShop.folia().getScheduler().runAtLocation(info.getLocation(), task -> {
       final BlockState state = info.getLocation().getBlock().getState(false);
-      if(state instanceof InventoryHolder holder) {
+      if(state instanceof final InventoryHolder holder) {
         // Create the basic shop
         final String symbolLink;
         final InventoryWrapperManager manager = plugin.getInventoryWrapperManager();
-        if(manager instanceof BukkitInventoryWrapperManager bukkitInventoryWrapperManager) {
+        if(manager instanceof final BukkitInventoryWrapperManager bukkitInventoryWrapperManager) {
           symbolLink = bukkitInventoryWrapperManager.mklink(info.getLocation());
         } else {
           symbolLink = manager.mklink(new BukkitInventoryWrapper((holder).getInventory()));
@@ -911,7 +911,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
         if(signBlock != null && autoSign) {
           if(signBlock.getType().isAir() || signBlock.getType() == Material.WATER) {
             final BlockState signState = this.makeShopSign(shop.bukkitLocation().getBlock(), signBlock, null);
-            if(signState instanceof Sign puttedSign) {
+            if(signState instanceof final Sign puttedSign) {
               try {
 
                 shop.claimShopSign(puttedSign);
@@ -926,7 +926,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
 
         //set PDC on shop block
         final Block block = shop.getShopBlock();
-        if(block.getState(false) instanceof TileState tileState) {
+        if(block.getState(false) instanceof final TileState tileState) {
           if (shop.getOwner().getUniqueId() != null) {
 
             tileState.getPersistentDataContainer().set(CHEST_SHOP_OWNER, PersistentDataType.STRING, shop.getOwner().getUniqueId().toString());
@@ -1032,14 +1032,19 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
   private void refundShop(final Shop shop) {
 
     final World world = shop.bukkitLocation().getWorld();
-    if(plugin.getConfig().getBoolean("shop.refund")) {
+    final QUser owner = shop.getOwner();
+
+    final Optional<Player> player = owner.getBukkitPlayer();
+    final boolean refundOverride = player.isPresent() && player.get().hasPermission("quickshop.bypasscreatefee");
+
+    if(plugin.getConfig().getBoolean("shop.refund") && !refundOverride) {
       double cost = plugin.getConfig().getDouble("shop.cost");
       final QSEconomyTransaction transaction;
       if(plugin.getConfig().getBoolean("shop.refund-from-tax-account", false) && shop.getTaxAccountActual() != null) {
         cost = Math.min(cost, plugin.getEconomyManager().provider().balance(shop.getTaxAccountActual(), world.getName(), plugin.getCurrency()).doubleValue());
-        transaction = QSEconomyTransaction.builder().amount(BigDecimal.valueOf(cost)).currency(plugin.getCurrency()).world(world.getName()).from(shop.getTaxAccountActual()).to(shop.getOwner()).build();
+        transaction = QSEconomyTransaction.builder().amount(BigDecimal.valueOf(cost)).currency(plugin.getCurrency()).world(world.getName()).from(shop.getTaxAccountActual()).to(owner).build();
       } else {
-        transaction = QSEconomyTransaction.builder().amount(BigDecimal.valueOf(cost)).currency(plugin.getCurrency()).world(world.getName()).to(shop.getOwner()).build();
+        transaction = QSEconomyTransaction.builder().amount(BigDecimal.valueOf(cost)).currency(plugin.getCurrency()).world(world.getName()).to(owner).build();
       }
       if(!transaction.safeCommit()) {
         plugin.logger().warn("Shop deletion refund failed. Reason: {}", transaction.lastError());
@@ -1203,7 +1208,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
       }
       if(shouldDisplayPotionEffects) {
         if(plugin.getGameVersion().isNewPotionAPI()) {
-          if(items.hasItemMeta() && (items.getItemMeta() instanceof PotionMeta potionMeta)) {
+          if(items.hasItemMeta() && (items.getItemMeta() instanceof final PotionMeta potionMeta)) {
             final List<PotionEffect> effects = new ArrayList<>();
             if(potionMeta.getBasePotionType() != null) {
               effects.addAll(potionMeta.getBasePotionType().getPotionEffects());
@@ -1224,7 +1229,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
             }
           }
         } else {
-          if(items.getItemMeta() instanceof PotionMeta potionMeta) {
+          if(items.getItemMeta() instanceof final PotionMeta potionMeta) {
             final PotionData potionData = potionMeta.getBasePotionData();
             final PotionEffectType potionEffectType = potionData.getType().getEffectType();
             if(potionEffectType != null) {
@@ -1320,10 +1325,10 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
     signBlock.setType(signMaterial == null? Util.getSignMaterial() : signMaterial);
     final BlockState signBlockState = signBlock.getState(false);
     final BlockData signBlockData = signBlockState.getBlockData();
-    if(signIsWatered && (signBlockData instanceof Waterlogged waterable)) {
+    if(signIsWatered && (signBlockData instanceof final Waterlogged waterable)) {
       waterable.setWaterlogged(true); // Looks like sign directly put in water
     }
-    if(signBlockData instanceof WallSign wallSignBlockData) {
+    if(signBlockData instanceof final WallSign wallSignBlockData) {
       final BlockFace bf = container.getFace(signBlock);
       if(bf != null) {
         wallSignBlockData.setFacing(bf);
@@ -1464,7 +1469,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
     }
 
     final Block shopBlock = shop.getShopBlock();
-    if(shopBlock.getState(false) instanceof TileState state) {
+    if(shopBlock.getState(false) instanceof final TileState state) {
       state.getPersistentDataContainer().remove(CHEST_SHOP);
       state.getPersistentDataContainer().remove(CHEST_SHOP_OWNER);
     }

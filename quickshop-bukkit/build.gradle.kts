@@ -43,6 +43,10 @@ dependencies {
         exclude("net.kyori")
     }
 
+    api(libs.tnil.papermodern) {
+        exclude("net.kyori")
+    }
+
     api(libs.tnml.core) {
         exclude("net.tnemc", "TNIL-Core")
         exclude("net.kyori")

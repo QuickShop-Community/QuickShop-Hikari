@@ -22,7 +22,7 @@ vaultUnlockedApi = "2.20"
 placeholderApi = "2.11.6"
 
 tnml = "1.7.0.2-SNAPSHOT-1"
-tnil = "0.2.0.4-SNAPSHOT-4"
+tnil = "0.2.0.5-SNAPSHOT-2"
 
 h2 = "2.1.214"
 unirest = "3.14.5"
@@ -72,6 +72,7 @@ tnml-core = { module = "net.tnemc:TNML-CORE", version.ref = "tnml" }
 
 tnil-bukkit = { module = "net.tnemc:TNIL-Bukkit", version.ref = "tnil" }
 tnil-paper = { module = "net.tnemc:TNIL-Paper", version.ref = "tnil" }
+tnil-papermodern = { module = "net.tnemc:TNIL-PaperModern", version.ref = "tnil" }
 tnil-core = { module = "net.tnemc:TNIL-Core", version.ref = "tnil" }
 
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
