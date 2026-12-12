@@ -372,7 +372,9 @@ public abstract class AbstractShopManager implements ShopManager {
           @NotNull final UUID runtimeRandomUniqueId, final boolean includeInvalid) {
 
     final Shop shop = allShops.get(runtimeRandomUniqueId);
-    if(includeInvalid || shop.isValid()) {
+    if(includeInvalid
+       || (plugin.onFolia() && !QuickShop.folia().getScheduler().isOwnedByCurrentRegion(shop.bukkitLocation()))
+       || shop.isValid()) {
       return shop;
     }
     return null;
