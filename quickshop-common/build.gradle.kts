@@ -28,7 +28,7 @@ publishing {
             from(components["shadow"])
             groupId = property("group") as String
             version = property("version") as String
-            artifactId = "quickshop-hikari"
+            artifactId = "quickshop-common"
         }
     }
     repositories {
