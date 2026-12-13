@@ -182,6 +182,7 @@ import java.util.concurrent.TimeUnit;
 
 public class QuickShop implements QuickShopAPI, Reloadable {
 
+  public static final boolean ONE_TO_ONE_TRADES = Boolean.getBoolean("quickshop.experimental.one-to-one-trades");
 
   private final Map<String, Hook> hooks = new HashMap<>();
 

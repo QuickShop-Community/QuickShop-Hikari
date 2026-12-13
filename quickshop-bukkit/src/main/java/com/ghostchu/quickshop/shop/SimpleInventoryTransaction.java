@@ -23,6 +23,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.logging.Level;
 
+import static com.ghostchu.quickshop.QuickShop.ONE_TO_ONE_TRADES;
+
 public class SimpleInventoryTransaction implements InventoryTransaction {
 
   private final Deque<Operation> processingStack = new LinkedList<>();
@@ -55,7 +57,7 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
   @Override
   public boolean commit() {
 
-    try(PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Commit")) {
+    try(final PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Commit")) {
       return this.commit(new SimpleTransactionCallback() {
       });
     }
@@ -96,9 +98,15 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
     }
 
     //TODO: How to make this anti-abusable? Disable it for custom matcher? We can't really guarantee trades for that
-    final AddItemOperation addOperation = (removeResult != null && removeResult.result() instanceof ItemRemoveResult)?
-                                          new AddItemOperation(((ItemRemoveResult)removeResult.result()).removed().values().toArray(ItemStack[]::new), to) : new AddItemOperation(item, amount, to);
+    final AddItemOperation addOperation = (ONE_TO_ONE_TRADES
+                                           && removeResult != null
+                                           && removeResult.result() instanceof final ItemRemoveResult removed)?
+                                          new AddItemOperation(removed.removed().values().toArray(ItemStack[]::new), to) :
+                                          new AddItemOperation(item, amount, to);
+
+
     final OperationResult<?> addResult = this.executeOperation(new AddItemOperation(item, amount, to));
+
 
     if(!addResult.success()) {
 
@@ -211,7 +219,7 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
   @Override
   public List<Operation> rollback(final boolean continueWhenFailed) {
 
-    try(PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Rollback")) {
+    try(final PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Rollback")) {
       final List<Operation> operations = new ArrayList<>();
       while(!processingStack.isEmpty()) {
         final Operation operation = processingStack.pop();
