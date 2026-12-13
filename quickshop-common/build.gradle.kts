@@ -3,7 +3,6 @@ import org.gradle.kotlin.dsl.withType
 
 plugins {
     id("quickshop.core-conventions")
-    id("quickshop.shadow-conventions")
     `maven-publish`
 }
 
@@ -18,14 +17,10 @@ dependencies {
     compileOnly(libs.adventure.api)
 }
 
-tasks.withType<ShadowJar>().configureEach {
-    archiveBaseName.set("QuickShop-Common")
-}
-
 publishing {
     publications {
-        create<MavenPublication>("shadow") {
-            from(components["shadow"])
+        create<MavenPublication>("package") {
+            from(components["java"])
             groupId = property("group") as String
             version = property("version") as String
             artifactId = "quickshop-common"
