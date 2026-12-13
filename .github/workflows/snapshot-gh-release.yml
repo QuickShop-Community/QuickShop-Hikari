@@ -23,7 +23,7 @@ jobs:
 
       - uses: actions/setup-java@v5
         with:
-          java-version: "21"
+          java-version: "25"
           distribution: temurin
 
       - uses: gradle/actions/setup-gradle@v4
@@ -150,7 +150,7 @@ jobs:
             Snapshot version: `${{ steps.snapshot.outputs.release_version }}`
             Source tag: `${{ steps.snapshot.outputs.raw_tag }}`
             Commit: `${{ github.sha }}`
-            Java: `21`
+            Java: `25`
 
             ## Changes
 

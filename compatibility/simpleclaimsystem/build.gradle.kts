@@ -9,12 +9,6 @@ dependencies {
     compileOnly("com.github.Xyness:SimpleClaimSystem:1.13.1")
 }
 
-configurations.named("compileClasspath") {
-    attributes {
-        attribute(org.gradle.api.attributes.java.TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 22)
-    }
-}
-
 tasks.withType<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>().configureEach {
     archiveBaseName.set("Compat-SimpleClaimSystem")
 }
