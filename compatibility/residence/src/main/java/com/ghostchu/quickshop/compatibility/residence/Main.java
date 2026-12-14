@@ -15,6 +15,7 @@ import com.ghostchu.quickshop.api.event.economy.ShopPurchaseEvent;
 import com.ghostchu.quickshop.api.event.management.ShopCreateEvent;
 import com.ghostchu.quickshop.api.event.management.ShopPermissionCheckEvent;
 import com.ghostchu.quickshop.api.shop.Shop;
+import com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermission;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.compatibility.CompatibilityModule;
 import com.ghostchu.quickshop.obj.QUserImpl;
@@ -27,6 +28,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.server.PluginEnableEvent;
 import org.bukkit.plugin.Plugin;
 
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -35,8 +37,11 @@ public final class Main extends CompatibilityModule {
 
   private static final String CREATE_FLAG = "quickshop-create";
   private static final String TRADE_FLAG = "quickshop-trade";
+  private static final String REMOVE_FLAG = "quickshop-remove";
   private boolean whitelist;
   private boolean defaultTrade;
+  private boolean allowPermissionOverride;
+  private boolean removeFlagEnabled;
   private boolean deleteShopsOnRentEnd;
   private boolean deleteShopsOnResidenceDelete;
   /**
@@ -62,11 +67,16 @@ public final class Main extends CompatibilityModule {
 
     whitelist = getConfig().getBoolean("whitelist-mode");
     defaultTrade = getConfig().getBoolean("trade-default", false);
+    allowPermissionOverride = getConfig().getBoolean("allow-permission-override");
+    removeFlagEnabled = getConfig().getBoolean("enable-remove-flag", false);
     deleteShopsOnRentEnd = getConfig().getBoolean("delete-shops-on-rent-end", false);
     deleteShopsOnResidenceDelete = getConfig().getBoolean("delete-shops-on-residence-delete", false);
 
     FlagPermissions.addFlag(CREATE_FLAG);
     FlagPermissions.addFlag(TRADE_FLAG);
+    if(removeFlagEnabled) {
+      FlagPermissions.addFlag(REMOVE_FLAG);
+    }
   }
 
   @EventHandler(ignoreCancelled = true)
@@ -148,18 +158,26 @@ public final class Main extends CompatibilityModule {
   @EventHandler(ignoreCancelled = true)
   public void permissionOverride(final ShopPermissionCheckEvent event) {
 
-    if(!getConfig().getBoolean("allow-permission-override") || event.shop().isEmpty()) {
+    if((!allowPermissionOverride && !removeFlagEnabled) || event.shop().isEmpty()) {
       return;
     }
     final Location shopLoc = event.shop().get().bukkitLocation();
-
-
     final ClaimedResidence residence = ResidenceApi.getResidenceManager().getByLoc(shopLoc);
     if(residence == null) {
       return;
     }
-    if(residence.getOwnerUUID().equals(event.playerUUID())) {
+    if(allowPermissionOverride && Objects.equals(residence.getOwnerUUID(), event.playerUUID())) {
       event.hasPermission(true);
+      return;
+    }
+    // The quickshop-remove flag only grants deleting shops, not editing them or accessing their inventory.
+    if(removeFlagEnabled
+       && event.pluginNamespace().equals(QuickShop.getInstance().getJavaPlugin().getName())
+       && BuiltInShopPermission.DELETE.getRawNode().equals(event.permissionNode())) {
+      final Player player = Bukkit.getPlayer(event.playerUUID());
+      if(player != null && hasFlag(residence, shopLoc, player, REMOVE_FLAG, false)) {
+        event.hasPermission(true);
+      }
     }
   }
 
