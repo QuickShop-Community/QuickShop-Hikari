@@ -4,3 +4,8 @@ whitelist-mode: false
 allow-permission-override: true
 #Whether to apply the trade flag by default.
 trade-default: false
+#Delete the shops inside a residence when its rent ends (unrent, eviction or failed auto-renew).
+#Shops owned by the residence owner (the landlord) and shops inside subzones are kept.
+delete-shops-on-rent-end: false
+#Delete all shops inside a residence, including its subzones, when the residence is deleted.
+delete-shops-on-residence-delete: false
