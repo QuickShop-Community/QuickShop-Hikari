@@ -7,23 +7,22 @@ import com.ghostchu.quickshop.util.paste.item.SubPasteItem;
 import com.ghostchu.quickshop.util.paste.util.HTMLTable;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.Reloadable;
-import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.jetbrains.annotations.NotNull;
-
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.jetbrains.annotations.NotNull;
 
 public class SimpleRankLimiter implements Reloadable, RankLimiter, SubPasteItem {
 
   private final QuickShop plugin;
   private final Map<String, Integer> limits = new HashMap<>();
-  /**
-   * Whether or not to limit players shop amounts
-   */
+
+  /** Whether or not to limit players shop amounts */
   private boolean limit = false;
+
   private int def = 0;
 
   public SimpleRankLimiter(final QuickShop plugin) {
@@ -36,13 +35,14 @@ public class SimpleRankLimiter implements Reloadable, RankLimiter, SubPasteItem 
 
   private void load() {
 
-    final YamlConfiguration yamlConfiguration = YamlConfiguration.loadConfiguration(new File(this.plugin.getDataFolder(), "config.yml"));
+    final YamlConfiguration yamlConfiguration =
+        YamlConfiguration.loadConfiguration(new File(this.plugin.getDataFolder(), "config.yml"));
     ConfigurationSection limitCfg = yamlConfiguration.getConfigurationSection("limits");
-    if(limitCfg != null) {
+    if (limitCfg != null) {
       this.limit = limitCfg.getBoolean("use", false);
       def = limitCfg.getInt("default");
       limitCfg = limitCfg.getConfigurationSection("ranks");
-      for(final String key : Objects.requireNonNull(limitCfg).getKeys(true)) {
+      for (final String key : Objects.requireNonNull(limitCfg).getKeys(true)) {
         limits.put(key, limitCfg.getInt(key));
       }
     } else {
@@ -55,15 +55,14 @@ public class SimpleRankLimiter implements Reloadable, RankLimiter, SubPasteItem 
    * Get the Player's Shop limit.
    *
    * @param p The player you want get limit.
-   *
    * @return int Player's shop limit
    */
   @Override
   public int getShopLimit(@NotNull final QUser p) {
 
     int count = def;
-    for(final Map.Entry<String, Integer> entry : limits.entrySet()) {
-      if((entry.getValue() > count) && plugin.perm().hasPermission(p, entry.getKey())) {
+    for (final Map.Entry<String, Integer> entry : limits.entrySet()) {
+      if ((entry.getValue() > count) && plugin.perm().hasPermission(p, entry.getKey())) {
         count = entry.getValue();
       }
     }
@@ -92,7 +91,7 @@ public class SimpleRankLimiter implements Reloadable, RankLimiter, SubPasteItem 
 
     final HTMLTable table = new HTMLTable(2);
     table.setTableTitle("Permission", "Amount");
-    for(final Map.Entry<String, Integer> entry : limits.entrySet()) {
+    for (final Map.Entry<String, Integer> entry : limits.entrySet()) {
       table.insert(entry.getKey(), String.valueOf(entry.getValue()));
     }
     return table.render();

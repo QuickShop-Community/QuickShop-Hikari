@@ -14,6 +14,10 @@ import com.ghostchu.quickshop.util.performance.PerfMonitor;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
 import com.ghostchu.simplereloadlib.Reloadable;
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
@@ -25,11 +29,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.plugin.RegisteredListener;
 import org.jetbrains.annotations.NotNull;
-
-import java.time.Duration;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * A helper to resolve issue around other plugins with BlockBreakEvent
@@ -44,7 +43,6 @@ public class PermissionChecker implements Reloadable {
 
   private QuickEventManager eventManager;
 
-
   public PermissionChecker(@NotNull final QuickShop plugin) {
 
     this.plugin = plugin;
@@ -55,9 +53,10 @@ public class PermissionChecker implements Reloadable {
   private void init() {
 
     usePermissionChecker = this.plugin.getConfig().getBoolean("shop.protection-checking");
-    final List<String> listenerBlacklist = plugin.getConfig().getStringList("shop.protection-checking-blacklist");
+    final List<String> listenerBlacklist =
+        plugin.getConfig().getStringList("shop.protection-checking-blacklist");
     listenerBlacklist.removeIf("ignored_listener"::equalsIgnoreCase); // Remove default demo rule
-    if(listenerBlacklist.isEmpty()) {
+    if (listenerBlacklist.isEmpty()) {
       this.eventManager = new BukkitEventManager();
     } else {
       this.eventManager = new QSEventManager(plugin);
@@ -69,9 +68,8 @@ public class PermissionChecker implements Reloadable {
   /**
    * Check player can build in target location
    *
-   * @param player   Target player
+   * @param player Target player
    * @param location Target location
-   *
    * @return Result represent if you can build there
    */
   @NotNull
@@ -84,21 +82,27 @@ public class PermissionChecker implements Reloadable {
    * Check player can build in target block
    *
    * @param player Target player
-   * @param block  Target block
-   *
+   * @param block Target block
    * @return Result represent if you can build there
    */
   @NotNull
   public Result canBuild(@NotNull final Player player, @NotNull final Block block) {
 
-    try(PerfMonitor ignored = new PerfMonitor("Build Permission Check", Duration.of(1, ChronoUnit.SECONDS))) {
+    try (PerfMonitor ignored =
+        new PerfMonitor("Build Permission Check", Duration.of(1, ChronoUnit.SECONDS))) {
       final QUser qUser = QUserImpl.createFullFilled(player);
-      if(plugin.getConfig().getStringList("shop.protection-checking-blacklist").contains(block.getWorld().getName())) {
-        Log.debug("Skipping protection checking in world " + block.getWorld().getName() + " causing it in blacklist.");
+      if (plugin
+          .getConfig()
+          .getStringList("shop.protection-checking-blacklist")
+          .contains(block.getWorld().getName())) {
+        Log.debug(
+            "Skipping protection checking in world "
+                + block.getWorld().getName()
+                + " causing it in blacklist.");
         return Result.SUCCESS;
       }
 
-      if(!usePermissionChecker) {
+      if (!usePermissionChecker) {
         return Result.SUCCESS;
       }
 
@@ -108,70 +112,93 @@ public class PermissionChecker implements Reloadable {
 
       final BlockBreakEvent beMainHand;
 
-      beMainHand = new BlockBreakEvent(block, player) {
+      beMainHand =
+          new BlockBreakEvent(block, player) {
 
-        @Override
-        public void setCancelled(final boolean cancel) {
-          //tracking cancel plugin
-          if(cancel && !isCancelled()) {
-            if(qsCancelling.get()) {
-              return;
-            }
-            Log.debug("An plugin blocked the protection checking event! See this stacktrace:");
-            for(final StackTraceElement element : Thread.currentThread().getStackTrace()) {
-              Log.debug(element.getClassName() + "." + element.getMethodName() + "(" + element.getLineNumber() + ")");
-            }
-            isCanBuild.setMessage(Thread.currentThread().getStackTrace()[2].getClassName());
-            out:
-            for(final StackTraceElement element : Thread.currentThread().getStackTrace()) {
+            @Override
+            public void setCancelled(final boolean cancel) {
+              // tracking cancel plugin
+              if (cancel && !isCancelled()) {
+                if (qsCancelling.get()) {
+                  return;
+                }
+                Log.debug("An plugin blocked the protection checking event! See this stacktrace:");
+                for (final StackTraceElement element : Thread.currentThread().getStackTrace()) {
+                  Log.debug(
+                      element.getClassName()
+                          + "."
+                          + element.getMethodName()
+                          + "("
+                          + element.getLineNumber()
+                          + ")");
+                }
+                isCanBuild.setMessage(Thread.currentThread().getStackTrace()[2].getClassName());
+                out:
+                for (final StackTraceElement element : Thread.currentThread().getStackTrace()) {
 
-              for(final RegisteredListener listener : getHandlerList().getRegisteredListeners()) {
-                if(listener.getListener().getClass().getName().equals(element.getClassName())) {
-                  isCanBuild.setResult(false);
-                  isCanBuild.setMessage(listener.getPlugin().getName());
-                  isCanBuild.setListener(listener.getListener().getClass().getName());
-                  break out;
+                  for (final RegisteredListener listener :
+                      getHandlerList().getRegisteredListeners()) {
+                    if (listener
+                        .getListener()
+                        .getClass()
+                        .getName()
+                        .equals(element.getClassName())) {
+                      isCanBuild.setResult(false);
+                      isCanBuild.setMessage(listener.getPlugin().getName());
+                      isCanBuild.setListener(listener.getListener().getClass().getName());
+                      break out;
+                    }
+                  }
                 }
               }
+              super.setCancelled(cancel);
             }
-          }
-          super.setCancelled(cancel);
-        }
-      };
+          };
       // Call for event for protection check start
-      this.eventManager.callEvent(new ShopProtectionCheckEvent(block.getLocation(), qUser, ProtectionCheckStatus.BEGIN, beMainHand), null);
+      this.eventManager.callEvent(
+          new ShopProtectionCheckEvent(
+              block.getLocation(), qUser, ProtectionCheckStatus.BEGIN, beMainHand),
+          null);
       beMainHand.setDropItems(false);
       beMainHand.setExpToDrop(0);
 
-      //register a listener to cancel test event
-      Bukkit.getPluginManager().registerEvents(new Listener() {
-        @EventHandler(priority = EventPriority.HIGHEST)
-        public void onTestEvent(final BlockBreakEvent event) {
+      // register a listener to cancel test event
+      Bukkit.getPluginManager()
+          .registerEvents(
+              new Listener() {
+                @EventHandler(priority = EventPriority.HIGHEST)
+                public void onTestEvent(final BlockBreakEvent event) {
 
-          if(event.equals(beMainHand)) {
-            // Call for event for protection check end
-            eventManager.callEvent(
-                    new ShopProtectionCheckEvent(
-                            block.getLocation(), qUser, ProtectionCheckStatus.END, beMainHand), null);
-            if(!event.isCancelled()) {
-              //Ensure this test will no be logged by some plugin
-              beMainHand.setCancelled(true);
-              isCanBuild.setResult(true);
+                  if (event.equals(beMainHand)) {
+                    // Call for event for protection check end
+                    eventManager.callEvent(
+                        new ShopProtectionCheckEvent(
+                            block.getLocation(), qUser, ProtectionCheckStatus.END, beMainHand),
+                        null);
+                    if (!event.isCancelled()) {
+                      // Ensure this test will no be logged by some plugin
+                      beMainHand.setCancelled(true);
+                      isCanBuild.setResult(true);
+                    }
+                    HandlerList.unregisterAll(this);
+                  }
+                }
+              },
+              plugin.getJavaPlugin());
+      this.eventManager.callEvent(
+          beMainHand,
+          (event) -> {
+            if (plugin
+                .getConfig()
+                .getBoolean("shop.cancel-protection-fake-event-before-reach-monitor-listeners")) {
+              if (event instanceof BlockBreakEvent blockBreakEvent) {
+                qsCancelling.set(true);
+                blockBreakEvent.setCancelled(true);
+                blockBreakEvent.setDropItems(false);
+                qsCancelling.set(false);
+              }
             }
-            HandlerList.unregisterAll(this);
-          }
-        }
-      }, plugin.getJavaPlugin());
-      this.eventManager.callEvent(beMainHand, (event)->{
-        if(plugin.getConfig().getBoolean("shop.cancel-protection-fake-event-before-reach-monitor-listeners")) {
-          if(event instanceof BlockBreakEvent blockBreakEvent) {
-            qsCancelling.set(true);
-            blockBreakEvent.setCancelled(true);
-            blockBreakEvent.setDropItems(false);
-            qsCancelling.set(false);
-          }
-        }
-      });
+          });
       return isCanBuild;
     }
   }

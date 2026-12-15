@@ -3,11 +3,10 @@ package com.ghostchu.quickshop.util.paste.item;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.util.PackageUtil;
 import com.ghostchu.quickshop.util.paste.util.HTMLTable;
-import org.jetbrains.annotations.NotNull;
-
 import java.lang.management.ManagementFactory;
 import java.lang.management.RuntimeMXBean;
 import java.util.stream.Collectors;
+import org.jetbrains.annotations.NotNull;
 
 public class SystemInfoItem implements SubPasteItem {
 
@@ -27,11 +26,13 @@ public class SystemInfoItem implements SubPasteItem {
     this.arch = System.getProperty("os.arch");
     this.version = System.getProperty("os.version");
     this.cores = String.valueOf(Runtime.getRuntime().availableProcessors());
-    this.javaVersion = System.getProperty("java.version") + " (" + System.getProperty("java.vendor.version") + ")";
+    this.javaVersion =
+        System.getProperty("java.version") + " (" + System.getProperty("java.vendor.version") + ")";
     this.javaImplName = runtimeMxBean.getVmName();
     this.inputArgs = CommonUtil.list2String(runtimeMxBean.getInputArguments());
-    this.systemProperties = runtimeMxBean.getSystemProperties().keySet().stream()
-            .map(key->key + "=" + runtimeMxBean.getSystemProperties().get(key))
+    this.systemProperties =
+        runtimeMxBean.getSystemProperties().keySet().stream()
+            .map(key -> key + "=" + runtimeMxBean.getSystemProperties().get(key))
             .collect(Collectors.joining("<br/>"));
   }
 
@@ -58,14 +59,16 @@ public class SystemInfoItem implements SubPasteItem {
     table.insert("Java Version", javaVersion);
     table.insert("JVM Name", javaImplName);
     table.insert("Input Arguments", inputArgs);
-    final String propertiesContent = """
+    final String propertiesContent =
+        """
                                      <details>
                                        <summary>System Properties (Click to open/close)</summary>
                                        {properties}
                                      </details>
                                      """;
-    if(PackageUtil.parsePackageProperly("includeProperties").asBoolean()) {
-      table.insert("System Properties", propertiesContent.replace("{properties}", systemProperties));
+    if (PackageUtil.parsePackageProperly("includeProperties").asBoolean()) {
+      table.insert(
+          "System Properties", propertiesContent.replace("{properties}", systemProperties));
     }
     return table.render();
   }

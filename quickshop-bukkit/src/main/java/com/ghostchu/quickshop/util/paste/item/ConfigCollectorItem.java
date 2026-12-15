@@ -2,9 +2,6 @@ package com.ghostchu.quickshop.util.paste.item;
 
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -13,11 +10,12 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.StringJoiner;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class ConfigCollectorItem implements SubPasteItem {
 
   private final List<File> file = new ArrayList<>();
-
 
   public ConfigCollectorItem() {
 
@@ -32,9 +30,15 @@ public class ConfigCollectorItem implements SubPasteItem {
     file.add(new File("paper.yml"));
     // 1.19 and up paper configuration
     final File newConfigFolder = new File("config");
-    if(newConfigFolder.exists() && newConfigFolder.isDirectory()) {
-      final File[] filesInsideConfig = newConfigFolder.listFiles((dir, name)->name.endsWith(".yml") || name.endsWith(".yaml") || name.endsWith(".json") || name.endsWith(".toml"));
-      if(filesInsideConfig != null) {
+    if (newConfigFolder.exists() && newConfigFolder.isDirectory()) {
+      final File[] filesInsideConfig =
+          newConfigFolder.listFiles(
+              (dir, name) ->
+                  name.endsWith(".yml")
+                      || name.endsWith(".yaml")
+                      || name.endsWith(".json")
+                      || name.endsWith(".toml"));
+      if (filesInsideConfig != null) {
         Collections.addAll(file, filesInsideConfig);
       }
     }
@@ -60,9 +64,9 @@ public class ConfigCollectorItem implements SubPasteItem {
   private String buildContent() {
 
     final StringBuilder htmlBuilder = new StringBuilder();
-    for(final File buildFile : file) {
+    for (final File buildFile : file) {
       final String fileContent = readBuildFile(buildFile);
-      if(readBuildFile(buildFile) != null) // Hide the file in paste if file doesn't exist
+      if (readBuildFile(buildFile) != null) // Hide the file in paste if file doesn't exist
       {
         htmlBuilder.append(fileContent);
       }
@@ -73,18 +77,23 @@ public class ConfigCollectorItem implements SubPasteItem {
   @Nullable
   private String readBuildFile(@NotNull final File file) {
 
-    if(!file.exists()) {
+    if (!file.exists()) {
       return null;
     }
-    return "<h5>" + file.getName() + "</h5>" +
-           "<textarea readonly=\"true\" name=\"" + file.getName() + "\" style=\"height: 300px; width: 100%;\">" +
-           censor(readFile(file)) +
-           "</textarea><br />";
+    return "<h5>"
+        + file.getName()
+        + "</h5>"
+        + "<textarea readonly=\"true\" name=\""
+        + file.getName()
+        + "\" style=\"height: 300px; width: 100%;\">"
+        + censor(readFile(file))
+        + "</textarea><br />";
   }
 
   private String censor(@NotNull String string) {
 
-    final String seedList = """
+    final String seedList =
+        """
                             patch_red_mushroom
                             fossil_diamonds
                             seagrass_slightly_less_short
@@ -326,14 +335,20 @@ public class ConfigCollectorItem implements SubPasteItem {
                             mineshaft
                             """;
     final String[] paperSeedTypes = seedList.trim().split("\n");
-    final List<String> seedType = Arrays.stream(paperSeedTypes).sorted((o1, o2)->{
-      final int i = Integer.compare(o2.length(), o1.length());
-      if(i == 0) {
-        return o2.compareTo(o1);
-      }
-      return i;
-    }).toList();
-    string = string.replaceAll("secret:.*", "secret: ******")
+    final List<String> seedType =
+        Arrays.stream(paperSeedTypes)
+            .sorted(
+                (o1, o2) -> {
+                  final int i = Integer.compare(o2.length(), o1.length());
+                  if (i == 0) {
+                    return o2.compareTo(o1);
+                  }
+                  return i;
+                })
+            .toList();
+    string =
+        string
+            .replaceAll("secret:.*", "secret: ******")
             .replaceAll("user:.*", "user: ******")
             .replaceAll("username:.*", "username: ******")
             .replaceAll("jdbc.*", "jdbc******")
@@ -353,8 +368,11 @@ public class ConfigCollectorItem implements SubPasteItem {
             .replaceAll("management-server-host=.*", "management-server-host= ******")
             .replaceAll("management-server-port=.*", "management-server-port= ******")
             .replaceAll("management-server-secret=.*", "management-server-secret= ******")
-            .replaceAll("management-server-tls-keystore=.*", "management-server-tls-keystore= ******")
-            .replaceAll("management-server-tls-keystore-password=.*", "management-server-tls-keystore-password= ******")
+            .replaceAll(
+                "management-server-tls-keystore=.*", "management-server-tls-keystore= ******")
+            .replaceAll(
+                "management-server-tls-keystore-password=.*",
+                "management-server-tls-keystore-password= ******")
             .replaceAll("resource-pack=.*", "resource-pack= ******")
             .replaceAll("resource-pack-id=.*", "resource-pack-id= ******")
             .replaceAll("resource-pack-prompt=.*", "resource-pack-prompt= ******")
@@ -363,17 +381,16 @@ public class ConfigCollectorItem implements SubPasteItem {
             .replaceAll("text-filtering-config=.*", "text-filtering-config=******")
             .replaceAll("ip=.*", "ip=******")
             .replaceAll("port=.*", "port=******");
-    for(final String paperSeedType : seedType) {
+    for (final String paperSeedType : seedType) {
       string = string.replaceAll(paperSeedType + ":.*", "seed-protected: ******");
     }
     return string;
-
   }
 
   @NotNull
   private String readFile(@NotNull final File file) {
 
-    if(!file.exists()) {
+    if (!file.exists()) {
       return "Fail: No such file (" + CommonUtil.getRelativePath(file) + ")";
     }
 
@@ -382,7 +399,7 @@ public class ConfigCollectorItem implements SubPasteItem {
       final StringJoiner joiner = new StringJoiner("\n");
       lines.forEach(joiner::add);
       return joiner.toString();
-    } catch(final IOException e) {
+    } catch (final IOException e) {
       return "Fail: " + e.getMessage();
     }
   }

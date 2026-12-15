@@ -1,6 +1,5 @@
 package com.ghostchu.quickshop.api.shop;
 
-
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar

@@ -27,11 +27,11 @@ public class Profile {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof Profile)) return false;
-    final Profile other = (Profile)o;
+    if (o == this) return true;
+    if (!(o instanceof Profile)) return false;
+    final Profile other = (Profile) o;
     return Objects.equals(this.getUniqueId(), other.getUniqueId())
-           && Objects.equals(this.getName(), other.getName());
+        && Objects.equals(this.getName(), other.getName());
   }
 
   @Override

@@ -31,42 +31,40 @@ import org.jetbrains.annotations.Nullable;
  */
 public class SafariNetCheck implements ItemCheck {
 
-    /**
-     * Check if this check applies to the specified ItemStack
-     *
-     * @param stack the ItemStack to check
-     *
-     * @return true if the check applies to the ItemStack, otherwise false
-     */
-    @Override
-    public boolean applies(final @Nullable ItemStack stack) {
+  /**
+   * Check if this check applies to the specified ItemStack
+   *
+   * @param stack the ItemStack to check
+   * @return true if the check applies to the ItemStack, otherwise false
+   */
+  @Override
+  public boolean applies(final @Nullable ItemStack stack) {
 
-        if(stack == null || stack.getItemMeta() == null) {
+    if (stack == null || stack.getItemMeta() == null) {
 
-            return false;
-        }
-        return Main.isSafariNet(stack);
+      return false;
+    }
+    return Main.isSafariNet(stack);
+  }
+
+  /**
+   * Checks if two ItemStack objects match each other.
+   *
+   * @param stack the first ItemStack to compare
+   * @param compare the second ItemStack to compare
+   * @return true if the two ItemStack objects match, false otherwise
+   */
+  @Override
+  public boolean matches(final @Nullable ItemStack stack, final @Nullable ItemStack compare) {
+
+    if (stack == null && compare != null || compare == null && stack != null) {
+      return false;
     }
 
-    /**
-     * Checks if two ItemStack objects match each other.
-     *
-     * @param stack   the first ItemStack to compare
-     * @param compare the second ItemStack to compare
-     *
-     * @return true if the two ItemStack objects match, false otherwise
-     */
-    @Override
-    public boolean matches(final @Nullable ItemStack stack, final @Nullable ItemStack compare) {
-
-        if(stack == null && compare != null || compare == null && stack != null) {
-            return false;
-        }
-
-        if(stack == null) {
-            return false;
-        }
-
-        return Main.isSimilar(stack, compare, true);
+    if (stack == null) {
+      return false;
     }
+
+    return Main.isSimilar(stack, compare, true);
+  }
 }

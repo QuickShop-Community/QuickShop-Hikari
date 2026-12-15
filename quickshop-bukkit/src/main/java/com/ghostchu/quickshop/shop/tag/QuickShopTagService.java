@@ -21,19 +21,18 @@ package com.ghostchu.quickshop.shop.tag;
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.database.DatabaseHelper;
 import com.ghostchu.quickshop.api.shop.tag.TagService;
-import org.bukkit.entity.Player;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.regex.Pattern;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Default QuickShop implementation of {@link TagService}.
  *
- * <p>This implementation handles normalization, formatting, and persistence
- * operations for tags using the QuickShop database layer.</p>
+ * <p>This implementation handles normalization, formatting, and persistence operations for tags
+ * using the QuickShop database layer.
  *
  * @author creatorfromhell
  * @since 6.3.0.0
@@ -51,7 +50,6 @@ public class QuickShopTagService implements TagService {
    * Creates a new tag service implementation.
    *
    * @param plugin the QuickShop plugin instance
-   *
    * @since 6.3.0.0
    */
   public QuickShopTagService(final QuickShop plugin) {
@@ -64,13 +62,12 @@ public class QuickShopTagService implements TagService {
    * Returns the active tag service implementation instance.
    *
    * @return the active tag service implementation
-   *
    * @throws IllegalStateException if the tag service has not been initialized
    * @since 6.3.0.0
    */
   public static QuickShopTagService instance() {
 
-    if(instance == null) {
+    if (instance == null) {
       throw new IllegalStateException("QuickShopTagService has not been initialized.");
     }
     return instance;
@@ -79,40 +76,40 @@ public class QuickShopTagService implements TagService {
   /**
    * Generates a command based on the provided tag value and list mode.
    *
-   * @param stored The tag value as a {@code String}. If {@code null}, the fallback "tag list" command is returned.
-   * @param list   A {@code boolean} indicating whether the command should be in list format or not.
-   *               If {@code true}, the method returns commands in the "list" format (e.g., "favorite list").
-   *               If {@code false}, it returns commands in single format (e.g., "favorite").
-   * @return A {@code String} representing the command based on the input {@code stored} and {@code list} values.
-   *         Possible outputs include:
-   *         - "tag list" if {@code stored} is {@code null}.
-   *         - "favorite", "watch", or "avoid" (and their respective list forms) for predefined system tags.
-   *         - "tag remove <stored>" for custom tags if {@code list} is {@code false}.
+   * @param stored The tag value as a {@code String}. If {@code null}, the fallback "tag list"
+   *     command is returned.
+   * @param list A {@code boolean} indicating whether the command should be in list format or not.
+   *     If {@code true}, the method returns commands in the "list" format (e.g., "favorite list").
+   *     If {@code false}, it returns commands in single format (e.g., "favorite").
+   * @return A {@code String} representing the command based on the input {@code stored} and {@code
+   *     list} values. Possible outputs include: - "tag list" if {@code stored} is {@code null}. -
+   *     "favorite", "watch", or "avoid" (and their respective list forms) for predefined system
+   *     tags. - "tag remove <stored>" for custom tags if {@code list} is {@code false}.
    * @since 6.3.0.0
    */
   @Override
   public String commandFromTag(final String stored, final boolean list) {
 
-    if(stored == null) {
+    if (stored == null) {
       return "tag list";
     }
 
-    return switch(stored) {
-      case SYS_FAV -> (list)? "favorite list" : "favorite";
-      case SYS_WATCH -> (list)? "watch list" : "watch";
-      case SYS_AVOID -> (list)? "avoid list" : "avoid";
-      default -> (list)? "tag tagged " + stored : "tag remove " + stored;
+    return switch (stored) {
+      case SYS_FAV -> (list) ? "favorite list" : "favorite";
+      case SYS_WATCH -> (list) ? "watch list" : "watch";
+      case SYS_AVOID -> (list) ? "avoid list" : "avoid";
+      default -> (list) ? "tag tagged " + stored : "tag remove " + stored;
     };
   }
 
   @Override
   public String displayTag(final Player sender, final String stored) {
 
-    if(stored == null) {
+    if (stored == null) {
       return "";
     }
 
-    return switch(stored) {
+    return switch (stored) {
       case SYS_FAV -> "Favorite";
       case SYS_WATCH -> "Watch";
       case SYS_AVOID -> "Avoid";
@@ -123,11 +120,11 @@ public class QuickShopTagService implements TagService {
   @Override
   public String displayTagOrHash(final String stored) {
 
-    if(stored == null) {
+    if (stored == null) {
       return "";
     }
 
-    if(stored.startsWith("@")) {
+    if (stored.startsWith("@")) {
       return stored;
     }
     return "#" + stored;
@@ -136,40 +133,40 @@ public class QuickShopTagService implements TagService {
   @Override
   public @Nullable String normalizeTag(@Nullable String input, final boolean allowSystem) {
 
-    if(input == null) {
+    if (input == null) {
       return null;
     }
 
-    if(input.startsWith("#")) {
+    if (input.startsWith("#")) {
       input = input.substring(1);
     }
 
     input = input.trim().toLowerCase(Locale.ROOT);
 
-    if(input.isEmpty()) {
+    if (input.isEmpty()) {
       return null;
     }
 
-    if(input.length() > MAX_TAG_LENGTH) {
+    if (input.length() > MAX_TAG_LENGTH) {
       return null;
     }
 
     final boolean system = input.startsWith("@");
 
-    if(!allowSystem && system) {
+    if (!allowSystem && system) {
       return null;
     }
 
-    if(system) {
+    if (system) {
 
       input = input.substring(1);
     }
 
-    if(!VALID_TAG_PATTERN.matcher(input).matches()) {
+    if (!VALID_TAG_PATTERN.matcher(input).matches()) {
       return null;
     }
 
-    if(system) {
+    if (system) {
       return "@" + input;
     }
 
@@ -177,44 +174,49 @@ public class QuickShopTagService implements TagService {
   }
 
   @Override
-  public CompletableFuture<Boolean> addShopTag(final UUID player, final long shopId, final String tag) {
+  public CompletableFuture<Boolean> addShopTag(
+      final UUID player, final long shopId, final String tag) {
 
     final DatabaseHelper db = plugin.getDatabaseHelper();
-    return db.tagShop(player, shopId, tag).thenApply(result->result != null && result > 0);
+    return db.tagShop(player, shopId, tag).thenApply(result -> result != null && result > 0);
   }
 
   @Override
-  public CompletableFuture<Boolean> removeShopTag(final UUID player, final long shopId, final String tag) {
+  public CompletableFuture<Boolean> removeShopTag(
+      final UUID player, final long shopId, final String tag) {
 
     final DatabaseHelper db = plugin.getDatabaseHelper();
-    return db.removeShopTag(player, shopId, tag).thenApply(result->result != null && result > 0);
+    return db.removeShopTag(player, shopId, tag).thenApply(result -> result != null && result > 0);
   }
 
   @Override
   public CompletableFuture<Boolean> removeAllShopTags(final long shopId) {
 
     final DatabaseHelper db = plugin.getDatabaseHelper();
-    return db.removeAllShopTags(shopId).thenApply(result->result != null && result > 0);
+    return db.removeAllShopTags(shopId).thenApply(result -> result != null && result > 0);
   }
 
   @Override
   public CompletableFuture<Boolean> removeAllShopTagsBy(final long shopId, final UUID player) {
 
     final DatabaseHelper db = plugin.getDatabaseHelper();
-    return db.removeAllShopTagsBy(player, shopId).thenApply(result->result != null && result > 0);
+    return db.removeAllShopTagsBy(player, shopId).thenApply(result -> result != null && result > 0);
   }
 
   @Override
-  public CompletableFuture<Boolean> toggleSystemTag(final UUID player, final long shopId, final String tag) {
+  public CompletableFuture<Boolean> toggleSystemTag(
+      final UUID player, final long shopId, final String tag) {
 
     final DatabaseHelper db = plugin.getDatabaseHelper();
 
-    return db.tagShop(player, shopId, tag).thenCompose(result->{
-      if(result != null && result > 0) {
-        return CompletableFuture.completedFuture(true);
-      }
+    return db.tagShop(player, shopId, tag)
+        .thenCompose(
+            result -> {
+              if (result != null && result > 0) {
+                return CompletableFuture.completedFuture(true);
+              }
 
-      return db.removeShopTag(player, shopId, tag).thenApply(r->false);
-    });
+              return db.removeShopTag(player, shopId, tag).thenApply(r -> false);
+            });
   }
 }

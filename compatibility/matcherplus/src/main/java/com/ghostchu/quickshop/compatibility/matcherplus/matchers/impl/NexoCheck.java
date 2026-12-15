@@ -35,13 +35,12 @@ public class NexoCheck implements ItemCheck {
    * Check if this check applies to the specified ItemStack
    *
    * @param stack the ItemStack to check
-   *
    * @return true if the check applies to the ItemStack, otherwise false
    */
   @Override
   public boolean applies(final @Nullable ItemStack stack) {
 
-    if(stack == null) {
+    if (stack == null) {
       return false;
     }
 
@@ -51,9 +50,8 @@ public class NexoCheck implements ItemCheck {
   /**
    * Checks if two ItemStack objects match each other.
    *
-   * @param stack   the first ItemStack to compare
+   * @param stack the first ItemStack to compare
    * @param compare the second ItemStack to compare
-   *
    * @return true if the two ItemStack objects match, false otherwise
    */
   @Override
@@ -62,11 +60,11 @@ public class NexoCheck implements ItemCheck {
     final String originalID = NexoItems.idFromItem(stack);
     final String compareID = NexoItems.idFromItem(compare);
 
-    if(originalID == null) {
+    if (originalID == null) {
       return compareID == null;
     }
 
-    if(compareID == null) {
+    if (compareID == null) {
       return false;
     }
 

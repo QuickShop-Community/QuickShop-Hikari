@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.economy.operation;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -22,7 +23,6 @@ import com.ghostchu.quickshop.api.economy.EconomyProvider;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.operation.Operation;
 import com.ghostchu.quickshop.api.operation.result.EconomyOperationResult;
-
 import java.math.BigDecimal;
 
 /**
@@ -43,12 +43,13 @@ public class EconomyDepositOperation implements Operation {
   /**
    * Represents an operation to deposit funds into an economy system for a specific user.
    *
-   * @param account  the QUser account to deposit funds into
-   * @param amount   the amount of funds to deposit
-   * @param world    the world where the deposit operation is taking place
+   * @param account the QUser account to deposit funds into
+   * @param amount the amount of funds to deposit
+   * @param world the world where the deposit operation is taking place
    * @param currency the currency to use for the deposit
    */
-  public EconomyDepositOperation(final QUser account, final BigDecimal amount, final String world, final String currency) {
+  public EconomyDepositOperation(
+      final QUser account, final BigDecimal amount, final String world, final String currency) {
 
     this.account = account;
     this.amount = amount;
@@ -65,15 +66,15 @@ public class EconomyDepositOperation implements Operation {
   public EconomyOperationResult commit() {
 
     final EconomyProvider provider = QuickShopAPI.getInstance().getEconomyManager().provider();
-    if(provider == null) {
+    if (provider == null) {
       return new EconomyOperationResult(false, BigDecimal.ZERO);
     }
 
     final boolean result = provider.deposit(account, world, currency, amount);
-    if(result) {
+    if (result) {
       this.commit = true;
     }
-    return new EconomyOperationResult(result, ((result)? amount : BigDecimal.ZERO));
+    return new EconomyOperationResult(result, ((result) ? amount : BigDecimal.ZERO));
   }
 
   /**
@@ -107,12 +108,12 @@ public class EconomyDepositOperation implements Operation {
   public boolean rollback() {
 
     final EconomyProvider provider = QuickShopAPI.getInstance().getEconomyManager().provider();
-    if(provider == null) {
+    if (provider == null) {
       return false;
     }
 
     final boolean result = provider.withdraw(account, world, currency, amount);
-    if(result) {
+    if (result) {
       rollback = true;
     }
     return result;

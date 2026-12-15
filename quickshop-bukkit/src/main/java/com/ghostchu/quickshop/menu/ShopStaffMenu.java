@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -17,14 +18,14 @@ package com.ghostchu.quickshop.menu;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import static com.ghostchu.quickshop.menu.ShopKeeperMenu.KEEPER_MAIN;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.config.GuiConfig;
 import com.ghostchu.quickshop.menu.shared.QuickShopMenu;
 import com.ghostchu.quickshop.menu.staff.PlayerSelectionPage;
 import com.ghostchu.quickshop.menu.staff.StaffSelectionPage;
 import net.tnemc.menu.core.Page;
-
-import static com.ghostchu.quickshop.menu.ShopKeeperMenu.KEEPER_MAIN;
 
 /**
  * ShopStaffMenu
@@ -42,23 +43,46 @@ public class ShopStaffMenu extends QuickShopMenu {
   public static final String STAFF_SEARCH = "STAFF_SEARCH";
   public static final String PLAYER_SEARCH = "PLAYER_SEARCH";
 
-
   public ShopStaffMenu() {
 
     // Load rows from config or use default (6 rows for modern layout)
-    final GuiConfig.MenuConfig menuConfig = QuickShop.getInstance().getGuiConfig().getMenuConfig("staff");
-    this.rows = (menuConfig != null? menuConfig.getRows() : 6);
+    final GuiConfig.MenuConfig menuConfig =
+        QuickShop.getInstance().getGuiConfig().getMenuConfig("staff");
+    this.rows = (menuConfig != null ? menuConfig.getRows() : 6);
     this.name = "qs:staff";
     this.title = "Shop Staff";
 
-    setOpen((open)->open.getMenu().setTitle(QuickShopMenu.getTitle(open.getPlayer().identifier(), menuConfig, this.title, null)));
+    setOpen(
+        (open) ->
+            open.getMenu()
+                .setTitle(
+                    QuickShopMenu.getTitle(
+                        open.getPlayer().identifier(), menuConfig, this.title, null)));
 
     final Page main = new Page(STAFF_MAIN);
-    final StaffSelectionPage staffSelection = new StaffSelectionPage("qs:keeper", this.name, STAFF_MAIN, KEEPER_MAIN, STAFF_PAGE, this.rows, "gui.staff.head-icon.lore", QuickShop.getInstance().getSkullProvider());
+    final StaffSelectionPage staffSelection =
+        new StaffSelectionPage(
+            "qs:keeper",
+            this.name,
+            STAFF_MAIN,
+            KEEPER_MAIN,
+            STAFF_PAGE,
+            this.rows,
+            "gui.staff.head-icon.lore",
+            QuickShop.getInstance().getSkullProvider());
     main.setOpen(staffSelection::handle);
 
     final Page add = new Page(STAFF_ADD);
-    final PlayerSelectionPage playerSelection = new PlayerSelectionPage(this.name, this.name, STAFF_ADD, STAFF_MAIN, PLAYER_PAGE, this.rows, "gui.player.select", QuickShop.getInstance().getSkullProvider());
+    final PlayerSelectionPage playerSelection =
+        new PlayerSelectionPage(
+            this.name,
+            this.name,
+            STAFF_ADD,
+            STAFF_MAIN,
+            PLAYER_PAGE,
+            this.rows,
+            "gui.player.select",
+            QuickShop.getInstance().getSkullProvider());
     add.setOpen(playerSelection::handle);
 
     addPage(main);

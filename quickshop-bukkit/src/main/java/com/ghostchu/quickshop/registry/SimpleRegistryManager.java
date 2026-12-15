@@ -4,10 +4,9 @@ import com.ghostchu.quickshop.api.registry.BuiltInRegistry;
 import com.ghostchu.quickshop.api.registry.Registry;
 import com.ghostchu.quickshop.api.registry.RegistryManager;
 import com.google.common.collect.ImmutableMap;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentSkipListMap;
+import org.jetbrains.annotations.NotNull;
 
 public class SimpleRegistryManager implements RegistryManager {
 
@@ -34,8 +33,9 @@ public class SimpleRegistryManager implements RegistryManager {
   @Override
   public void registerRegistry(final String namespacedName, final Registry registry) {
 
-    if(REGISTRY_LIST.get(namespacedName) != null) {
-      throw new IllegalArgumentException("Registry " + namespacedName + " already registered in RegistryManager!");
+    if (REGISTRY_LIST.get(namespacedName) != null) {
+      throw new IllegalArgumentException(
+          "Registry " + namespacedName + " already registered in RegistryManager!");
     }
     this.REGISTRY_LIST.put(namespacedName, registry);
   }

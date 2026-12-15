@@ -23,14 +23,13 @@ import com.ghostchu.quickshop.api.localization.text.ProxiedLocale;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.IShopType;
 import com.ghostchu.quickshop.api.shop.state.ShopState;
+import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.UUID;
 
 /**
  * ShopMeta
@@ -98,17 +97,15 @@ public interface ShopMeta<U> extends ShopPrice<U> {
    * Serializes the shop item into a string representation.
    *
    * @return A string representing the serialized shop item.
-   *
    * @since 6.3.0.0
    */
   String itemSerializeString();
 
   /**
-   * Updates the serialized representation of the shop item.
-   * This method recalculates and refreshes the serialized string associated
-   * with the shop's item, ensuring it reflects the most up-to-date state
-   * of the shop item. This is typically used to sync internal representations
-   * with the current state of the shop item.
+   * Updates the serialized representation of the shop item. This method recalculates and refreshes
+   * the serialized string associated with the shop's item, ensuring it reflects the most up-to-date
+   * state of the shop item. This is typically used to sync internal representations with the
+   * current state of the shop item.
    *
    * @since 6.3.0.0
    */
@@ -172,8 +169,8 @@ public interface ShopMeta<U> extends ShopPrice<U> {
   /**
    * Updates or processes the state of a shop based on the provided identifier.
    *
-   * @param shopStateIdentifier a non-null string representing the unique identifier
-   *                             for the shop state to be updated or processed.
+   * @param shopStateIdentifier a non-null string representing the unique identifier for the shop
+   *     state to be updated or processed.
    */
   void shopState(@NotNull String shopStateIdentifier);
 
@@ -202,8 +199,7 @@ public interface ShopMeta<U> extends ShopPrice<U> {
    * Get shop's owner name, it will return owner name or Admin Shop(i18n) when it is unlimited
    *
    * @param forceUsername Force returns username of shop
-   * @param locale        The locale to parse the message
-   *
+   * @param locale The locale to parse the message
    * @return owner name
    */
   @NotNull
@@ -213,7 +209,6 @@ public interface ShopMeta<U> extends ShopPrice<U> {
    * Get shop's owner name, it will return owner name or Admin Shop(i18n) when it is unlimited
    *
    * @param locale The locale to parse the message
-   *
    * @return owner name
    */
   @NotNull
@@ -227,12 +222,11 @@ public interface ShopMeta<U> extends ShopPrice<U> {
   @NotNull
   Component ownerName();
 
-
   /**
    * Get shop's owner QUser
    *
    * @return Shop's owner QUser object, can use Bukkit.getOfflinePlayer to convert to the
-   * OfflinePlayer.
+   *     OfflinePlayer.
    */
   @NotNull
   QUser getOwner();
@@ -264,7 +258,6 @@ public interface ShopMeta<U> extends ShopPrice<U> {
    *
    * @return Shop Tax Account, null if use general tax account
    */
-
   @Nullable
   QUser getTaxAccountActual();
 
@@ -289,14 +282,10 @@ public interface ShopMeta<U> extends ShopPrice<U> {
    */
   void setUnlimited(boolean paramBoolean);
 
-  /**
-   * Gets the benefit in this shop
-   */
+  /** Gets the benefit in this shop */
   @NotNull
   BenefitProvider getShopBenefit();
 
-  /**
-   * Sets the benefit in this shop
-   */
+  /** Sets the benefit in this shop */
   void setShopBenefit(@NotNull BenefitProvider benefit);
 }

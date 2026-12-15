@@ -2,12 +2,11 @@ package com.ghostchu.quickshop.api.shop;
 
 import com.ghostchu.quickshop.api.inventory.InventoryWrapper;
 import com.ghostchu.quickshop.api.operation.Operation;
+import java.util.Deque;
+import java.util.List;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Deque;
-import java.util.List;
 
 public interface InventoryTransaction {
 
@@ -22,7 +21,6 @@ public interface InventoryTransaction {
    * Commit the transaction with callback
    *
    * @param callback The result callback
-   *
    * @return The transaction success.
    */
   boolean commit(@NotNull InventoryTransaction.TransactionCallback callback);
@@ -65,9 +63,8 @@ public interface InventoryTransaction {
    * Rolling back the transaction
    *
    * @param continueWhenFailed Continue when some parts of the rollback fails.
-   *
    * @return A list contains all steps executed. If "continueWhenFailed" is false, it only contains
-   * all success steps before hit the error. Else all.
+   *     all success steps before hit the error. Else all.
    */
   @SuppressWarnings("UnusedReturnValue")
   @NotNull
@@ -79,7 +76,6 @@ public interface InventoryTransaction {
      * Calling while Transaction commit
      *
      * @param transaction Transaction
-     *
      * @return Does commit event has been cancelled
      */
     default boolean onCommit(@NotNull final InventoryTransaction transaction) {
@@ -93,18 +89,13 @@ public interface InventoryTransaction {
      *
      * @param transaction Transaction
      */
-    default void onFailed(@NotNull final InventoryTransaction transaction) {
-
-    }
+    default void onFailed(@NotNull final InventoryTransaction transaction) {}
 
     /**
      * Calling while Transaction commit successfully
      *
      * @param transaction Transaction
      */
-    default void onSuccess(@NotNull final InventoryTransaction transaction) {
-
-    }
-
+    default void onSuccess(@NotNull final InventoryTransaction transaction) {}
   }
 }

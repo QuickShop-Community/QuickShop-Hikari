@@ -2,11 +2,10 @@ package com.ghostchu.quickshop.registry.builtin.itemexpression.handlers;
 
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.registry.builtin.itemexpression.ItemExpressionHandler;
+import java.util.regex.Pattern;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.regex.Pattern;
 
 public class SimpleWildcardExpressionHandler implements ItemExpressionHandler {
 

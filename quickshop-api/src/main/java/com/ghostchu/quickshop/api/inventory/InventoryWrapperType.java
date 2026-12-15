@@ -1,15 +1,9 @@
 package com.ghostchu.quickshop.api.inventory;
 
-/**
- * The type of inventory wrapper.
- */
+/** The type of inventory wrapper. */
 public enum InventoryWrapperType {
-  /**
-   * The Inventory belongs to a real Block/Entity in the world
-   */
+  /** The Inventory belongs to a real Block/Entity in the world */
   BUKKIT,
-  /**
-   * The Inventory belongs to a virtual Plugin Inventory
-   */
+  /** The Inventory belongs to a virtual Plugin Inventory */
   PLUGIN
 }

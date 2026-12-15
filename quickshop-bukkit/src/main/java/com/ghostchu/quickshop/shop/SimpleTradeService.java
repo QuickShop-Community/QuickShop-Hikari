@@ -30,12 +30,11 @@ import com.ghostchu.quickshop.api.shop.trading.TradeResult;
 import com.ghostchu.quickshop.api.shop.trading.TradeService;
 import com.ghostchu.quickshop.api.shop.trading.TradeType;
 import com.ghostchu.quickshop.util.Util;
+import java.math.BigDecimal;
 import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.math.BigDecimal;
 
 /**
  * SimpleTradeService
@@ -54,60 +53,64 @@ public class SimpleTradeService implements TradeService {
   }
 
   @Override
-  public @NotNull TradeResult executeBuyFromShop(@NotNull final Shop shop,
-                                                 @NotNull final QUser buyer,
-                                                 @NotNull final InventoryWrapper buyerInventory,
-                                                 @NotNull final Location dropLocation,
-                                                 final int amount) {
-    return executeBuyFromShop(shop, buyer, buyerInventory, dropLocation, amount, TradeOptions.DEFAULT);
+  public @NotNull TradeResult executeBuyFromShop(
+      @NotNull final Shop shop,
+      @NotNull final QUser buyer,
+      @NotNull final InventoryWrapper buyerInventory,
+      @NotNull final Location dropLocation,
+      final int amount) {
+    return executeBuyFromShop(
+        shop, buyer, buyerInventory, dropLocation, amount, TradeOptions.DEFAULT);
   }
 
   @Override
-  public @NotNull TradeResult executeBuyFromShop(@NotNull final Shop shop,
-                                                 @NotNull final QUser buyer,
-                                                 @NotNull final InventoryWrapper buyerInventory,
-                                                 @NotNull final Location dropLocation,
-                                                 final int amount,
-                                                 @NotNull final TradeOptions options) {
+  public @NotNull TradeResult executeBuyFromShop(
+      @NotNull final Shop shop,
+      @NotNull final QUser buyer,
+      @NotNull final InventoryWrapper buyerInventory,
+      @NotNull final Location dropLocation,
+      final int amount,
+      @NotNull final TradeOptions options) {
     Util.ensureThread(false);
 
     int normalizedAmount = 0;
     try {
       normalizedAmount = normalizeAmount(shop, amount);
-    } catch(final Exception ignore) {
+    } catch (final Exception ignore) {
       return failedResult(
-              TradeType.SELL_TO_SHOP,
-              null,
-              amount,
-              0,
-              BigDecimal.ZERO,
-              BigDecimal.ZERO,
-              TradeFailureReason.INVALID_AMOUNT,
-              "Invalid trade quantity");
+          TradeType.SELL_TO_SHOP,
+          null,
+          amount,
+          0,
+          BigDecimal.ZERO,
+          BigDecimal.ZERO,
+          TradeFailureReason.INVALID_AMOUNT,
+          "Invalid trade quantity");
     }
-    if(normalizedAmount < 0) {
+    if (normalizedAmount < 0) {
       return executeSellToShop(shop, buyer, buyerInventory, dropLocation, -amount, options);
     }
 
     final TradePreview preview = previewBuyFromShop(shop, buyer, buyerInventory, amount);
-    if(!preview.allowed()) {
+    if (!preview.allowed()) {
       return failedResult(
-              TradeType.BUY_FROM_SHOP,
-              null,
-              amount,
-              preview.allowedAmount(),
-              preview.unitPrice(),
-              preview.totalPrice(),
-              preview.limitingReason(),
-              preview.debugMessage());
+          TradeType.BUY_FROM_SHOP,
+          null,
+          amount,
+          preview.allowedAmount(),
+          preview.unitPrice(),
+          preview.totalPrice(),
+          preview.limitingReason(),
+          preview.debugMessage());
     }
 
     final ItemStack item = shop.getItem();
     SimpleInventoryTransaction transaction = null;
     try {
 
-      if(shop.isUnlimited()) {
-        transaction = SimpleInventoryTransaction.builder()
+      if (shop.isUnlimited()) {
+        transaction =
+            SimpleInventoryTransaction.builder()
                 .from(null)
                 .to(buyerInventory)
                 .item(item)
@@ -115,19 +118,20 @@ public class SimpleTradeService implements TradeService {
                 .build();
       } else {
         final InventoryWrapper chestInv = shop.getInventory();
-        if(chestInv == null) {
+        if (chestInv == null) {
           return failedResult(
-                  TradeType.BUY_FROM_SHOP,
-                  transaction,
-                  amount,
-                  0,
-                  unitPrice(shop),
-                  totalPrice(shop, 0),
-                  TradeFailureReason.SHOP_TRANSACTION_FAILED,
-                  "Shop inventory is null.");
+              TradeType.BUY_FROM_SHOP,
+              transaction,
+              amount,
+              0,
+              unitPrice(shop),
+              totalPrice(shop, 0),
+              TradeFailureReason.SHOP_TRANSACTION_FAILED,
+              "Shop inventory is null.");
         }
 
-        transaction = SimpleInventoryTransaction.builder()
+        transaction =
+            SimpleInventoryTransaction.builder()
                 .from(chestInv)
                 .to(buyerInventory)
                 .item(item)
@@ -135,99 +139,98 @@ public class SimpleTradeService implements TradeService {
                 .build();
       }
 
-      if(options.commit() && !transaction.failSafeCommit()) {
-        if(plugin.getSentryErrorReporter() != null) {
+      if (options.commit() && !transaction.failSafeCommit()) {
+        if (plugin.getSentryErrorReporter() != null) {
           plugin.getSentryErrorReporter().ignoreThrow();
         }
         return failedResult(
-                TradeType.BUY_FROM_SHOP,
-                transaction,
-                amount,
-                0,
-                unitPrice(shop),
-                totalPrice(shop, 0),
-                TradeFailureReason.INVENTORY_TRANSACTION_FAILED,
-                "Inventory transaction failed: " + transaction.getLastError());
+            TradeType.BUY_FROM_SHOP,
+            transaction,
+            amount,
+            0,
+            unitPrice(shop),
+            totalPrice(shop, 0),
+            TradeFailureReason.INVENTORY_TRANSACTION_FAILED,
+            "Inventory transaction failed: " + transaction.getLastError());
       }
 
-      if(options.updateSigns() && !shop.isUnlimited()) {
+      if (options.updateSigns() && !shop.isUnlimited()) {
         shop.setSignText(plugin.text().findRelativeLanguages(buyer, false));
       }
 
-      return successResult(
-              TradeType.BUY_FROM_SHOP,
-              transaction,
-              amount,
-              amount,
-              unitPrice(shop));
-    } catch(final Exception e) {
+      return successResult(TradeType.BUY_FROM_SHOP, transaction, amount, amount, unitPrice(shop));
+    } catch (final Exception e) {
       return failedResult(
-              TradeType.BUY_FROM_SHOP,
-              transaction,
-              amount,
-              0,
-              unitPrice(shop),
-              totalPrice(shop, 0),
-              TradeFailureReason.INTERNAL_ERROR,
-              e.getMessage());
+          TradeType.BUY_FROM_SHOP,
+          transaction,
+          amount,
+          0,
+          unitPrice(shop),
+          totalPrice(shop, 0),
+          TradeFailureReason.INTERNAL_ERROR,
+          e.getMessage());
     }
   }
 
   @Override
-  public @NotNull TradeResult executeSellToShop(@NotNull final Shop shop,
-                                                @NotNull final QUser seller,
-                                                @NotNull final InventoryWrapper sellerInventory,
-                                                @NotNull final Location dropLocation,
-                                                final int amount) {
-    return executeSellToShop(shop, seller, sellerInventory, dropLocation, amount, TradeOptions.DEFAULT);
+  public @NotNull TradeResult executeSellToShop(
+      @NotNull final Shop shop,
+      @NotNull final QUser seller,
+      @NotNull final InventoryWrapper sellerInventory,
+      @NotNull final Location dropLocation,
+      final int amount) {
+    return executeSellToShop(
+        shop, seller, sellerInventory, dropLocation, amount, TradeOptions.DEFAULT);
   }
 
   @Override
-  public @NotNull TradeResult executeSellToShop(@NotNull final Shop shop,
-                                                @NotNull final QUser seller,
-                                                @NotNull final InventoryWrapper sellerInventory,
-                                                @NotNull final Location dropLocation,
-                                                final int amount,
-                                                @NotNull final TradeOptions options) {
+  public @NotNull TradeResult executeSellToShop(
+      @NotNull final Shop shop,
+      @NotNull final QUser seller,
+      @NotNull final InventoryWrapper sellerInventory,
+      @NotNull final Location dropLocation,
+      final int amount,
+      @NotNull final TradeOptions options) {
     Util.ensureThread(false);
 
     int normalizedAmount = 0;
     try {
       normalizedAmount = normalizeAmount(shop, amount);
-    } catch(final Exception ignore) {
+    } catch (final Exception ignore) {
       return failedResult(
-              TradeType.SELL_TO_SHOP,
-              null,
-              amount,
-              0,
-              BigDecimal.ZERO,
-              BigDecimal.ZERO,
-              TradeFailureReason.INVALID_AMOUNT,
-              "Invalid trade quantity");
+          TradeType.SELL_TO_SHOP,
+          null,
+          amount,
+          0,
+          BigDecimal.ZERO,
+          BigDecimal.ZERO,
+          TradeFailureReason.INVALID_AMOUNT,
+          "Invalid trade quantity");
     }
-    if(normalizedAmount < 0) {
+    if (normalizedAmount < 0) {
       return executeBuyFromShop(shop, seller, sellerInventory, dropLocation, -amount, options);
     }
 
     final TradePreview preview = previewSellToShop(shop, seller, sellerInventory, amount);
-    if(!preview.allowed()) {
+    if (!preview.allowed()) {
       return failedResult(
-              TradeType.SELL_TO_SHOP,
-              null,
-              amount,
-              preview.allowedAmount(),
-              preview.unitPrice(),
-              preview.totalPrice(),
-              preview.limitingReason(),
-              preview.debugMessage());
+          TradeType.SELL_TO_SHOP,
+          null,
+          amount,
+          preview.allowedAmount(),
+          preview.unitPrice(),
+          preview.totalPrice(),
+          preview.limitingReason(),
+          preview.debugMessage());
     }
 
     final ItemStack item = shop.getItem();
     SimpleInventoryTransaction transaction = null;
     try {
 
-      if(shop.isUnlimited()) {
-        transaction = SimpleInventoryTransaction.builder()
+      if (shop.isUnlimited()) {
+        transaction =
+            SimpleInventoryTransaction.builder()
                 .from(sellerInventory)
                 .to(null)
                 .item(item)
@@ -235,19 +238,20 @@ public class SimpleTradeService implements TradeService {
                 .build();
       } else {
         final InventoryWrapper chestInv = shop.getInventory();
-        if(chestInv == null) {
+        if (chestInv == null) {
           return failedResult(
-                  TradeType.SELL_TO_SHOP,
-                  transaction,
-                  amount,
-                  0,
-                  unitPrice(shop),
-                  totalPrice(shop, 0),
-                  TradeFailureReason.SHOP_TRANSACTION_FAILED,
-                  "Shop inventory is null.");
+              TradeType.SELL_TO_SHOP,
+              transaction,
+              amount,
+              0,
+              unitPrice(shop),
+              totalPrice(shop, 0),
+              TradeFailureReason.SHOP_TRANSACTION_FAILED,
+              "Shop inventory is null.");
         }
 
-        transaction = SimpleInventoryTransaction.builder()
+        transaction =
+            SimpleInventoryTransaction.builder()
                 .from(sellerInventory)
                 .to(chestInv)
                 .item(item)
@@ -255,66 +259,76 @@ public class SimpleTradeService implements TradeService {
                 .build();
       }
 
-      if(options.commit() && !transaction.failSafeCommit()) {
-        if(plugin.getSentryErrorReporter() != null) {
+      if (options.commit() && !transaction.failSafeCommit()) {
+        if (plugin.getSentryErrorReporter() != null) {
           plugin.getSentryErrorReporter().ignoreThrow();
         }
         return failedResult(
-                TradeType.SELL_TO_SHOP,
-                transaction,
-                amount,
-                0,
-                unitPrice(shop),
-                totalPrice(shop, 0),
-                TradeFailureReason.INVENTORY_TRANSACTION_FAILED,
-                "Inventory transaction failed: " + transaction.getLastError());
+            TradeType.SELL_TO_SHOP,
+            transaction,
+            amount,
+            0,
+            unitPrice(shop),
+            totalPrice(shop, 0),
+            TradeFailureReason.INVENTORY_TRANSACTION_FAILED,
+            "Inventory transaction failed: " + transaction.getLastError());
       }
 
-      if(options.updateSigns()) {
+      if (options.updateSigns()) {
         shop.setSignText(plugin.text().findRelativeLanguages(seller, false));
       }
 
-      return successResult(
-              TradeType.SELL_TO_SHOP,
-              transaction,
-              amount,
-              amount,
-              unitPrice(shop));
-    } catch(final Exception e) {
+      return successResult(TradeType.SELL_TO_SHOP, transaction, amount, amount, unitPrice(shop));
+    } catch (final Exception e) {
       return failedResult(
-              TradeType.SELL_TO_SHOP,
-              transaction,
-              amount,
-              0,
-              unitPrice(shop),
-              totalPrice(shop, 0),
-              TradeFailureReason.INTERNAL_ERROR,
-              e.getMessage());
+          TradeType.SELL_TO_SHOP,
+          transaction,
+          amount,
+          0,
+          unitPrice(shop),
+          totalPrice(shop, 0),
+          TradeFailureReason.INTERNAL_ERROR,
+          e.getMessage());
     }
   }
 
   @Override
-  public @NotNull TradePreview previewBuyFromShop(@NotNull final Shop shop,
-                                                  @NotNull final QUser buyer,
-                                                  @NotNull final InventoryWrapper buyerInventory,
-                                                  final int amount) {
-    if(amount <= 0) {
-      return previewFailure(TradeType.BUY_FROM_SHOP, amount, TradeFailureReason.INVALID_AMOUNT, "Amount must be > 0.");
+  public @NotNull TradePreview previewBuyFromShop(
+      @NotNull final Shop shop,
+      @NotNull final QUser buyer,
+      @NotNull final InventoryWrapper buyerInventory,
+      final int amount) {
+    if (amount <= 0) {
+      return previewFailure(
+          TradeType.BUY_FROM_SHOP,
+          amount,
+          TradeFailureReason.INVALID_AMOUNT,
+          "Amount must be > 0.");
     }
-    if(!shop.isValid()) {
-      return previewFailure(TradeType.BUY_FROM_SHOP, amount, TradeFailureReason.SHOP_INVALID, "Shop is invalid.");
+    if (!shop.isValid()) {
+      return previewFailure(
+          TradeType.BUY_FROM_SHOP, amount, TradeFailureReason.SHOP_INVALID, "Shop is invalid.");
     }
-    if(shop.isFrozen()) {
-      return previewFailure(TradeType.BUY_FROM_SHOP, amount, TradeFailureReason.SHOP_FROZEN, "Shop is frozen.");
+    if (shop.isFrozen()) {
+      return previewFailure(
+          TradeType.BUY_FROM_SHOP, amount, TradeFailureReason.SHOP_FROZEN, "Shop is frozen.");
     }
-    if(!shop.isSelling()) {
-      return previewFailure(TradeType.BUY_FROM_SHOP, amount, TradeFailureReason.SHOP_DISABLED, "Shop is not selling items.");
+    if (!shop.isSelling()) {
+      return previewFailure(
+          TradeType.BUY_FROM_SHOP,
+          amount,
+          TradeFailureReason.SHOP_DISABLED,
+          "Shop is not selling items.");
     }
 
-    if(!shop.isUnlimited()) {
+    if (!shop.isUnlimited()) {
       final InventoryWrapper chestInv = shop.getInventory();
-      if(chestInv == null) {
-        return previewFailure(TradeType.BUY_FROM_SHOP, amount, TradeFailureReason.SHOP_TRANSACTION_FAILED, "Shop inventory is null.");
+      if (chestInv == null) {
+        return previewFailure(
+            TradeType.BUY_FROM_SHOP,
+            amount,
+            TradeFailureReason.SHOP_TRANSACTION_FAILED,
+            "Shop inventory is null.");
       }
 
       final int stackSize = Math.max(1, shop.getItem().getAmount());
@@ -322,182 +336,182 @@ public class SimpleTradeService implements TradeService {
       int requestedUnits = 0;
       try {
         requestedUnits = normalizeAmount(shop, amount) / stackSize;
-      } catch(final Exception ignore) {
+      } catch (final Exception ignore) {
 
         return new TradePreview(
-                TradeType.SELL_TO_SHOP,
-                amount,
-                requestedUnits,
-                unitPrice(shop),
-                totalPrice(shop, requestedUnits),
-                false,
-                TradeFailureReason.ITEM_NOT_ENOUGH,
-                "Invalid trade amount."
-        );
+            TradeType.SELL_TO_SHOP,
+            amount,
+            requestedUnits,
+            unitPrice(shop),
+            totalPrice(shop, requestedUnits),
+            false,
+            TradeFailureReason.ITEM_NOT_ENOUGH,
+            "Invalid trade amount.");
       }
 
       if (requestedUnits <= 0) {
         return new TradePreview(
-                TradeType.SELL_TO_SHOP,
-                amount,
-                requestedUnits,
-                unitPrice(shop),
-                totalPrice(shop, requestedUnits),
-                false,
-                TradeFailureReason.ITEM_NOT_ENOUGH,
-                "Invalid trade amount."
-        );
+            TradeType.SELL_TO_SHOP,
+            amount,
+            requestedUnits,
+            unitPrice(shop),
+            totalPrice(shop, requestedUnits),
+            false,
+            TradeFailureReason.ITEM_NOT_ENOUGH,
+            "Invalid trade amount.");
       }
-      if(stock < requestedUnits) {
+      if (stock < requestedUnits) {
         final int allowedTrades = stock / stackSize;
         return new TradePreview(
-                TradeType.BUY_FROM_SHOP,
-                amount,
-                Math.max(0, allowedTrades),
-                unitPrice(shop),
-                totalPrice(shop, Math.max(0, allowedTrades)),
-                false,
-                TradeFailureReason.STOCK_TOO_LOW,
-                "Not enough stock in shop.");
+            TradeType.BUY_FROM_SHOP,
+            amount,
+            Math.max(0, allowedTrades),
+            unitPrice(shop),
+            totalPrice(shop, Math.max(0, allowedTrades)),
+            false,
+            TradeFailureReason.STOCK_TOO_LOW,
+            "Not enough stock in shop.");
       }
     }
 
     final int buyerSpace = Util.countSpace(buyerInventory, shop);
-    if(buyerSpace < amount) {
+    if (buyerSpace < amount) {
       return new TradePreview(
-              TradeType.BUY_FROM_SHOP,
-              amount,
-              Math.max(0, buyerSpace),
-              unitPrice(shop),
-              totalPrice(shop, Math.max(0, buyerSpace)),
-              false,
-              TradeFailureReason.INVENTORY_FULL,
-              "Buyer does not have enough inventory space.");
+          TradeType.BUY_FROM_SHOP,
+          amount,
+          Math.max(0, buyerSpace),
+          unitPrice(shop),
+          totalPrice(shop, Math.max(0, buyerSpace)),
+          false,
+          TradeFailureReason.INVENTORY_FULL,
+          "Buyer does not have enough inventory space.");
     }
 
     return new TradePreview(
-            TradeType.BUY_FROM_SHOP,
-            amount,
-            amount,
-            unitPrice(shop),
-            totalPrice(shop, amount),
-            true,
-            null,
-            null);
+        TradeType.BUY_FROM_SHOP,
+        amount,
+        amount,
+        unitPrice(shop),
+        totalPrice(shop, amount),
+        true,
+        null,
+        null);
   }
 
   @Override
-  public @NotNull TradePreview previewSellToShop(@NotNull final Shop shop,
-                                                 @NotNull final QUser seller,
-                                                 @NotNull final InventoryWrapper sellerInventory,
-                                                 final int amount) {
-    if(amount <= 0) {
-      return previewFailure(TradeType.SELL_TO_SHOP, amount, TradeFailureReason.INVALID_AMOUNT, "Amount must be > 0.");
+  public @NotNull TradePreview previewSellToShop(
+      @NotNull final Shop shop,
+      @NotNull final QUser seller,
+      @NotNull final InventoryWrapper sellerInventory,
+      final int amount) {
+    if (amount <= 0) {
+      return previewFailure(
+          TradeType.SELL_TO_SHOP, amount, TradeFailureReason.INVALID_AMOUNT, "Amount must be > 0.");
     }
-    if(!shop.isValid()) {
-      return previewFailure(TradeType.SELL_TO_SHOP, amount, TradeFailureReason.SHOP_INVALID, "Shop is invalid.");
+    if (!shop.isValid()) {
+      return previewFailure(
+          TradeType.SELL_TO_SHOP, amount, TradeFailureReason.SHOP_INVALID, "Shop is invalid.");
     }
-    if(shop.isFrozen()) {
-      return previewFailure(TradeType.SELL_TO_SHOP, amount, TradeFailureReason.SHOP_FROZEN, "Shop is frozen.");
+    if (shop.isFrozen()) {
+      return previewFailure(
+          TradeType.SELL_TO_SHOP, amount, TradeFailureReason.SHOP_FROZEN, "Shop is frozen.");
     }
-    if(!shop.isBuying()) {
-      return previewFailure(TradeType.SELL_TO_SHOP, amount, TradeFailureReason.SHOP_DISABLED, "Shop is not buying items.");
+    if (!shop.isBuying()) {
+      return previewFailure(
+          TradeType.SELL_TO_SHOP,
+          amount,
+          TradeFailureReason.SHOP_DISABLED,
+          "Shop is not buying items.");
     }
-
 
     final int stackSize = Math.max(1, shop.getItem().getAmount());
     int requestedUnits = 0;
     try {
       requestedUnits = normalizeAmount(shop, amount) / stackSize;
-    } catch(final Exception ignore) {
+    } catch (final Exception ignore) {
 
       return new TradePreview(
-              TradeType.SELL_TO_SHOP,
-              amount,
-              requestedUnits,
-              unitPrice(shop),
-              totalPrice(shop, requestedUnits),
-              false,
-              TradeFailureReason.ITEM_NOT_ENOUGH,
-              "Invalid trade amount."
-      );
+          TradeType.SELL_TO_SHOP,
+          amount,
+          requestedUnits,
+          unitPrice(shop),
+          totalPrice(shop, requestedUnits),
+          false,
+          TradeFailureReason.ITEM_NOT_ENOUGH,
+          "Invalid trade amount.");
     }
 
     if (requestedUnits <= 0) {
       return new TradePreview(
-              TradeType.SELL_TO_SHOP,
-              amount,
-              requestedUnits,
-              unitPrice(shop),
-              totalPrice(shop, requestedUnits),
-              false,
-              TradeFailureReason.ITEM_NOT_ENOUGH,
-              "Invalid trade amount."
-      );
+          TradeType.SELL_TO_SHOP,
+          amount,
+          requestedUnits,
+          unitPrice(shop),
+          totalPrice(shop, requestedUnits),
+          false,
+          TradeFailureReason.ITEM_NOT_ENOUGH,
+          "Invalid trade amount.");
     }
 
     final int sellerStock = Util.countItems(sellerInventory, shop);
-    if(sellerStock < requestedUnits) {
+    if (sellerStock < requestedUnits) {
       final int allowedTrades = sellerStock / stackSize;
       return new TradePreview(
-              TradeType.SELL_TO_SHOP,
-              amount,
-              Math.max(0, allowedTrades),
-              unitPrice(shop),
-              totalPrice(shop, Math.max(0, allowedTrades)),
-              false,
-              TradeFailureReason.ITEM_NOT_ENOUGH,
-              "Seller does not have enough items."
-      );
+          TradeType.SELL_TO_SHOP,
+          amount,
+          Math.max(0, allowedTrades),
+          unitPrice(shop),
+          totalPrice(shop, Math.max(0, allowedTrades)),
+          false,
+          TradeFailureReason.ITEM_NOT_ENOUGH,
+          "Seller does not have enough items.");
     }
 
-    if(!shop.isUnlimited()) {
+    if (!shop.isUnlimited()) {
 
-      //TODO: Make a separate method for util.count items, requested, etc that provide raw output versus normalized output that is divided into stacks.
+      // TODO: Make a separate method for util.count items, requested, etc that provide raw output
+      // versus normalized output that is divided into stacks.
       final int maxAffordable = shop.getMaxAffordable();
-      if(amount > maxAffordable) {
+      if (amount > maxAffordable) {
         return new TradePreview(
-                TradeType.SELL_TO_SHOP,
-                amount,
-                Math.max(0, maxAffordable),
-                unitPrice(shop),
-                totalPrice(shop, Math.max(0, maxAffordable)),
-                false,
-                TradeFailureReason.INSUFFICIENT_FUNDS,
-                "Shop cannot afford that many items."
-        );
+            TradeType.SELL_TO_SHOP,
+            amount,
+            Math.max(0, maxAffordable),
+            unitPrice(shop),
+            totalPrice(shop, Math.max(0, maxAffordable)),
+            false,
+            TradeFailureReason.INSUFFICIENT_FUNDS,
+            "Shop cannot afford that many items.");
       }
 
       int space = shop.getRemainingSpace();
 
-      if(space == -1) {
+      if (space == -1) {
         space = Integer.MAX_VALUE;
       }
 
-      if(requestedUnits > space) {
+      if (requestedUnits > space) {
         return new TradePreview(
-                TradeType.SELL_TO_SHOP,
-                amount,
-                Math.max(0, space),
-                unitPrice(shop),
-                totalPrice(shop, Math.max(0, space)),
-                false,
-                TradeFailureReason.SHOP_NO_SPACE,
-                "Shop does not have enough space."
-        );
+            TradeType.SELL_TO_SHOP,
+            amount,
+            Math.max(0, space),
+            unitPrice(shop),
+            totalPrice(shop, Math.max(0, space)),
+            false,
+            TradeFailureReason.SHOP_NO_SPACE,
+            "Shop does not have enough space.");
       }
     }
 
     return new TradePreview(
-            TradeType.SELL_TO_SHOP,
-            amount,
-            amount,
-            unitPrice(shop),
-            totalPrice(shop, amount),
-            true,
-            null,
-            null
-    );
+        TradeType.SELL_TO_SHOP,
+        amount,
+        amount,
+        unitPrice(shop),
+        totalPrice(shop, amount),
+        true,
+        null,
+        null);
   }
 
   /*
@@ -519,11 +533,11 @@ public class SimpleTradeService implements TradeService {
   private BigDecimal unitPrice(@NotNull final Shop shop) {
 
     final Object price = shop.price();
-    if(price instanceof final BigDecimal decimal) {
+    if (price instanceof final BigDecimal decimal) {
       return decimal;
     }
 
-    if(price instanceof final Double doublePrice) {
+    if (price instanceof final Double doublePrice) {
       return BigDecimal.valueOf(doublePrice);
     }
 
@@ -534,55 +548,56 @@ public class SimpleTradeService implements TradeService {
     return unitPrice(shop).multiply(BigDecimal.valueOf(Math.max(0, tradeAmount)));
   }
 
-  private TradePreview previewFailure(@NotNull final TradeType type,
-                                      final int requestedAmount,
-                                      @NotNull final TradeFailureReason reason,
-                                      @NotNull final String debug) {
+  private TradePreview previewFailure(
+      @NotNull final TradeType type,
+      final int requestedAmount,
+      @NotNull final TradeFailureReason reason,
+      @NotNull final String debug) {
     return new TradePreview(type, requestedAmount, 0, ZERO, ZERO, false, reason, debug);
   }
 
-  private TradeResult successResult(@NotNull final TradeType type,
-                                    @Nullable final InventoryTransaction transaction,
-                                    final int requestedAmount,
-                                    final int tradedAmount,
-                                    @NotNull final BigDecimal unitPrice) {
+  private TradeResult successResult(
+      @NotNull final TradeType type,
+      @Nullable final InventoryTransaction transaction,
+      final int requestedAmount,
+      final int tradedAmount,
+      @NotNull final BigDecimal unitPrice) {
     return new TradeResult(
-            true,
-            type,
-            transaction,
-            requestedAmount,
-            tradedAmount,
-            unitPrice,
-            unitPrice.multiply(BigDecimal.valueOf(tradedAmount)),
-            ZERO,
-            ZERO,
-            null,
-            null,
-            null
-    );
+        true,
+        type,
+        transaction,
+        requestedAmount,
+        tradedAmount,
+        unitPrice,
+        unitPrice.multiply(BigDecimal.valueOf(tradedAmount)),
+        ZERO,
+        ZERO,
+        null,
+        null,
+        null);
   }
 
-  private TradeResult failedResult(@NotNull final TradeType type,
-                                   @Nullable final InventoryTransaction transaction,
-                                   final int requestedAmount,
-                                   final int tradedAmount,
-                                   @NotNull final BigDecimal unitPrice,
-                                   @NotNull final BigDecimal totalPrice,
-                                   @NotNull final TradeFailureReason reason,
-                                   final String debugMessage) {
+  private TradeResult failedResult(
+      @NotNull final TradeType type,
+      @Nullable final InventoryTransaction transaction,
+      final int requestedAmount,
+      final int tradedAmount,
+      @NotNull final BigDecimal unitPrice,
+      @NotNull final BigDecimal totalPrice,
+      @NotNull final TradeFailureReason reason,
+      final String debugMessage) {
     return new TradeResult(
-            false,
-            type,
-            transaction,
-            requestedAmount,
-            tradedAmount,
-            unitPrice,
-            totalPrice,
-            ZERO,
-            ZERO,
-            reason,
-            null,
-            debugMessage
-    );
+        false,
+        type,
+        transaction,
+        requestedAmount,
+        tradedAmount,
+        unitPrice,
+        totalPrice,
+        ZERO,
+        ZERO,
+        reason,
+        null,
+        debugMessage);
   }
 }

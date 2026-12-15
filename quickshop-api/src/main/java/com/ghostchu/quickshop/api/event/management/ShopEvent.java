@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.management;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -20,9 +21,8 @@ package com.ghostchu.quickshop.api.event.management;
 import com.ghostchu.quickshop.api.event.Phase;
 import com.ghostchu.quickshop.api.event.PhasedEvent;
 import com.ghostchu.quickshop.api.shop.Shop;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * ShopEvent
@@ -50,7 +50,6 @@ public class ShopEvent extends PhasedEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override

@@ -19,7 +19,6 @@ package com.ghostchu.quickshop.api.operation.result;
  */
 
 import com.ghostchu.quickshop.api.operation.OperationResult;
-
 import java.math.BigDecimal;
 
 public class EconomyOperationResult implements OperationResult<BigDecimal> {

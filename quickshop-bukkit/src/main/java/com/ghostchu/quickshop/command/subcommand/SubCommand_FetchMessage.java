@@ -8,14 +8,14 @@ import org.jetbrains.annotations.NotNull;
 
 public class SubCommand_FetchMessage implements CommandHandler<Player> {
 
-  public SubCommand_FetchMessage() {
-
-  }
+  public SubCommand_FetchMessage() {}
 
   @Override
-  public void onCommand(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     MsgUtil.flush(sender);
   }
-
 }

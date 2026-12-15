@@ -1,13 +1,11 @@
 package com.ghostchu.quickshop.shop.datatype;
 
+import java.util.UUID;
 import org.bukkit.persistence.PersistentDataAdapterContext;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.UUID;
-
-public class PreviewGuiPersistentDataType
-        implements PersistentDataType<String, UUID> {
+public class PreviewGuiPersistentDataType implements PersistentDataType<String, UUID> {
 
   public static final PreviewGuiPersistentDataType INSTANCE = new PreviewGuiPersistentDataType();
 
@@ -26,7 +24,7 @@ public class PreviewGuiPersistentDataType
   @NotNull
   @Override
   public String toPrimitive(
-          @NotNull final UUID complex, @NotNull final PersistentDataAdapterContext context) {
+      @NotNull final UUID complex, @NotNull final PersistentDataAdapterContext context) {
 
     return complex.toString();
   }
@@ -34,13 +32,12 @@ public class PreviewGuiPersistentDataType
   @NotNull
   @Override
   public UUID fromPrimitive(
-          @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
+      @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
 
     try {
       return UUID.fromString(primitive);
-    } catch(Exception exception) {
+    } catch (Exception exception) {
       return new UUID(0L, 0L);
     }
   }
-
 }

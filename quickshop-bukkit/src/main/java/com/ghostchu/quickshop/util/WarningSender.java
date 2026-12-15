@@ -1,9 +1,8 @@
 package com.ghostchu.quickshop.util;
 
 import com.ghostchu.quickshop.QuickShop;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Objects;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * WarningSender to prevent send too many warnings to CommandSender in short time.
@@ -19,7 +18,7 @@ public class WarningSender {
   /**
    * Create a warning sender
    *
-   * @param plugin   Main class
+   * @param plugin Main class
    * @param cooldown Time unit: ms
    */
   public WarningSender(@NotNull final QuickShop plugin, final long cooldown) {
@@ -32,12 +31,11 @@ public class WarningSender {
    * Send warning a warning
    *
    * @param text The text you want send/
-   *
    * @return Success sent, if it is in a cool-down, it will return false
    */
   public boolean sendWarn(final String text) {
 
-    if(System.currentTimeMillis() - lastSend > cooldown) {
+    if (System.currentTimeMillis() - lastSend > cooldown) {
       plugin.logger().warn(text);
       this.lastSend = System.currentTimeMillis();
       return true;
@@ -48,12 +46,12 @@ public class WarningSender {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof WarningSender)) return false;
-    final WarningSender other = (WarningSender)o;
+    if (o == this) return true;
+    if (!(o instanceof WarningSender)) return false;
+    final WarningSender other = (WarningSender) o;
     return this.cooldown == other.cooldown
-           && this.lastSend == other.lastSend
-           && Objects.equals(this.plugin, other.plugin);
+        && this.lastSend == other.lastSend
+        && Objects.equals(this.plugin, other.plugin);
   }
 
   @Override

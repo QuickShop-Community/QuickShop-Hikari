@@ -1,18 +1,16 @@
 package com.ghostchu.quickshop.shop.cache;
 
 import com.ghostchu.quickshop.api.shop.Shop;
-import org.jetbrains.annotations.Nullable;
-
 import java.lang.ref.WeakReference;
+import org.jetbrains.annotations.Nullable;
 
 public class BoxedShop {
 
-  @Nullable
-  private final WeakReference<Shop> shopWeakRef;
+  @Nullable private final WeakReference<Shop> shopWeakRef;
 
   public BoxedShop(@Nullable final Shop shop) {
 
-    if(shop != null) {
+    if (shop != null) {
       this.shopWeakRef = new WeakReference<>(shop);
     } else {
       shopWeakRef = null;
@@ -22,14 +20,14 @@ public class BoxedShop {
   @Nullable
   public Shop getShop() {
 
-    return shopWeakRef == null? null : shopWeakRef.get();
+    return shopWeakRef == null ? null : shopWeakRef.get();
   }
 
   public boolean isValid() {
 
-    if(shopWeakRef != null) {
+    if (shopWeakRef != null) {
       final Shop shop = shopWeakRef.get();
-      if(shop != null) {
+      if (shop != null) {
         return shop.isValid();
       }
     }

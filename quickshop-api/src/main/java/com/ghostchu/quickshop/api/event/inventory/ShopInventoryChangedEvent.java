@@ -5,15 +5,11 @@ import com.ghostchu.quickshop.api.inventory.InventoryWrapper;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapperManager;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Calling when shop Inventory changed.
- */
+/** Calling when shop Inventory changed. */
 public class ShopInventoryChangedEvent extends AbstractQSEvent {
 
-  @NotNull
-  private final InventoryWrapper wrapper;
-  @NotNull
-  private final InventoryWrapperManager manager;
+  @NotNull private final InventoryWrapper wrapper;
+  @NotNull private final InventoryWrapperManager manager;
 
   /**
    * ShopInventoryChangedEvent constructor.
@@ -21,7 +17,8 @@ public class ShopInventoryChangedEvent extends AbstractQSEvent {
    * @param wrapper InventoryWrapper
    * @param manager InventoryWrapperManager
    */
-  public ShopInventoryChangedEvent(@NotNull final InventoryWrapper wrapper, @NotNull final InventoryWrapperManager manager) {
+  public ShopInventoryChangedEvent(
+      @NotNull final InventoryWrapper wrapper, @NotNull final InventoryWrapperManager manager) {
 
     this.wrapper = wrapper;
     this.manager = manager;

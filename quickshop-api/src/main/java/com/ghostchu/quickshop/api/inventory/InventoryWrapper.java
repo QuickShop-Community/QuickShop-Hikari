@@ -1,13 +1,6 @@
 package com.ghostchu.quickshop.api.inventory;
 
 import com.ghostchu.quickshop.api.QuickShopAPI;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.inventory.InventoryHolder;
-import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -15,17 +8,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-/**
- * Wrapper to handle inventory/fake inventory/custom inventory etc.
- */
+/** Wrapper to handle inventory/fake inventory/custom inventory etc. */
 public interface InventoryWrapper extends Iterable<ItemStack> {
 
   /**
    * Change items in the inventory by index Set the item-stack type to air or amount to zero will
    * remove it
-   * <p>
-   * It's not thread-safe, please use that in main-thread
+   *
+   * <p>It's not thread-safe, please use that in main-thread
    *
    * @see ItemChanger
    */
@@ -34,18 +31,18 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
     final InventoryWrapperIterator iterator = iterator();
     int index = 0;
     boolean shouldContinue = true;
-    while(shouldContinue && iterator.hasNext()) {
+    while (shouldContinue && iterator.hasNext()) {
       final ItemStack itemStack = iterator.next();
-      if(itemStack == null) {
+      if (itemStack == null) {
         continue;
       }
 
       final ItemStack original = itemStack.clone();
       shouldContinue = itemChanger.changeItem(index, itemStack);
-      if(itemStack.getAmount() == 0 || itemStack.getType() == Material.AIR) {
+      if (itemStack.getAmount() == 0 || itemStack.getType() == Material.AIR) {
         iterator.setCurrent(null);
 
-      } else if(!original.equals(itemStack)) {
+      } else if (!original.equals(itemStack)) {
         // only update when changed
         iterator.setCurrent(itemStack);
       }
@@ -62,9 +59,7 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
   @Override
   InventoryWrapperIterator iterator();
 
-  /**
-   * Clear the inventory
-   */
+  /** Clear the inventory */
   void clear();
 
   /**
@@ -78,10 +73,15 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
   @NotNull
   default ItemStack[] createSnapshot() {
 
-    Logger.getLogger("QuickShop-Hikari").log(Level.WARNING, "InventoryWrapper provider " + getWrapperManager().getClass().getName() + " didn't override default InventoryWrapper#createSnapshot method, it may cause un-expected behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
+    Logger.getLogger("QuickShop-Hikari")
+        .log(
+            Level.WARNING,
+            "InventoryWrapper provider "
+                + getWrapperManager().getClass().getName()
+                + " didn't override default InventoryWrapper#createSnapshot method, it may cause un-expected behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
     final List<ItemStack> contents = new ArrayList<>();
-    for(final ItemStack stack : this) {
-      if(stack == null) {
+    for (final ItemStack stack : this) {
+      if (stack == null) {
         continue;
       }
       contents.add(stack.clone());
@@ -143,7 +143,6 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
    * Remove specific items from inventory
    *
    * @param itemStacks items to remove
-   *
    * @return The map of containing item index and itemStack itself which is not fit
    */
   /*@NotNull
@@ -180,7 +179,7 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
   }*/
 
   /* Need to test the following before implementation, but I think it's a better impl.
-  */
+   */
   @NotNull
   default ItemRemoveResult removeItem(final ItemStack... itemStacks) {
 
@@ -219,7 +218,8 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
         remaining -= amount;
         if (amount > 0) {
 
-          removed.merge(iteratorSlot, currentClone, (existing, added) -> existing.add(added.getAmount()));
+          removed.merge(
+              iteratorSlot, currentClone, (existing, added) -> existing.add(added.getAmount()));
         }
         iteratorSlot++;
       }
@@ -241,14 +241,18 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
    * low-performance, may mess up Inventory item order.
    *
    * @param snapshot The inventory content snapshot
-   *
    * @return The result of rollback.
    */
   default boolean restoreSnapshot(@NotNull final ItemStack[] snapshot) {
 
-    Logger.getLogger("QuickShop-Hikari").log(Level.WARNING, "InventoryWrapper provider " + getWrapperManager().getClass().getName() + " didn't override default InventoryWrapper#restoreSnapshot method, it may cause un-expected behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
+    Logger.getLogger("QuickShop-Hikari")
+        .log(
+            Level.WARNING,
+            "InventoryWrapper provider "
+                + getWrapperManager().getClass().getName()
+                + " didn't override default InventoryWrapper#restoreSnapshot method, it may cause un-expected behavior like item missing, mess order and heavy hit performance! Please report this issue to InventoryWrapper provider plugin author!");
     final InventoryWrapperIterator it = iterator();
-    while(it.hasNext()) {
+    while (it.hasNext()) {
       it.remove();
     }
     final Map<Integer, ItemStack> result = addItem(snapshot);
@@ -259,41 +263,42 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
    * Add specific items from inventory
    *
    * @param itemStacks items to add
-   *
    * @return The map of containing item index and itemStack itself which is not fit
    */
   @NotNull
   default Map<Integer, ItemStack> addItem(final ItemStack... itemStacks) {
 
-    if(itemStacks.length == 0) {
+    if (itemStacks.length == 0) {
       return Collections.emptyMap();
     }
     final InventoryWrapperIterator iterator = iterator();
     final Map<Integer, ItemStack> integerItemStackMap = new HashMap<>();
     AddProcess:
-    for(int i = 0; i < itemStacks.length; i++) {
+    for (int i = 0; i < itemStacks.length; i++) {
       final ItemStack itemStackToAdd = itemStacks[i];
-      while(iterator.hasNext()) {
+      while (iterator.hasNext()) {
         final ItemStack itemStack = iterator.next();
-        if(itemStack == null) {
+        if (itemStack == null) {
           iterator.setCurrent(itemStackToAdd);
           itemStackToAdd.setAmount(0);
           continue AddProcess;
         } else {
-          if(itemStack.isSimilar(itemStackToAdd)) {
-            final int couldAdd = itemStack.getMaxStackSize() - Math.min(itemStack.getMaxStackSize(), itemStack.getAmount());
+          if (itemStack.isSimilar(itemStackToAdd)) {
+            final int couldAdd =
+                itemStack.getMaxStackSize()
+                    - Math.min(itemStack.getMaxStackSize(), itemStack.getAmount());
             final int actuallyAdd = Math.min(itemStackToAdd.getAmount(), couldAdd);
             itemStack.setAmount(itemStack.getAmount() + actuallyAdd);
             final int needsNow = itemStackToAdd.getAmount() - actuallyAdd;
             itemStackToAdd.setAmount(needsNow);
             iterator.setCurrent(itemStack);
-            if(needsNow == 0) {
+            if (needsNow == 0) {
               continue AddProcess;
             }
           }
         }
       }
-      if(itemStackToAdd.getAmount() != 0) {
+      if (itemStackToAdd.getAmount() != 0) {
         integerItemStackMap.put(i, itemStackToAdd);
       }
     }
@@ -307,20 +312,16 @@ public interface InventoryWrapper extends Iterable<ItemStack> {
    */
   void setContents(ItemStack[] itemStacks);
 
-  /**
-   * Change the item from Inventory
-   */
+  /** Change the item from Inventory */
   interface ItemChanger {
 
     /**
      * Do item change action in the inventory
      *
-     * @param index     the item index in the inventory, start from zero
+     * @param index the item index in the inventory, start from zero
      * @param itemStack the item in this index
-     *
      * @return If continue to change items in the next index
      */
     boolean changeItem(int index, ItemStack itemStack);
   }
-
 }

@@ -5,10 +5,9 @@ import com.ghostchu.quickshop.api.command.CommandHandler;
 import com.ghostchu.quickshop.api.command.CommandParser;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.obj.QUserImpl;
+import java.util.List;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
 
 public class SubCommand_TaxAccount implements CommandHandler<Player> {
 
@@ -20,23 +19,30 @@ public class SubCommand_TaxAccount implements CommandHandler<Player> {
   }
 
   @Override
-  public void onCommand(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     final Shop shop = getLookingShop(sender);
-    if(shop != null) {
-      if(parser.getArgs().isEmpty()) {
+    if (shop != null) {
+      if (parser.getArgs().isEmpty()) {
         shop.setTaxAccount(null);
         plugin.text().of(sender, "taxaccount-unset").send();
         return;
       }
       QUserImpl.createAsync(plugin.getPlayerFinder(), parser.getArgs().getFirst())
-              .thenAccept(qUser->{
+          .thenAccept(
+              qUser -> {
                 shop.setTaxAccount(qUser);
                 plugin.text().of(sender, "taxaccount-set", parser.getArgs().getFirst()).send();
               })
-              .exceptionally(throwable->{
+          .exceptionally(
+              throwable -> {
                 plugin.text().of(sender, "internal-error", throwable.getMessage()).send();
-                plugin.logger().warn("Failed to get uuid of player " + parser.getArgs().getFirst(), throwable);
+                plugin
+                    .logger()
+                    .warn("Failed to get uuid of player " + parser.getArgs().getFirst(), throwable);
                 return null;
               });
     } else {
@@ -47,9 +53,10 @@ public class SubCommand_TaxAccount implements CommandHandler<Player> {
   @NotNull
   @Override
   public List<String> onTabComplete(
-          @NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     return null;
   }
-
 }

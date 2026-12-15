@@ -41,10 +41,11 @@ public class ShopEnhancedTaxEvent extends AbstractQSEvent {
    * received money
    *
    * @param shop The shop
-   * @param tax  The tax
+   * @param tax The tax
    * @param user The user (buyer/seller)
    */
-  public ShopEnhancedTaxEvent(@NotNull final Shop shop, final TaxRates tax, @NotNull final QUser user) {
+  public ShopEnhancedTaxEvent(
+      @NotNull final Shop shop, final TaxRates tax, @NotNull final QUser user) {
 
     this.shop = shop;
     this.tax = tax;

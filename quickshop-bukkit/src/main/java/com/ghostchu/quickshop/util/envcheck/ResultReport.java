@@ -8,7 +8,8 @@ public class ResultReport {
   private final CheckResult finalResult;
   private final Map<EnvCheckEntry, ResultContainer> results;
 
-  public ResultReport(final CheckResult finalResult, final Map<EnvCheckEntry, ResultContainer> results) {
+  public ResultReport(
+      final CheckResult finalResult, final Map<EnvCheckEntry, ResultContainer> results) {
 
     this.finalResult = finalResult;
     this.results = results;
@@ -27,11 +28,11 @@ public class ResultReport {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ResultReport)) return false;
-    final ResultReport other = (ResultReport)o;
+    if (o == this) return true;
+    if (!(o instanceof ResultReport)) return false;
+    final ResultReport other = (ResultReport) o;
     return Objects.equals(this.getFinalResult(), other.getFinalResult())
-           && Objects.equals(this.getResults(), other.getResults());
+        && Objects.equals(this.getResults(), other.getResults());
   }
 
   @Override
@@ -43,6 +44,10 @@ public class ResultReport {
   @Override
   public String toString() {
 
-    return "ResultReport(finalResult=" + this.getFinalResult() + ", results=" + this.getResults() + ")";
+    return "ResultReport(finalResult="
+        + this.getFinalResult()
+        + ", results="
+        + this.getResults()
+        + ")";
   }
 }

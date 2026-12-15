@@ -1,20 +1,16 @@
 package com.ghostchu.quickshop.api.localization.text;
 
+import java.util.List;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-
-/**
- * The Texts of a series of the translation.
- */
+/** The Texts of a series of the translation. */
 public interface TextList {
 
   /**
    * Getting the text that use specify locale
    *
    * @param locale The minecraft locale code (like en_us)
-   *
    * @return The text
    */
   @NotNull
@@ -35,9 +31,6 @@ public interface TextList {
    */
   boolean isPresent();
 
-
-  /**
-   * Send text to the player
-   */
+  /** Send text to the player */
   void send();
 }

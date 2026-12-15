@@ -1,22 +1,19 @@
 package com.ghostchu.quickshop.util.performance;
 
 import com.ghostchu.quickshop.util.logger.Log;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.time.Duration;
 import java.time.Instant;
 import java.util.logging.Level;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class PerfMonitor implements AutoCloseable {
 
   private final String name;
   private final Instant startTime;
-  @Nullable
-  private final Duration exceptedDuration;
+  @Nullable private final Duration exceptedDuration;
   private final Log.Caller caller;
-  @Nullable
-  private String context;
+  @Nullable private String context;
 
   public PerfMonitor(@NotNull final String name) {
 
@@ -57,7 +54,6 @@ public class PerfMonitor implements AutoCloseable {
     this.context = context;
   }
 
-
   @Override
   public void close() {
 
@@ -65,13 +61,16 @@ public class PerfMonitor implements AutoCloseable {
     final String passed = passedDuration.toMillis() + "ms";
     final StringBuilder messageBuilder = new StringBuilder();
     messageBuilder.append("The task [").append(name).append("] ");
-    if(context != null) {
+    if (context != null) {
       messageBuilder.append("(").append(context).append(") ");
     }
     messageBuilder.append("has finished in ").append(passed).append(".");
     Level level = Level.INFO;
-    if(isReachedLimit()) {
-      messageBuilder.append(" OVER LIMIT! The expected time cost should less than ").append(exceptedDuration.toMillis()).append("ms.");
+    if (isReachedLimit()) {
+      messageBuilder
+          .append(" OVER LIMIT! The expected time cost should less than ")
+          .append(exceptedDuration.toMillis())
+          .append("ms.");
       level = Level.WARNING;
     }
     Log.performance(level, messageBuilder.toString(), caller);
@@ -85,7 +84,7 @@ public class PerfMonitor implements AutoCloseable {
 
   public boolean isReachedLimit() {
 
-    if(exceptedDuration == null) {
+    if (exceptedDuration == null) {
       return false;
     }
     return getTimePassed().compareTo(exceptedDuration) > 0;

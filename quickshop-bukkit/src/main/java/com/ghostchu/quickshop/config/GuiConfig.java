@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.config;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -27,14 +28,13 @@ import dev.dejvokep.boostedyaml.block.implementation.Section;
 import dev.dejvokep.boostedyaml.dvs.versioning.BasicVersioning;
 import dev.dejvokep.boostedyaml.settings.loader.LoaderSettings;
 import dev.dejvokep.boostedyaml.settings.updater.UpdaterSettings;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * GuiConfig - Manages GUI configuration loading and access
@@ -50,10 +50,15 @@ public class GuiConfig extends QSConfig {
 
   public GuiConfig(@NotNull final QuickShop plugin) {
 
-    super("gui.yml", "gui.yml", Collections.emptyList(),
-          LoaderSettings.builder().setAutoUpdate(true).build(),
-          UpdaterSettings.builder().setAutoSave(true)
-                  .setVersioning(new BasicVersioning("version")).build());
+    super(
+        "gui.yml",
+        "gui.yml",
+        Collections.emptyList(),
+        LoaderSettings.builder().setAutoUpdate(true).build(),
+        UpdaterSettings.builder()
+            .setAutoSave(true)
+            .setVersioning(new BasicVersioning("version"))
+            .build());
 
     instance = this;
     this.plugin = plugin;
@@ -82,7 +87,7 @@ public class GuiConfig extends QSConfig {
   private void loadMenuConfig(final String menuName) {
 
     final Section section = this.yaml.getSection(menuName);
-    if(section != null) {
+    if (section != null) {
       menuConfigs.put(menuName, new MenuConfig(section));
     }
   }
@@ -101,9 +106,8 @@ public class GuiConfig extends QSConfig {
   /**
    * Gets a chat message from the gui.yml messages section.
    *
-   * @param path         The path under "messages" section (e.g., "keeper.confirm-delete")
+   * @param path The path under "messages" section (e.g., "keeper.confirm-delete")
    * @param defaultValue The default value if not found
-   *
    * @return The message string
    */
   @NotNull
@@ -116,7 +120,6 @@ public class GuiConfig extends QSConfig {
    * Gets a chat message from the gui.yml messages section.
    *
    * @param path The path under "messages" section (e.g., "keeper.confirm-delete")
-   *
    * @return The message string, or the path if not found
    */
   @NotNull
@@ -129,14 +132,16 @@ public class GuiConfig extends QSConfig {
   public ReloadResult reloadModule() throws Exception {
 
     loadConfig();
-    plugin.logger().info("GUI configuration reloaded successfully. Menus loaded: " + menuConfigs.keySet());
-    plugin.logger().info("Note: Changes to menu row counts require a server restart to take effect.");
+    plugin
+        .logger()
+        .info("GUI configuration reloaded successfully. Menus loaded: " + menuConfigs.keySet());
+    plugin
+        .logger()
+        .info("Note: Changes to menu row counts require a server restart to take effect.");
     return ReloadResult.builder().status(ReloadStatus.SUCCESS).build();
   }
 
-  /**
-   * Represents configuration for a single menu
-   */
+  /** Represents configuration for a single menu */
   public static class MenuConfig {
 
     private final Section section;
@@ -150,13 +155,13 @@ public class GuiConfig extends QSConfig {
 
     private void loadIcons() {
 
-      for(final Object keyObj : section.getKeys()) {
+      for (final Object keyObj : section.getKeys()) {
 
         final String key = String.valueOf(keyObj);
-        if(key.equals("title") || key.equals("rows")) continue;
+        if (key.equals("title") || key.equals("rows")) continue;
 
         final Object value = section.get(key);
-        if(value instanceof final Section iconSection) {
+        if (value instanceof final Section iconSection) {
           icons.put(key, new IconConfig(iconSection));
         }
       }
@@ -185,9 +190,7 @@ public class GuiConfig extends QSConfig {
     }
   }
 
-  /**
-   * Represents configuration for a single icon/button
-   */
+  /** Represents configuration for a single icon/button */
   public record IconConfig(Section section) {
 
     @NotNull
@@ -216,17 +219,17 @@ public class GuiConfig extends QSConfig {
     public List<String> getLore() {
 
       final Object loreObj = section.get("lore");
-      if(loreObj instanceof List<?>) {
+      if (loreObj instanceof List<?>) {
         final List<String> result = new ArrayList<>();
-        for(final Object item : (List<?>)loreObj) {
-          if(item != null) {
+        for (final Object item : (List<?>) loreObj) {
+          if (item != null) {
             result.add(item.toString());
           }
         }
         return result;
-      } else if(loreObj instanceof String) {
+      } else if (loreObj instanceof String) {
         final List<String> result = new ArrayList<>();
-        result.add((String)loreObj);
+        result.add((String) loreObj);
         return result;
       }
       return new ArrayList<>();
@@ -281,7 +284,7 @@ public class GuiConfig extends QSConfig {
     public IconConfig getSubIcon(final String name) {
 
       final Section sub = section.getSection(name);
-      return sub != null? new IconConfig(sub) : null;
+      return sub != null ? new IconConfig(sub) : null;
     }
   }
 }

@@ -27,7 +27,8 @@ public class ServerInfoItem implements SubPasteItem {
     final QuickShop plugin = QuickShop.getInstance();
     this.serverName = Bukkit.getServer().getName();
     this.build = Bukkit.getServer().getVersion();
-    this.nmsVersion = ReflectFactory.getNMSVersion() + "/" + plugin.platform().getMinecraftVersion();
+    this.nmsVersion =
+        ReflectFactory.getNMSVersion() + "/" + plugin.platform().getMinecraftVersion();
     this.dataVersion = String.valueOf(Bukkit.getServer().getUnsafe().getDataVersion());
     try {
       this.moddedServerType = ServerBuildInfo.buildInfo().brandName();
@@ -35,10 +36,10 @@ public class ServerInfoItem implements SubPasteItem {
       // pre 1.20.6 fallback
       this.moddedServerType = Bukkit.getServer().getName();
     }
-    if(plugin.getEnvironmentChecker().isFabricBasedServer()) {
+    if (plugin.getEnvironmentChecker().isFabricBasedServer()) {
       this.moddedServerType = "Fabric";
     }
-    if(plugin.getEnvironmentChecker().isForgeBasedServer()) {
+    if (plugin.getEnvironmentChecker().isForgeBasedServer()) {
       this.moddedServerType = "Forge";
     }
     this.players = Bukkit.getOnlinePlayers().size() + "/" + Bukkit.getMaxPlayers();

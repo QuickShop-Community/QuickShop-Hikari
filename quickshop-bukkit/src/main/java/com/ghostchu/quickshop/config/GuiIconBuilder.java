@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.config;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -18,15 +19,14 @@ package com.ghostchu.quickshop.config;
  */
 
 import com.ghostchu.quickshop.QuickShop;
+import java.util.ArrayList;
+import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.tnemc.item.AbstractItemStack;
 import net.tnemc.menu.core.builder.IconBuilder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * GuiIconBuilder - Helper class to build icons from configuration
@@ -40,18 +40,18 @@ public class GuiIconBuilder {
    * Creates an AbstractItemStack from IconConfig
    *
    * @param config The icon configuration
-   *
    * @return The configured AbstractItemStack
    */
   @NotNull
   public static AbstractItemStack<?> createStack(@NotNull final GuiConfig.IconConfig config) {
 
-    AbstractItemStack<?> stack = QuickShop.getInstance().stack().of(config.getMaterial(), config.getAmount());
+    AbstractItemStack<?> stack =
+        QuickShop.getInstance().stack().of(config.getMaterial(), config.getAmount());
 
     // Set display name if configured
     final String name = config.getName();
-    if(name != null && !name.isEmpty()) {
-      if(name.equals(" ")) {
+    if (name != null && !name.isEmpty()) {
+      if (name.equals(" ")) {
 
         // Empty name (single space = blank display name)
         stack = stack.customName(Component.empty());
@@ -64,10 +64,10 @@ public class GuiIconBuilder {
 
     // Set lore if configured
     final List<String> loreLines = config.getLore();
-    if(!loreLines.isEmpty()) {
+    if (!loreLines.isEmpty()) {
 
       final List<Component> lore = new ArrayList<>();
-      for(final String loreLine : loreLines) {
+      for (final String loreLine : loreLines) {
 
         // Direct inline MiniMessage text (e.g., "<yellow>Click to buy</yellow>")
         lore.add(parseMiniMessage(loreLine));
@@ -82,7 +82,6 @@ public class GuiIconBuilder {
    * Creates an IconBuilder from IconConfig with slot
    *
    * @param config The icon configuration
-   *
    * @return The configured IconBuilder
    */
   @NotNull
@@ -95,13 +94,12 @@ public class GuiIconBuilder {
    * Creates an IconBuilder with custom slot
    *
    * @param config The icon configuration
-   * @param slot   The slot to use
-   *
+   * @param slot The slot to use
    * @return The configured IconBuilder
    */
   @NotNull
-  public static IconBuilder createIconBuilder(@NotNull final GuiConfig.IconConfig config,
-                                              final int slot) {
+  public static IconBuilder createIconBuilder(
+      @NotNull final GuiConfig.IconConfig config, final int slot) {
 
     return new IconBuilder(createStack(config)).withSlot(slot);
   }
@@ -110,19 +108,21 @@ public class GuiIconBuilder {
    * Creates an IconBuilder with custom display name and lore
    *
    * @param config The icon configuration (for material and custom model data)
-   * @param slot   The slot to use
-   * @param name   The display name component
-   * @param lore   The lore components
-   *
+   * @param slot The slot to use
+   * @param name The display name component
+   * @param lore The lore components
    * @return The configured IconBuilder
    */
   @NotNull
-  public static IconBuilder createIconBuilder(@NotNull final GuiConfig.IconConfig config,
-                                              final int slot,
-                                              @NotNull final Component name,
-                                              @NotNull final List<Component> lore) {
+  public static IconBuilder createIconBuilder(
+      @NotNull final GuiConfig.IconConfig config,
+      final int slot,
+      @NotNull final Component name,
+      @NotNull final List<Component> lore) {
 
-    final AbstractItemStack<?> stack = QuickShop.getInstance().stack()
+    final AbstractItemStack<?> stack =
+        QuickShop.getInstance()
+            .stack()
             .of(config.getMaterial(), config.getAmount())
             .customName(name)
             .lore(lore);
@@ -134,15 +134,17 @@ public class GuiIconBuilder {
    * Creates an IconBuilder with custom display name
    *
    * @param config The icon configuration
-   * @param slot   The slot to use
-   * @param name   The display name component
-   *
+   * @param slot The slot to use
+   * @param name The display name component
    * @return The configured IconBuilder
    */
   @NotNull
-  public static IconBuilder createIconBuilder(@NotNull final GuiConfig.IconConfig config, final int slot, @NotNull final Component name) {
+  public static IconBuilder createIconBuilder(
+      @NotNull final GuiConfig.IconConfig config, final int slot, @NotNull final Component name) {
 
-    final AbstractItemStack<?> stack = QuickShop.getInstance().stack()
+    final AbstractItemStack<?> stack =
+        QuickShop.getInstance()
+            .stack()
             .of(config.getMaterial(), config.getAmount())
             .customName(name);
 
@@ -153,7 +155,6 @@ public class GuiIconBuilder {
    * Creates a border IconBuilder
    *
    * @param config The border icon configuration
-   *
    * @return The configured IconBuilder for borders
    */
   @NotNull
@@ -162,7 +163,7 @@ public class GuiIconBuilder {
     AbstractItemStack<?> stack = QuickShop.getInstance().stack().of(config.getMaterial(), 1);
 
     final String name = config.getName();
-    if(name != null && name.isBlank()) {
+    if (name != null && name.isBlank()) {
 
       stack = stack.customName(Component.empty());
     }
@@ -173,18 +174,18 @@ public class GuiIconBuilder {
   /**
    * Applies custom model data to an ItemStack if configured
    *
-   * @param item   The ItemStack to modify
+   * @param item The ItemStack to modify
    * @param config The icon configuration
-   *
    * @return The modified ItemStack
    */
   @NotNull
-  public static ItemStack applyCustomModelData(@NotNull final ItemStack item, @NotNull final GuiConfig.IconConfig config) {
+  public static ItemStack applyCustomModelData(
+      @NotNull final ItemStack item, @NotNull final GuiConfig.IconConfig config) {
 
-    if(config.hasCustomModelData()) {
+    if (config.hasCustomModelData()) {
 
       final ItemMeta meta = item.getItemMeta();
-      if(meta != null) {
+      if (meta != null) {
 
         meta.setCustomModelData(config.getCustomModelData());
         item.setItemMeta(meta);
@@ -197,7 +198,6 @@ public class GuiIconBuilder {
    * Parses a string as MiniMessage format directly.
    *
    * @param text The MiniMessage formatted text (e.g., "<bold><green>Buy Items</green></bold>")
-   *
    * @return The parsed Component
    */
   @NotNull

@@ -1,6 +1,5 @@
 package com.ghostchu.quickshop.api.shop.type;
 
-
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -22,7 +21,6 @@ package com.ghostchu.quickshop.api.shop.type;
 import com.ghostchu.quickshop.api.database.ShopOperationEnum;
 import com.ghostchu.quickshop.api.shop.IShopType;
 import com.ghostchu.quickshop.api.shop.Shop;
-
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -106,7 +104,6 @@ public class SellingType implements IShopType {
    * Calculates the remaining stock for the given shop.
    *
    * @param shop the shop for which the remaining stock is to be calculated
-   *
    * @return the remaining stock as an Integer, or null if it cannot be determined
    */
   @Override

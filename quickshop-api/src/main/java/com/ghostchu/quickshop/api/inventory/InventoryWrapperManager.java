@@ -2,9 +2,7 @@ package com.ghostchu.quickshop.api.inventory;
 
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Manager for InventoryWrappers
- */
+/** Manager for InventoryWrappers */
 public interface InventoryWrapperManager {
 
   /**
@@ -13,9 +11,7 @@ public interface InventoryWrapperManager {
    * any request in any time.
    *
    * @param symbolLink symbol link that created by InventoryWrapperManager#mklink
-   *
    * @return Symbol link
-   *
    * @throws IllegalArgumentException If symbol link invalid
    */
   @NotNull
@@ -25,12 +21,9 @@ public interface InventoryWrapperManager {
    * Create a symbol link for storage.
    *
    * @param wrapper Storage wrapper
-   *
    * @return Symbol Link that used for locate the Inventory
-   *
    * @throws IllegalArgumentException If cannot create symbol link for target Inventory.
    */
   @NotNull
   String mklink(@NotNull InventoryWrapper wrapper) throws IllegalArgumentException;
-
 }

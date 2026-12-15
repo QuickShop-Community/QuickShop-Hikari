@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.shared;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -49,7 +50,7 @@ public class PageSwitchWithCloseAction extends IconAction {
 
   public boolean onClick(final MenuClickHandler handler) {
 
-    if(this.page == -1) {
+    if (this.page == -1) {
       handler.player().inventory().close();
       return true;
     } else {

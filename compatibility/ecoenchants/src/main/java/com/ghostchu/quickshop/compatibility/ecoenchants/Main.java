@@ -9,12 +9,11 @@ import com.willfp.eco.core.display.DisplayProperties;
 import com.willfp.ecoenchants.display.EnchantDisplay;
 import com.willfp.ecoenchants.enchant.EcoEnchant;
 import com.willfp.ecoenchants.enchant.EcoEnchants;
+import java.util.Set;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.server.PluginEnableEvent;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.Set;
 
 public final class Main extends CompatibilityModule implements Listener {
 
@@ -30,9 +29,9 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler(ignoreCancelled = true)
   public void onPluginLoad(final PluginEnableEvent event) {
 
-    if("EcoEnchants".equalsIgnoreCase(event.getPlugin().getName())
-       || "libreforge".equalsIgnoreCase(event.getPlugin().getName())
-       || "eco".equalsIgnoreCase(event.getPlugin().getName())) {
+    if ("EcoEnchants".equalsIgnoreCase(event.getPlugin().getName())
+        || "libreforge".equalsIgnoreCase(event.getPlugin().getName())
+        || "eco".equalsIgnoreCase(event.getPlugin().getName())) {
       QuickShop.folia().getScheduler().runLater(this::initEcoEnchantEnchantmentTranslationKeys, 1);
     }
   }
@@ -47,10 +46,16 @@ public final class Main extends CompatibilityModule implements Listener {
 
     final Set<EcoEnchant> enchantSet = EcoEnchants.INSTANCE.values();
     getLogger().info("Found " + enchantSet.size() + " enchantments from EcoEnchants");
-    for(final EcoEnchant value : enchantSet) {
+    for (final EcoEnchant value : enchantSet) {
       final String key = "ecoenchants:enchantment." + value.getId();
       getApi().registerLocalizedTranslationKeyMapping(key, value.getRawDisplayName());
-      Log.debug("Registered EcoEnchant " + value.getId() + " with translation key override mapping: " + key + " -> " + value.getRawDisplayName());
+      Log.debug(
+          "Registered EcoEnchant "
+              + value.getId()
+              + " with translation key override mapping: "
+              + key
+              + " -> "
+              + value.getRawDisplayName());
     }
     getLogger().info("Initialized " + enchantSet.size() + " EcoEnchants translation keys");
   }
@@ -58,12 +63,16 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler(ignoreCancelled = true)
   public void onItemPreviewPreparing(final ItemPreviewComponentPrePopulateEvent event) {
 
-    if(event.getPlayer() == null) {
+    if (event.getPlayer() == null) {
       return;
     }
     final ItemStack stack = event.getItemStack().clone();
     display.display(stack, event.getPlayer(), display.generateVarArgs(stack));
-    display.display(stack, event.getPlayer(), new DisplayProperties(false, false, stack), display.generateVarArgs(stack));
+    display.display(
+        stack,
+        event.getPlayer(),
+        new DisplayProperties(false, false, stack),
+        display.generateVarArgs(stack));
     event.setItemStack(stack);
   }
 }

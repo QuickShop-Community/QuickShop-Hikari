@@ -18,24 +18,22 @@ import com.ghostchu.quickshop.api.shop.interaction.InteractionManager;
 import com.ghostchu.quickshop.api.shop.tag.TagManager;
 import com.vdurmont.semver4j.Semver;
 import dev.dejvokep.boostedyaml.YamlDocument;
+import java.util.Locale;
+import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Locale;
-import java.util.Map;
-
-/**
- * The unique entry point to allow you to access most features of QuickShop
- */
+/** The unique entry point to allow you to access most features of QuickShop */
 public interface QuickShopAPI {
 
   static QuickShopAPI getInstance() {
 
-    final RegisteredServiceProvider<QuickShopProvider> provider = Bukkit.getServicesManager().getRegistration(QuickShopProvider.class);
-    if(provider == null) {
+    final RegisteredServiceProvider<QuickShopProvider> provider =
+        Bukkit.getServicesManager().getRegistration(QuickShopProvider.class);
+    if (provider == null) {
       throw new IllegalStateException("QuickShop hadn't loaded at this moment.");
     }
     return provider.getProvider().getApiInstance();
@@ -43,52 +41,53 @@ public interface QuickShopAPI {
 
   static Plugin getPluginInstance() {
 
-    final RegisteredServiceProvider<QuickShopProvider> provider = Bukkit.getServicesManager().getRegistration(QuickShopProvider.class);
-    if(provider == null) {
+    final RegisteredServiceProvider<QuickShopProvider> provider =
+        Bukkit.getServicesManager().getRegistration(QuickShopProvider.class);
+    if (provider == null) {
       throw new IllegalStateException("QuickShop hadn't loaded at this moment.");
     }
     return provider.getPlugin();
   }
 
   /**
-   * Retrieves the map of all registered hooks in the QuickShop system. Each hook
-   * is identified by its unique string identifier and provides custom integration
-   * capabilities for plugins or addons.
+   * Retrieves the map of all registered hooks in the QuickShop system. Each hook is identified by
+   * its unique string identifier and provides custom integration capabilities for plugins or
+   * addons.
    *
-   * @return a map containing hook identifiers as keys and their corresponding Hook
-   *         instances as values. The map will be empty if no hooks are registered.
+   * @return a map containing hook identifiers as keys and their corresponding Hook instances as
+   *     values. The map will be empty if no hooks are registered.
    */
   Map<String, Hook> hooks();
 
   /**
-   * Iterates through all registered hooks in the QuickShop system and enables them
-   * if they meet the requirements for activation. The hooks are retrieved from the
-   * internal map of registered hooks, where each hook is identified by a unique string key.
+   * Iterates through all registered hooks in the QuickShop system and enables them if they meet the
+   * requirements for activation. The hooks are retrieved from the internal map of registered hooks,
+   * where each hook is identified by a unique string key.
    *
-   * This method ensures that hooks capable of being enabled are activated, allowing
-   * for custom integrations or behaviors added by plugins or addons to become functional.
+   * <p>This method ensures that hooks capable of being enabled are activated, allowing for custom
+   * integrations or behaviors added by plugins or addons to become functional.
    *
-   * The activation of individual hooks depends on their internal logic, as determined
-   * by the {@code canEnable()} method of each hook. If a hook is eligible, its {@code enable()}
-   * method is invoked to update its state.
+   * <p>The activation of individual hooks depends on their internal logic, as determined by the
+   * {@code canEnable()} method of each hook. If a hook is eligible, its {@code enable()} method is
+   * invoked to update its state.
    *
-   * Note: This method operates on all hooks currently available in the system through
-   * the {@code hooks()} method and does not handle any hooks added or removed after its invocation.
+   * <p>Note: This method operates on all hooks currently available in the system through the {@code
+   * hooks()} method and does not handle any hooks added or removed after its invocation.
    */
   default void loadHooks() {
 
-    for(final Hook hook : hooks().values()) {
+    for (final Hook hook : hooks().values()) {
 
-      if(hook.canEnable()) {
+      if (hook.canEnable()) {
         hook.enable();
       }
     }
   }
 
   /**
-   * Adds a new hook to the QuickShop system. The hook is identified by its unique identifier
-   * and is stored in the hooks map. This allows plugins or addons to integrate with
-   * QuickShop by providing custom behavior through hooks.
+   * Adds a new hook to the QuickShop system. The hook is identified by its unique identifier and is
+   * stored in the hooks map. This allows plugins or addons to integrate with QuickShop by providing
+   * custom behavior through hooks.
    *
    * @param hook the hook to be added, must not be null. The identifier of the hook must be unique.
    */
@@ -98,9 +97,9 @@ public interface QuickShopAPI {
   }
 
   /**
-   * Removes a hook from the QuickShop system using its unique identifier. The hook is removed
-   * from the internal hooks map, which is used to manage integrations or custom behaviors added
-   * to QuickShop by plugins or addons.
+   * Removes a hook from the QuickShop system using its unique identifier. The hook is removed from
+   * the internal hooks map, which is used to manage integrations or custom behaviors added to
+   * QuickShop by plugins or addons.
    *
    * @param identifier the unique identifier of the hook to be removed, must not be null.
    */
@@ -112,13 +111,11 @@ public interface QuickShopAPI {
   /**
    * Retrieves the main configuration object of the QuickShop system.
    *
-   * This method provides access to the QSConfig instance, which is responsible
-   * for managing the configuration settings of the plugin. The returned object
-   * allows for reading, updating, and saving configuration options crucial for
-   * the proper functioning of the system.
+   * <p>This method provides access to the QSConfig instance, which is responsible for managing the
+   * configuration settings of the plugin. The returned object allows for reading, updating, and
+   * saving configuration options crucial for the proper functioning of the system.
    *
    * @since 6.3.0.0
-   *
    * @return The QSConfig instance representing the main configuration of QuickShop.
    */
   @NotNull
@@ -154,15 +151,14 @@ public interface QuickShopAPI {
   InventoryWrapperRegistry getInventoryWrapperRegistry();
 
   /**
-   * Retrieves the instance of the {@code SkullProvider}, which is responsible for
-   * providing methods to asynchronously generate player skulls or skull profiles.
+   * Retrieves the instance of the {@code SkullProvider}, which is responsible for providing methods
+   * to asynchronously generate player skulls or skull profiles.
    *
-   * The {@code SkullProvider} interface offers functionality to retrieve player
-   * skulls (as {@code ItemStack} objects) or skull profile information (via
-   * {@code SkullProfile}), using identifiers such as UUID or player name.
+   * <p>The {@code SkullProvider} interface offers functionality to retrieve player skulls (as
+   * {@code ItemStack} objects) or skull profile information (via {@code SkullProfile}), using
+   * identifiers such as UUID or player name.
    *
    * @return The {@code SkullProvider} instance for accessing skull-related utilities.
-   *
    * @since 6.3.0.0
    */
   SkullProvider getSkullProvider();
@@ -183,12 +179,12 @@ public interface QuickShopAPI {
   EconomyManager getEconomyManager();
 
   /**
-   * Retrieves the TagManager associated with the QuickShop system. The TagManager
-   * is responsible for handling operations related to managing tags, which may
-   * include inventory item metadata and custom item tags used by the system.
+   * Retrieves the TagManager associated with the QuickShop system. The TagManager is responsible
+   * for handling operations related to managing tags, which may include inventory item metadata and
+   * custom item tags used by the system.
    *
-   * @return The TagManager instance that provides functionality for tag-related
-   *         operations within the QuickShop system.
+   * @return The TagManager instance that provides functionality for tag-related operations within
+   *     the QuickShop system.
    */
   TagManager tagManager();
 
@@ -216,7 +212,8 @@ public interface QuickShopAPI {
   /**
    * Retrieves the instance of the DisplayManager responsible for managing display functionalities.
    *
-   * @return The DisplayManager instance, which handles operations related to displays for various types of entities.
+   * @return The DisplayManager instance, which handles operations related to displays for various
+   *     types of entities.
    */
   @Nullable
   DisplayManager<?> getDisplayManager();
@@ -264,7 +261,7 @@ public interface QuickShopAPI {
    * Register a localized translation key mapping to another key or fixed string
    *
    * @param translationKey the key to
-   * @param key            the key to map to or a fixed string
+   * @param key the key to map to or a fixed string
    */
   void registerLocalizedTranslationKeyMapping(@NotNull String translationKey, @NotNull String key);
 

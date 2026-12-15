@@ -10,17 +10,15 @@ import com.ghostchu.quickshop.compatibility.matcherplus.matchers.impl.ExcellentC
 import com.ghostchu.quickshop.compatibility.matcherplus.matchers.impl.NexoCheck;
 import com.ghostchu.quickshop.compatibility.matcherplus.matchers.impl.PyroFishingCheck;
 import com.ghostchu.quickshop.compatibility.matcherplus.matchers.impl.SafariNetCheck;
+import java.util.HashMap;
+import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public final class Main extends CompatibilityModule implements Listener {
 
   protected final Map<String, ItemCheck> checks = new HashMap<>();
-
 
   @Override
   public void init() {
@@ -28,25 +26,25 @@ public final class Main extends CompatibilityModule implements Listener {
     checks.put("pyrofishing", new PyroFishingCheck());
     checks.put("advanceditems", new AdvancedItemsCheck());
 
-    if(Bukkit.getPluginManager().isPluginEnabled("BreweryX")) {
+    if (Bukkit.getPluginManager().isPluginEnabled("BreweryX")) {
       checks.put("breweryx", new BreweryXCheck());
     }
 
-    if(Bukkit.getPluginManager().isPluginEnabled("CrazyCrates")) {
+    if (Bukkit.getPluginManager().isPluginEnabled("CrazyCrates")) {
 
       checks.put("crazycrates", new CrazyCratesCheck());
     }
 
-    if(Bukkit.getPluginManager().isPluginEnabled("ExcellentCrates")) {
+    if (Bukkit.getPluginManager().isPluginEnabled("ExcellentCrates")) {
 
       checks.put("excellentcrates", new ExcellentCratesCheck());
     }
 
-    if(Bukkit.getPluginManager().isPluginEnabled("Nexo")) {
+    if (Bukkit.getPluginManager().isPluginEnabled("Nexo")) {
       checks.put("nexo", new NexoCheck());
     }
 
-    if(Bukkit.getPluginManager().isPluginEnabled("SafariNet")) {
+    if (Bukkit.getPluginManager().isPluginEnabled("SafariNet")) {
       checks.put("safarinet", new SafariNetCheck());
     }
   }
@@ -54,17 +52,17 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler
   public void onMatch(final ShopItemMatchEvent event) {
 
-    if(event.original() == null) {
+    if (event.original() == null) {
       return;
     }
 
-    if(event.comparison() == null) {
+    if (event.comparison() == null) {
       return;
     }
 
-    for(final ItemCheck check : checks.values()) {
+    for (final ItemCheck check : checks.values()) {
 
-      if(check.applies(event.original()) || check.applies(event.comparison())) {
+      if (check.applies(event.original()) || check.applies(event.comparison())) {
 
         event.matches(check.matches(event.original(), event.comparison()));
         return;

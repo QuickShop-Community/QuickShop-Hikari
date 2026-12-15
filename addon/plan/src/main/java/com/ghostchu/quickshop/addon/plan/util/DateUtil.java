@@ -1,9 +1,8 @@
 package com.ghostchu.quickshop.addon.plan.util;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Calendar;
 import java.util.Date;
+import org.jetbrains.annotations.NotNull;
 
 public class DateUtil {
 

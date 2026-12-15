@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -32,62 +33,61 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ShopDisplayEvent extends ShopSettingEvent<Boolean> {
 
-  public ShopDisplayEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                          final @NotNull Boolean old) {
+  public ShopDisplayEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final @NotNull Boolean old) {
 
     super(phase, shop, old);
   }
 
-  public ShopDisplayEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                          final @NotNull Boolean old, final @NotNull Boolean updated) {
+  public ShopDisplayEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final @NotNull Boolean old,
+      final @NotNull Boolean updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopDisplayEvent PRE(final @NotNull Shop shop,
-                                     final Boolean old) {
+  public static ShopDisplayEvent PRE(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopDisplayEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopDisplayEvent PRE(final @NotNull Shop shop,
-                                     final Boolean old, final Boolean updated) {
+  public static ShopDisplayEvent PRE(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopDisplayEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopDisplayEvent MAIN(final @NotNull Shop shop,
-                                      final Boolean old) {
+  public static ShopDisplayEvent MAIN(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopDisplayEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopDisplayEvent MAIN(final @NotNull Shop shop,
-                                      final Boolean old, final Boolean updated) {
+  public static ShopDisplayEvent MAIN(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopDisplayEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopDisplayEvent POST(final @NotNull Shop shop,
-                                      final Boolean old) {
+  public static ShopDisplayEvent POST(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopDisplayEvent(Phase.POST, shop, old);
   }
 
-  public static ShopDisplayEvent POST(final @NotNull Shop shop,
-                                      final Boolean old, final Boolean updated) {
+  public static ShopDisplayEvent POST(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopDisplayEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopDisplayEvent RETRIEVE(final @NotNull Shop shop,
-                                          final Boolean old) {
+  public static ShopDisplayEvent RETRIEVE(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopDisplayEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopDisplayEvent RETRIEVE(final @NotNull Shop shop,
-                                          final Boolean old, final Boolean updated) {
+  public static ShopDisplayEvent RETRIEVE(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopDisplayEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -96,13 +96,12 @@ public class ShopDisplayEvent extends ShopSettingEvent<Boolean> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopDisplayEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopDisplayEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -115,9 +114,8 @@ public class ShopDisplayEvent extends ShopSettingEvent<Boolean> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override

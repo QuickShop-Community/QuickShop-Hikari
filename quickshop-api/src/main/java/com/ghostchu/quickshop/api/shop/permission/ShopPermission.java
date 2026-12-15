@@ -18,13 +18,12 @@ package com.ghostchu.quickshop.api.shop.permission;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.bukkit.plugin.Plugin;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * ShopPermission
@@ -43,9 +42,9 @@ public interface ShopPermission {
   Map<UUID, String> getPermissionAudiences();
 
   /**
-   * Resets all permissions associated with the shop to their default state.
-   * This operation removes any customizations or modifications made to the
-   * permission settings and restores them to their original configuration.
+   * Resets all permissions associated with the shop to their default state. This operation removes
+   * any customizations or modifications made to the permission settings and restores them to their
+   * original configuration.
    */
   void resetPermissions();
 
@@ -53,7 +52,6 @@ public interface ShopPermission {
    * Gets specific player group on specific shop
    *
    * @param player player
-   *
    * @return namespaced group
    */
   @NotNull
@@ -62,20 +60,19 @@ public interface ShopPermission {
   /**
    * Check if player have authorized for specific permission on specific shop
    *
-   * @param player     player
-   * @param namespace  permission namespace
+   * @param player player
+   * @param namespace permission namespace
    * @param permission permission
-   *
    * @return true if player have authorized
    */
-  boolean playerAuthorize(@NotNull UUID player, @NotNull Plugin namespace, @NotNull String permission);
+  boolean playerAuthorize(
+      @NotNull UUID player, @NotNull Plugin namespace, @NotNull String permission);
 
   /**
    * Check if player have authorized for specific permission on specific shop
    *
-   * @param player     player
+   * @param player player
    * @param permission namespaced permission
-   *
    * @return true if player have authorized
    */
   boolean playerAuthorize(@NotNull UUID player, @NotNull BuiltInShopPermission permission);
@@ -84,7 +81,6 @@ public interface ShopPermission {
    * Gets the player list of who can authorize specific permission on this shop
    *
    * @param permission permission
-   *
    * @return Collection of UUID
    */
   List<UUID> playersCanAuthorize(@NotNull BuiltInShopPermission permission);
@@ -93,7 +89,6 @@ public interface ShopPermission {
    * Gets the player list of who can authorize specific group on this shop
    *
    * @param permissionGroup group
-   *
    * @return Collection of UUID
    */
   List<UUID> playersCanAuthorize(@NotNull BuiltInShopPermissionGroup permissionGroup);
@@ -102,8 +97,7 @@ public interface ShopPermission {
    * Gets the player list of who can authorize specific permission on this shop
    *
    * @param permission raw permission
-   * @param plugin     namespace of permission
-   *
+   * @param plugin namespace of permission
    * @return Collection of UUID
    */
   List<UUID> playersCanAuthorize(@NotNull Plugin plugin, @NotNull String permission);
@@ -112,7 +106,7 @@ public interface ShopPermission {
    * Sets specific player permission on specfic shop
    *
    * @param player player
-   * @param group  namespaced group name
+   * @param group namespaced group name
    */
   void setPlayerGroup(@NotNull UUID player, @Nullable String group);
 
@@ -120,7 +114,7 @@ public interface ShopPermission {
    * Sets specific player permission on specfic shop
    *
    * @param player player
-   * @param group  group
+   * @param group group
    */
   void setPlayerGroup(@NotNull UUID player, @Nullable BuiltInShopPermissionGroup group);
 }

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.controlpanel.component;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -52,12 +53,12 @@ public class OwnerComponent implements ControlComponent {
    * Checks if the provided Player can interact with the given Shop.
    *
    * @param sender The Player object requesting interaction.
-   * @param shop   The Shop object to check interaction with.
-   *
+   * @param shop The Shop object to check interaction with.
    * @return True if the Player can interact with the Shop, false otherwise.
    */
   @Override
-  public boolean applies(final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
+  public boolean applies(
+      final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
 
     return true;
   }
@@ -66,29 +67,56 @@ public class OwnerComponent implements ControlComponent {
    * Generates a Component based on the player and shop provided.
    *
    * @param sender The Player object representing who triggered the generation.
-   * @param shop   The Shop object representing the shop for which components are being generated.
-   *
+   * @param shop The Shop object representing the shop for which components are being generated.
    * @return A Component object based on the provided player and shop.
    */
   @Override
-  public Component generate(final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
+  public Component generate(
+      final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
 
-    final ProxiedLocale locale = ((QuickShop)plugin).text().findRelativeLanguages(sender.getLocale());
+    final ProxiedLocale locale =
+        ((QuickShop) plugin).text().findRelativeLanguages(sender.getLocale());
 
-    if(!((QuickShop)plugin).perm().hasPermission(sender, "quickshop.setowner")) {
+    if (!((QuickShop) plugin).perm().hasPermission(sender, "quickshop.setowner")) {
 
-      return ((QuickShop)plugin).text().of(sender, "menu.owner", shop.ownerName(locale)).forLocale();
+      return ((QuickShop) plugin)
+          .text()
+          .of(sender, "menu.owner", shop.ownerName(locale))
+          .forLocale();
     } else {
 
       final Component text;
-      if(((QuickShop)plugin).getConfig().getBoolean("shop.show-owner-uuid-in-controlpanel-if-op") && shop.isUnlimited()) {
-        text = ((QuickShop)plugin).text().of(sender, "controlpanel.setowner-uuid", shop.ownerName(locale), shop.getOwner().toString()).forLocale();
+      if (((QuickShop) plugin).getConfig().getBoolean("shop.show-owner-uuid-in-controlpanel-if-op")
+          && shop.isUnlimited()) {
+        text =
+            ((QuickShop) plugin)
+                .text()
+                .of(
+                    sender,
+                    "controlpanel.setowner-uuid",
+                    shop.ownerName(locale),
+                    shop.getOwner().toString())
+                .forLocale();
       } else {
-        text = ((QuickShop)plugin).text().of(sender, "controlpanel.setowner", shop.ownerName(locale)).forLocale();
+        text =
+            ((QuickShop) plugin)
+                .text()
+                .of(sender, "controlpanel.setowner", shop.ownerName(locale))
+                .forLocale();
       }
 
-      return text.hoverEvent(HoverEvent.showText(((QuickShop)plugin).text().of(sender, "controlpanel.setowner-hover").forLocale()))
-              .clickEvent(ClickEvent.suggestCommand(MsgUtil.fillArgs("/{0} {1} ", ((QuickShop)plugin).getMainCommand(), ((QuickShop)plugin).getCommandPrefix("transferownership"))));
+      return text.hoverEvent(
+              HoverEvent.showText(
+                  ((QuickShop) plugin)
+                      .text()
+                      .of(sender, "controlpanel.setowner-hover")
+                      .forLocale()))
+          .clickEvent(
+              ClickEvent.suggestCommand(
+                  MsgUtil.fillArgs(
+                      "/{0} {1} ",
+                      ((QuickShop) plugin).getMainCommand(),
+                      ((QuickShop) plugin).getCommandPrefix("transferownership"))));
     }
   }
 }

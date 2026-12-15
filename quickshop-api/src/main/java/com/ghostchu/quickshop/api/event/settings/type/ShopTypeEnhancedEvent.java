@@ -1,6 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type;
 
-
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -33,62 +32,61 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ShopTypeEnhancedEvent extends ShopSettingEvent<IShopType> {
 
-  public ShopTypeEnhancedEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                       final @NotNull IShopType old) {
+  public ShopTypeEnhancedEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final @NotNull IShopType old) {
 
     super(phase, shop, old);
   }
 
-  public ShopTypeEnhancedEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                       final @NotNull IShopType old, final @NotNull IShopType updated) {
+  public ShopTypeEnhancedEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final @NotNull IShopType old,
+      final @NotNull IShopType updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopTypeEnhancedEvent PRE(final @NotNull Shop shop,
-                                  final IShopType old) {
+  public static ShopTypeEnhancedEvent PRE(final @NotNull Shop shop, final IShopType old) {
 
     return new ShopTypeEnhancedEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopTypeEnhancedEvent PRE(final @NotNull Shop shop,
-                                  final IShopType old, final IShopType updated) {
+  public static ShopTypeEnhancedEvent PRE(
+      final @NotNull Shop shop, final IShopType old, final IShopType updated) {
 
     return new ShopTypeEnhancedEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopTypeEnhancedEvent MAIN(final @NotNull Shop shop,
-                                   final IShopType old) {
+  public static ShopTypeEnhancedEvent MAIN(final @NotNull Shop shop, final IShopType old) {
 
     return new ShopTypeEnhancedEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopTypeEnhancedEvent MAIN(final @NotNull Shop shop,
-                                   final IShopType old, final IShopType updated) {
+  public static ShopTypeEnhancedEvent MAIN(
+      final @NotNull Shop shop, final IShopType old, final IShopType updated) {
 
     return new ShopTypeEnhancedEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopTypeEnhancedEvent POST(final @NotNull Shop shop,
-                                   final IShopType old) {
+  public static ShopTypeEnhancedEvent POST(final @NotNull Shop shop, final IShopType old) {
 
     return new ShopTypeEnhancedEvent(Phase.POST, shop, old);
   }
 
-  public static ShopTypeEnhancedEvent POST(final @NotNull Shop shop,
-                                   final IShopType old, final IShopType updated) {
+  public static ShopTypeEnhancedEvent POST(
+      final @NotNull Shop shop, final IShopType old, final IShopType updated) {
 
     return new ShopTypeEnhancedEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopTypeEnhancedEvent RETRIEVE(final @NotNull Shop shop,
-                                       final IShopType old) {
+  public static ShopTypeEnhancedEvent RETRIEVE(final @NotNull Shop shop, final IShopType old) {
 
     return new ShopTypeEnhancedEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopTypeEnhancedEvent RETRIEVE(final @NotNull Shop shop,
-                                       final IShopType old, final IShopType updated) {
+  public static ShopTypeEnhancedEvent RETRIEVE(
+      final @NotNull Shop shop, final IShopType old, final IShopType updated) {
 
     return new ShopTypeEnhancedEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -97,13 +95,12 @@ public class ShopTypeEnhancedEvent extends ShopSettingEvent<IShopType> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopTypeEnhancedEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopTypeEnhancedEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -115,13 +112,13 @@ public class ShopTypeEnhancedEvent extends ShopSettingEvent<IShopType> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override
-  public ShopTypeEnhancedEvent clone(final Phase newPhase, final IShopType old, final IShopType updated) {
+  public ShopTypeEnhancedEvent clone(
+      final Phase newPhase, final IShopType old, final IShopType updated) {
 
     return new ShopTypeEnhancedEvent(newPhase, this.shop, old, updated);
   }

@@ -9,19 +9,14 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * This event is called before the shop display item created
- */
+/** This event is called before the shop display item created */
 public class ShopDisplayItemSpawnEvent extends AbstractQSEvent implements QSCancellable {
 
-  @NotNull
-  private final DisplayType displayType;
+  @NotNull private final DisplayType displayType;
 
-  @NotNull
-  private final ItemStack itemStack;
+  @NotNull private final ItemStack itemStack;
 
-  @NotNull
-  private final Shop shop;
+  @NotNull private final Shop shop;
 
   private boolean cancelled;
   private @Nullable Component cancelReason;
@@ -29,12 +24,14 @@ public class ShopDisplayItemSpawnEvent extends AbstractQSEvent implements QSCanc
   /**
    * This event is called before the shop display item created
    *
-   * @param shop        Target shop
+   * @param shop Target shop
    * @param displayType The displayType
-   * @param itemStack   Target ItemStack
+   * @param itemStack Target ItemStack
    */
   public ShopDisplayItemSpawnEvent(
-          @NotNull final Shop shop, @NotNull final ItemStack itemStack, @NotNull final DisplayType displayType) {
+      @NotNull final Shop shop,
+      @NotNull final ItemStack itemStack,
+      @NotNull final DisplayType displayType) {
 
     this.shop = shop;
     this.itemStack = itemStack;

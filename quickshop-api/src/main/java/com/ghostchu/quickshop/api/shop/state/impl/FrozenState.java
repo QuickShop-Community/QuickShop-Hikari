@@ -28,18 +28,14 @@ import com.ghostchu.quickshop.api.shop.state.ShopState;
  */
 public class FrozenState implements ShopState {
 
-  /**
-   * Stable string id, e.g. "active", "frozen", "disabled".
-   */
+  /** Stable string id, e.g. "active", "frozen", "disabled". */
   @Override
   public String identifier() {
 
     return "frozen";
   }
 
-  /**
-   * Translation key for displaying the state name.
-   */
+  /** Translation key for displaying the state name. */
   @Override
   public String translationKey() {
 
@@ -64,27 +60,22 @@ public class FrozenState implements ShopState {
     return true;
   }
 
-  /**
-   * Whether players are allowed to trade with the shop in this state.
-   */
+  /** Whether players are allowed to trade with the shop in this state. */
   @Override
   public boolean isTradingAllowed() {
     return false;
   }
 
   /**
-   * Whether this state should be treated as temporarily blocked.
-   * Useful for UX such as showing a paused/frozen icon.
+   * Whether this state should be treated as temporarily blocked. Useful for UX such as showing a
+   * paused/frozen icon.
    */
   @Override
   public boolean isFrozen() {
     return true;
   }
 
-  /**
-   * Translation key to explain why trading is unavailable.
-   * Null if trading is allowed.
-   */
+  /** Translation key to explain why trading is unavailable. Null if trading is allowed. */
   @Override
   public String blockedReasonTranslationKey() {
     return "shop-cannot-trade-when-freezing";

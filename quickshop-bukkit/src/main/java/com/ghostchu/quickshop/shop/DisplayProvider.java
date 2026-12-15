@@ -24,7 +24,6 @@ public interface DisplayProvider {
    * Provide a display item impl for specified shop.
    *
    * @param shop The shop to provide display item for.
-   *
    * @return The display item.
    */
   @Nullable

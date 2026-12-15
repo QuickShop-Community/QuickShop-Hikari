@@ -13,7 +13,11 @@ public abstract class AbstractMigrateComponent implements MigrateComponent {
   private final org.maxgamer.quickshop.QuickShop reremake;
   private final CommandSender sender;
 
-  public AbstractMigrateComponent(final Main main, final QuickShop hikari, final org.maxgamer.quickshop.QuickShop reremake, final CommandSender sender) {
+  public AbstractMigrateComponent(
+      final Main main,
+      final QuickShop hikari,
+      final org.maxgamer.quickshop.QuickShop reremake,
+      final CommandSender sender) {
 
     this.plugin = main;
     this.hikari = hikari;

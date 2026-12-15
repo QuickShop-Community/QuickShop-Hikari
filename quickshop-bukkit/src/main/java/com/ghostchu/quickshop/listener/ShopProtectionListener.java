@@ -11,6 +11,7 @@ import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logging.container.ShopRemoveLog;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
+import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
@@ -32,12 +33,12 @@ import org.bukkit.inventory.InventoryHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-
 public class ShopProtectionListener extends AbstractProtectionListener {
 
-  private final NamespacedKey hopperKey = new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), "hopper-persistent-data");
-  private final NamespacedKey dropperKey = new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), "dropper-persistent-data");
+  private final NamespacedKey hopperKey =
+      new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), "hopper-persistent-data");
+  private final NamespacedKey dropperKey =
+      new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), "dropper-persistent-data");
   private boolean hopperProtect;
   private boolean hopperOwnerExclude;
   private boolean dropperProtect;
@@ -54,23 +55,28 @@ public class ShopProtectionListener extends AbstractProtectionListener {
     this.hopperProtect = plugin.getConfig().getBoolean("protect.hopper", true);
     this.hopperOwnerExclude = plugin.getConfig().getBoolean("protect.hopper-owner-exclude", false);
     this.dropperProtect = plugin.getConfig().getBoolean("protect.dropper", true);
-    this.dropperOwnerExclude = plugin.getConfig().getBoolean("protect.dropper-owner-exclude", false);
+    this.dropperOwnerExclude =
+        plugin.getConfig().getBoolean("protect.dropper-owner-exclude", false);
   }
 
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onBlockExplode(final BlockExplodeEvent e) {
 
-    for(int i = 0, a = e.blockList().size(); i < a; i++) {
+    for (int i = 0, a = e.blockList().size(); i < a; i++) {
       final Block b = e.blockList().get(i);
       Shop shop = getShopNature(b.getLocation(), true);
-      if(shop == null) {
+      if (shop == null) {
         shop = getShopNextTo(b.getLocation());
       }
-      if(shop != null) {
-        if(plugin.getConfig().getBoolean("protect.explode")) {
+      if (shop != null) {
+        if (plugin.getConfig().getBoolean("protect.explode")) {
           e.setCancelled(true);
         } else {
-          plugin.logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "Exploding", false), "BlockBreak(explode)", shop.saveToInfoStorage()));
+          plugin.logEvent(
+              new ShopRemoveLog(
+                  QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "Exploding", false),
+                  "BlockBreak(explode)",
+                  shop.saveToInfoStorage()));
           plugin.getShopManager().deleteShop(shop);
         }
       }
@@ -81,7 +87,6 @@ public class ShopProtectionListener extends AbstractProtectionListener {
    * Gets the shop a sign is attached to
    *
    * @param loc The location of the sign
-   *
    * @return The shop
    */
   @Nullable
@@ -89,7 +94,7 @@ public class ShopProtectionListener extends AbstractProtectionListener {
 
     final Block b = Util.getAttached(loc.getBlock());
     // Util.getAttached(b)
-    if(b == null) {
+    if (b == null) {
       return null;
     }
 
@@ -102,10 +107,10 @@ public class ShopProtectionListener extends AbstractProtectionListener {
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onEntityBlockChange(final EntityChangeBlockEvent e) {
 
-    if(!plugin.getConfig().getBoolean("protect.entity", true)) {
+    if (!plugin.getConfig().getBoolean("protect.entity", true)) {
       return;
     }
-    if(getShopNature(e.getBlock().getLocation(), true) != null) {
+    if (getShopNature(e.getBlock().getLocation(), true) != null) {
       e.setCancelled(true);
     }
   }
@@ -116,20 +121,24 @@ public class ShopProtectionListener extends AbstractProtectionListener {
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onExplode(final EntityExplodeEvent e) {
 
-    for(int i = 0, a = e.blockList().size(); i < a; i++) {
+    for (int i = 0, a = e.blockList().size(); i < a; i++) {
       final Block b = e.blockList().get(i);
       Shop shop = getShopNature(b.getLocation(), true);
-      if(shop == null) {
+      if (shop == null) {
         shop = getShopNextTo(b.getLocation());
       }
-      if(shop == null) {
+      if (shop == null) {
         continue;
       }
 
-      if(plugin.getConfig().getBoolean("protect.explode")) {
+      if (plugin.getConfig().getBoolean("protect.explode")) {
         e.setCancelled(true);
       } else {
-        plugin.logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "EntityExploding", false), "BlockBreak(explode)", shop.saveToInfoStorage()));
+        plugin.logEvent(
+            new ShopRemoveLog(
+                QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "EntityExploding", false),
+                "BlockBreak(explode)",
+                shop.saveToInfoStorage()));
         plugin.getShopManager().deleteShop(shop);
       }
     }
@@ -147,19 +156,22 @@ public class ShopProtectionListener extends AbstractProtectionListener {
       return;
     }
 
-    final Location sourceLocation  = event.getSource().getLocation();
-    if (sourceLocation  == null) {
+    final Location sourceLocation = event.getSource().getLocation();
+    if (sourceLocation == null) {
       return;
     }
 
-    final Shop shop = getShopRedstone(sourceLocation , true);
-    if(shop == null) {
+    final Shop shop = getShopRedstone(sourceLocation, true);
+    if (shop == null) {
       return;
     }
 
-    if(this.hopperOwnerExclude && destinationHolder instanceof final Hopper hopper) {
-      final HopperPersistentData hopperPersistentData = hopper.getPersistentDataContainer().get(hopperKey, HopperPersistentDataType.INSTANCE);
-      if(hopperPersistentData != null && shop.playerAuthorize(hopperPersistentData.getPlayer(), BuiltInShopPermission.ACCESS_INVENTORY)) {
+    if (this.hopperOwnerExclude && destinationHolder instanceof final Hopper hopper) {
+      final HopperPersistentData hopperPersistentData =
+          hopper.getPersistentDataContainer().get(hopperKey, HopperPersistentDataType.INSTANCE);
+      if (hopperPersistentData != null
+          && shop.playerAuthorize(
+              hopperPersistentData.getPlayer(), BuiltInShopPermission.ACCESS_INVENTORY)) {
         return;
       }
     }
@@ -190,8 +202,11 @@ public class ShopProtectionListener extends AbstractProtectionListener {
 
     if (this.dropperOwnerExclude) {
 
-      final HopperPersistentData hopperPersistentData = dropper.getPersistentDataContainer().get(dropperKey, HopperPersistentDataType.INSTANCE);
-      if (hopperPersistentData != null && shop.playerAuthorize(hopperPersistentData.getPlayer(), BuiltInShopPermission.ACCESS_INVENTORY)) {
+      final HopperPersistentData hopperPersistentData =
+          dropper.getPersistentDataContainer().get(dropperKey, HopperPersistentDataType.INSTANCE);
+      if (hopperPersistentData != null
+          && shop.playerAuthorize(
+              hopperPersistentData.getPlayer(), BuiltInShopPermission.ACCESS_INVENTORY)) {
         return;
       }
     }
@@ -201,14 +216,24 @@ public class ShopProtectionListener extends AbstractProtectionListener {
   @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
   public void onPlaceProtectedBlock(final BlockPlaceEvent e) {
 
-    if(e.getBlockPlaced().getState(false) instanceof final Hopper hopper) {
-      hopper.getPersistentDataContainer().set(hopperKey, HopperPersistentDataType.INSTANCE, new HopperPersistentData(e.getPlayer().getUniqueId()));
+    if (e.getBlockPlaced().getState(false) instanceof final Hopper hopper) {
+      hopper
+          .getPersistentDataContainer()
+          .set(
+              hopperKey,
+              HopperPersistentDataType.INSTANCE,
+              new HopperPersistentData(e.getPlayer().getUniqueId()));
       hopper.setBlockData(e.getBlockPlaced().getBlockData());
       hopper.update();
     }
 
-    if(e.getBlockPlaced().getState(false) instanceof final Dropper dropper) {
-      dropper.getPersistentDataContainer().set(dropperKey, HopperPersistentDataType.INSTANCE, new HopperPersistentData(e.getPlayer().getUniqueId()));
+    if (e.getBlockPlaced().getState(false) instanceof final Dropper dropper) {
+      dropper
+          .getPersistentDataContainer()
+          .set(
+              dropperKey,
+              HopperPersistentDataType.INSTANCE,
+              new HopperPersistentData(e.getPlayer().getUniqueId()));
       dropper.setBlockData(e.getBlockPlaced().getBlockData());
       dropper.update();
     }
@@ -217,8 +242,8 @@ public class ShopProtectionListener extends AbstractProtectionListener {
   @EventHandler(ignoreCancelled = true)
   public void onStructureGrow(final StructureGrowEvent e) {
 
-    for(final BlockState block : e.getBlocks()) {
-      if(getShopNature(block.getLocation(), true) != null) {
+    for (final BlockState block : e.getBlocks()) {
+      if (getShopNature(block.getLocation(), true) != null) {
         e.setCancelled(true);
       }
     }
@@ -228,9 +253,9 @@ public class ShopProtectionListener extends AbstractProtectionListener {
   public void onPistonExtend(final BlockPistonExtendEvent event) {
 
     final List<Block> affectedBlocks = event.getBlocks();
-    for(final Block block : affectedBlocks) {
+    for (final Block block : affectedBlocks) {
 
-      if(getShopNature(block.getLocation(), true) != null) {
+      if (getShopNature(block.getLocation(), true) != null) {
         event.setCancelled(true);
         return;
       }
@@ -242,8 +267,8 @@ public class ShopProtectionListener extends AbstractProtectionListener {
 
     final List<Block> affectedBlocks = event.getBlocks();
 
-    for(final Block block : affectedBlocks) {
-      if(getShopNature(block.getLocation(), true) != null) {
+    for (final Block block : affectedBlocks) {
+      if (getShopNature(block.getLocation(), true) != null) {
         event.setCancelled(true);
         return;
       }

@@ -26,20 +26,16 @@ package com.ghostchu.quickshop.api.shop.state;
  */
 public interface ShopState {
 
-  /**
-   * Stable string id, e.g. "active", "frozen", "disabled".
-   */
+  /** Stable string id, e.g. "active", "frozen", "disabled". */
   String identifier();
 
-  /**
-   * Translation key for displaying the state name.
-   */
+  /** Translation key for displaying the state name. */
   String translationKey();
 
   /**
-   * Provides the translation key used for the miniature lore text associated
-   * with this shop state. This text typically represents a brief description
-   * or summary of the shop's state for display purposes.
+   * Provides the translation key used for the miniature lore text associated with this shop state.
+   * This text typically represents a brief description or summary of the shop's state for display
+   * purposes.
    *
    * @return the translation key for the miniature lore associated with the shop state.
    */
@@ -49,25 +45,20 @@ public interface ShopState {
     return false;
   }
 
-  /**
-   * Whether players are allowed to trade with the shop in this state.
-   */
+  /** Whether players are allowed to trade with the shop in this state. */
   default boolean isTradingAllowed() {
     return true;
   }
 
   /**
-   * Whether this state should be treated as temporarily blocked.
-   * Useful for UX such as showing a paused/frozen icon.
+   * Whether this state should be treated as temporarily blocked. Useful for UX such as showing a
+   * paused/frozen icon.
    */
   default boolean isFrozen() {
     return false;
   }
 
-  /**
-   * Translation key to explain why trading is unavailable.
-   * Null if trading is allowed.
-   */
+  /** Translation key to explain why trading is unavailable. Null if trading is allowed. */
   default String blockedReasonTranslationKey() {
     return null;
   }

@@ -15,11 +15,11 @@ public class SubCommand_SilentToggleDisplay extends SubCommand_SilentBase {
   }
 
   @Override
-  protected void doSilentCommand(final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
+  protected void doSilentCommand(
+      final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
 
     shop.setDisableDisplay(!shop.isDisableDisplay());
     shop.setSignText(plugin.text().findRelativeLanguages(sender));
     MsgUtil.sendControlPanelInfo(sender, shop);
   }
-
 }

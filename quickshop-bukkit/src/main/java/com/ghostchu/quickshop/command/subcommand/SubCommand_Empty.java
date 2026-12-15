@@ -19,12 +19,15 @@ public class SubCommand_Empty implements CommandHandler<Player> {
   }
 
   @Override
-  public void onCommand(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     final Shop shop = getLookingShop(sender);
-    if(shop instanceof final ContainerShop cs) {
+    if (shop instanceof final ContainerShop cs) {
       final InventoryWrapper inventory = cs.getInventory();
-      if(inventory == null) {
+      if (inventory == null) {
         return;
       }
       cs.getInventory().clear();
@@ -33,5 +36,4 @@ public class SubCommand_Empty implements CommandHandler<Player> {
       plugin.text().of(sender, "not-looking-at-shop").send();
     }
   }
-
 }

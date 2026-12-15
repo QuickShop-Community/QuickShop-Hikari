@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.compatibility.dominion;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -37,14 +38,13 @@ import com.ghostchu.quickshop.compatibility.CompatibilityModule;
 import com.ghostchu.quickshop.compatibility.dominion.util.ChunkBounds;
 import com.ghostchu.quickshop.obj.QUserImpl;
 import com.ghostchu.quickshop.util.Util;
+import java.util.Map;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-
-import java.util.Map;
-import java.util.UUID;
 
 /**
  * Main
@@ -58,7 +58,7 @@ public class Main extends CompatibilityModule {
 
   private boolean enabled = false;
 
-  //event-related variables
+  // event-related variables
   private boolean whitelist;
   private boolean deleteWhenLosePermission;
   private boolean deleteWhenLandDeleted;
@@ -77,7 +77,8 @@ public class Main extends CompatibilityModule {
     this.enabled = Bukkit.getPluginManager().isPluginEnabled("Dominion");
     whitelist = getConfig().getBoolean("whitelist-mode");
     deleteWhenLosePermission = getConfig().getBoolean("delete-on-lose-permission");
-    deleteWhenLandDeleted = getConfig().getBoolean("delete-shops-in-dominion-when-dominion-deleted");
+    deleteWhenLandDeleted =
+        getConfig().getBoolean("delete-shops-in-dominion-when-dominion-deleted");
   }
 
   @EventHandler(ignoreCancelled = true)
@@ -85,36 +86,38 @@ public class Main extends CompatibilityModule {
 
     final Location loc = event.location();
     final UUID uuid = event.user().getUniqueId();
-    if(!event.phase().cancellable() || loc.getWorld() == null || uuid == null) {
+    if (!event.phase().cancellable() || loc.getWorld() == null || uuid == null) {
 
       return;
     }
 
     final DominionDTO dominion = api.getDominion(loc);
-    if(dominion == null) {
+    if (dominion == null) {
       return;
     }
 
-    if(dominion.getOwner().equals(uuid)) {
+    if (dominion.getOwner().equals(uuid)) {
       return;
     }
 
-    if(dominion.getGuestFlagValue(Flags.PLACE)) {
+    if (dominion.getGuestFlagValue(Flags.PLACE)) {
       return;
     }
 
     final MemberDTO member = api.getMember(dominion, uuid);
-    if(member != null && member.getFlagValue(Flags.PLACE)) {
+    if (member != null && member.getFlagValue(Flags.PLACE)) {
       return;
     }
 
-    event.setCancelled(true, getApi().getTextManager().of(event.user(), "addon.dominion.creation-denied").forLocale());
+    event.setCancelled(
+        true,
+        getApi().getTextManager().of(event.user(), "addon.dominion.creation-denied").forLocale());
   }
 
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void onDominionMember(final MemberRemovedEvent event) {
 
-    if(!deleteWhenLosePermission) {
+    if (!deleteWhenLosePermission) {
       return;
     }
     deleteShopInDominion(event.getDominion(), event.getMember().getPlayerUUID());
@@ -123,11 +126,11 @@ public class Main extends CompatibilityModule {
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void onDominionMemberFlag(final MemberSetFlagEvent event) {
 
-    if(!deleteWhenLosePermission) {
+    if (!deleteWhenLosePermission) {
       return;
     }
 
-    if(event.getFlag().equals(Flags.PLACE) && !event.getNewValue()) {
+    if (event.getFlag().equals(Flags.PLACE) && !event.getNewValue()) {
 
       deleteShopInDominion(event.getDominion(), event.getMember().getPlayerUUID());
     }
@@ -136,7 +139,7 @@ public class Main extends CompatibilityModule {
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void onLandsDeleted(final DominionDeleteEvent event) {
 
-    if(!deleteWhenLandDeleted) {
+    if (!deleteWhenLandDeleted) {
       return;
     }
     deleteShopInDominion(event.getDominion(), event.getDominion().getOwner());
@@ -146,74 +149,86 @@ public class Main extends CompatibilityModule {
   public void onTrading(final ShopPurchaseEvent event) {
 
     final Location loc = event.getShop().bukkitLocation();
-    if(loc == null) {
+    if (loc == null) {
       return;
     }
 
     final DominionDTO dominion = api.getDominion(loc);
-    if(dominion == null && whitelist) {
-      event.setCancelled(true, getApi().getTextManager().of(event.getPurchaser(), "addon.dominion.trade-denied").forLocale());
+    if (dominion == null && whitelist) {
+      event.setCancelled(
+          true,
+          getApi()
+              .getTextManager()
+              .of(event.getPurchaser(), "addon.dominion.trade-denied")
+              .forLocale());
     }
   }
 
   @EventHandler(ignoreCancelled = true)
   public void permissionOverride(final ShopPermissionCheckEvent event) {
 
-    if(event.shop().isEmpty()) {
+    if (event.shop().isEmpty()) {
       return;
     }
 
     final Location loc = event.shop().get().bukkitLocation();
-    if(loc.getWorld() == null) {
+    if (loc.getWorld() == null) {
       return;
     }
 
     final DominionDTO dominion = api.getDominion(loc);
-    if(dominion == null) {
+    if (dominion == null) {
       return;
     }
 
-    if(!dominion.getOwner().equals(event.playerUUID())) {
+    if (!dominion.getOwner().equals(event.playerUUID())) {
       return;
     }
 
-    if(event.pluginNamespace().equals(QuickShop.getInstance().getJavaPlugin().getName())
-       && event.permissionNode().equals(BuiltInShopPermission.DELETE.getRawNode())) {
+    if (event.pluginNamespace().equals(QuickShop.getInstance().getJavaPlugin().getName())
+        && event.permissionNode().equals(BuiltInShopPermission.DELETE.getRawNode())) {
 
       event.hasPermission(true);
     }
   }
 
   private void deleteShopInDominion(final DominionDTO dominion, final UUID target) {
-    //Getting all shop with world-chunk-shop mapping
-    for(final Map.Entry<String, Map<ShopChunk, Map<Location, Shop>>> entry : getApi().getShopManager().getShops().entrySet()) {
+    // Getting all shop with world-chunk-shop mapping
+    for (final Map.Entry<String, Map<ShopChunk, Map<Location, Shop>>> entry :
+        getApi().getShopManager().getShops().entrySet()) {
 
-      //Matching world
+      // Matching world
       final World world = getServer().getWorld(entry.getKey());
-      if(world != null) {
+      if (world != null) {
 
-        //Matching chunk
-        for(final Map.Entry<ShopChunk, Map<Location, Shop>> chunkedShopEntry : entry.getValue().entrySet()) {
+        // Matching chunk
+        for (final Map.Entry<ShopChunk, Map<Location, Shop>> chunkedShopEntry :
+            entry.getValue().entrySet()) {
 
           final ShopChunk shopChunk = chunkedShopEntry.getKey();
 
-          final ChunkBounds bounds = new ChunkBounds(Bukkit.getWorld(shopChunk.getWorld()), shopChunk.getX(), shopChunk.getZ());
-          if(dominion.getCuboid().intersectWith(new CuboidDTO(bounds.min(), bounds.max()))) {
+          final ChunkBounds bounds =
+              new ChunkBounds(
+                  Bukkit.getWorld(shopChunk.getWorld()), shopChunk.getX(), shopChunk.getZ());
+          if (dominion.getCuboid().intersectWith(new CuboidDTO(bounds.min(), bounds.max()))) {
 
-            //Matching Owner and delete it
+            // Matching Owner and delete it
             final Map<Location, Shop> shops = chunkedShopEntry.getValue();
-            for(final Shop shop : shops.values()) {
+            for (final Shop shop : shops.values()) {
 
               final UUID owner = shop.getOwner().getUniqueIdIfRealPlayer().orElse(null);
-              if(owner == null) {
+              if (owner == null) {
 
                 continue;
               }
 
-              if(target.equals(owner)) {
+              if (target.equals(owner)) {
 
-                recordDeletion(QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "Dominion", false), shop, "Dominion: shop deleted because owner lost permission");
-                Util.mainThreadRun(()->getApi().getShopManager().deleteShop(shop));
+                recordDeletion(
+                    QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "Dominion", false),
+                    shop,
+                    "Dominion: shop deleted because owner lost permission");
+                Util.mainThreadRun(() -> getApi().getShopManager().deleteShop(shop));
               }
             }
           }

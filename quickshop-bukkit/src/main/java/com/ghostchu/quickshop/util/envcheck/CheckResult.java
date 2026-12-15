@@ -1,7 +1,11 @@
 package com.ghostchu.quickshop.util.envcheck;
 
 public enum CheckResult {
-  SKIPPED("Skip"), PASSED("Pass"), WARNING("Warning"), STOP_WORKING("Error"), DISABLE_PLUGIN("Fatal");
+  SKIPPED("Skip"),
+  PASSED("Pass"),
+  WARNING("Warning"),
+  STOP_WORKING("Error"),
+  DISABLE_PLUGIN("Fatal");
   private final String display;
 
   CheckResult(final String display) {

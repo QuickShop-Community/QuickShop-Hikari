@@ -13,7 +13,8 @@ public class SimpleShopInventoryCountCache implements ShopInventoryCountCache {
     this(-2, -2, false);
   }
 
-  public SimpleShopInventoryCountCache(final int stock, final int space, final boolean initialized) {
+  public SimpleShopInventoryCountCache(
+      final int stock, final int space, final boolean initialized) {
 
     this.stock = stock;
     this.space = space;
@@ -24,7 +25,7 @@ public class SimpleShopInventoryCountCache implements ShopInventoryCountCache {
    * Gets the stock
    *
    * @return the stock, returns -1 for never calculated or unlimited shop returns -2 for records not
-   * cached into database yet
+   *     cached into database yet
    */
   @Override
   public int getStock() {
@@ -41,7 +42,7 @@ public class SimpleShopInventoryCountCache implements ShopInventoryCountCache {
    * Gets the space
    *
    * @return the space, returns -1 for never calculated or unlimited shop returns -2 for records not
-   * cached into database yet
+   *     cached into database yet
    */
   @Override
   public int getSpace() {

@@ -11,7 +11,6 @@ import com.ghostchu.quickshop.util.logger.Log;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-
 public class SubCommand_SilentInventory extends SubCommand_SilentBase {
 
   public SubCommand_SilentInventory(final QuickShop plugin) {
@@ -20,23 +19,25 @@ public class SubCommand_SilentInventory extends SubCommand_SilentBase {
   }
 
   @Override
-  protected void doSilentCommand(final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
+  protected void doSilentCommand(
+      final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
 
-    if(!(shop instanceof final ContainerShop cs)) {
+    if (!(shop instanceof final ContainerShop cs)) {
       plugin.text().of(sender, "not-looking-at-shop").send();
       return;
     }
 
     final InventoryWrapper inventory = cs.getInventory();
 
-    if(inventory == null || inventory.getHolder() == null) {
+    if (inventory == null || inventory.getHolder() == null) {
       Log.debug("Inventory is empty! " + cs);
       return;
     }
 
-    if(plugin.getConfig().getBoolean("shop.lock") && !shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)) {
-      if(plugin.perm().hasPermission(sender, "quickshop.other.open")) {
-        if(LockListener.lockCoolDown.getIfPresent(sender.getUniqueId()) == null) {
+    if (plugin.getConfig().getBoolean("shop.lock")
+        && !shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)) {
+      if (plugin.perm().hasPermission(sender, "quickshop.other.open")) {
+        if (LockListener.lockCoolDown.getIfPresent(sender.getUniqueId()) == null) {
           plugin.text().of(sender, "bypassing-lock").send();
           LockListener.lockCoolDown.put(sender.getUniqueId(), LockListener.EMPTY_OBJECT);
         }

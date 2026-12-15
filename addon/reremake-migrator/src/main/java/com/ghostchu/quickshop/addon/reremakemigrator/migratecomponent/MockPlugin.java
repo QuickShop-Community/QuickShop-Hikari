@@ -2,6 +2,10 @@ package com.ghostchu.quickshop.addon.reremakemigrator.migratecomponent;
 
 import io.papermc.paper.plugin.configuration.PluginMeta;
 import io.papermc.paper.plugin.lifecycle.event.LifecycleEventManager;
+import java.io.File;
+import java.io.InputStream;
+import java.util.List;
+import java.util.logging.Logger;
 import org.bukkit.Server;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -13,11 +17,6 @@ import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.PluginLoader;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.io.File;
-import java.io.InputStream;
-import java.util.List;
-import java.util.logging.Logger;
 
 public class MockPlugin implements Plugin {
 
@@ -63,24 +62,16 @@ public class MockPlugin implements Plugin {
   }
 
   @Override
-  public void saveConfig() {
-
-  }
+  public void saveConfig() {}
 
   @Override
-  public void saveDefaultConfig() {
-
-  }
+  public void saveDefaultConfig() {}
 
   @Override
-  public void saveResource(@NotNull final String s, final boolean b) {
-
-  }
+  public void saveResource(@NotNull final String s, final boolean b) {}
 
   @Override
-  public void reloadConfig() {
-
-  }
+  public void reloadConfig() {}
 
   /**
    * @deprecated
@@ -105,19 +96,13 @@ public class MockPlugin implements Plugin {
   }
 
   @Override
-  public void onDisable() {
-
-  }
+  public void onDisable() {}
 
   @Override
-  public void onLoad() {
-
-  }
+  public void onLoad() {}
 
   @Override
-  public void onEnable() {
-
-  }
+  public void onEnable() {}
 
   @Override
   public boolean isNaggable() {
@@ -126,13 +111,12 @@ public class MockPlugin implements Plugin {
   }
 
   @Override
-  public void setNaggable(final boolean b) {
-
-  }
+  public void setNaggable(final boolean b) {}
 
   @Nullable
   @Override
-  public ChunkGenerator getDefaultWorldGenerator(@NotNull final String s, @Nullable final String s1) {
+  public ChunkGenerator getDefaultWorldGenerator(
+      @NotNull final String s, @Nullable final String s1) {
 
     return null;
   }
@@ -165,14 +149,22 @@ public class MockPlugin implements Plugin {
   }
 
   @Override
-  public boolean onCommand(@NotNull final CommandSender commandSender, @NotNull final Command command, @NotNull final String s, @NotNull final String[] strings) {
+  public boolean onCommand(
+      @NotNull final CommandSender commandSender,
+      @NotNull final Command command,
+      @NotNull final String s,
+      @NotNull final String[] strings) {
 
     return false;
   }
 
   @Nullable
   @Override
-  public List<String> onTabComplete(@NotNull final CommandSender commandSender, @NotNull final Command command, @NotNull final String s, @NotNull final String[] strings) {
+  public List<String> onTabComplete(
+      @NotNull final CommandSender commandSender,
+      @NotNull final Command command,
+      @NotNull final String s,
+      @NotNull final String[] strings) {
 
     return null;
   }

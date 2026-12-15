@@ -18,12 +18,17 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler(ignoreCancelled = true)
   public void onItemPreviewPreparing(final ItemPreviewComponentPrePopulateEvent event) {
 
-    if(event.getPlayer() == null) {
+    if (event.getPlayer() == null) {
       return;
     }
     final ItemStack stack = event.getItemStack().clone();
-    ReforgesDisplay.INSTANCE.display(stack, event.getPlayer(), ReforgesDisplay.INSTANCE.generateVarArgs(stack));
-    ReforgesDisplay.INSTANCE.display(stack, event.getPlayer(), new DisplayProperties(false, false, stack), ReforgesDisplay.INSTANCE.generateVarArgs(stack));
+    ReforgesDisplay.INSTANCE.display(
+        stack, event.getPlayer(), ReforgesDisplay.INSTANCE.generateVarArgs(stack));
+    ReforgesDisplay.INSTANCE.display(
+        stack,
+        event.getPlayer(),
+        new DisplayProperties(false, false, stack),
+        ReforgesDisplay.INSTANCE.generateVarArgs(stack));
     event.setItemStack(stack);
   }
 }

@@ -2,9 +2,7 @@ package com.ghostchu.quickshop.api.event;
 
 import org.bukkit.plugin.Plugin;
 
-/**
- * Fire when QuickShop configuration reloaded.
- */
+/** Fire when QuickShop configuration reloaded. */
 public class QSConfigurationReloadEvent extends AbstractQSEvent {
 
   private final Plugin instance;

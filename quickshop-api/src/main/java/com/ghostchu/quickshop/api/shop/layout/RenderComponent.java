@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.shop.layout;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -16,7 +17,6 @@ package com.ghostchu.quickshop.api.shop.layout;
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-
 
 import com.ghostchu.quickshop.api.localization.text.ProxiedLocale;
 import com.ghostchu.quickshop.api.shop.Shop;
@@ -41,8 +41,8 @@ public interface RenderComponent {
   String placeholder();
 
   /**
-   * Determines if the given line contains the placeholder string
-   * associated with the render component.
+   * Determines if the given line contains the placeholder string associated with the render
+   * component.
    *
    * @param line the line to check against the placeholder, must not be null
    * @return {@code true} if the line contains the placeholder, {@code false} otherwise
@@ -53,9 +53,9 @@ public interface RenderComponent {
   }
 
   /**
-   * Determines if this render component is a full line replacement.
-   * If it is a full line replacement, no other renderers will be run
-   * on the same line, and the rendering process will skip to the next line.
+   * Determines if this render component is a full line replacement. If it is a full line
+   * replacement, no other renderers will be run on the same line, and the rendering process will
+   * skip to the next line.
    *
    * @return {@code true} if this is a full line replacement, {@code false} otherwise.
    */
@@ -69,12 +69,12 @@ public interface RenderComponent {
   boolean supportsSnapshot();
 
   /**
-   * Renders the snapshot of the current state of the {@link SignRenderSnapshot}.
-   * This method is responsible for rendering a visual representation of the
-   * shop based on the details provided in the snapshot.
+   * Renders the snapshot of the current state of the {@link SignRenderSnapshot}. This method is
+   * responsible for rendering a visual representation of the shop based on the details provided in
+   * the snapshot.
    *
-   * @param snapshot the {@link SignRenderSnapshot} containing all the data required
-   *             to render a representation of the shop, must not be null
+   * @param snapshot the {@link SignRenderSnapshot} containing all the data required to render a
+   *     representation of the shop, must not be null
    * @param locale the locale to be used for rendering the components
    * @return a {@link Component} representing the rendered snapshot output
    */
@@ -83,10 +83,14 @@ public interface RenderComponent {
   /**
    * Renders a component based on the provided shop and item data.
    *
-   * @param shop the shop instance containing all relevant data needed for rendering, must not be null
+   * @param shop the shop instance containing all relevant data needed for rendering, must not be
+   *     null
    * @param item the item stack representing the item associated with the shop, must not be null
-   * @param locale the locale to be used for rendering the components, defining language and formatting settings
-   * @return a {@link Component} representing the rendered output based on the provided shop and item data
+   * @param locale the locale to be used for rendering the components, defining language and
+   *     formatting settings
+   * @return a {@link Component} representing the rendered output based on the provided shop and
+   *     item data
    */
-  Component render(@NotNull final Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale);
+  Component render(
+      @NotNull final Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale);
 }

@@ -2,7 +2,6 @@ package com.ghostchu.quickshop.api.event.display;
 
 import com.ghostchu.quickshop.api.event.AbstractQSEvent;
 import com.ghostchu.quickshop.api.shop.Shop;
-
 import java.util.UUID;
 
 public class DisplayApplicableCheckEvent extends AbstractQSEvent {

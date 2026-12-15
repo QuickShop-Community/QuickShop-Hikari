@@ -3,6 +3,10 @@ package com.ghostchu.quickshop.compatibility.bungeecord;
 import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteArrayDataOutput;
 import com.google.common.io.ByteStreams;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.connection.Server;
 import net.md_5.bungee.api.event.ChatEvent;
@@ -14,11 +18,6 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.event.EventHandler;
 import net.md_5.bungee.event.EventPriority;
-
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
 
 public final class Main extends Plugin implements Listener {
 
@@ -47,7 +46,7 @@ public final class Main extends Plugin implements Listener {
   @EventHandler
   public void on(final PluginMessageEvent event) {
     // Is this our business?
-    if(!QUICKSHOP_BUNGEE_CHANNEL.equalsIgnoreCase(event.getTag())) {
+    if (!QUICKSHOP_BUNGEE_CHANNEL.equalsIgnoreCase(event.getTag())) {
       return;
     }
     // Let's not be a snitch
@@ -56,12 +55,12 @@ public final class Main extends Plugin implements Listener {
     event.setCancelled(true);
     // Is the source correct?
     // we can only trust the server not the player
-    if(!(event.getSender() instanceof Server)) return; // Somebody is being nasty
+    if (!(event.getSender() instanceof Server)) return; // Somebody is being nasty
     // We can trust the source
     // server sent us the message
     final ByteArrayDataInput in = ByteStreams.newDataInput(event.getData());
     final String subChannel = in.readUTF();
-    if(SUB_CHANNEL_COMMAND.equalsIgnoreCase(subChannel)) {
+    if (SUB_CHANNEL_COMMAND.equalsIgnoreCase(subChannel)) {
       final String command = in.readUTF();
       processCommand(command, in);
     }
@@ -70,7 +69,7 @@ public final class Main extends Plugin implements Listener {
   private void processCommand(final String command, final ByteArrayDataInput in) {
 
     final UUID uuid = UUID.fromString(in.readUTF());
-    switch(command) {
+    switch (command) {
       case CHAT_COMMAND_REQUEST -> this.pendingForward.add(uuid);
       case CHAT_COMMAND_CANCEL -> this.pendingForward.remove(uuid);
     }
@@ -79,9 +78,9 @@ public final class Main extends Plugin implements Listener {
   @EventHandler(priority = EventPriority.LOWEST)
   public void onChat(final ChatEvent event) {
 
-    if(event.getSender() instanceof ProxiedPlayer player) {
+    if (event.getSender() instanceof ProxiedPlayer player) {
       final UUID uuid = player.getUniqueId();
-      if(pendingForward.contains(uuid)) {
+      if (pendingForward.contains(uuid)) {
         forwardMessage(player, event.getMessage());
         event.setCancelled(true);
       }

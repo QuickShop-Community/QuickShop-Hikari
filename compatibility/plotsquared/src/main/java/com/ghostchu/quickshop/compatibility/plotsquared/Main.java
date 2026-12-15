@@ -21,19 +21,18 @@ import com.plotsquared.core.plot.Plot;
 import com.plotsquared.core.plot.flag.GlobalFlagContainer;
 import com.plotsquared.core.plot.flag.types.BooleanFlag;
 import com.sk89q.worldedit.regions.CuboidRegion;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import org.bukkit.Location;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.bukkit.Location;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.jetbrains.annotations.NotNull;
 
 public final class Main extends CompatibilityModule implements Listener {
 
@@ -46,34 +45,42 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler(ignoreCancelled = true)
   public void canCreateShopHere(final ShopCreateEvent event) {
 
-    if(!event.phase().cancellable()) {
+    if (!event.phase().cancellable()) {
       return;
     }
 
     final Location location = event.location();
-    if(location.getWorld() == null) {
+    if (location.getWorld() == null) {
       return;
     }
 
-    final com.plotsquared.core.location.Location pLocation = com.plotsquared.core.location.Location.at(
+    final com.plotsquared.core.location.Location pLocation =
+        com.plotsquared.core.location.Location.at(
             location.getWorld().getName(),
             location.getBlockX(),
             location.getBlockY(),
             location.getBlockZ());
     final Plot plot = pLocation.getPlot();
-    if(plot == null) {
-      if(!whiteList) {
-        event.setCancelled(true, getApi().getTextManager().of(event.user(), "addon.plotsqured.no-plot-whitelist-creation").forLocale());
+    if (plot == null) {
+      if (!whiteList) {
+        event.setCancelled(
+            true,
+            getApi()
+                .getTextManager()
+                .of(event.user(), "addon.plotsqured.no-plot-whitelist-creation")
+                .forLocale());
       }
       return;
     }
-    if(!plot.getFlag(tradeFlag)) {
+    if (!plot.getFlag(tradeFlag)) {
 
-      event.setCancelled(true, getApi().getTextManager().of(event.user(), "addon.plotsqured.trade-denied").forLocale());
+      event.setCancelled(
+          true,
+          getApi().getTextManager().of(event.user(), "addon.plotsqured.trade-denied").forLocale());
       return;
     }
 
-    if(ownerCreate && !plot.getOwners().contains(event.user().getUniqueId())) {
+    if (ownerCreate && !plot.getOwners().contains(event.user().getUniqueId())) {
 
       event.setCancelled(true, "owner-create-only is enabled and player is not a plot owner");
     }
@@ -83,20 +90,31 @@ public final class Main extends CompatibilityModule implements Listener {
   public void canTradeShopHere(final ShopPurchaseEvent event) {
 
     final Location location = event.getShop().bukkitLocation();
-    final com.plotsquared.core.location.Location pLocation = com.plotsquared.core.location.Location.at(
+    final com.plotsquared.core.location.Location pLocation =
+        com.plotsquared.core.location.Location.at(
             location.getWorld().getName(),
             location.getBlockX(),
             location.getBlockY(),
             location.getBlockZ());
     final Plot plot = pLocation.getPlot();
-    if(plot == null) {
-      if(!whiteList) {
-        event.setCancelled(true, getApi().getTextManager().of(event.getPurchaser(), "addon.plotsqured.no-plot-whitelist-creation").forLocale());
+    if (plot == null) {
+      if (!whiteList) {
+        event.setCancelled(
+            true,
+            getApi()
+                .getTextManager()
+                .of(event.getPurchaser(), "addon.plotsqured.no-plot-whitelist-creation")
+                .forLocale());
       }
       return;
     }
-    if(!plot.getFlag(tradeFlag)) {
-      event.setCancelled(true, getApi().getTextManager().of(event.getPurchaser(), "addon.plotsqured.trade-denied").forLocale());
+    if (!plot.getFlag(tradeFlag)) {
+      event.setCancelled(
+          true,
+          getApi()
+              .getTextManager()
+              .of(event.getPurchaser(), "addon.plotsqured.trade-denied")
+              .forLocale());
     }
   }
 
@@ -113,21 +131,33 @@ public final class Main extends CompatibilityModule implements Listener {
     super.onEnable();
     getLogger().info("Mapping localized captions...");
     final Map<Locale, CaptionMap> finalRegisterMap = new HashMap<>();
-    for(final String availableLanguage : getApi().getTextManager().getAvailableLanguages()) {
-      final Component flagCreate = getApi().getTextManager().of("addon.plotsquared.flag.create").forLocale(availableLanguage);
-      final Component flagPurchase = getApi().getTextManager().of("addon.plotsquared.flag.trade").forLocale(availableLanguage);
+    for (final String availableLanguage : getApi().getTextManager().getAvailableLanguages()) {
+      final Component flagCreate =
+          getApi()
+              .getTextManager()
+              .of("addon.plotsquared.flag.create")
+              .forLocale(availableLanguage);
+      final Component flagPurchase =
+          getApi().getTextManager().of("addon.plotsquared.flag.trade").forLocale(availableLanguage);
       final Map<TranslatableCaption, String> stringMapping = new HashMap<>();
-      stringMapping.put(TranslatableCaption.of("quickshop-hikari", "quickshop-create"), LegacyComponentSerializer.legacySection().serialize(flagCreate));
-      stringMapping.put(TranslatableCaption.of("quickshop-hikari", "quickshop-trade"), LegacyComponentSerializer.legacySection().serialize(flagPurchase));
-      finalRegisterMap.put(Locale.forLanguageTag(availableLanguage.substring(0, 2)), new LocalizedCaptionMap(Locale.forLanguageTag(availableLanguage.substring(0, 2)), stringMapping));
+      stringMapping.put(
+          TranslatableCaption.of("quickshop-hikari", "quickshop-create"),
+          LegacyComponentSerializer.legacySection().serialize(flagCreate));
+      stringMapping.put(
+          TranslatableCaption.of("quickshop-hikari", "quickshop-trade"),
+          LegacyComponentSerializer.legacySection().serialize(flagPurchase));
+      finalRegisterMap.put(
+          Locale.forLanguageTag(availableLanguage.substring(0, 2)),
+          new LocalizedCaptionMap(
+              Locale.forLanguageTag(availableLanguage.substring(0, 2)), stringMapping));
     }
-    PlotSquared.get().registerCaptionMap("quickshop-hikari", new PerUserLocaleCaptionMap(finalRegisterMap));
+    PlotSquared.get()
+        .registerCaptionMap("quickshop-hikari", new PerUserLocaleCaptionMap(finalRegisterMap));
     this.createFlag = new QuickshopCreateFlag();
     this.tradeFlag = new QuickshopTradeFlag();
     GlobalFlagContainer.getInstance().addAll(Arrays.asList(createFlag, tradeFlag));
     getLogger().info("Flags register successfully.");
     PlotSquared.get().getEventDispatcher().registerListener(this);
-
   }
 
   @Override
@@ -141,87 +171,128 @@ public final class Main extends CompatibilityModule implements Listener {
   @Subscribe
   public void onPlotDelete(final PlotDeleteEvent event) {
 
-    getShops(event.getPlot()).forEach(shop->{
-      recordDeletion(QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "PlotSquared", false), shop, "Plot deleted");
-      getApi().getShopManager().deleteShop(shop);
-    });
+    getShops(event.getPlot())
+        .forEach(
+            shop -> {
+              recordDeletion(
+                  QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "PlotSquared", false),
+                  shop,
+                  "Plot deleted");
+              getApi().getShopManager().deleteShop(shop);
+            });
   }
 
   private List<Shop> getShops(final Plot plot) {
 
     final List<Shop> shopsList = new ArrayList<>();
-    for(final CuboidRegion region : plot.getRegions()) {
+    for (final CuboidRegion region : plot.getRegions()) {
       String worldName = plot.getWorldName();
-      if(region.getWorld() != null) {
+      if (region.getWorld() != null) {
         worldName = region.getWorld().getName();
       }
-      if(worldName == null) {
-        getLogger().warning("Failed to handle CuboidRegion " + region + " in plot " + plot.getId() + " because world is null, does the world exist? Skipping...");
+      if (worldName == null) {
+        getLogger()
+            .warning(
+                "Failed to handle CuboidRegion "
+                    + region
+                    + " in plot "
+                    + plot.getId()
+                    + " because world is null, does the world exist? Skipping...");
       } else {
-        shopsList.addAll(getShops(worldName, region.getMinimumPoint().x(), region.getMinimumPoint().z(), region.getMaximumPoint().x(), region.getMaximumPoint().z()));
+        shopsList.addAll(
+            getShops(
+                worldName,
+                region.getMinimumPoint().x(),
+                region.getMinimumPoint().z(),
+                region.getMaximumPoint().x(),
+                region.getMaximumPoint().z()));
       }
     }
     return shopsList;
   }
 
   @Subscribe
-  public void onPlotPlayerUntrusted(final com.plotsquared.core.events.PlayerPlotTrustedEvent event) {
+  public void onPlotPlayerUntrusted(
+      final com.plotsquared.core.events.PlayerPlotTrustedEvent event) {
 
-    if(!deleteUntrusted) {
+    if (!deleteUntrusted) {
       return;
     }
-    if(event.wasAdded()) {
+    if (event.wasAdded()) {
       return; // We only check untrusted
     }
-    getShops(event.getPlot()).stream().filter(shop->event.getPlayer().equals(shop.getOwner().getUniqueId())).forEach(shop->{
-      recordDeletion(QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "PlotSquared", false), shop, "Untrusted -> " + event.getPlayer());
-      getApi().getShopManager().deleteShop(shop);
-    });
+    getShops(event.getPlot()).stream()
+        .filter(shop -> event.getPlayer().equals(shop.getOwner().getUniqueId()))
+        .forEach(
+            shop -> {
+              recordDeletion(
+                  QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "PlotSquared", false),
+                  shop,
+                  "Untrusted -> " + event.getPlayer());
+              getApi().getShopManager().deleteShop(shop);
+            });
   }
 
   @EventHandler(ignoreCancelled = true)
   public void onShopTrading(final ShopPurchaseEvent event) {
 
     final Location location = event.getShop().bukkitLocation();
-    final com.plotsquared.core.location.Location pLocation = com.plotsquared.core.location.Location.at(
+    final com.plotsquared.core.location.Location pLocation =
+        com.plotsquared.core.location.Location.at(
             location.getWorld().getName(),
             location.getBlockX(),
             location.getBlockY(),
             location.getBlockZ());
     final Plot plot = pLocation.getPlot();
-    if(plot == null) {
-      if(!whiteList) {
-        event.setCancelled(true, getApi().getTextManager().of(event.getPurchaser(), "addon.plotsquared.no-plot-whitelist-creation").forLocale());
+    if (plot == null) {
+      if (!whiteList) {
+        event.setCancelled(
+            true,
+            getApi()
+                .getTextManager()
+                .of(event.getPurchaser(), "addon.plotsquared.no-plot-whitelist-creation")
+                .forLocale());
       }
       return;
     }
-    if(!plot.getFlag(tradeFlag)) {
-      event.setCancelled(true, getApi().getTextManager().of(event.getPurchaser(), "addon.plotsquared.trade-denied").forLocale());
+    if (!plot.getFlag(tradeFlag)) {
+      event.setCancelled(
+          true,
+          getApi()
+              .getTextManager()
+              .of(event.getPurchaser(), "addon.plotsquared.trade-denied")
+              .forLocale());
     }
   }
 
   @EventHandler(ignoreCancelled = true)
   public void permissionOverride(final ShopPermissionCheckEvent event) {
 
-    if(event.shop().isEmpty()) {
+    if (event.shop().isEmpty()) {
       return;
     }
 
     final Location shopLoc = event.shop().get().bukkitLocation();
-    if(shopLoc.getWorld() == null) {
+    if (shopLoc.getWorld() == null) {
       return;
     }
 
-    final com.plotsquared.core.location.Location pLocation = com.plotsquared.core.location.Location.at(shopLoc.getWorld().getName(), shopLoc.getBlockX(), shopLoc.getBlockY(), shopLoc.getBlockZ());
+    final com.plotsquared.core.location.Location pLocation =
+        com.plotsquared.core.location.Location.at(
+            shopLoc.getWorld().getName(),
+            shopLoc.getBlockX(),
+            shopLoc.getBlockY(),
+            shopLoc.getBlockZ());
     final Plot plot = pLocation.getPlot();
-    if(plot == null) {
+    if (plot == null) {
 
       return;
     }
 
-    if(plot.getOwners().contains(event.playerUUID())) {
+    if (plot.getOwners().contains(event.playerUUID())) {
 
-      if(event.pluginNamespace().equals(QuickShop.getInstance().getJavaPlugin().getName()) && event.permissionNode().equals(BuiltInShopPermission.DELETE.getRawNode())) {
+      if (event.pluginNamespace().equals(QuickShop.getInstance().getJavaPlugin().getName())
+          && event.permissionNode().equals(BuiltInShopPermission.DELETE.getRawNode())) {
 
         event.hasPermission(true);
       }
@@ -243,7 +314,8 @@ public final class Main extends CompatibilityModule implements Listener {
     @Override
     protected QuickshopCreateFlag flagOf(@NotNull final Boolean aBoolean) {
 
-      return new QuickshopCreateFlag(aBoolean, TranslatableCaption.of("quickshop-hikari", "quickshop-create"));
+      return new QuickshopCreateFlag(
+          aBoolean, TranslatableCaption.of("quickshop-hikari", "quickshop-create"));
     }
   }
 
@@ -262,8 +334,8 @@ public final class Main extends CompatibilityModule implements Listener {
     @Override
     protected QuickshopTradeFlag flagOf(@NotNull final Boolean aBoolean) {
 
-      return new QuickshopTradeFlag(aBoolean, TranslatableCaption.of("quickshop-hikari", "quickshop-trade"));
+      return new QuickshopTradeFlag(
+          aBoolean, TranslatableCaption.of("quickshop-hikari", "quickshop-trade"));
     }
   }
-
 }

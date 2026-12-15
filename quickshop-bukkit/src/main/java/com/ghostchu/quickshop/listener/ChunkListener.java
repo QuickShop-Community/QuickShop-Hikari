@@ -7,6 +7,9 @@ import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.quickshop.util.performance.PerfMonitor;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
+import java.util.Map;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -15,10 +18,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
-
-import java.time.Duration;
-import java.time.temporal.ChronoUnit;
-import java.util.Map;
 
 public class ChunkListener extends AbstractQSListener {
 
@@ -30,17 +29,24 @@ public class ChunkListener extends AbstractQSListener {
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void onChunkLoad(final ChunkLoadEvent e) {
 
-    if(e.isNewChunk()) {
+    if (e.isNewChunk()) {
       return;
     }
     final Map<Location, Shop> inChunk = plugin.getShopManager().getShops(e.getChunk());
-    if(inChunk == null) {
+    if (inChunk == null) {
       return;
     }
     cleanDisplayItems(e.getChunk());
-    final String chunkName = e.getChunk().getWorld().getName() + ", X=" + e.getChunk().getX() + ", Z=" + e.getChunk().getZ();
-    try(PerfMonitor ignored = new PerfMonitor("Load shops in chunk [" + chunkName + "]", Duration.of(500, ChronoUnit.MILLIS))) {
-      for(final Shop shop : inChunk.values()) {
+    final String chunkName =
+        e.getChunk().getWorld().getName()
+            + ", X="
+            + e.getChunk().getX()
+            + ", Z="
+            + e.getChunk().getZ();
+    try (PerfMonitor ignored =
+        new PerfMonitor(
+            "Load shops in chunk [" + chunkName + "]", Duration.of(500, ChronoUnit.MILLIS))) {
+      for (final Shop shop : inChunk.values()) {
         plugin.getShopManager().loadShop(shop);
       }
     }
@@ -48,11 +54,14 @@ public class ChunkListener extends AbstractQSListener {
 
   private void cleanDisplayItems(final Chunk chunk) {
 
-    for(final Entity entity : chunk.getEntities()) {
-      if(entity instanceof Item itemEntity) {
-        if(AbstractDisplayItem.checkIsGuardItemStack(itemEntity.getItemStack())) {
+    for (final Entity entity : chunk.getEntities()) {
+      if (entity instanceof Item itemEntity) {
+        if (AbstractDisplayItem.checkIsGuardItemStack(itemEntity.getItemStack())) {
           itemEntity.remove();
-          Log.debug("Removed shop display item at " + itemEntity.getLocation() + " while chunk loading, pending for regenerate.");
+          Log.debug(
+              "Removed shop display item at "
+                  + itemEntity.getLocation()
+                  + " while chunk loading, pending for regenerate.");
         }
       }
     }
@@ -62,17 +71,18 @@ public class ChunkListener extends AbstractQSListener {
   public void onChunkUnload(final ChunkUnloadEvent e) {
 
     final Map<Location, Shop> inChunk = plugin.getShopManager().getShops(e.getChunk());
-    if(inChunk == null) {
+    if (inChunk == null) {
       return;
     }
-    for(final Shop shop : inChunk.values()) {
-      try(PerfMonitor ignored = new PerfMonitor("Unload shops in chunk " + e.getChunk(), Duration.of(500, ChronoUnit.MILLIS))) {
-        if(shop.isLoaded()) {
+    for (final Shop shop : inChunk.values()) {
+      try (PerfMonitor ignored =
+          new PerfMonitor(
+              "Unload shops in chunk " + e.getChunk(), Duration.of(500, ChronoUnit.MILLIS))) {
+        if (shop.isLoaded()) {
           plugin.getShopManager().unloadShop(shop);
         }
       }
     }
-
   }
 
   /**

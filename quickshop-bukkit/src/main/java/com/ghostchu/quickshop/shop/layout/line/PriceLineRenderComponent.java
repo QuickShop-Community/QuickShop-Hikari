@@ -45,7 +45,9 @@ public class PriceLineRenderComponent implements RenderComponent {
   @Override
   public boolean appliesTo(final @NotNull String line) {
 
-    return line.contains(placeholder()) && !line.contains("price_amount") && !line.contains("price_alone");
+    return line.contains(placeholder())
+        && !line.contains("price_amount")
+        && !line.contains("price_alone");
   }
 
   @Override
@@ -61,32 +63,46 @@ public class PriceLineRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
     if (snapshot.stackingShop()) {
-      return plugin.text()
-              .of("signs.stack-price", snapshot.formattedPrice(), snapshot.itemAmount(), snapshot.itemName())
-              .forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of(
+              "signs.stack-price",
+              snapshot.formattedPrice(),
+              snapshot.itemAmount(),
+              snapshot.itemName())
+          .forLocale(locale.getLocale());
     }
 
     return plugin.text().of("signs.price", snapshot.formattedPrice()).forLocale(locale.getLocale());
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
-    if(shop.isStackingShop()) {
+    if (shop.isStackingShop()) {
 
-      return plugin.text().of("signs.stack-price",
-                              plugin.getShopManager().format(shop.getPrice(), shop),
-                              item.getAmount(),
-                              Util.getItemStackName(item)).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of(
+              "signs.stack-price",
+              plugin.getShopManager().format(shop.getPrice(), shop),
+              item.getAmount(),
+              Util.getItemStackName(item))
+          .forLocale(locale.getLocale());
     }
 
-    return plugin.text().of("signs.price", plugin.getShopManager().format(shop.getPrice(), shop)).forLocale(locale.getLocale());
+    return plugin
+        .text()
+        .of("signs.price", plugin.getShopManager().format(shop.getPrice(), shop))
+        .forLocale(locale.getLocale());
   }
 }

@@ -11,7 +11,8 @@ public class ShopPersistentDataType implements PersistentDataType<String, ShopPe
 
   static final ShopPersistentDataType INSTANCE = new ShopPersistentDataType();
 
-  private static final Gson GSON = new GsonBuilder().excludeFieldsWithoutExposeAnnotation().create();
+  private static final Gson GSON =
+      new GsonBuilder().excludeFieldsWithoutExposeAnnotation().create();
 
   @Override
   public @NotNull Class<String> getPrimitiveType() {
@@ -27,11 +28,13 @@ public class ShopPersistentDataType implements PersistentDataType<String, ShopPe
 
   @NotNull
   @Override
-  public String toPrimitive(@NotNull final ShopPersistentData complex, @NotNull final PersistentDataAdapterContext context) {
+  public String toPrimitive(
+      @NotNull final ShopPersistentData complex,
+      @NotNull final PersistentDataAdapterContext context) {
 
     try {
       return GSON.toJson(complex);
-    } catch(Exception th) {
+    } catch (Exception th) {
       MsgUtil.debugStackTrace(th.getStackTrace());
       return "";
     }
@@ -40,11 +43,11 @@ public class ShopPersistentDataType implements PersistentDataType<String, ShopPe
   @NotNull
   @Override
   public ShopPersistentData fromPrimitive(
-          @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
+      @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
 
     try {
       return GSON.fromJson(primitive, ShopPersistentData.class);
-    } catch(Exception th) {
+    } catch (Exception th) {
       MsgUtil.debugStackTrace(th.getStackTrace());
       return new ShopPersistentData(0, 0, 0, "null", false);
     }

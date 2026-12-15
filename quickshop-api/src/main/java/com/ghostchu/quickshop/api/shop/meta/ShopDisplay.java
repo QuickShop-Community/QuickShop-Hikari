@@ -19,12 +19,11 @@ package com.ghostchu.quickshop.api.shop.meta;
  */
 
 import com.ghostchu.quickshop.api.localization.text.ProxiedLocale;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import net.kyori.adventure.text.Component;
 import org.bukkit.block.Sign;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * ShopDisplay
@@ -34,9 +33,7 @@ import java.util.concurrent.CompletableFuture;
  */
 public interface ShopDisplay {
 
-  /**
-   * Check the display location, and teleport, respawn if needs.
-   */
+  /** Check the display location, and teleport, respawn if needs. */
   void checkDisplay();
 
   /**
@@ -50,12 +47,11 @@ public interface ShopDisplay {
    * Get sign texts on shop's sign.
    *
    * @param locale The locale to be created for
-   *
    * @return String arrays represents sign texts: Index | Content Line 0: Header Line 1: Shop Type
-   * Line 2: Shop Item Name Line 3: Price
+   *     Line 2: Shop Item Name Line 3: Price
    */
   default List<Component> getSignText(@NotNull final ProxiedLocale locale) {
-    //backward support
+    // backward support
     throw new UnsupportedOperationException();
   }
 
@@ -63,8 +59,8 @@ public interface ShopDisplay {
    * Retrieves the text to be displayed on the shop's sign asynchronously.
    *
    * @param locale The locale configuration used to generate the sign text.
-   * @return A CompletableFuture containing a list of {@link Component} objects that represent the text
-   *         for each line of the shop's sign.
+   * @return A CompletableFuture containing a list of {@link Component} objects that represent the
+   *     text for each line of the shop's sign.
    */
   CompletableFuture<List<Component>> getSignTextAsync(@NotNull final ProxiedLocale locale);
 
@@ -108,14 +104,11 @@ public interface ShopDisplay {
    * Checks if a Sign is a ShopSign
    *
    * @param sign Target {@link Sign}
-   *
    * @return Is shop info sign
    */
   boolean isShopSign(@NotNull Sign sign);
 
-  /**
-   * Generate new sign texts on shop's sign.
-   */
+  /** Generate new sign texts on shop's sign. */
   void setSignText();
 
   /**

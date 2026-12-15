@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.economy.transaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -31,7 +32,6 @@ public interface TransactionCallback {
    * Calling while Transaction commit
    *
    * @param economyTransaction Transaction
-   *
    * @return Does commit event has been cancelled
    */
   default boolean onCommit(@NotNull final EconomyTransaction economyTransaction) {
@@ -45,18 +45,14 @@ public interface TransactionCallback {
    *
    * @param economyTransaction Transaction
    */
-  default void onFailed(@NotNull final EconomyTransaction economyTransaction) {
-
-  }
+  default void onFailed(@NotNull final EconomyTransaction economyTransaction) {}
 
   /**
    * Calling while Transaction commit successfully
    *
    * @param economyTransaction Transaction
    */
-  default void onSuccess(@NotNull final EconomyTransaction economyTransaction) {
-
-  }
+  default void onSuccess(@NotNull final EconomyTransaction economyTransaction) {}
 
   /**
    * Calling while Tax processing failed Use EconomyTransaction#getLastError() to getting reason Use
@@ -64,8 +60,5 @@ public interface TransactionCallback {
    *
    * @param economyTransaction Transaction
    */
-  default void onTaxFailed(@NotNull final EconomyTransaction economyTransaction) {
-
-  }
-
+  default void onTaxFailed(@NotNull final EconomyTransaction economyTransaction) {}
 }

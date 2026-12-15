@@ -31,14 +31,13 @@ import org.bukkit.event.EventPriority;
  *
  * <p>Makes QuickShop's virtual shop display items use the CraftEngine client bound item, so shops
  * which sell CraftEngine items display the matching custom item model, instead of the plain
- * underlying item or a missing model.</p>
+ * underlying item or a missing model.
  *
  * <p>QuickShop builds the display item packet by itself, so CraftEngine never sees it and can not
- * apply its per-player, version dependent item conversion. This module registers an own
- * {@link com.ghostchu.quickshop.api.shop.display.PacketHandler} into QuickShop's display manager,
- * which wraps the packet handler QuickShop picked (PacketEvents or ProtocolLib) and only replaces
- * the display item metadata packet, so the conversion runs while the packet is sent to each
- * player.</p>
+ * apply its per-player, version dependent item conversion. This module registers an own {@link
+ * com.ghostchu.quickshop.api.shop.display.PacketHandler} into QuickShop's display manager, which
+ * wraps the packet handler QuickShop picked (PacketEvents or ProtocolLib) and only replaces the
+ * display item metadata packet, so the conversion runs while the packet is sent to each player.
  *
  * @author YuanYuanOwO
  * @since 6.3.0.3
@@ -53,7 +52,7 @@ public final class Main extends CompatibilityModule {
   @Override
   public void init() {
 
-    if(this.converter == null) {
+    if (this.converter == null) {
 
       this.converter = new CraftEngineItemConverter(getLogger());
     }
@@ -61,39 +60,44 @@ public final class Main extends CompatibilityModule {
   }
 
   /**
-   * Attaches this module to the current display manager, wrapping the packet handler QuickShop uses.
+   * Attaches this module to the current display manager, wrapping the packet handler QuickShop
+   * uses.
    *
-   * <p>Safe to call multiple times, an already active installation is detected and left untouched.</p>
+   * <p>Safe to call multiple times, an already active installation is detected and left untouched.
    */
   private void install() {
 
     final VirtualDisplayItemManager manager = VirtualDisplayItemManager.instance();
-    if(manager == null || manager.packetHandler() == null) {
+    if (manager == null || manager.packetHandler() == null) {
 
-      getLogger().info("QuickShop is not using virtual display items (shop.display-type must be 2), "
-                               + "there is no display item to convert.");
+      getLogger()
+          .info(
+              "QuickShop is not using virtual display items (shop.display-type must be 2), "
+                  + "there is no display item to convert.");
       return;
     }
-    //Never wrap our own handler, always wrap the packet handler QuickShop itself uses
+    // Never wrap our own handler, always wrap the packet handler QuickShop itself uses
     final PacketHandler<?> current = manager.packetHandler();
-    final PacketHandler<?> wrapped = (current instanceof final CraftEnginePacketHandler adapter)
-            ? adapter.delegate() : current;
-    if(this.packetHandler == null || this.packetHandler.delegate() != wrapped) {
-      //Also covers switching the display protocol (PacketEvents <-> ProtocolLib) between two reloads
+    final PacketHandler<?> wrapped =
+        (current instanceof final CraftEnginePacketHandler adapter) ? adapter.delegate() : current;
+    if (this.packetHandler == null || this.packetHandler.delegate() != wrapped) {
+      // Also covers switching the display protocol (PacketEvents <-> ProtocolLib) between two
+      // reloads
       this.packetHandler = new CraftEnginePacketHandler(getLogger(), this.converter, wrapped);
       this.installedManager = null;
     }
-    if(manager == this.installedManager && manager.packetHandler() == this.packetHandler) {
-      //Already active
+    if (manager == this.installedManager && manager.packetHandler() == this.packetHandler) {
+      // Already active
       return;
     }
 
     this.selfInstalling = true;
     try {
 
-      //Unload the currently used packet factory, so that its chunk listeners are not registered twice
+      // Unload the currently used packet factory, so that its chunk listeners are not registered
+      // twice
       manager.unload();
-      //Replaces the entry of the wrapped handler, this adapter reuses its identifier
+      // Replaces the entry of the wrapped handler, this adapter reuses its identifier
       manager.addHandler(this.packetHandler);
       manager.setHandler();
       this.packetHandler.initialize();
@@ -103,30 +107,33 @@ public final class Main extends CompatibilityModule {
       this.selfInstalling = false;
     }
 
-    if(manager.packetHandler() == this.packetHandler) {
+    if (manager.packetHandler() == this.packetHandler) {
 
       this.installedManager = manager;
       getLogger().info("Shop displays are now converted with the CraftEngine client bound item.");
     } else {
 
-      //Another plugin cancelled the registration of our handler
+      // Another plugin cancelled the registration of our handler
       this.installedManager = null;
-      getLogger().warning("Could not take over the display packet handler, shop displays are not converted.");
+      getLogger()
+          .warning(
+              "Could not take over the display packet handler, shop displays are not converted.");
     }
   }
 
   /**
-   * QuickShop rebuilds its virtual display manager while reloading the configuration, which registers
-   * its own packet handlers again. This module has to be registered into the new manager as well, the
-   * manager selects, initializes and loads its handlers right after all of them were added.
+   * QuickShop rebuilds its virtual display manager while reloading the configuration, which
+   * registers its own packet handlers again. This module has to be registered into the new manager
+   * as well, the manager selects, initializes and loads its handlers right after all of them were
+   * added.
    */
   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
   public void onPacketHandlerAdded(final PacketHandlerAddedEvent event) {
 
-    if(this.packetHandler == null || this.selfInstalling) return;
-    if(event.packetHandler() == this.packetHandler) return;
+    if (this.packetHandler == null || this.selfInstalling) return;
+    if (event.packetHandler() == this.packetHandler) return;
     final VirtualDisplayItemManager manager = VirtualDisplayItemManager.instance();
-    if(manager == null || manager == this.installedManager) return;
+    if (manager == null || manager == this.installedManager) return;
 
     this.installedManager = manager;
     manager.addHandler(this.packetHandler);

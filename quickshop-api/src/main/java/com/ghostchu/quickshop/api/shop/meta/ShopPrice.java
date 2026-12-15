@@ -18,10 +18,9 @@ package com.ghostchu.quickshop.api.shop.meta;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import java.util.Comparator;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Comparator;
 
 /**
  * ShopPrice
@@ -60,7 +59,8 @@ public interface ShopPrice<U> {
    *
    * @param world the name of the world for which the string is being formatted; must not be null
    * @param currency the optional currency to include in the formatted string; can be null
-   * @param quantity the quantity to include in the formatted string; represents a non-negative integer
+   * @param quantity the quantity to include in the formatted string; represents a non-negative
+   *     integer
    * @return a formatted string combining the world, currency, and quantity information; never null
    */
   @NotNull
@@ -78,29 +78,31 @@ public interface ShopPrice<U> {
    *
    * @param other the other {@code ShopPrice<U>} instance to compare with; must not be null
    * @param reversed whether the comparison should be reversed (i.e., descending order)
-   * @return a negative integer, zero, or a positive integer as the price of this shop
-   *         is less than, equal to, or greater than the price of the other shop
+   * @return a negative integer, zero, or a positive integer as the price of this shop is less than,
+   *     equal to, or greater than the price of the other shop
    */
   default int comparePrice(final U other, final boolean reversed) {
 
-    if(reversed) {
+    if (reversed) {
       return priceComparator().reversed().compare(this.price(), other);
     }
     return priceComparator().compare(this.price(), other);
   }
 
   /**
-   * Retrieves the maximum number of items that can currently be purchased or acquired
-   * based on the shop's available balance and the price of the items.
+   * Retrieves the maximum number of items that can currently be purchased or acquired based on the
+   * shop's available balance and the price of the items.
    *
    * @return the maximum number of items that can be afforded; always a non-negative integer.
    */
   int getMaxAffordable();
 
   /**
-   * Determines whether the current shop can afford the transaction of a specified quantity of items.
+   * Determines whether the current shop can afford the transaction of a specified quantity of
+   * items.
    *
-   * @param itemAmount the number of items involved in the transaction; must be a non-negative integer
+   * @param itemAmount the number of items involved in the transaction; must be a non-negative
+   *     integer
    * @return true if the shop can afford the specified number of items, false otherwise
    */
   boolean canAfford(final int itemAmount);

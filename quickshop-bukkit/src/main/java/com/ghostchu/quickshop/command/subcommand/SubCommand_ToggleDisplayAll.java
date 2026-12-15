@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.command.subcommand;
+
 /*
  * IslandSurvival
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -26,13 +27,12 @@ import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermission;
 import com.ghostchu.quickshop.obj.QUserImpl;
-import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * ToggleDisplayAll
@@ -50,16 +50,19 @@ public class SubCommand_ToggleDisplayAll implements CommandHandler<Player> {
   }
 
   @Override
-  public void onCommand(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    //should we be toggling displays off?
+    // should we be toggling displays off?
     boolean off = true;
-    if(!parser.getArgs().isEmpty()) {
+    if (!parser.getArgs().isEmpty()) {
       off = (!parser.getArgs().getFirst().equalsIgnoreCase("on"));
     }
 
     boolean server = false;
-    if(parser.getArgs().size() >= 2) {
+    if (parser.getArgs().size() >= 2) {
       server = parser.getArgs().get(1).equalsIgnoreCase("server");
     }
 
@@ -68,22 +71,23 @@ public class SubCommand_ToggleDisplayAll implements CommandHandler<Player> {
     final QUser senderQUser = QUserImpl.createFullFilled(sender);
     final List<Shop> shopsToToggle = shopsToToggle(sender, senderQUser, serverFinal);
 
-    for(final Shop shop : shopsToToggle) {
+    for (final Shop shop : shopsToToggle) {
 
-      if(shop.isDisableDisplay() == off) continue;
+      if (shop.isDisableDisplay() == off) continue;
 
-      if(!shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.TOGGLE_DISPLAY)
-         && !plugin.perm().hasPermission(sender, "quickshop.other.toggledisplay")) {
+      if (!shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.TOGGLE_DISPLAY)
+          && !plugin.perm().hasPermission(sender, "quickshop.other.toggledisplay")) {
         plugin.text().of(sender, "not-managed-shop").send();
 
         return;
       }
 
-      ShopDisplayEvent event = new ShopDisplayEvent(Phase.PRE, shop, shop.isDisableDisplay(), !shop.isDisableDisplay());
+      ShopDisplayEvent event =
+          new ShopDisplayEvent(Phase.PRE, shop, shop.isDisableDisplay(), !shop.isDisableDisplay());
       event.callEvent();
 
       event = event.clone(Phase.MAIN);
-      if(event.callCancellableEvent()) {
+      if (event.callCancellableEvent()) {
 
         plugin.text().of(sender, "plugin-cancelled", event.getCancelReason());
         return;
@@ -95,13 +99,17 @@ public class SubCommand_ToggleDisplayAll implements CommandHandler<Player> {
       event.callEvent();
     }
 
-    final String message = (server)? ((off)? "display-turn-off-all" : "display-turn-on-all") : ((off)? "display-turn-off-owned" : "display-turn-on-owned");
+    final String message =
+        (server)
+            ? ((off) ? "display-turn-off-all" : "display-turn-on-all")
+            : ((off) ? "display-turn-off-owned" : "display-turn-on-owned");
     plugin.text().of(sender, message).send();
   }
 
-  private List<Shop> shopsToToggle(final Player sender, final QUser senderQUser, final boolean server) {
+  private List<Shop> shopsToToggle(
+      final Player sender, final QUser senderQUser, final boolean server) {
 
-    if(sender.hasPermission("quickshop.toggledisplayall.admin") && server) {
+    if (sender.hasPermission("quickshop.toggledisplayall.admin") && server) {
       return plugin.getShopManager().getAllShops();
     }
     return plugin.getShopManager().getAllShops(senderQUser);
@@ -110,19 +118,21 @@ public class SubCommand_ToggleDisplayAll implements CommandHandler<Player> {
   @NotNull
   @Override
   public List<String> onTabComplete(
-          @NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(parser.getArgs().size() == 2) {
+    if (parser.getArgs().size() == 2) {
       final List<String> completion = new ArrayList<>();
       completion.add("owned");
 
-      if(sender.hasPermission("quickshop.toggledisplayall.admin")) {
+      if (sender.hasPermission("quickshop.toggledisplayall.admin")) {
         completion.add("server");
       }
       return completion;
     }
 
-    if(parser.getArgs().size() == 1) {
+    if (parser.getArgs().size() == 1) {
       return Arrays.asList("off", "on");
     }
     return Collections.emptyList();

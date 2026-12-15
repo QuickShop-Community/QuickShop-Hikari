@@ -24,14 +24,13 @@ import com.ghostchu.quickshop.api.shop.ShopChunk;
 import com.ghostchu.quickshop.api.shop.display.DisplayManager;
 import com.ghostchu.quickshop.listener.InteractionEntityListener;
 import com.ghostchu.quickshop.shop.SimpleShopChunk;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
 
 /**
  * DisplayEntityItemManager
@@ -43,9 +42,11 @@ public class DisplayEntityItemManager implements DisplayManager<DisplayEntityDis
 
   public static final String DISPLAY_ITEM_KEY = "qs-display-interaction";
 
-  public static final NamespacedKey DISPLAY_ITEM_KEY_INSTANCE = new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), DISPLAY_ITEM_KEY);
+  public static final NamespacedKey DISPLAY_ITEM_KEY_INSTANCE =
+      new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), DISPLAY_ITEM_KEY);
 
-  private final ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, DisplayEntityDisplayItem>> chunksMapping = new ConcurrentHashMap<>();
+  private final ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, DisplayEntityDisplayItem>>
+      chunksMapping = new ConcurrentHashMap<>();
 
   private static DisplayEntityItemManager instance;
 
@@ -53,7 +54,13 @@ public class DisplayEntityItemManager implements DisplayManager<DisplayEntityDis
 
     instance = this;
 
-    QuickShop.getInstance().getJavaPlugin().getServer().getPluginManager().registerEvents(new InteractionEntityListener(QuickShop.getInstance()), QuickShop.getInstance().getJavaPlugin());
+    QuickShop.getInstance()
+        .getJavaPlugin()
+        .getServer()
+        .getPluginManager()
+        .registerEvents(
+            new InteractionEntityListener(QuickShop.getInstance()),
+            QuickShop.getInstance().getJavaPlugin());
   }
 
   public static DisplayEntityItemManager instance() {
@@ -63,16 +70,18 @@ public class DisplayEntityItemManager implements DisplayManager<DisplayEntityDis
   /**
    * Retrieves a mapping between ShopChunk objects and their associated lists of display entities.
    *
-   * This method provides access to the internal data structure used by the display manager to store
-   * and organize displays according to their respective ShopChunk locations. The returned mapping
-   * allows efficient retrieval, addition, or removal of display entities based on chunk-specific
-   * contexts.
+   * <p>This method provides access to the internal data structure used by the display manager to
+   * store and organize displays according to their respective ShopChunk locations. The returned
+   * mapping allows efficient retrieval, addition, or removal of display entities based on
+   * chunk-specific contexts.
    *
    * @return A {@code ConcurrentHashMap} where the keys represent {@code ShopChunk} objects, and the
-   * values are lists of display entities of type {@code T} associated with the respective chunks.
+   *     values are lists of display entities of type {@code T} associated with the respective
+   *     chunks.
    */
   @Override
-  public ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, DisplayEntityDisplayItem>> chunksMapping() {
+  public ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, DisplayEntityDisplayItem>>
+      chunksMapping() {
 
     return chunksMapping;
   }
@@ -82,35 +91,32 @@ public class DisplayEntityItemManager implements DisplayManager<DisplayEntityDis
    * method prepares the manager for operation, ensuring it is in a ready state to handle
    * display-related actions, such as creating or managing displays.
    *
-   * Typically invoked during the initialization process or when reloading the manager.
+   * <p>Typically invoked during the initialization process or when reloading the manager.
    */
   @Override
-  public void load() {
-
-  }
+  public void load() {}
 
   /**
    * Unloads the resources, configurations, or internal states for this display manager. This method
    * is typically used to clean up or release resources when the display manager is no longer needed
    * or is being shut down.
    *
-   * Invoking this method ensures that the manager releases any held resources properly and avoids
-   * potential memory leaks or unintended behavior.
+   * <p>Invoking this method ensures that the manager releases any held resources properly and
+   * avoids potential memory leaks or unintended behavior.
    */
   @Override
-  public void unload() {
-
-  }
+  public void unload() {}
 
   public DisplayEntityDisplayItem create(@NotNull final Shop shop) {
 
     final ShopChunk chunk = SimpleShopChunk.fromLocation(shop.bukkitLocation());
 
-    //output if display is in chunks map
+    // output if display is in chunks map
 
-    return chunksMapping.computeIfAbsent(chunk, k -> new ConcurrentHashMap<>())
-            .computeIfAbsent(shop.bukkitLocation().hashCode(),
-                             k -> new DisplayEntityDisplayItem(shop, chunk));
+    return chunksMapping
+        .computeIfAbsent(chunk, k -> new ConcurrentHashMap<>())
+        .computeIfAbsent(
+            shop.bukkitLocation().hashCode(), k -> new DisplayEntityDisplayItem(shop, chunk));
   }
 
   /*
@@ -149,7 +155,8 @@ public class DisplayEntityItemManager implements DisplayManager<DisplayEntityDis
         final int chunkX = centerChunkX + offsetX;
         final int chunkZ = centerChunkZ + offsetZ;
 
-        final Location chunkLocation = new Location(world, chunkX << 4, playerLocation.getY(), chunkZ << 4);
+        final Location chunkLocation =
+            new Location(world, chunkX << 4, playerLocation.getY(), chunkZ << 4);
 
         final ShopChunk chunk = SimpleShopChunk.fromLocation(chunkLocation);
         final var displays = chunksMapping.get(chunk);
@@ -158,12 +165,21 @@ public class DisplayEntityItemManager implements DisplayManager<DisplayEntityDis
           continue;
         }
 
-        displays.values().forEach(display ->QuickShop.folia().getScheduler().runAtLocationLater(
-                display.getDisplayLocation(), task -> {
-                    if (player.isOnline() && player.getWorld().equals(world)) {
-                        display.sendFakeItemToPlayer(player);
-                    }
-                }, 1, TimeUnit.SECONDS));
+        displays
+            .values()
+            .forEach(
+                display ->
+                    QuickShop.folia()
+                        .getScheduler()
+                        .runAtLocationLater(
+                            display.getDisplayLocation(),
+                            task -> {
+                              if (player.isOnline() && player.getWorld().equals(world)) {
+                                display.sendFakeItemToPlayer(player);
+                              }
+                            },
+                            1,
+                            TimeUnit.SECONDS));
       }
     }
   }

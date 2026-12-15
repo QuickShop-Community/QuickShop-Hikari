@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -33,62 +34,58 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ShopTaxAccountEvent extends ShopSettingEvent<QUser> {
 
-  public ShopTaxAccountEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                             final QUser old) {
+  public ShopTaxAccountEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final QUser old) {
 
     super(phase, shop, old);
   }
 
-  public ShopTaxAccountEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                             final QUser old, final QUser updated) {
+  public ShopTaxAccountEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final QUser old, final QUser updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopTaxAccountEvent PRE(final @NotNull Shop shop,
-                                        final QUser old) {
+  public static ShopTaxAccountEvent PRE(final @NotNull Shop shop, final QUser old) {
 
     return new ShopTaxAccountEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopTaxAccountEvent PRE(final @NotNull Shop shop,
-                                        final QUser old, final QUser updated) {
+  public static ShopTaxAccountEvent PRE(
+      final @NotNull Shop shop, final QUser old, final QUser updated) {
 
     return new ShopTaxAccountEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopTaxAccountEvent MAIN(final @NotNull Shop shop,
-                                         final QUser old) {
+  public static ShopTaxAccountEvent MAIN(final @NotNull Shop shop, final QUser old) {
 
     return new ShopTaxAccountEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopTaxAccountEvent MAIN(final @NotNull Shop shop,
-                                         final QUser old, final QUser updated) {
+  public static ShopTaxAccountEvent MAIN(
+      final @NotNull Shop shop, final QUser old, final QUser updated) {
 
     return new ShopTaxAccountEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopTaxAccountEvent POST(final @NotNull Shop shop,
-                                         final QUser old) {
+  public static ShopTaxAccountEvent POST(final @NotNull Shop shop, final QUser old) {
 
     return new ShopTaxAccountEvent(Phase.POST, shop, old);
   }
 
-  public static ShopTaxAccountEvent POST(final @NotNull Shop shop,
-                                         final QUser old, final QUser updated) {
+  public static ShopTaxAccountEvent POST(
+      final @NotNull Shop shop, final QUser old, final QUser updated) {
 
     return new ShopTaxAccountEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopTaxAccountEvent RETRIEVE(final @NotNull Shop shop,
-                                             final QUser old) {
+  public static ShopTaxAccountEvent RETRIEVE(final @NotNull Shop shop, final QUser old) {
 
     return new ShopTaxAccountEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopTaxAccountEvent RETRIEVE(final @NotNull Shop shop,
-                                             final QUser old, final QUser updated) {
+  public static ShopTaxAccountEvent RETRIEVE(
+      final @NotNull Shop shop, final QUser old, final QUser updated) {
 
     return new ShopTaxAccountEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -97,13 +94,12 @@ public class ShopTaxAccountEvent extends ShopSettingEvent<QUser> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopTaxAccountEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopTaxAccountEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -116,9 +112,8 @@ public class ShopTaxAccountEvent extends ShopSettingEvent<QUser> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override

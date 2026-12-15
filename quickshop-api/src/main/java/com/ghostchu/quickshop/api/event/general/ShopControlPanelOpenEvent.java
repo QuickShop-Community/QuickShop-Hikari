@@ -8,9 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Calling when control panel opened for
- */
+/** Calling when control panel opened for */
 public class ShopControlPanelOpenEvent extends AbstractQSEvent implements QSCancellable {
 
   private final Shop shop;
@@ -21,7 +19,7 @@ public class ShopControlPanelOpenEvent extends AbstractQSEvent implements QSCanc
   /**
    * Called before shop control panel message.
    *
-   * @param shop   The shop bought from
+   * @param shop The shop bought from
    * @param sender The player which receiving shop control panel message
    */
   public ShopControlPanelOpenEvent(@NotNull final Shop shop, @NotNull final CommandSender sender) {

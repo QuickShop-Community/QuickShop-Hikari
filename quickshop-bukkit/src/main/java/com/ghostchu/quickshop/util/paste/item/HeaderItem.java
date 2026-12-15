@@ -1,14 +1,14 @@
 package com.ghostchu.quickshop.util.paste.item;
 
 import com.ghostchu.quickshop.QuickShop;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Map;
 import java.util.Objects;
+import org.jetbrains.annotations.NotNull;
 
 public class HeaderItem implements PasteItem {
 
-  private static final String TEMPLATE = """
+  private static final String TEMPLATE =
+      """
                                          <h1>{title}</h1>
                                          {donation-header}
                                          <blockquote>
@@ -23,7 +23,8 @@ public class HeaderItem implements PasteItem {
                                              </tbody>
                                          </table>
                                          """;
-  private static final String DONATED_HEADER = """
+  private static final String DONATED_HEADER =
+      """
                                                <blockquote style="border-left-color: deeppink; background-color: rgb(253, 209, 216);">
                                                  <p>
                                                  <b>❤️ Thank you for donating</b><br />
@@ -45,8 +46,15 @@ public class HeaderItem implements PasteItem {
   @NotNull
   public String toHTML() {
 
-    String base = TEMPLATE
-            .replace("{title}", "QuickShop-" + QuickShop.getInstance().getFork() + " // Paste (" + QuickShop.getInstance().getVersion() + ")")
+    String base =
+        TEMPLATE
+            .replace(
+                "{title}",
+                "QuickShop-"
+                    + QuickShop.getInstance().getFork()
+                    + " // Paste ("
+                    + QuickShop.getInstance().getVersion()
+                    + ")")
             .replace("{content}", buildContent());
     base = base.replace("{donation-header}", "");
     return base;
@@ -56,7 +64,7 @@ public class HeaderItem implements PasteItem {
   private String buildContent() {
 
     final StringBuilder builder = new StringBuilder();
-    for(final Map.Entry<String, String> entry : items.entrySet()) {
+    for (final Map.Entry<String, String> entry : items.entrySet()) {
       builder.append("<tr>");
       builder.append("<td>").append(entry.getKey()).append("</td>");
       builder.append("<td>").append(entry.getValue()).append("</td>");
@@ -78,11 +86,11 @@ public class HeaderItem implements PasteItem {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof HeaderItem)) return false;
-    final HeaderItem other = (HeaderItem)o;
+    if (o == this) return true;
+    if (!(o instanceof HeaderItem)) return false;
+    final HeaderItem other = (HeaderItem) o;
     return this.getTimestamp() == other.getTimestamp()
-           && Objects.equals(this.getItems(), other.getItems());
+        && Objects.equals(this.getItems(), other.getItems());
   }
 
   @Override

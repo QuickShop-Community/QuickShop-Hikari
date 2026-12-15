@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.economy;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -18,10 +19,9 @@ package com.ghostchu.quickshop.api.economy;
  */
 
 import com.ghostchu.quickshop.api.obj.QUser;
+import java.math.BigDecimal;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.math.BigDecimal;
 
 /**
  * EconomyProvider
@@ -31,7 +31,8 @@ import java.math.BigDecimal;
  */
 public interface EconomyProvider {
 
-  String ERROR_MESSAGE = "QuickShop received an error when processing Economy response, THIS NOT A QUICKSHOP FAULT, you might need ask help with your Economy Provider plugin (%s) author.";
+  String ERROR_MESSAGE =
+      "QuickShop received an error when processing Economy response, THIS NOT A QUICKSHOP FAULT, you might need ask help with your Economy Provider plugin (%s) author.";
 
   /**
    * Retrieves the name associated with this EconomyProvider.
@@ -73,78 +74,87 @@ public interface EconomyProvider {
   /**
    * Check if the EconomyProvider supports the given currency in the given world.
    *
-   * @param world    the world to check for currency support
+   * @param world the world to check for currency support
    * @param currency the currency to check for support (null for default currency)
-   *
    * @return true if the EconomyProvider supports the given currency in the given world, false
-   * otherwise
+   *     otherwise
    */
   boolean supportsCurrency(final @NotNull String world, final @Nullable String currency);
 
   /**
    * Formats the given amount in the specified world and currency.
    *
-   * @param amount   the amount to format
-   * @param world    the world in which the balance exists
+   * @param amount the amount to format
+   * @param world the world in which the balance exists
    * @param currency the currency in which the balance should be formatted (nullable for default
-   *                 currency)
-   *
+   *     currency)
    * @return the formatted amount as a String
    */
   @NotNull
-  String format(final @NotNull BigDecimal amount, final @NotNull String world, final @Nullable String currency);
+  String format(
+      final @NotNull BigDecimal amount,
+      final @NotNull String world,
+      final @Nullable String currency);
 
   /**
    * Calculate the balance of a specific user in the given world based on the specified currency.
    *
-   * @param user     the user for which to calculate the balance
-   * @param world    the world in which the user's balance exists
+   * @param user the user for which to calculate the balance
+   * @param world the world in which the user's balance exists
    * @param currency the currency in which the balance should be calculated (null for default
-   *                 currency)
-   *
+   *     currency)
    * @return the balance of the user in the specified currency
    */
   @NotNull
-  BigDecimal balance(final @NotNull QUser user, final @NotNull String world, final @Nullable String currency);
+  BigDecimal balance(
+      final @NotNull QUser user, final @NotNull String world, final @Nullable String currency);
 
   /**
    * Deposits the specified amount of currency into the user's account in the specified world.
    *
-   * @param user     the user whose account will receive the deposit
-   * @param world    the world in which the user's account exists
+   * @param user the user whose account will receive the deposit
+   * @param world the world in which the user's account exists
    * @param currency the currency to be deposited (can be null if default currency is used)
-   * @param amount   the amount to be deposited into the user's account
-   *
+   * @param amount the amount to be deposited into the user's account
    * @return true if the deposit was successful, false otherwise
    */
-  boolean deposit(final @NotNull QUser user, final @NotNull String world, final @Nullable String currency, final @NotNull BigDecimal amount);
+  boolean deposit(
+      final @NotNull QUser user,
+      final @NotNull String world,
+      final @Nullable String currency,
+      final @NotNull BigDecimal amount);
 
   /**
    * Transfers the specified amount of currency from one user to another user in the given world.
    *
-   * @param from     the user from whose account the amount will be transferred
-   * @param to       the user to whose account the amount will be transferred
-   * @param world    the world in which the users' accounts exist
+   * @param from the user from whose account the amount will be transferred
+   * @param to the user to whose account the amount will be transferred
+   * @param world the world in which the users' accounts exist
    * @param currency the currency in which the amount will be transferred (can be null if default
-   *                 currency is used)
-   * @param amount   the amount to be transferred from one user to another
-   *
+   *     currency is used)
+   * @param amount the amount to be transferred from one user to another
    * @return true if the transfer was successful, false otherwise
    */
-  default boolean transfer(final @NotNull QUser from, final @NotNull QUser to, final @NotNull String world, final @Nullable String currency, final @NotNull BigDecimal amount) {
+  default boolean transfer(
+      final @NotNull QUser from,
+      final @NotNull QUser to,
+      final @NotNull String world,
+      final @Nullable String currency,
+      final @NotNull BigDecimal amount) {
 
-    if(!valid()) {
+    if (!valid()) {
       return false;
     }
 
-    if(this.balance(from, world, currency).compareTo(amount) >= 0) {
+    if (this.balance(from, world, currency).compareTo(amount) >= 0) {
 
-      if(this.withdraw(from, world, currency, amount)) {
+      if (this.withdraw(from, world, currency, amount)) {
 
-        if(this.deposit(to, world, currency, amount)) {
+        if (this.deposit(to, world, currency, amount)) {
 
           this.deposit(from, world, currency, amount);
-          return true; //TODO: This was false before which I believe was a bug, but need to test to confirm.
+          return true; // TODO: This was false before which I believe was a bug, but need to test to
+          // confirm.
         }
         return false;
       }
@@ -156,13 +166,16 @@ public interface EconomyProvider {
   /**
    * Withdraws the specified amount of currency from the user's account in the given world.
    *
-   * @param user     the user from whose account the amount will be withdrawn
-   * @param world    the world in which the user's account exists
+   * @param user the user from whose account the amount will be withdrawn
+   * @param world the world in which the user's account exists
    * @param currency the currency in which the amount will be withdrawn (can be null if default
-   *                 currency is used)
-   * @param amount   the amount to be withdrawn from the user's account
-   *
+   *     currency is used)
+   * @param amount the amount to be withdrawn from the user's account
    * @return true if the withdrawal was successful, false otherwise
    */
-  boolean withdraw(final @NotNull QUser user, final @NotNull String world, final @Nullable String currency, final @NotNull BigDecimal amount);
+  boolean withdraw(
+      final @NotNull QUser user,
+      final @NotNull String world,
+      final @Nullable String currency,
+      final @NotNull BigDecimal amount);
 }

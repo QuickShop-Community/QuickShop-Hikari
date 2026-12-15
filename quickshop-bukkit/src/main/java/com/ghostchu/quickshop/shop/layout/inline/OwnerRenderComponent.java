@@ -53,13 +53,15 @@ public class OwnerRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     return snapshot.ownerName();
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, final @NotNull ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, final @NotNull ItemStack item, final ProxiedLocale locale) {
 
     return shop.ownerName();
   }

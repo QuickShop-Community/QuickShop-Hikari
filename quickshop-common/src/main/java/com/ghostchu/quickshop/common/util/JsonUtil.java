@@ -7,11 +7,9 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import org.jetbrains.annotations.NotNull;
-
 import java.io.Reader;
 import java.util.Objects;
-
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Utilities to prevent create Gson object in other place and reuse gson object in runtime
@@ -20,14 +18,16 @@ import java.util.Objects;
  */
 public final class JsonUtil {
 
-  private static final Gson STANDARD_GSON = new GsonBuilder()
+  private static final Gson STANDARD_GSON =
+      new GsonBuilder()
           .enableComplexMapKeySerialization()
           .setExclusionStrategies(new HiddenAnnotationExclusionStrategy())
           .serializeNulls()
           .disableHtmlEscaping()
           .create();
 
-  private static final Gson PRETTY_PRINT_GSON = new GsonBuilder()
+  private static final Gson PRETTY_PRINT_GSON =
+      new GsonBuilder()
           .enableComplexMapKeySerialization()
           .setExclusionStrategies(new HiddenAnnotationExclusionStrategy())
           .serializeNulls()
@@ -81,29 +81,31 @@ public final class JsonUtil {
     return Objects.requireNonNull(prettyPrinting().toJson(element));
   }
 
-  public static void writeElement(@NotNull final Appendable writer, @NotNull final JsonElement element) {
+  public static void writeElement(
+      @NotNull final Appendable writer, @NotNull final JsonElement element) {
 
     standard().toJson(element, writer);
   }
 
-  public static void writeElementPretty(@NotNull final Appendable writer, @NotNull final JsonElement element) {
+  public static void writeElementPretty(
+      @NotNull final Appendable writer, @NotNull final JsonElement element) {
 
     prettyPrinting().toJson(element, writer);
   }
 
-  public static void writeObject(@NotNull final Appendable writer, @NotNull final JsonObject object) {
+  public static void writeObject(
+      @NotNull final Appendable writer, @NotNull final JsonObject object) {
 
     standard().toJson(object, writer);
   }
 
-  public static void writeObjectPretty(@NotNull final Appendable writer, @NotNull final JsonObject object) {
+  public static void writeObjectPretty(
+      @NotNull final Appendable writer, @NotNull final JsonObject object) {
 
     prettyPrinting().toJson(object, writer);
   }
 
-  public @interface Hidden {
-
-  }
+  public @interface Hidden {}
 
   public static class HiddenAnnotationExclusionStrategy implements ExclusionStrategy {
 
@@ -119,5 +121,4 @@ public final class JsonUtil {
       return clazz.getDeclaredAnnotation(Hidden.class) != null;
     }
   }
-
 }

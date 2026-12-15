@@ -36,6 +36,8 @@ public class SimpleItemReferenceExpressionHandler implements ItemExpressionHandl
   @Override
   public boolean match(final ItemStack stack, final String expression) {
 
-    return QuickShop.getInstance().getItemMatcher().matches(stack, QuickShop.getInstance().getItemMarker().get(expression));
+    return QuickShop.getInstance()
+        .getItemMatcher()
+        .matches(stack, QuickShop.getInstance().getItemMarker().get(expression));
   }
 }

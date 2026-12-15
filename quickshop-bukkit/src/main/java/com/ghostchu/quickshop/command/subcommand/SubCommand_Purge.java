@@ -16,10 +16,12 @@ public class SubCommand_Purge implements CommandHandler<CommandSender> {
   }
 
   @Override
-  public void onCommand(@NotNull final CommandSender sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final CommandSender sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     plugin.getShopPurger().purge();
     plugin.text().of(sender, "shop-purged-start").send();
   }
-
 }

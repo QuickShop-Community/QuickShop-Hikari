@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.packet.send;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -32,9 +33,10 @@ public class PacketHandlerSendMetaEvent<T> extends PacketHandlerEvent {
   protected PacketFactory<T> packetFactory;
   protected T metaPacket;
 
-  public PacketHandlerSendMetaEvent(final PacketHandler<?> packetHandler,
-                                    final PacketFactory<T> packetFactory,
-                                    final T metaPacket) {
+  public PacketHandlerSendMetaEvent(
+      final PacketHandler<?> packetHandler,
+      final PacketFactory<T> packetFactory,
+      final T metaPacket) {
 
     super(packetHandler);
 

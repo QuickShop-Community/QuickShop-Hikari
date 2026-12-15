@@ -33,23 +33,30 @@ public class Main extends JavaPlugin implements Listener {
     saveDefaultConfig();
     hikari = QuickShop.getInstance();
     reremake = org.maxgamer.quickshop.QuickShop.getInstance();
-    getLogger().info("Found QuickShop-Hikari: " + hikari.getJavaPlugin().getDescription().getVersion());
+    getLogger()
+        .info("Found QuickShop-Hikari: " + hikari.getJavaPlugin().getDescription().getVersion());
     getLogger().info("Found QuickShop-Reremake: " + reremake.getDescription().getVersion());
     Bukkit.getPluginManager().registerEvents(this, this);
-    hikari.getCommandManager().registerCmd(
-            CommandContainer
-                    .builder()
-                    .prefix("migratefromreremake")
-                    .description((locale)->hikari.text().of("addon.reremake-migrator.commands.migratefromreremake").forLocale(locale))
-                    .permission("quickshopaddon.reremakemigrator.migrator-admin")
-                    .executor(new SubCommand_ReremakeMigrate(this, hikari, reremake))
-                    .build());
+    hikari
+        .getCommandManager()
+        .registerCmd(
+            CommandContainer.builder()
+                .prefix("migratefromreremake")
+                .description(
+                    (locale) ->
+                        hikari
+                            .text()
+                            .of("addon.reremake-migrator.commands.migratefromreremake")
+                            .forLocale(locale))
+                .permission("quickshopaddon.reremakemigrator.migrator-admin")
+                .executor(new SubCommand_ReremakeMigrate(this, hikari, reremake))
+                .build());
   }
 
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
   }
 
   public QuickShop getHikari() {
@@ -75,7 +82,7 @@ public class Main extends JavaPlugin implements Listener {
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onPlayerJoin(final AsyncPlayerPreLoginEvent event) {
 
-    if(this.deniedMessage != null) {
+    if (this.deniedMessage != null) {
       event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, this.deniedMessage);
     }
   }

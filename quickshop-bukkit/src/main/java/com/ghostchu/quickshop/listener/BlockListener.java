@@ -1,5 +1,7 @@
 package com.ghostchu.quickshop.listener;
 
+import static com.ghostchu.quickshop.shop.SimpleShopManager.CHEST_SHOP;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.shop.Info;
 import com.ghostchu.quickshop.api.shop.Shop;
@@ -34,8 +36,6 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import static com.ghostchu.quickshop.shop.SimpleShopManager.CHEST_SHOP;
-
 /**
  * BlockListener to listening events about block events
  *
@@ -53,7 +53,8 @@ public class BlockListener extends AbstractProtectionListener {
 
   private void init() {
 
-    this.updateSignWhenInventoryMoving = super.getPlugin().getConfig().getBoolean("shop.update-sign-when-inventory-moving", true);
+    this.updateSignWhenInventoryMoving =
+        super.getPlugin().getConfig().getBoolean("shop.update-sign-when-inventory-moving", true);
   }
 
   @EventHandler(ignoreCancelled = true)
@@ -66,8 +67,9 @@ public class BlockListener extends AbstractProtectionListener {
     final Block block = event.getBlock();
     final BlockState state = block.getState(false);
 
-    //run pdc check first instead of lookup
-    if (state instanceof final TileState tileState && tileState.getPersistentDataContainer().has(CHEST_SHOP)) {
+    // run pdc check first instead of lookup
+    if (state instanceof final TileState tileState
+        && tileState.getPersistentDataContainer().has(CHEST_SHOP)) {
 
       event.setCancelled(true);
       return;
@@ -93,23 +95,26 @@ public class BlockListener extends AbstractProtectionListener {
     final Block b = e.getBlock();
     final Player p = e.getPlayer();
     // If the shop was a chest
-    if(Util.canBeShop(b)) {
+    if (Util.canBeShop(b)) {
       final Shop shop = getShopPlayer(b.getLocation(), true);
-      if(shop == null) {
+      if (shop == null) {
         return;
       }
       // If they're either survival or the owner, they can break it
-      if(p.getGameMode() == GameMode.CREATIVE
-         && (shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE) || plugin.perm().hasPermission(p, "quickshop.other.destroy"))) {
+      if (p.getGameMode() == GameMode.CREATIVE
+          && (shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE)
+              || plugin.perm().hasPermission(p, "quickshop.other.destroy"))) {
         // Check SuperTool
-        if(p.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
-          if(getPlugin().getConfig().getBoolean("shop.disable-super-tool")) {
+        if (p.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
+          if (getPlugin().getConfig().getBoolean("shop.disable-super-tool")) {
             e.setCancelled(true);
             plugin.text().of(p, "supertool-is-disabled").send();
             return;
           }
           plugin.text().of(p, "break-shop-use-supertool").send();
-          plugin.logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(p), "BlockBreak(player)", shop.saveToInfoStorage())); 
+          plugin.logEvent(
+              new ShopRemoveLog(
+                  QUserImpl.createFullFilled(p), "BlockBreak(player)", shop.saveToInfoStorage()));
           plugin.getShopManager().deleteShop(shop);
           return;
         }
@@ -120,33 +125,38 @@ public class BlockListener extends AbstractProtectionListener {
       }
 
       // Cancel their current menu... Doesnt cancel other's menu's.
-      final Info action = super.getPlugin().getShopManager().getInteractiveManager().get(p.getUniqueId());
+      final Info action =
+          super.getPlugin().getShopManager().getInteractiveManager().get(p.getUniqueId());
 
-      if(action != null) {
+      if (action != null) {
         action.setAction(ShopAction.CANCELLED);
       }
-      plugin.logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(p), "BlockBreak(player)", shop.saveToInfoStorage()));
+      plugin.logEvent(
+          new ShopRemoveLog(
+              QUserImpl.createFullFilled(p), "BlockBreak(player)", shop.saveToInfoStorage()));
       plugin.getShopManager().deleteShop(shop);
       plugin.text().of(p, "success-removed-shop").send();
-    } else if(Util.isWallSign(b.getType())) {
+    } else if (Util.isWallSign(b.getType())) {
       final Shop shop = getShopNextTo(b.getLocation());
-      if(shop == null) {
+      if (shop == null) {
         return;
       }
       // If they're in creative and not the owner, don't let them
       // (accidents happen)
-      if(p.getGameMode() == GameMode.CREATIVE
-         && (shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE)
-             || plugin.perm().hasPermission(p, "quickshop.other.destroy"))) {
+      if (p.getGameMode() == GameMode.CREATIVE
+          && (shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE)
+              || plugin.perm().hasPermission(p, "quickshop.other.destroy"))) {
         // Check SuperTool
-        if(p.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
-          if(getPlugin().getConfig().getBoolean("shop.disable-super-tool")) {
+        if (p.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
+          if (getPlugin().getConfig().getBoolean("shop.disable-super-tool")) {
             e.setCancelled(true);
             plugin.text().of(p, "supertool-is-disabled").send();
             return;
           }
           plugin.text().of(p, "break-shop-use-supertool").send();
-          plugin.logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(p), "BlockBreak(player)", shop.saveToInfoStorage()));
+          plugin.logEvent(
+              new ShopRemoveLog(
+                  QUserImpl.createFullFilled(p), "BlockBreak(player)", shop.saveToInfoStorage()));
           plugin.getShopManager().deleteShop(shop);
           return;
         }
@@ -155,8 +165,9 @@ public class BlockListener extends AbstractProtectionListener {
         plugin.text().of(p, "no-creative-break", component).send();
         return;
       }
-      //Allow Shop owner break the shop sign(for sign replacement)
-      if(getPlugin().getConfig().getBoolean("shop.allow-owner-break-shop-sign") && p.getUniqueId().equals(shop.getOwner().getUniqueId())) {
+      // Allow Shop owner break the shop sign(for sign replacement)
+      if (getPlugin().getConfig().getBoolean("shop.allow-owner-break-shop-sign")
+          && p.getUniqueId().equals(shop.getOwner().getUniqueId())) {
         return;
       }
       Log.debug("Player cannot break the shop information sign.");
@@ -168,7 +179,6 @@ public class BlockListener extends AbstractProtectionListener {
    * Gets the shop a sign is attached to
    *
    * @param loc The location of the sign
-   *
    * @return The shop
    */
   @Nullable
@@ -176,7 +186,7 @@ public class BlockListener extends AbstractProtectionListener {
 
     final Block b = Util.getAttached(loc.getBlock());
     // Util.getAttached(b)
-    if(b == null) {
+    if (b == null) {
       return null;
     }
     return getShopPlayer(b.getLocation(), false);
@@ -185,12 +195,12 @@ public class BlockListener extends AbstractProtectionListener {
   @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
   public void onInventoryMove(final InventoryMoveItemEvent event) {
 
-    if(!this.updateSignWhenInventoryMoving) {
+    if (!this.updateSignWhenInventoryMoving) {
       return;
     }
 
-    if(event.getInitiator().getHolder(false) instanceof final Player player) {
-      if(!QuickShop.inShop.contains(player.getUniqueId())) {
+    if (event.getInitiator().getHolder(false) instanceof final Player player) {
+      if (!QuickShop.inShop.contains(player.getUniqueId())) {
         return;
       }
     }
@@ -199,18 +209,18 @@ public class BlockListener extends AbstractProtectionListener {
     Location source = event.getSource().getLocation();
     Shop destShop = null;
     Shop sourceShop = null;
-    if(destination != null) {
+    if (destination != null) {
       destination = Util.getBlockLocation(destination);
       destShop = getShopRedstone(destination, true);
     }
-    if(source != null) {
+    if (source != null) {
       source = Util.getBlockLocation(source);
       sourceShop = getShopRedstone(source, true);
     }
-    if(destShop != null) {
+    if (destShop != null) {
       super.getPlugin().getSignUpdateWatcher().scheduleSignUpdate(destShop);
     }
-    if(sourceShop != null) {
+    if (sourceShop != null) {
       super.getPlugin().getSignUpdateWatcher().scheduleSignUpdate(sourceShop);
     }
   }
@@ -225,37 +235,42 @@ public class BlockListener extends AbstractProtectionListener {
     final Block placingBlock = e.getBlock();
     final Player player = e.getPlayer();
 
-    if(type != Material.CHEST) {
+    if (type != Material.CHEST) {
       return;
     }
     Block chest = null;
 
-    //Chest combine mechanic based checking
-    if(player.isSneaking()) {
+    // Chest combine mechanic based checking
+    if (player.isSneaking()) {
       final Block blockAgainst = e.getBlockAgainst();
-      if(blockAgainst.getType() == Material.CHEST && placingBlock.getFace(blockAgainst) != BlockFace.UP && placingBlock.getFace(blockAgainst) != BlockFace.DOWN && !Util.isDoubleChest(blockAgainst.getBlockData())) {
+      if (blockAgainst.getType() == Material.CHEST
+          && placingBlock.getFace(blockAgainst) != BlockFace.UP
+          && placingBlock.getFace(blockAgainst) != BlockFace.DOWN
+          && !Util.isDoubleChest(blockAgainst.getBlockData())) {
         chest = e.getBlockAgainst();
       } else {
         return;
       }
     } else {
-      //Get all chest in vertical Location
-      final BlockFace placingChestFacing = ((Directional)(placingBlock.getBlockData())).getFacing();
-      for(final BlockFace face : Util.getVerticalFacing()) {
-        //just check the right side and left side
-        if(!face.equals(placingChestFacing) && !face.equals(placingChestFacing.getOppositeFace())) {
+      // Get all chest in vertical Location
+      final BlockFace placingChestFacing =
+          ((Directional) (placingBlock.getBlockData())).getFacing();
+      for (final BlockFace face : Util.getVerticalFacing()) {
+        // just check the right side and left side
+        if (!face.equals(placingChestFacing)
+            && !face.equals(placingChestFacing.getOppositeFace())) {
           final Block nearByBlock = placingBlock.getRelative(face);
           final BlockData nearByBlockData = nearByBlock.getBlockData();
-          if(nearByBlock.getType() == Material.CHEST
-             //non double chest
-             && !Util.isDoubleChest(nearByBlockData)
-             //same facing
-             && placingChestFacing == ((Directional)nearByBlockData).getFacing()) {
-            if(chest == null) {
+          if (nearByBlock.getType() == Material.CHEST
+              // non double chest
+              && !Util.isDoubleChest(nearByBlockData)
+              // same facing
+              && placingChestFacing == ((Directional) nearByBlockData).getFacing()) {
+            if (chest == null) {
               chest = nearByBlock;
             } else {
-              //when multiply chests competed, minecraft will always combine with right side
-              if(placingBlock.getFace(nearByBlock) == Util.getRightSide(placingChestFacing)) {
+              // when multiply chests competed, minecraft will always combine with right side
+              if (placingBlock.getFace(nearByBlock) == Util.getRightSide(placingChestFacing)) {
                 chest = nearByBlock;
               }
             }
@@ -263,17 +278,17 @@ public class BlockListener extends AbstractProtectionListener {
         }
       }
     }
-    if(chest == null) {
+    if (chest == null) {
       return;
     }
 
     final Shop shop = getShopPlayer(chest.getLocation(), false);
-    if(shop != null) {
-      if(!plugin.perm().hasPermission(player, "quickshop.create.double")) {
+    if (shop != null) {
+      if (!plugin.perm().hasPermission(player, "quickshop.create.double")) {
         e.setCancelled(true);
         plugin.text().of(player, "no-double-chests").send();
-      } else if(!shop.playerAuthorize(player.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)
-                && !plugin.perm().hasPermission(player, "quickshop.other.open")) {
+      } else if (!shop.playerAuthorize(player.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)
+          && !plugin.perm().hasPermission(player, "quickshop.other.open")) {
         e.setCancelled(true);
         plugin.text().of(player, "not-managed-shop").send();
       }
@@ -287,18 +302,18 @@ public class BlockListener extends AbstractProtectionListener {
   public void onSignUpdate(final SignChangeEvent event) {
 
     final Block posShopBlock = Util.getAttached(event.getBlock());
-    if(posShopBlock == null) {
+    if (posShopBlock == null) {
       return;
     }
 
     final Shop shop = plugin.getShopManager().getShopIncludeAttached(posShopBlock.getLocation());
-    if(shop == null) {
+    if (shop == null) {
       return;
     }
 
     final Player player = event.getPlayer();
-    if(!shop.playerAuthorize(player.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)
-       && !plugin.perm().hasPermission(player, "quickshop.other.open")) {
+    if (!shop.playerAuthorize(player.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)
+        && !plugin.perm().hasPermission(player, "quickshop.other.open")) {
       plugin.text().of(player, "not-managed-shop").send();
       event.setCancelled(true);
     }
@@ -311,10 +326,10 @@ public class BlockListener extends AbstractProtectionListener {
   public void onPlayerSignOpen(final PlayerSignOpenEvent event) {
 
     final Block posShopBlock = Util.getAttached(event.getSign().getBlock());
-    if(posShopBlock == null) return;
+    if (posShopBlock == null) return;
 
     final Shop shop = plugin.getShopManager().getShopIncludeAttached(posShopBlock.getLocation());
-    if(shop == null) return;
+    if (shop == null) return;
 
     event.setCancelled(true);
   }

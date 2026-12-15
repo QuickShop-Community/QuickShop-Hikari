@@ -17,16 +17,6 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheStats;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.annotations.SerializedName;
-import kong.unirest.HttpResponse;
-import kong.unirest.Unirest;
-import org.apache.commons.lang3.tuple.ImmutableTriple;
-import org.apache.commons.lang3.tuple.Triple;
-import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
-import org.bukkit.plugin.Plugin;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.io.File;
 import java.io.FileReader;
 import java.lang.ref.WeakReference;
@@ -47,15 +37,26 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import kong.unirest.HttpResponse;
+import kong.unirest.Unirest;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
 
-  private final Cache<UUID, Optional<String>> nameCache = CacheBuilder.newBuilder()
+  private final Cache<UUID, Optional<String>> nameCache =
+      CacheBuilder.newBuilder()
           .expireAfterAccess(3, TimeUnit.DAYS)
           .maximumSize(5000)
           .recordStats()
           .build();
-  private final Map<WeakReference<ExecutorService>, Map<Object, CompletableFuture<?>>> handling = new ConcurrentHashMap<>();
+  private final Map<WeakReference<ExecutorService>, Map<Object, CompletableFuture<?>>> handling =
+      new ConcurrentHashMap<>();
   private final QuickShop plugin;
   private final Timer cleanupTimer;
   private final PlayerFinderResolver resolver;
@@ -66,53 +67,63 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     this.resolver = new PlayerFinderResolver(this, plugin);
     cleanupTimer = new Timer("Failure lookup clean timer");
     plugin.getPasteManager().register(plugin.getJavaPlugin(), this);
-    cleanupTimer.scheduleAtFixedRate(new TimerTask() {
-      @Override
-      public void run() {
+    cleanupTimer.scheduleAtFixedRate(
+        new TimerTask() {
+          @Override
+          public void run() {
 
-        nameCache.asMap().entrySet().removeIf(entry->entry.getValue().isEmpty());
-        handling.entrySet().removeIf(entry->entry.getKey().get() == null || entry.getValue().isEmpty());
-      }
-    }, 0, 1000 * 60 * 60);
+            nameCache.asMap().entrySet().removeIf(entry -> entry.getValue().isEmpty());
+            handling
+                .entrySet()
+                .removeIf(entry -> entry.getKey().get() == null || entry.getValue().isEmpty());
+          }
+        },
+        0,
+        1000 * 60 * 60);
   }
 
   public void bakeCaches() {
 
     final File file = new File("usercache.json");
-    if(!file.exists()) {
+    if (!file.exists()) {
       Log.debug("Not found usercache.json at " + file.getAbsolutePath());
       return;
     }
     Log.debug("Loading usercache.json at " + file.getAbsolutePath());
-    try(final FileReader reader = new FileReader(file)) {
-      final List<UserCacheBean> userCacheBeans = JsonUtil.getGson().fromJson(reader, new TypeToken<List<UserCacheBean>>() {
-      }.getType());
-      final List<UserCacheBean> fullCacheBeans = userCacheBeans.stream()
-              .filter(b->b.getUuid() != null)
-              .filter(b->b.getName() != null)
+    try (final FileReader reader = new FileReader(file)) {
+      final List<UserCacheBean> userCacheBeans =
+          JsonUtil.getGson().fromJson(reader, new TypeToken<List<UserCacheBean>>() {}.getType());
+      final List<UserCacheBean> fullCacheBeans =
+          userCacheBeans.stream()
+              .filter(b -> b.getUuid() != null)
+              .filter(b -> b.getName() != null)
               .toList();
       cacheInBatch(fullCacheBeans);
       Log.debug("Loaded " + userCacheBeans.size() + " entries from usercache.json");
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       Log.debug("Giving up usercache.json loading: " + e.getMessage());
     }
   }
 
-
   public void cacheInBatch(final List<UserCacheBean> cacheBeans) {
 
-    cacheBeans.forEach(b->nameCache.put(b.getUuid(), Optional.of(b.getName())));
-    if(QuickShop.getInstance().getConfig().getBoolean("database.disable-username-cache", false)) {
+    cacheBeans.forEach(b -> nameCache.put(b.getUuid(), Optional.of(b.getName())));
+    if (QuickShop.getInstance().getConfig().getBoolean("database.disable-username-cache", false)) {
       return;
     }
     final List<Triple<UUID, String, String>> batchUpdate = new ArrayList<>();
-    cacheBeans.forEach(b->batchUpdate.add(new ImmutableTriple<>(b.getUuid(), null, b.getName())));
+    cacheBeans.forEach(b -> batchUpdate.add(new ImmutableTriple<>(b.getUuid(), null, b.getName())));
     final DatabaseHelper databaseHelper = plugin.getDatabaseHelper();
-    if(databaseHelper != null) {
+    if (databaseHelper != null) {
       Log.debug("Caching " + cacheBeans.size() + " usernames into database...");
-      databaseHelper.updatePlayerProfileInBatch(batchUpdate)
-              .thenAccept(i->Log.debug("Username caches update successfully, total " + i + " records updated."))
-              .exceptionally((e)->{
+      databaseHelper
+          .updatePlayerProfileInBatch(batchUpdate)
+          .thenAccept(
+              i ->
+                  Log.debug(
+                      "Username caches update successfully, total " + i + " records updated."))
+          .exceptionally(
+              (e) -> {
                 Log.debug("Failed to bake caches: " + e.getMessage());
                 return null;
               });
@@ -129,7 +140,10 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
   }
 
   @Override
-  public @Nullable String uuid2Name(@NotNull final UUID uuid, final boolean writeCache, @NotNull final ExecutorService executorService) {
+  public @Nullable String uuid2Name(
+      @NotNull final UUID uuid,
+      final boolean writeCache,
+      @NotNull final ExecutorService executorService) {
 
     return uuid2NameFuture(uuid, writeCache, executorService).join();
   }
@@ -138,7 +152,7 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
   public @Nullable UUID name2Uuid(@NotNull final String name) {
 
     final OfflinePlayer offline = Bukkit.getOfflinePlayerIfCached(name);
-    if(offline != null) {
+    if (offline != null) {
       return offline.getUniqueId();
     }
 
@@ -146,10 +160,13 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
   }
 
   @Override
-  public @Nullable UUID name2Uuid(@NotNull final String name, final boolean writeCache, @NotNull final ExecutorService executorService) {
+  public @Nullable UUID name2Uuid(
+      @NotNull final String name,
+      final boolean writeCache,
+      @NotNull final ExecutorService executorService) {
 
     final OfflinePlayer offline = Bukkit.getOfflinePlayerIfCached(name);
-    if(offline != null) {
+    if (offline != null) {
       return offline.getUniqueId();
     }
 
@@ -163,11 +180,13 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
   }
 
   @NotNull
-  private Map<Object, CompletableFuture<?>> getExecutorRef(@NotNull final ExecutorService executorService) {
+  private Map<Object, CompletableFuture<?>> getExecutorRef(
+      @NotNull final ExecutorService executorService) {
 
-    for(final Map.Entry<WeakReference<ExecutorService>, Map<Object, CompletableFuture<?>>> entry : this.handling.entrySet()) {
+    for (final Map.Entry<WeakReference<ExecutorService>, Map<Object, CompletableFuture<?>>> entry :
+        this.handling.entrySet()) {
       final ExecutorService service = entry.getKey().get();
-      if(service == executorService) {
+      if (service == executorService) {
         return entry.getValue();
       }
     }
@@ -178,28 +197,44 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
   }
 
   @Override
-  public @NotNull CompletableFuture<String> uuid2NameFuture(@NotNull final UUID uuid, final boolean writeCache, @NotNull final ExecutorService executorService) {
+  public @NotNull CompletableFuture<String> uuid2NameFuture(
+      @NotNull final UUID uuid,
+      final boolean writeCache,
+      @NotNull final ExecutorService executorService) {
 
     final Optional<String> lookupName = nameCache.getIfPresent(uuid);
-    if(lookupName != null && lookupName.isPresent()) {
+    if (lookupName != null && lookupName.isPresent()) {
       return CompletableFuture.completedFuture(lookupName.get());
     }
 
     final Map<Object, CompletableFuture<?>> handling = getExecutorRef(executorService);
-    @SuppressWarnings("unchecked") final CompletableFuture<String> inProgress = (CompletableFuture<String>)handling.get(uuid);
-    if(inProgress != null) {
-      Log.debug("Reused " + inProgress + " for uuid2Name lookup: uuid=" + uuid + ", writeCache=" + writeCache + ", executorService=" + executorService);
+    @SuppressWarnings("unchecked")
+    final CompletableFuture<String> inProgress = (CompletableFuture<String>) handling.get(uuid);
+    if (inProgress != null) {
+      Log.debug(
+          "Reused "
+              + inProgress
+              + " for uuid2Name lookup: uuid="
+              + uuid
+              + ", writeCache="
+              + writeCache
+              + ", executorService="
+              + executorService);
       return inProgress;
     }
     final CompletableFuture<String> future =
-            CompletableFuture.supplyAsync(
-                    ()->resolver.uuid2Name(uuid, executorService, (name)->{
+        CompletableFuture.supplyAsync(
+            () ->
+                resolver.uuid2Name(
+                    uuid,
+                    executorService,
+                    (name) -> {
                       handling.remove(uuid);
-                      if(writeCache) {
+                      if (writeCache) {
                         cache(uuid, name);
                       }
                     }),
-                    QuickExecutor.getPrimaryProfileIoExecutor());
+            QuickExecutor.getPrimaryProfileIoExecutor());
     handling.put(uuid, future);
     return future;
   }
@@ -211,28 +246,44 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
   }
 
   @Override
-  public @NotNull CompletableFuture<UUID> name2UuidFuture(@NotNull final String name, final boolean writeCache, @NotNull final ExecutorService executorService) {
+  public @NotNull CompletableFuture<UUID> name2UuidFuture(
+      @NotNull final String name,
+      final boolean writeCache,
+      @NotNull final ExecutorService executorService) {
 
-    for(final Map.Entry<UUID, Optional<String>> entry : nameCache.asMap().entrySet()) {
-      if(entry.getValue().isPresent() && entry.getValue().get().equals(name)) {
+    for (final Map.Entry<UUID, Optional<String>> entry : nameCache.asMap().entrySet()) {
+      if (entry.getValue().isPresent() && entry.getValue().get().equals(name)) {
         return CompletableFuture.completedFuture(entry.getKey());
       }
     }
     final Map<Object, CompletableFuture<?>> handling = getExecutorRef(executorService);
-    @SuppressWarnings("unchecked") final CompletableFuture<UUID> inProgress = (CompletableFuture<UUID>)handling.get(name);
-    if(inProgress != null) {
-      Log.debug("Reused " + inProgress + " for name2Uuid lookup: name=" + name + ", writeCache=" + writeCache + ", executorService=" + executorService);
+    @SuppressWarnings("unchecked")
+    final CompletableFuture<UUID> inProgress = (CompletableFuture<UUID>) handling.get(name);
+    if (inProgress != null) {
+      Log.debug(
+          "Reused "
+              + inProgress
+              + " for name2Uuid lookup: name="
+              + name
+              + ", writeCache="
+              + writeCache
+              + ", executorService="
+              + executorService);
       return inProgress;
     }
     final CompletableFuture<UUID> future =
-            CompletableFuture.supplyAsync(
-                    ()->resolver.name2Uuid(name, executorService, (uuid)->{
+        CompletableFuture.supplyAsync(
+            () ->
+                resolver.name2Uuid(
+                    name,
+                    executorService,
+                    (uuid) -> {
                       handling.remove(name);
-                      if(writeCache) {
+                      if (writeCache) {
                         cache(uuid, name);
                       }
                     }),
-                    QuickExecutor.getPrimaryProfileIoExecutor());
+            QuickExecutor.getPrimaryProfileIoExecutor());
     handling.put(name, future);
     return future;
   }
@@ -240,19 +291,18 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
   @Override
   public void cache(@NotNull final UUID uuid, @Nullable final String name) {
 
-    if(name == null) {
+    if (name == null) {
       return;
     }
     this.nameCache.put(uuid, Optional.of(name));
-    if(plugin.getConfig().getBoolean("database.disable-username-cache", false)) {
+    if (plugin.getConfig().getBoolean("database.disable-username-cache", false)) {
       return;
     }
     final DatabaseHelper databaseHelper = plugin.getDatabaseHelper();
-    if(databaseHelper != null) {
+    if (databaseHelper != null) {
       databaseHelper.updatePlayerProfile(uuid, null, name);
     }
   }
-
 
   @Override
   public boolean isCached(@NotNull final UUID uuid) {
@@ -297,14 +347,25 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     }
 
     @Nullable
-    public String uuid2Name(@NotNull final UUID uuid, @NotNull final ExecutorService executorService, @NotNull final Consumer<String> endCallback) {
+    public String uuid2Name(
+        @NotNull final UUID uuid,
+        @NotNull final ExecutorService executorService,
+        @NotNull final Consumer<String> endCallback) {
 
       String name = null;
-      try(final PerfMonitor perf = new PerfMonitor("Username Lookup - " + uuid)) {
-        final GrabConcurrentTask<String> grabConcurrentTask = new GrabConcurrentTask<>(executorService, new DatabaseFindNameTask(plugin.getDatabaseHelper(), uuid), new BukkitFindNameTask(uuid), new EssentialsXFindNameTask(uuid), new PlayerDBFindNameTask(uuid));
-        name = grabConcurrentTask.invokeAll("Username Lookup - " + uuid, 10, TimeUnit.SECONDS, Objects::nonNull);
+      try (final PerfMonitor perf = new PerfMonitor("Username Lookup - " + uuid)) {
+        final GrabConcurrentTask<String> grabConcurrentTask =
+            new GrabConcurrentTask<>(
+                executorService,
+                new DatabaseFindNameTask(plugin.getDatabaseHelper(), uuid),
+                new BukkitFindNameTask(uuid),
+                new EssentialsXFindNameTask(uuid),
+                new PlayerDBFindNameTask(uuid));
+        name =
+            grabConcurrentTask.invokeAll(
+                "Username Lookup - " + uuid, 10, TimeUnit.SECONDS, Objects::nonNull);
         return name;
-      } catch(final InterruptedException e) {
+      } catch (final InterruptedException e) {
         return null;
       } finally {
         endCallback.accept(name);
@@ -312,18 +373,30 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     }
 
     @NotNull
-    public UUID name2Uuid(@NotNull final String name, @NotNull final ExecutorService executorService, @NotNull final Consumer<UUID> endCallback) {
+    public UUID name2Uuid(
+        @NotNull final String name,
+        @NotNull final ExecutorService executorService,
+        @NotNull final Consumer<UUID> endCallback) {
 
-      UUID uuid = UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8));
-      try(final PerfMonitor perf = new PerfMonitor("UniqueID Lookup - " + name)) {
-        final GrabConcurrentTask<UUID> grabConcurrentTask = new GrabConcurrentTask<>(executorService, new DatabaseFindUUIDTask(plugin.getDatabaseHelper(), name), new BukkitFindUUIDTask(name), new EssentialsXFindUUIDTask(name), new PlayerDBFindUUIDTask(name));
+      UUID uuid =
+          UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8));
+      try (final PerfMonitor perf = new PerfMonitor("UniqueID Lookup - " + name)) {
+        final GrabConcurrentTask<UUID> grabConcurrentTask =
+            new GrabConcurrentTask<>(
+                executorService,
+                new DatabaseFindUUIDTask(plugin.getDatabaseHelper(), name),
+                new BukkitFindUUIDTask(name),
+                new EssentialsXFindUUIDTask(name),
+                new PlayerDBFindUUIDTask(name));
         // This cannot fail.
-        final UUID lookupResult = grabConcurrentTask.invokeAll("UniqueID Lookup - " + name, 15, TimeUnit.SECONDS, Objects::nonNull);
-        if(lookupResult != null) {
+        final UUID lookupResult =
+            grabConcurrentTask.invokeAll(
+                "UniqueID Lookup - " + name, 15, TimeUnit.SECONDS, Objects::nonNull);
+        if (lookupResult != null) {
           uuid = lookupResult;
         }
         return uuid;
-      } catch(final InterruptedException e) {
+      } catch (final InterruptedException e) {
         return uuid;
       } finally {
         endCallback.accept(uuid);
@@ -343,7 +416,7 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     @Override
     public UUID get() {
 
-      if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-bukkit-uuid", true)) {
+      if (!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-bukkit-uuid", true)) {
         return null;
       }
       final OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(name);
@@ -365,12 +438,16 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     @Override
     public UUID get() {
 
-      if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-playerdb-uuid", false)) {
+      if (!QuickShop.getInstance()
+          .getConfig()
+          .getBoolean("uuid-lookup.allow-playerdb-uuid", false)) {
         return null;
       }
-      final HttpResponse<String> response = Unirest.get("https://playerdb.co/api/player/minecraft/" + name).asString();
-      final PlayerDBResponse playerDBResponse = JsonUtil.getGson().fromJson(response.getBody(), PlayerDBResponse.class);
-      if(!playerDBResponse.getSuccess()) {
+      final HttpResponse<String> response =
+          Unirest.get("https://playerdb.co/api/player/minecraft/" + name).asString();
+      final PlayerDBResponse playerDBResponse =
+          JsonUtil.getGson().fromJson(response.getBody(), PlayerDBResponse.class);
+      if (!playerDBResponse.getSuccess()) {
         return null;
       }
       return UUID.fromString(playerDBResponse.getData().getPlayer().getId());
@@ -380,10 +457,13 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
 
       @SerializedName("code")
       private String code;
+
       @SerializedName("message")
       private String message;
+
       @SerializedName("data")
       private DataDTO data;
+
       @SerializedName("success")
       private Boolean success;
 
@@ -446,14 +526,19 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
 
           @SerializedName("meta")
           private MetaDTO meta;
+
           @SerializedName("username")
           private String username;
+
           @SerializedName("id")
           private String id;
+
           @SerializedName("raw_id")
           private String rawId;
+
           @SerializedName("avatar")
           private String avatar;
+
           @SerializedName("name_history")
           private List<?> nameHistory;
 
@@ -549,12 +634,16 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     @Override
     public String get() {
 
-      if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-playerdb-name", false)) {
+      if (!QuickShop.getInstance()
+          .getConfig()
+          .getBoolean("uuid-lookup.allow-playerdb-name", false)) {
         return null;
       }
-      final HttpResponse<String> response = Unirest.get("https://playerdb.co/api/player/minecraft/" + uuid).asString();
-      final PlayerDBResponse playerDBResponse = JsonUtil.getGson().fromJson(response.getBody(), PlayerDBResponse.class);
-      if(!playerDBResponse.getSuccess()) {
+      final HttpResponse<String> response =
+          Unirest.get("https://playerdb.co/api/player/minecraft/" + uuid).asString();
+      final PlayerDBResponse playerDBResponse =
+          JsonUtil.getGson().fromJson(response.getBody(), PlayerDBResponse.class);
+      if (!playerDBResponse.getSuccess()) {
         return null;
       }
       return playerDBResponse.getData().getPlayer().getUsername();
@@ -564,10 +653,13 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
 
       @SerializedName("code")
       private String code;
+
       @SerializedName("message")
       private String message;
+
       @SerializedName("data")
       private DataDTO data;
+
       @SerializedName("success")
       private Boolean success;
 
@@ -630,14 +722,19 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
 
           @SerializedName("meta")
           private MetaDTO meta;
+
           @SerializedName("username")
           private String username;
+
           @SerializedName("id")
           private String id;
+
           @SerializedName("raw_id")
           private String rawId;
+
           @SerializedName("avatar")
           private String avatar;
+
           @SerializedName("name_history")
           private List<?> nameHistory;
 
@@ -733,7 +830,7 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     @Override
     public String get() {
 
-      if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-bukkit-name", true)) {
+      if (!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-bukkit-name", true)) {
         return null;
       }
       final OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
@@ -742,7 +839,6 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
       return name;
     }
   }
-
 
   static class EssentialsXFindUUIDTask implements Supplier<UUID> {
 
@@ -757,22 +853,24 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     public UUID get() {
 
       try {
-        if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-essentialsx-uuid", true)) {
+        if (!QuickShop.getInstance()
+            .getConfig()
+            .getBoolean("uuid-lookup.allow-essentialsx-uuid", true)) {
           return null;
         }
         final Plugin essPlugin = Bukkit.getPluginManager().getPlugin("Essentials");
-        if(essPlugin == null || !essPlugin.isEnabled()) {
+        if (essPlugin == null || !essPlugin.isEnabled()) {
           return null;
         }
-        final Essentials ess = (Essentials)essPlugin;
+        final Essentials ess = (Essentials) essPlugin;
         final User user = ess.getUser(name);
-        if(user == null) {
+        if (user == null) {
           return null;
         }
         final UUID uuid = user.getUUID();
         Log.debug("Lookup result: " + uuid);
         return uuid;
-      } catch(final Throwable th) {
+      } catch (final Throwable th) {
         return null;
       }
     }
@@ -791,27 +889,28 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     public String get() {
 
       try {
-        if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-essentialsx-name", true)) {
+        if (!QuickShop.getInstance()
+            .getConfig()
+            .getBoolean("uuid-lookup.allow-essentialsx-name", true)) {
           return null;
         }
         final Plugin essPlugin = Bukkit.getPluginManager().getPlugin("Essentials");
-        if(essPlugin == null || !essPlugin.isEnabled()) {
+        if (essPlugin == null || !essPlugin.isEnabled()) {
           return null;
         }
-        final Essentials ess = (Essentials)essPlugin;
+        final Essentials ess = (Essentials) essPlugin;
         final User user = ess.getUser(uuid);
-        if(user == null) {
+        if (user == null) {
           return null;
         }
         final String name = user.getName();
         Log.debug("Lookup result: " + name);
         return name;
-      } catch(final Throwable th) {
+      } catch (final Throwable th) {
         return null;
       }
     }
   }
-
 
   static class DatabaseFindNameTask implements Supplier<String> {
 
@@ -827,24 +926,27 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
     @Override
     public String get() {
 
-      if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-db-name", true)) {
+      if (!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-db-name", true)) {
         return null;
       }
-      if(this.db == null) {
+      if (this.db == null) {
         return null;
       }
       try {
         final String name = db.getPlayerName(uuid).get(30, TimeUnit.SECONDS);
         Log.debug("Lookup result: " + name);
         return name;
-      } catch(final InterruptedException e) {
+      } catch (final InterruptedException e) {
         Thread.currentThread().interrupt();
         return null;
-      } catch(final ExecutionException e) {
-        Log.debug("Error: a exception created while query the database for username looking up: " + e.getMessage());
+      } catch (final ExecutionException e) {
+        Log.debug(
+            "Error: a exception created while query the database for username looking up: "
+                + e.getMessage());
         return null;
-      } catch(final TimeoutException e) {
-        Log.debug("Warning, timeout when query the database for username looking up, slow connection?");
+      } catch (final TimeoutException e) {
+        Log.debug(
+            "Warning, timeout when query the database for username looking up, slow connection?");
         return null;
       }
     }
@@ -863,24 +965,27 @@ public class FastPlayerFinder implements PlayerFinder, SubPasteItem {
 
     @Override
     public UUID get() {
-      if(!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-db-uuid", true)) {
+      if (!QuickShop.getInstance().getConfig().getBoolean("uuid-lookup.allow-db-uuid", true)) {
         return null;
       }
-      if(this.db == null) {
+      if (this.db == null) {
         return null;
-      }/**/
+      } /**/
       try {
         final UUID uuid = db.getPlayerUUID(name).get(30, TimeUnit.SECONDS);
         Log.debug("Lookup result: " + uuid);
         return uuid;
-      } catch(final InterruptedException e) {
+      } catch (final InterruptedException e) {
         Thread.currentThread().interrupt();
         return null;
-      } catch(final ExecutionException e) {
-        Log.debug("Error: a exception created while query the database for unique id looking up: " + e.getMessage());
+      } catch (final ExecutionException e) {
+        Log.debug(
+            "Error: a exception created while query the database for unique id looking up: "
+                + e.getMessage());
         return null;
-      } catch(final TimeoutException e) {
-        Log.debug("Warning, timeout when query the database for unique id looking up, slow connection?");
+      } catch (final TimeoutException e) {
+        Log.debug(
+            "Warning, timeout when query the database for unique id looking up, slow connection?");
         return null;
       }
     }

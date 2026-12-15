@@ -1,4 +1,2 @@
-/**
- * The QuickShop API package
- */
+/** The QuickShop API package */
 package com.ghostchu.quickshop.api;

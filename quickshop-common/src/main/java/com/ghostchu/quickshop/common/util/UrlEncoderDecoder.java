@@ -12,22 +12,25 @@ import java.util.BitSet;
 @SuppressWarnings("all")
 public class UrlEncoderDecoder {
 
-  private static final BitSet safeCharacters;   //http://www.java2s.com/Code/Java/Network-Protocol/ProvidesamethodtoencodeanystringintoaURLsafeform.htm
-  private static final char[] hexadecimal = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F' };
+  private static final BitSet
+      safeCharacters; // http://www.java2s.com/Code/Java/Network-Protocol/ProvidesamethodtoencodeanystringintoaURLsafeform.htm
+  private static final char[] hexadecimal = {
+    '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'
+  };
 
   static {
     safeCharacters = new BitSet(256);
     int i;
     // 'lowalpha' rule
-    for(i = 'a'; i <= 'z'; i++) {
+    for (i = 'a'; i <= 'z'; i++) {
       safeCharacters.set(i);
     }
     // 'hialpha' rule
-    for(i = 'A'; i <= 'Z'; i++) {
+    for (i = 'A'; i <= 'Z'; i++) {
       safeCharacters.set(i);
     }
     // 'digit' rule
-    for(i = '0'; i <= '9'; i++) {
+    for (i = '0'; i <= '9'; i++) {
       safeCharacters.set(i);
     }
 
@@ -60,11 +63,11 @@ public class UrlEncoderDecoder {
     StringBuilder bufferPath = new StringBuilder(path);
     ByteArrayOutputStream decodePath = new ByteArrayOutputStream(maxBytesPerChar);
 
-    for(int i = 0; i < bufferPath.length(); i++) {
-      if(bufferPath.charAt(i) != '%') {
+    for (int i = 0; i < bufferPath.length(); i++) {
+      if (bufferPath.charAt(i) != '%') {
         decodePath.write(bufferPath.charAt(i));
       } else {
-        char mixChar = (char)Integer.parseInt(bufferPath.substring(i + 1, i + 3), 16);
+        char mixChar = (char) Integer.parseInt(bufferPath.substring(i + 1, i + 3), 16);
         i += 2;
         decodePath.write(mixChar);
       }
@@ -72,15 +75,13 @@ public class UrlEncoderDecoder {
     return decodePath.toString(StandardCharsets.UTF_8);
   }
 
-
   /**
    * Encode a path as required by the URL specification (<a
-   * href="http://www.ietf.org/rfc/rfc1738.txt"> RFC 1738</a>). This differs from
-   * <code>java.net.URLEncoder.encode()</code> which encodes according to the
-   * <code>x-www-form-urlencoded</code> MIME format.
+   * href="http://www.ietf.org/rfc/rfc1738.txt">RFC 1738</a>). This differs from <code>
+   * java.net.URLEncoder.encode()</code> which encodes according to the <code>x-www-form-urlencoded
+   * </code> MIME format.
    *
    * @param path the path to encode
-   *
    * @return the encoded path
    */
   public static String encodePath(String path) {
@@ -95,26 +96,26 @@ public class UrlEncoderDecoder {
     OutputStreamWriter writer;
     try {
       writer = new OutputStreamWriter(buf, StandardCharsets.UTF_8);
-    } catch(Exception e) {
+    } catch (Exception e) {
       e.printStackTrace();
       writer = new OutputStreamWriter(buf);
     }
 
-    for(int i = 0; i < path.length(); i++) {
+    for (int i = 0; i < path.length(); i++) {
       int c = path.charAt(i);
-      if(safeCharacters.get(c)) {
-        rewrittenPath.append((char)c);
+      if (safeCharacters.get(c)) {
+        rewrittenPath.append((char) c);
       } else {
         // convert to external encoding before hex conversion
         try {
           writer.write(c);
           writer.flush();
-        } catch(IOException e) {
+        } catch (IOException e) {
           buf.reset();
           continue;
         }
         byte[] ba = buf.toByteArray();
-        for(byte toEncode : ba) {
+        for (byte toEncode : ba) {
           // Converting each byte in the buffer
           rewrittenPath.append('%');
           int low = (toEncode & 0x0f);
@@ -129,7 +130,6 @@ public class UrlEncoderDecoder {
     return rewrittenPath.toString();
   }
 
-
   public static String encodeToLegalPath(String path) {
 
     int maxBytesPerChar = 10;
@@ -138,25 +138,25 @@ public class UrlEncoderDecoder {
     OutputStreamWriter writer;
     try {
       writer = new OutputStreamWriter(buf, StandardCharsets.UTF_8);
-    } catch(Exception e) {
+    } catch (Exception e) {
       e.printStackTrace();
       writer = new OutputStreamWriter(buf);
     }
 
-    for(int i = 0; i < path.length(); i++) {
+    for (int i = 0; i < path.length(); i++) {
       int c = path.charAt(i);
-      if(safeCharacters.get(c) || (char)c == '%') { //其實只加了這一小行，讓已經被encode的值不要再被encode了
-        rewrittenPath.append((char)c);
+      if (safeCharacters.get(c) || (char) c == '%') { // 其實只加了這一小行，讓已經被encode的值不要再被encode了
+        rewrittenPath.append((char) c);
       } else {
         try {
           writer.write(c);
           writer.flush();
-        } catch(IOException e) {
+        } catch (IOException e) {
           buf.reset();
           continue;
         }
         byte[] ba = buf.toByteArray();
-        for(byte toEncode : ba) {
+        for (byte toEncode : ba) {
           rewrittenPath.append('%');
           int low = (toEncode & 0x0f);
           int high = ((toEncode & 0xf0) >> 4);

@@ -5,19 +5,18 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.event.Cancellable;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Parent class for all cancellable events.
- */
+/** Parent class for all cancellable events. */
 public interface QSCancellable extends Cancellable {
 
   @Nullable
   Component getCancelReason();
 
-  default void setCancelled(final boolean cancel, @Nullable final String reason) throws IllegalStateException {
+  default void setCancelled(final boolean cancel, @Nullable final String reason)
+      throws IllegalStateException {
 
-    if(reason == null) {
+    if (reason == null) {
 
-      setCancelled(cancel, (Component)null);
+      setCancelled(cancel, (Component) null);
       return;
     }
     setCancelled(cancel, LegacyComponentSerializer.legacySection().deserialize(reason));
@@ -29,6 +28,6 @@ public interface QSCancellable extends Cancellable {
   @Deprecated
   default void setCancelled(final boolean cancel) throws IllegalStateException {
 
-    setCancelled(cancel, (Component)null);
+    setCancelled(cancel, (Component) null);
   }
 }

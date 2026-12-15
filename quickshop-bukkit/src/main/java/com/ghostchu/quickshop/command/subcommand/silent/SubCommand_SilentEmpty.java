@@ -10,7 +10,6 @@ import com.ghostchu.quickshop.util.logger.Log;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-
 public class SubCommand_SilentEmpty extends SubCommand_SilentBase {
 
   public SubCommand_SilentEmpty(final QuickShop plugin) {
@@ -19,16 +18,17 @@ public class SubCommand_SilentEmpty extends SubCommand_SilentBase {
   }
 
   @Override
-  protected void doSilentCommand(final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
+  protected void doSilentCommand(
+      final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
 
-    if(!(shop instanceof final ContainerShop cs)) {
+    if (!(shop instanceof final ContainerShop cs)) {
       plugin.text().of(sender, "not-looking-at-shop").send();
       return;
     }
 
     final InventoryWrapper inventory = cs.getInventory();
 
-    if(inventory == null) {
+    if (inventory == null) {
       Log.debug("Inventory is empty! " + cs);
       return;
     }

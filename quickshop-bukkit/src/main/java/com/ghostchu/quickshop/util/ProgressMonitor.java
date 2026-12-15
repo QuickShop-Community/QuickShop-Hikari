@@ -1,26 +1,27 @@
 package com.ghostchu.quickshop.util;
 
-import org.apache.commons.lang3.tuple.Triple;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
+import org.apache.commons.lang3.tuple.Triple;
+import org.jetbrains.annotations.NotNull;
 
 public class ProgressMonitor<T> implements Iterable<T> {
 
   private final Collection<T> elements;
   private final Consumer<Triple<Long, Long, T>> callback;
 
-  public ProgressMonitor(@NotNull final Collection<T> elements, final Consumer<Triple<Long, Long, T>> callback) {
+  public ProgressMonitor(
+      @NotNull final Collection<T> elements, final Consumer<Triple<Long, Long, T>> callback) {
 
     this.elements = elements;
     this.callback = callback;
   }
 
-  public ProgressMonitor(@NotNull final T[] elements, final Consumer<Triple<Long, Long, T>> callback) {
+  public ProgressMonitor(
+      @NotNull final T[] elements, final Consumer<Triple<Long, Long, T>> callback) {
 
     this.elements = Arrays.asList(elements);
     this.callback = callback;

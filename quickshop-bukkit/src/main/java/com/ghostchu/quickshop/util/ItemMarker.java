@@ -6,12 +6,6 @@ import com.ghostchu.quickshop.util.paste.item.SubPasteItem;
 import com.ghostchu.quickshop.util.paste.util.HTMLTable;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.Reloadable;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -20,6 +14,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class ItemMarker implements Reloadable, SubPasteItem {
 
@@ -27,7 +26,7 @@ public class ItemMarker implements Reloadable, SubPasteItem {
   private final QuickShop plugin;
   private final Map<String, ItemStack> stacks = new HashMap<>();
   private final File file;
-  //private static final String NAME_REG_EXP = "\\w";
+  // private static final String NAME_REG_EXP = "\\w";
   private final Pattern namePattern = Pattern.compile(NAME_REG_EXP);
   private YamlConfiguration configuration;
 
@@ -49,12 +48,12 @@ public class ItemMarker implements Reloadable, SubPasteItem {
   public void init() {
 
     stacks.clear();
-    if(!file.exists()) {
+    if (!file.exists()) {
       initDefaultConfiguration(file);
     }
     configuration = YamlConfiguration.loadConfiguration(file);
-    for(final String key : configuration.getKeys(false)) {
-      if(configuration.isItemStack(key)) {
+    for (final String key : configuration.getKeys(false)) {
+      if (configuration.isItemStack(key)) {
         stacks.put(key, configuration.getItemStack(key));
       }
     }
@@ -68,7 +67,7 @@ public class ItemMarker implements Reloadable, SubPasteItem {
       //noinspection ResultOfMethodCallIgnored
       file.createNewFile();
       yamlConfiguration.save(file);
-    } catch(Exception e) {
+    } catch (Exception e) {
       Log.permission(Level.SEVERE, "Failed to create default items configuration file");
       plugin.logger().error("Failed to create default items configuration", e);
     }
@@ -83,8 +82,8 @@ public class ItemMarker implements Reloadable, SubPasteItem {
   @Nullable
   public String get(@NotNull final ItemStack item) {
 
-    for(final Map.Entry<String, ItemStack> entry : stacks.entrySet()) {
-      if(plugin.getItemMatcher().matches(entry.getValue(), item)) {
+    for (final Map.Entry<String, ItemStack> entry : stacks.entrySet()) {
+      if (plugin.getItemMatcher().matches(entry.getValue(), item)) {
         return entry.getKey();
       }
     }
@@ -107,12 +106,12 @@ public class ItemMarker implements Reloadable, SubPasteItem {
   @NotNull
   public OperationResult remove(@NotNull final String itemName) {
 
-    if(!stacks.containsKey(itemName)) {
+    if (!stacks.containsKey(itemName)) {
       return OperationResult.NOT_EXISTS;
     }
     stacks.remove(itemName);
     configuration.set(itemName, null);
-    if(saveConfig()) {
+    if (saveConfig()) {
       Log.debug("Removed item " + itemName + " !");
       return OperationResult.SUCCESS;
     } else {
@@ -125,7 +124,7 @@ public class ItemMarker implements Reloadable, SubPasteItem {
     try {
       configuration.save(file);
       return true;
-    } catch(IOException e) {
+    } catch (IOException e) {
       plugin.logger().warn("Failed to save items.yml", e);
       return false;
     }
@@ -134,15 +133,15 @@ public class ItemMarker implements Reloadable, SubPasteItem {
   @NotNull
   public OperationResult save(@NotNull final String itemName, @NotNull final ItemStack itemStack) {
 
-    if(stacks.containsKey(itemName)) {
+    if (stacks.containsKey(itemName)) {
       return OperationResult.NAME_CONFLICT;
     }
-    if(!namePattern.matcher(itemName).matches()) {
+    if (!namePattern.matcher(itemName).matches()) {
       return OperationResult.REGEXP_FAILURE;
     }
     stacks.put(itemName, itemStack);
     configuration.set(itemName, itemStack);
-    if(saveConfig()) {
+    if (saveConfig()) {
       Log.debug("Saved item " + itemName + " !");
       return OperationResult.SUCCESS;
     } else {
@@ -155,8 +154,14 @@ public class ItemMarker implements Reloadable, SubPasteItem {
 
     final HTMLTable table = new HTMLTable(2);
     table.setTableTitle("Name", "Item");
-    for(final Map.Entry<String, ItemStack> entry : stacks.entrySet()) {
-      table.insert(entry.getKey(), PlainTextComponentSerializer.plainText().serialize(Util.getItemStackName(entry.getValue())) + " [" + entry.getValue().getType().getKey() + "]");
+    for (final Map.Entry<String, ItemStack> entry : stacks.entrySet()) {
+      table.insert(
+          entry.getKey(),
+          PlainTextComponentSerializer.plainText()
+                  .serialize(Util.getItemStackName(entry.getValue()))
+              + " ["
+              + entry.getValue().getType().getKey()
+              + "]");
     }
     return table.render();
   }

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.economy.transaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -19,11 +20,10 @@ package com.ghostchu.quickshop.api.economy.transaction;
 
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.operation.Operation;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.math.BigDecimal;
 import java.util.List;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * EconomyTransaction
@@ -37,7 +37,7 @@ public interface EconomyTransaction {
    * Retrieves the currency associated with this transaction.
    *
    * @return a String value representing the currency of the transaction, or null if no currency is
-   * set
+   *     set
    */
   @Nullable
   String currency();
@@ -83,7 +83,7 @@ public interface EconomyTransaction {
    * Retrieves the QUser object representing the user associated with this transaction.
    *
    * @return the QUser object representing the user associated with this transaction, or null if no
-   * user is set
+   *     user is set
    */
   @Nullable
   QUser from();
@@ -99,7 +99,7 @@ public interface EconomyTransaction {
    * Retrieves the QUser object representing the user associated with this transaction.
    *
    * @return the QUser object representing the user associated with this transaction, or null if no
-   * user is set
+   *     user is set
    */
   @Nullable
   QUser to();
@@ -128,8 +128,8 @@ public interface EconomyTransaction {
   void taxer(final @Nullable QUser user);
 
   /**
-   * Calculates and retrieves the tax amount associated with this transaction
-   * based on the defined tax rules or system configuration.
+   * Calculates and retrieves the tax amount associated with this transaction based on the defined
+   * tax rules or system configuration.
    *
    * @return a BigDecimal representing the calculated tax amount for the transaction
    * @since 6.2.0.11
@@ -147,7 +147,8 @@ public interface EconomyTransaction {
   /**
    * Retrieves the tax amount associated with the originator of the transaction.
    *
-   * @return the tax amount originating from the source of the transaction, represented as a BigDecimal
+   * @return the tax amount originating from the source of the transaction, represented as a
+   *     BigDecimal
    * @since 6.2.0.11
    */
   BigDecimal fromTax();
@@ -185,7 +186,6 @@ public interface EconomyTransaction {
    * Commits the current transaction with the provided callback, finalizing all operations made.
    *
    * @param callback the callback to be executed during the commit process
-   *
    * @return true if the commit operation is successful, false otherwise
    */
   boolean commit(@NotNull TransactionCallback callback);
@@ -195,8 +195,7 @@ public interface EconomyTransaction {
    * if one operation fails.
    *
    * @param continueOnFail a boolean flag indicating whether to continue rolling back if an
-   *                       operation fails
-   *
+   *     operation fails
    * @return a List of Operation objects representing the rollback status of each operation
    */
   List<Operation> rollback(final boolean continueOnFail);

@@ -29,8 +29,10 @@ public class BungeeListener extends AbstractQSListener implements PluginMessageL
   public void register() {
 
     super.register();
-    Bukkit.getMessenger().registerIncomingPluginChannel(plugin.getJavaPlugin(), CHAT_FORWARD_CHANNEL, this);
-    Bukkit.getMessenger().registerOutgoingPluginChannel(plugin.getJavaPlugin(), CHAT_FORWARD_CHANNEL);
+    Bukkit.getMessenger()
+        .registerIncomingPluginChannel(plugin.getJavaPlugin(), CHAT_FORWARD_CHANNEL, this);
+    Bukkit.getMessenger()
+        .registerOutgoingPluginChannel(plugin.getJavaPlugin(), CHAT_FORWARD_CHANNEL);
     plugin.logger().info("BungeeCord messenger listener registered!");
   }
 
@@ -38,7 +40,8 @@ public class BungeeListener extends AbstractQSListener implements PluginMessageL
   public void unregister() {
 
     super.unregister();
-    Bukkit.getMessenger().unregisterIncomingPluginChannel(plugin.getJavaPlugin(), CHAT_FORWARD_CHANNEL);
+    Bukkit.getMessenger()
+        .unregisterIncomingPluginChannel(plugin.getJavaPlugin(), CHAT_FORWARD_CHANNEL);
     plugin.logger().info("BungeeCord messenger listener unregistered!");
   }
 
@@ -50,7 +53,7 @@ public class BungeeListener extends AbstractQSListener implements PluginMessageL
 
   public void notifyForCancel(final Player player) {
 
-    if(!plugin.getJavaPlugin().isEnabled()) {
+    if (!plugin.getJavaPlugin().isEnabled()) {
       return;
     }
     final ByteArrayDataOutput out = ByteStreams.newDataOutput();
@@ -62,7 +65,7 @@ public class BungeeListener extends AbstractQSListener implements PluginMessageL
 
   public void notifyForForward(final Player player) {
 
-    if(!plugin.getJavaPlugin().isEnabled()) {
+    if (!plugin.getJavaPlugin().isEnabled()) {
       return;
     }
     final ByteArrayDataOutput out = ByteStreams.newDataOutput();
@@ -73,22 +76,31 @@ public class BungeeListener extends AbstractQSListener implements PluginMessageL
   }
 
   @Override
-  public void onPluginMessageReceived(@NotNull final String channel, @NotNull final Player player, @NotNull final byte[] bytes) {
+  public void onPluginMessageReceived(
+      @NotNull final String channel, @NotNull final Player player, @NotNull final byte[] bytes) {
 
-    if(!CHAT_FORWARD_CHANNEL.equalsIgnoreCase(channel)) {
+    if (!CHAT_FORWARD_CHANNEL.equalsIgnoreCase(channel)) {
       return;
     }
 
     try {
       final ByteArrayDataInput in = ByteStreams.newDataInput(bytes);
       final String subChannel = in.readUTF();
-      if(!CHAT_FORWARD_SUB_CHANNEL_FORWARD.equalsIgnoreCase(subChannel)) {
+      if (!CHAT_FORWARD_SUB_CHANNEL_FORWARD.equalsIgnoreCase(subChannel)) {
         return;
       }
       final String chatMessage = in.readUTF();
-      Log.debug("Handling the plugin channel " + channel + " with sub channel " + subChannel + " on player " + player.getName() + " for message: " + chatMessage);
+      Log.debug(
+          "Handling the plugin channel "
+              + channel
+              + " with sub channel "
+              + subChannel
+              + " on player "
+              + player.getName()
+              + " for message: "
+              + chatMessage);
       plugin.getShopManager().handleChat(player, chatMessage);
-    } catch(Exception ignore) {
+    } catch (Exception ignore) {
 
     }
   }

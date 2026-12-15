@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.compatibility.matcherplus.matchers.impl;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -38,26 +39,27 @@ public class PyroFishingCheck implements ItemCheck {
    * Check if this check applies to the specified ItemStack
    *
    * @param stack the ItemStack to check
-   *
    * @return true if the check applies to the ItemStack, otherwise false
    */
   @Override
   public boolean applies(final @Nullable ItemStack stack) {
 
-    if(stack == null || stack.getItemMeta() == null) {
+    if (stack == null || stack.getItemMeta() == null) {
 
       return false;
     }
-    return stack.getItemMeta().getPersistentDataContainer().has(fishNumberKey, PersistentDataType.INTEGER)
-           && stack.getItemMeta().getPersistentDataContainer().has(tierKey, PersistentDataType.STRING);
+    return stack
+            .getItemMeta()
+            .getPersistentDataContainer()
+            .has(fishNumberKey, PersistentDataType.INTEGER)
+        && stack.getItemMeta().getPersistentDataContainer().has(tierKey, PersistentDataType.STRING);
   }
 
   /**
    * Checks if two ItemStack objects match each other.
    *
-   * @param stack   the first ItemStack to compare
+   * @param stack the first ItemStack to compare
    * @param compare the second ItemStack to compare
-   *
    * @return true if the two ItemStack objects match, false otherwise
    */
   @Override
@@ -69,21 +71,28 @@ public class PyroFishingCheck implements ItemCheck {
     final String originalFishTier = fishTier(stack);
     final String testerFishTier = fishTier(compare);
 
-    return originalFishNumber == testerFishNumber && originalFishTier.equalsIgnoreCase(testerFishTier);
+    return originalFishNumber == testerFishNumber
+        && originalFishTier.equalsIgnoreCase(testerFishTier);
   }
 
   public Integer fishNumber(final ItemStack stack) {
 
-    if(stack.getItemMeta() != null) {
-      return stack.getItemMeta().getPersistentDataContainer().getOrDefault(fishNumberKey, PersistentDataType.INTEGER, -1);
+    if (stack.getItemMeta() != null) {
+      return stack
+          .getItemMeta()
+          .getPersistentDataContainer()
+          .getOrDefault(fishNumberKey, PersistentDataType.INTEGER, -1);
     }
     return -1;
   }
 
   public String fishTier(final ItemStack stack) {
 
-    if(stack.getItemMeta() != null) {
-      return stack.getItemMeta().getPersistentDataContainer().getOrDefault(tierKey, PersistentDataType.STRING, "NO_TIER");
+    if (stack.getItemMeta() != null) {
+      return stack
+          .getItemMeta()
+          .getPersistentDataContainer()
+          .getOrDefault(tierKey, PersistentDataType.STRING, "NO_TIER");
     }
     return "NO_TIER";
   }

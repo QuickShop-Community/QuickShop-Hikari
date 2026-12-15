@@ -1,16 +1,16 @@
 package com.ghostchu.quickshop.util.paste.util;
 
 import com.ghostchu.quickshop.common.util.CommonUtil;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class HTMLTable {
 
-  private static final String TEMPLATE = """           
+  private static final String TEMPLATE =
+      """
                                          <table style="table-layout: fixed;">
                                            {col}
                                            {thead}
@@ -37,7 +37,7 @@ public class HTMLTable {
   /**
    * Creates an HTML Table
    *
-   * @param maxColumns      Table max columns, any more columns will be ignored
+   * @param maxColumns Table max columns, any more columns will be ignored
    * @param firstColumnBold Whether the first column should be bolded
    */
   public HTMLTable(final int maxColumns, final boolean firstColumnBold) {
@@ -50,15 +50,15 @@ public class HTMLTable {
    * Insert new row to the table
    *
    * @param data The data to insert, any more columns which overflowed than maxColumns will be
-   *             ignored
+   *     ignored
    */
   public void insert(@NotNull final Object... data) {
 
     final String[] f = new String[columns];
     Arrays.fill(f, "");
-    for(int i = 0; i < data.length; i++) {
+    for (int i = 0; i < data.length; i++) {
       Object obj = data[i];
-      if(obj == null) {
+      if (obj == null) {
         obj = "null";
       }
 
@@ -67,8 +67,8 @@ public class HTMLTable {
       }
       f[i] = obj.toString();
     }
-    if(firstColumnBold) {
-      if(!CommonUtil.isEmptyString(f[0])) {
+    if (firstColumnBold) {
+      if (!CommonUtil.isEmptyString(f[0])) {
         f[0] = "<b>" + f[0] + "</b>";
       }
     }
@@ -86,19 +86,19 @@ public class HTMLTable {
     final String thead = renderHead();
     final String tbody = renderBody();
     return TEMPLATE
-            .replace("{col}", renderColAttributes())
-            .replace("{thead}", thead)
-            .replace("{tbody}", tbody);
+        .replace("{col}", renderColAttributes())
+        .replace("{thead}", thead)
+        .replace("{tbody}", tbody);
   }
 
   @NotNull
   private String renderHead() {
 
     final StringBuilder tdBuilder = new StringBuilder();
-    if(title == null || title.length == 0) {
+    if (title == null || title.length == 0) {
       return "";
     }
-    for(final String headTitle : title) {
+    for (final String headTitle : title) {
       tdBuilder.append("<th>").append(headTitle).append("</th>");
     }
     return """
@@ -107,15 +107,16 @@ public class HTMLTable {
             {th}
            </tr>
            </thead>
-           """.replace("{th}", tdBuilder.toString());
+           """
+        .replace("{th}", tdBuilder.toString());
   }
 
   private String renderBody() {
 
     final StringBuilder tdBuilder = new StringBuilder();
-    for(final String[] line : data) {
+    for (final String[] line : data) {
       tdBuilder.append("<tr>");
-      for(final String recordEntry : line) {
+      for (final String recordEntry : line) {
         tdBuilder.append("<td>").append(recordEntry).append("</td>");
       }
       tdBuilder.append("</tr>");
@@ -124,7 +125,7 @@ public class HTMLTable {
   }
 
   private String renderColAttributes() {
-//        String base ="<col style=\"width: {length}%;\">\n";
+    //        String base ="<col style=\"width: {length}%;\">\n";
     final String base = "<col>\n";
     return base.replace("{length}", String.valueOf(100 / columns)).repeat(columns);
   }

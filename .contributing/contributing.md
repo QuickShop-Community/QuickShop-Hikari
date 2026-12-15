@@ -8,15 +8,34 @@ Below is an outline of the project structure for reference:
 
 ### Style Guidelines
 
-To maintain a consistent codebase, we ask that you use the code style defined in the [QuickShop_Style.xml](QuickShop_Style.xml) file. You can import this file into your IntelliJ environment by following these steps:
+QuickShop-Hikari follows the [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html). Java formatting is managed by [Spotless](https://github.com/diffplug/spotless) using Google's official [google-java-format](https://github.com/google/google-java-format) formatter, configured centrally in Gradle for all Java modules.
 
-1. Navigate to `File` -> `Settings` -> `Editor` -> `Code Style`.
-2. Click on the gear icon and select `Import Scheme`.
-3. Choose `IntelliJ IDEA code style XML` and select the `QuickShop_Style.xml` file located in the `.contributing/` folder.
+#### Google Java Conventions
 
-This will ensure that your code adheres to the project's formatting rules.
+- Use two spaces for block indentation and at least four spaces for continuation indentation.
+- Follow the 100-character column limit, subject to the exceptions in the Google Java Style Guide.
+- Use K&R brace placement and braces for control statements.
+- Avoid wildcard imports; keep static and non-static imports in separate, alphabetically sorted groups.
+- Follow Google's naming and Javadoc conventions for classes, methods, fields, and public APIs.
 
-#### 1. Final Obsession IntelliJ Plugin
+#### Formatting and Verification
+
+Run the following commands from the project root before submitting a pull request:
+
+```bash
+./gradlew spotlessApply
+./gradlew spotlessCheck
+```
+
+On Windows, use `gradlew.bat spotlessApply` and `gradlew.bat spotlessCheck` instead.
+
+`spotlessApply` automatically formats Java sources, while `spotlessCheck` verifies formatting without modifying files. Formatting checks are also part of the Gradle `check` and `build` lifecycle for Java modules. The formatter does not enforce every convention in the style guide, so naming, documentation, and other non-formatting requirements remain subject to code review.
+
+#### IntelliJ IDEA (Optional)
+
+Install the [google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format) and enable it in `Settings` -> `google-java-format Settings`. Select Google style, not AOSP. No custom IntelliJ XML scheme is required. Gradle Spotless remains the authoritative formatting check, regardless of the IDE used.
+
+#### Final Obsession IntelliJ Plugin (Optional)
 
 We recommend using the **Final Obsession** plugin to ensure that all applicable local variables, and method parameters are declared `final` where appropriate. This helps maintain immutability, enhancing code safety and readability.
 
@@ -27,7 +46,7 @@ We recommend using the **Final Obsession** plugin to ensure that all applicable 
 3. Click `Install`.
 4. Restart IntelliJ to activate the plugin.
 
-By using this plugin, you ensure that your code adheres to immutability standards when necessary.
+This is an additional project recommendation, not a requirement of Google Java Style.
 
 ## Contributor License Agreement (CLA)
 
@@ -66,9 +85,10 @@ Release branches are used to prepare for a new production release. They allow fo
 1. **Fork** the repository to your own GitHub account.
 2. **Clone** the forked repository to your local machine.
 3. **Create a new branch** for your changes using the branch naming guidelines above.
-4. **Commit** your changes with clear and descriptive commit messages.
-5. **Push** your changes to your fork.
-6. **Create a pull request** (PR) with a detailed explanation of your changes and any relevant issues.
+4. **Format and verify** your changes using `spotlessApply` and `spotlessCheck`.
+5. **Commit** your changes with clear and descriptive commit messages.
+6. **Push** your changes to your fork.
+7. **Create a pull request** (PR) with a detailed explanation of your changes and any relevant issues.
 
 Please ensure that your pull request is up to date with the latest version of the `main` branch before submission.
 
@@ -80,4 +100,6 @@ Thank you for your contribution!
 
 ## Resources
 - [License](https://www.gnu.org/licenses/agpl-3.0.html)
-- [Style File](QuickShop_Style.xml)
+- [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
+- [google-java-format](https://github.com/google/google-java-format)
+- [Spotless](https://github.com/diffplug/spotless)

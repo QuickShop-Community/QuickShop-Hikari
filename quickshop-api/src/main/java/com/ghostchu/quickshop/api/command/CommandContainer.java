@@ -2,18 +2,17 @@ package com.ghostchu.quickshop.api.command;
 
 import com.ghostchu.quickshop.api.CommonUtil;
 import com.ghostchu.quickshop.api.QuickShopAPI;
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.lang.reflect.Method;
-import java.util.List;
-import java.util.Objects;
-import java.util.function.Function;
-import java.util.function.Supplier;
 
 /**
  * Builds a CommandContainer that can be registered into CommandManager.
@@ -22,8 +21,7 @@ import java.util.function.Supplier;
  */
 public class CommandContainer {
 
-  @NotNull
-  private CommandHandler<?> executor;
+  @NotNull private CommandHandler<?> executor;
 
   private boolean hidden; // Hide from help, tabcomplete
   /*
@@ -31,18 +29,23 @@ public class CommandContainer {
   */
   private List<String> selectivePermissions;
   private List<String> permissions; // E.g quickshop.unlimited
-  @NotNull
-  private String prefix; // E.g /quickshop <prefix>
-  @Nullable
-  private Function<@NotNull String, @Nullable Component> description; // Will show in the /quickshop help, provide an arg that pass a player locale code
+  @NotNull private String prefix; // E.g /quickshop <prefix>
 
-  private boolean disabled; //Set command is disabled or not.
   @Nullable
-  private Supplier<Boolean> disabledSupplier; //Set command is disabled or not.
+  private Function<@NotNull String, @Nullable Component>
+      description; // Will show in the /quickshop help, provide an arg that pass a player locale
+
+  // code
+
+  private boolean disabled; // Set command is disabled or not.
+  @Nullable private Supplier<Boolean> disabledSupplier; // Set command is disabled or not.
+
   @Nullable
-  private Supplier<Component> disablePlaceholder; //Set the text shown if command disabled
+  private Supplier<Component> disablePlaceholder; // Set the text shown if command disabled
+
   @Nullable
-  private Function<@Nullable CommandSender, @NotNull Component> disableCallback; //Set the callback that should return a text to shown
+  private Function<@Nullable CommandSender, @NotNull Component>
+      disableCallback; // Set the callback that should return a text to shown
 
   private Class<?> executorType;
 
@@ -50,18 +53,24 @@ public class CommandContainer {
    * Gets the text should be shown while command was disabled.
    *
    * @param sender the sender
-   *
    * @return the text
    */
   @NotNull
   public final Component getDisableText(@NotNull final CommandSender sender) {
 
-    if(this.getDisableCallback() != null) {
+    if (this.getDisableCallback() != null) {
       return this.getDisableCallback().apply(sender);
-    } else if(this.getDisablePlaceholder() != null && !CommonUtil.isEmptyComponent(this.getDisablePlaceholder().get())) {
+    } else if (this.getDisablePlaceholder() != null
+        && !CommonUtil.isEmptyComponent(this.getDisablePlaceholder().get())) {
       return this.getDisablePlaceholder().get();
     } else {
-      return Component.empty().color(NamedTextColor.GRAY).append(QuickShopAPI.getInstance().getTextManager().of(sender, "command.feature-not-enabled").forLocale());
+      return Component.empty()
+          .color(NamedTextColor.GRAY)
+          .append(
+              QuickShopAPI.getInstance()
+                  .getTextManager()
+                  .of(sender, "command.feature-not-enabled")
+                  .forLocale());
     }
   }
 
@@ -69,7 +78,7 @@ public class CommandContainer {
   @NotNull
   public Class<?> getExecutorType() {
 
-    if(executorType == null) {
+    if (executorType == null) {
       bakeExecutorType();
     }
     return executorType;
@@ -78,9 +87,12 @@ public class CommandContainer {
   @ApiStatus.Internal
   public void bakeExecutorType() {
 
-    for(final Method declaredMethod : getExecutor().getClass().getMethods()) {
-      if("onCommand".equals(declaredMethod.getName()) || "onTabComplete".equals(declaredMethod.getName())) {
-        if(declaredMethod.getParameterCount() != 3 || declaredMethod.isSynthetic() || declaredMethod.isBridge()) {
+    for (final Method declaredMethod : getExecutor().getClass().getMethods()) {
+      if ("onCommand".equals(declaredMethod.getName())
+          || "onTabComplete".equals(declaredMethod.getName())) {
+        if (declaredMethod.getParameterCount() != 3
+            || declaredMethod.isSynthetic()
+            || declaredMethod.isBridge()) {
           continue;
         }
         executorType = declaredMethod.getParameterTypes()[0];
@@ -90,12 +102,23 @@ public class CommandContainer {
     executorType = Object.class;
   }
 
-  CommandContainer(@NotNull final CommandHandler<?> executor, final boolean hidden, final List<String> selectivePermissions, final List<String> permissions, @NotNull final String prefix, @Nullable final Function<@NotNull String, @Nullable Component> description, final boolean disabled, @Nullable final Supplier<Boolean> disabledSupplier, @Nullable final Supplier<Component> disablePlaceholder, @Nullable final Function<@Nullable CommandSender, @NotNull Component> disableCallback, final Class<?> executorType) {
+  CommandContainer(
+      @NotNull final CommandHandler<?> executor,
+      final boolean hidden,
+      final List<String> selectivePermissions,
+      final List<String> permissions,
+      @NotNull final String prefix,
+      @Nullable final Function<@NotNull String, @Nullable Component> description,
+      final boolean disabled,
+      @Nullable final Supplier<Boolean> disabledSupplier,
+      @Nullable final Supplier<Component> disablePlaceholder,
+      @Nullable final Function<@Nullable CommandSender, @NotNull Component> disableCallback,
+      final Class<?> executorType) {
 
-    if(executor == null) {
+    if (executor == null) {
       throw new NullPointerException("executor is marked non-null but is null");
-  }
-    if(prefix == null) {
+    }
+    if (prefix == null) {
       throw new NullPointerException("prefix is marked non-null but is null");
     }
     this.executor = executor;
@@ -125,13 +148,12 @@ public class CommandContainer {
     private Function<@Nullable CommandSender, @NotNull Component> disableCallback;
     private Class<?> executorType;
 
-    CommandContainerBuilder() {
+    CommandContainerBuilder() {}
 
-    }
+    public CommandContainer.CommandContainerBuilder executor(
+        @NotNull final CommandHandler<?> executor) {
 
-    public CommandContainer.CommandContainerBuilder executor(@NotNull final CommandHandler<?> executor) {
-
-      if(executor == null) {
+      if (executor == null) {
         throw new NullPointerException("executor is marked non-null but is null");
       }
       this.executor = executor;
@@ -144,21 +166,23 @@ public class CommandContainer {
       return this;
     }
 
-    public CommandContainer.CommandContainerBuilder selectivePermission(final String selectivePermission) {
+    public CommandContainer.CommandContainerBuilder selectivePermission(
+        final String selectivePermission) {
 
-      if(this.selectivePermissions == null) {
+      if (this.selectivePermissions == null) {
         this.selectivePermissions = new java.util.ArrayList<String>();
       }
       this.selectivePermissions.add(selectivePermission);
       return this;
     }
 
-    public CommandContainer.CommandContainerBuilder selectivePermissions(final java.util.Collection<? extends String> selectivePermissions) {
+    public CommandContainer.CommandContainerBuilder selectivePermissions(
+        final java.util.Collection<? extends String> selectivePermissions) {
 
-      if(selectivePermissions == null) {
+      if (selectivePermissions == null) {
         throw new NullPointerException("selectivePermissions cannot be null");
       }
-      if(this.selectivePermissions == null) {
+      if (this.selectivePermissions == null) {
         this.selectivePermissions = new java.util.ArrayList<String>();
       }
       this.selectivePermissions.addAll(selectivePermissions);
@@ -167,43 +191,45 @@ public class CommandContainer {
 
     public CommandContainer.CommandContainerBuilder clearSelectivePermissions() {
 
-      if(this.selectivePermissions != null) this.selectivePermissions.clear();
+      if (this.selectivePermissions != null) this.selectivePermissions.clear();
       return this;
     }
 
     public CommandContainer.CommandContainerBuilder permission(final String permission) {
 
-      if(this.permissions == null) this.permissions = new java.util.ArrayList<String>();
+      if (this.permissions == null) this.permissions = new java.util.ArrayList<String>();
       this.permissions.add(permission);
       return this;
     }
 
-    public CommandContainer.CommandContainerBuilder permissions(final java.util.Collection<? extends String> permissions) {
+    public CommandContainer.CommandContainerBuilder permissions(
+        final java.util.Collection<? extends String> permissions) {
 
-      if(permissions == null) {
+      if (permissions == null) {
         throw new NullPointerException("permissions cannot be null");
       }
-      if(this.permissions == null) this.permissions = new java.util.ArrayList<String>();
+      if (this.permissions == null) this.permissions = new java.util.ArrayList<String>();
       this.permissions.addAll(permissions);
       return this;
     }
 
     public CommandContainer.CommandContainerBuilder clearPermissions() {
 
-      if(this.permissions != null) this.permissions.clear();
+      if (this.permissions != null) this.permissions.clear();
       return this;
     }
 
     public CommandContainer.CommandContainerBuilder prefix(@NotNull final String prefix) {
 
-      if(prefix == null) {
+      if (prefix == null) {
         throw new NullPointerException("prefix is marked non-null but is null");
       }
       this.prefix = prefix;
       return this;
     }
 
-    public CommandContainer.CommandContainerBuilder description(@Nullable final Function<@NotNull String, @Nullable Component> description) {
+    public CommandContainer.CommandContainerBuilder description(
+        @Nullable final Function<@NotNull String, @Nullable Component> description) {
 
       this.description = description;
       return this;
@@ -215,19 +241,22 @@ public class CommandContainer {
       return this;
     }
 
-    public CommandContainer.CommandContainerBuilder disabledSupplier(@Nullable final Supplier<Boolean> disabledSupplier) {
+    public CommandContainer.CommandContainerBuilder disabledSupplier(
+        @Nullable final Supplier<Boolean> disabledSupplier) {
 
       this.disabledSupplier = disabledSupplier;
       return this;
     }
 
-    public CommandContainer.CommandContainerBuilder disablePlaceholder(@Nullable final Supplier<Component> disablePlaceholder) {
+    public CommandContainer.CommandContainerBuilder disablePlaceholder(
+        @Nullable final Supplier<Component> disablePlaceholder) {
 
       this.disablePlaceholder = disablePlaceholder;
       return this;
     }
 
-    public CommandContainer.CommandContainerBuilder disableCallback(@Nullable final Function<@Nullable CommandSender, @NotNull Component> disableCallback) {
+    public CommandContainer.CommandContainerBuilder disableCallback(
+        @Nullable final Function<@Nullable CommandSender, @NotNull Component> disableCallback) {
 
       this.disableCallback = disableCallback;
       return this;
@@ -242,18 +271,21 @@ public class CommandContainer {
     public CommandContainer build() {
 
       java.util.List<String> selectivePermissions;
-      switch(this.selectivePermissions == null? 0 : this.selectivePermissions.size()) {
+      switch (this.selectivePermissions == null ? 0 : this.selectivePermissions.size()) {
         case 0:
           selectivePermissions = java.util.Collections.emptyList();
           break;
         case 1:
-          selectivePermissions = java.util.Collections.singletonList(this.selectivePermissions.get(0));
+          selectivePermissions =
+              java.util.Collections.singletonList(this.selectivePermissions.get(0));
           break;
         default:
-          selectivePermissions = java.util.Collections.unmodifiableList(new java.util.ArrayList<String>(this.selectivePermissions));
+          selectivePermissions =
+              java.util.Collections.unmodifiableList(
+                  new java.util.ArrayList<String>(this.selectivePermissions));
       }
       java.util.List<String> permissions;
-      switch(this.permissions == null? 0 : this.permissions.size()) {
+      switch (this.permissions == null ? 0 : this.permissions.size()) {
         case 0:
           permissions = java.util.Collections.emptyList();
           break;
@@ -261,15 +293,50 @@ public class CommandContainer {
           permissions = java.util.Collections.singletonList(this.permissions.get(0));
           break;
         default:
-          permissions = java.util.Collections.unmodifiableList(new java.util.ArrayList<String>(this.permissions));
+          permissions =
+              java.util.Collections.unmodifiableList(
+                  new java.util.ArrayList<String>(this.permissions));
       }
-      return new CommandContainer(this.executor, this.hidden, selectivePermissions, permissions, this.prefix, this.description, this.disabled, this.disabledSupplier, this.disablePlaceholder, this.disableCallback, this.executorType);
+      return new CommandContainer(
+          this.executor,
+          this.hidden,
+          selectivePermissions,
+          permissions,
+          this.prefix,
+          this.description,
+          this.disabled,
+          this.disabledSupplier,
+          this.disablePlaceholder,
+          this.disableCallback,
+          this.executorType);
     }
 
     @Override
     public String toString() {
 
-      return "CommandContainer.CommandContainerBuilder(executor=" + this.executor + ", hidden=" + this.hidden + ", selectivePermissions=" + this.selectivePermissions + ", permissions=" + this.permissions + ", prefix=" + this.prefix + ", description=" + this.description + ", disabled=" + this.disabled + ", disabledSupplier=" + this.disabledSupplier + ", disablePlaceholder=" + this.disablePlaceholder + ", disableCallback=" + this.disableCallback + ", executorType=" + this.executorType + ")";
+      return "CommandContainer.CommandContainerBuilder(executor="
+          + this.executor
+          + ", hidden="
+          + this.hidden
+          + ", selectivePermissions="
+          + this.selectivePermissions
+          + ", permissions="
+          + this.permissions
+          + ", prefix="
+          + this.prefix
+          + ", description="
+          + this.description
+          + ", disabled="
+          + this.disabled
+          + ", disabledSupplier="
+          + this.disabledSupplier
+          + ", disablePlaceholder="
+          + this.disablePlaceholder
+          + ", disableCallback="
+          + this.disableCallback
+          + ", executorType="
+          + this.executorType
+          + ")";
     }
   }
 
@@ -336,7 +403,7 @@ public class CommandContainer {
 
   public void setExecutor(@NotNull final CommandHandler<?> executor) {
 
-    if(executor == null) {
+    if (executor == null) {
       throw new NullPointerException("executor is marked non-null but is null");
     }
     this.executor = executor;
@@ -359,13 +426,14 @@ public class CommandContainer {
 
   public void setPrefix(@NotNull final String prefix) {
 
-    if(prefix == null) {
+    if (prefix == null) {
       throw new NullPointerException("prefix is marked non-null but is null");
     }
     this.prefix = prefix;
   }
 
-  public void setDescription(@Nullable final Function<@NotNull String, @Nullable Component> description) {
+  public void setDescription(
+      @Nullable final Function<@NotNull String, @Nullable Component> description) {
 
     this.description = description;
   }
@@ -385,7 +453,8 @@ public class CommandContainer {
     this.disablePlaceholder = disablePlaceholder;
   }
 
-  public void setDisableCallback(@Nullable final Function<@Nullable CommandSender, @NotNull Component> disableCallback) {
+  public void setDisableCallback(
+      @Nullable final Function<@Nullable CommandSender, @NotNull Component> disableCallback) {
 
     this.disableCallback = disableCallback;
   }
@@ -398,31 +467,64 @@ public class CommandContainer {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof CommandContainer)) return false;
-    final CommandContainer other = (CommandContainer)o;
+    if (o == this) return true;
+    if (!(o instanceof CommandContainer)) return false;
+    final CommandContainer other = (CommandContainer) o;
     return this.isHidden() == other.isHidden()
-           && this.isDisabled() == other.isDisabled()
-           && Objects.equals(this.getExecutor(), other.getExecutor())
-           && Objects.equals(this.getSelectivePermissions(), other.getSelectivePermissions())
-           && Objects.equals(this.getPermissions(), other.getPermissions())
-           && Objects.equals(this.getPrefix(), other.getPrefix())
-           && Objects.equals(this.getDescription(), other.getDescription())
-           && Objects.equals(this.getDisabledSupplier(), other.getDisabledSupplier())
-           && Objects.equals(this.getDisablePlaceholder(), other.getDisablePlaceholder())
-           && Objects.equals(this.getDisableCallback(), other.getDisableCallback())
-           && Objects.equals(this.getExecutorType(), other.getExecutorType());
+        && this.isDisabled() == other.isDisabled()
+        && Objects.equals(this.getExecutor(), other.getExecutor())
+        && Objects.equals(this.getSelectivePermissions(), other.getSelectivePermissions())
+        && Objects.equals(this.getPermissions(), other.getPermissions())
+        && Objects.equals(this.getPrefix(), other.getPrefix())
+        && Objects.equals(this.getDescription(), other.getDescription())
+        && Objects.equals(this.getDisabledSupplier(), other.getDisabledSupplier())
+        && Objects.equals(this.getDisablePlaceholder(), other.getDisablePlaceholder())
+        && Objects.equals(this.getDisableCallback(), other.getDisableCallback())
+        && Objects.equals(this.getExecutorType(), other.getExecutorType());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.isHidden(), this.isDisabled(), this.getExecutor(), this.getSelectivePermissions(), this.getPermissions(), this.getPrefix(), this.getDescription(), this.getDisabledSupplier(), this.getDisablePlaceholder(), this.getDisableCallback(), this.getExecutorType());
+    return Objects.hash(
+        this.isHidden(),
+        this.isDisabled(),
+        this.getExecutor(),
+        this.getSelectivePermissions(),
+        this.getPermissions(),
+        this.getPrefix(),
+        this.getDescription(),
+        this.getDisabledSupplier(),
+        this.getDisablePlaceholder(),
+        this.getDisableCallback(),
+        this.getExecutorType());
   }
 
   @Override
   public String toString() {
 
-    return "CommandContainer(executor=" + this.getExecutor() + ", hidden=" + this.isHidden() + ", selectivePermissions=" + this.getSelectivePermissions() + ", permissions=" + this.getPermissions() + ", prefix=" + this.getPrefix() + ", description=" + this.getDescription() + ", disabled=" + this.isDisabled() + ", disabledSupplier=" + this.getDisabledSupplier() + ", disablePlaceholder=" + this.getDisablePlaceholder() + ", disableCallback=" + this.getDisableCallback() + ", executorType=" + this.getExecutorType() + ")";
+    return "CommandContainer(executor="
+        + this.getExecutor()
+        + ", hidden="
+        + this.isHidden()
+        + ", selectivePermissions="
+        + this.getSelectivePermissions()
+        + ", permissions="
+        + this.getPermissions()
+        + ", prefix="
+        + this.getPrefix()
+        + ", description="
+        + this.getDescription()
+        + ", disabled="
+        + this.isDisabled()
+        + ", disabledSupplier="
+        + this.getDisabledSupplier()
+        + ", disablePlaceholder="
+        + this.getDisablePlaceholder()
+        + ", disableCallback="
+        + this.getDisableCallback()
+        + ", executorType="
+        + this.getExecutorType()
+        + ")";
   }
 }

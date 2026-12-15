@@ -1,8 +1,6 @@
 package com.ghostchu.quickshop.api.shop;
 
-/**
- * ShopControlPanel showcase priority
- */
+/** ShopControlPanel showcase priority */
 public enum ShopControlPanelPriority {
   LOWEST(16),
   LOW(32),

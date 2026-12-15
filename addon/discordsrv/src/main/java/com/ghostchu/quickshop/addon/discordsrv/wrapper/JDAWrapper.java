@@ -1,9 +1,8 @@
 package com.ghostchu.quickshop.addon.discordsrv.wrapper;
 
 import github.scarsz.discordsrv.dependencies.jda.api.entities.MessageEmbed;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.UUID;
+import org.jetbrains.annotations.NotNull;
 
 public interface JDAWrapper {
 

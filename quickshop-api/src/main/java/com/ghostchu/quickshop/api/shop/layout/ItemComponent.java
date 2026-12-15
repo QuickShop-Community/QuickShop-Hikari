@@ -46,11 +46,13 @@ public interface ItemComponent {
   boolean appliesTo(@NotNull final ItemStack item);
 
   /**
-   * Determines if the given {@link RenderComponent} and {@link ItemStack} are applicable to this component.
+   * Determines if the given {@link RenderComponent} and {@link ItemStack} are applicable to this
+   * component.
    *
    * @param renderComponent the {@link RenderComponent} to be evaluated, must not be null
    * @param item the {@link ItemStack} to check applicability for, must not be null
-   * @return {@code true} if the render component and item stack are applicable, {@code false} otherwise
+   * @return {@code true} if the render component and item stack are applicable, {@code false}
+   *     otherwise
    */
   boolean appliesTo(@NotNull final RenderComponent renderComponent, final @NotNull ItemStack item);
 
@@ -65,11 +67,12 @@ public interface ItemComponent {
   /**
    * Renders a visual representation of the provided {@link RenderComponent} and {@link ItemStack}.
    *
-   * @param renderComponent the {@link RenderComponent} to be used for generating the rendered output,
-   *                        must not be null
-   * @param item the {@link ItemStack} associated with the rendering process,
-   *             must not be null
-   * @return a {@link Component} representing the rendered output based on the given render component and item stack
+   * @param renderComponent the {@link RenderComponent} to be used for generating the rendered
+   *     output, must not be null
+   * @param item the {@link ItemStack} associated with the rendering process, must not be null
+   * @return a {@link Component} representing the rendered output based on the given render
+   *     component and item stack
    */
-  Component renderFor(@NotNull final RenderComponent renderComponent, final @NotNull ItemStack item);
+  Component renderFor(
+      @NotNull final RenderComponent renderComponent, final @NotNull ItemStack item);
 }

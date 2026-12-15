@@ -45,7 +45,9 @@ public class ItemLineRenderComponent implements RenderComponent {
   @Override
   public boolean appliesTo(final @NotNull String line) {
 
-    return line.contains(placeholder()) && !line.contains("item_name") && !line.contains("item_level");
+    return line.contains(placeholder())
+        && !line.contains("item_name")
+        && !line.contains("item_level");
   }
 
   @Override
@@ -61,7 +63,8 @@ public class ItemLineRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
@@ -72,12 +75,14 @@ public class ItemLineRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
-    if(plugin.getConfig().getBoolean("shop.force-use-item-original-name")
-       || !item.hasItemMeta() || !item.getItemMeta().hasDisplayName()) {
+    if (plugin.getConfig().getBoolean("shop.force-use-item-original-name")
+        || !item.hasItemMeta()
+        || !item.getItemMeta().hasDisplayName()) {
 
       final Component left = plugin.text().of("signs.item-left").forLocale(locale.getLocale());
       final Component right = plugin.text().of("signs.item-right").forLocale(locale.getLocale());
@@ -86,8 +91,12 @@ public class ItemLineRenderComponent implements RenderComponent {
       return left.append(itemName).append(right);
     }
 
-    return plugin.text().of("signs.item-left").forLocale(locale.getLocale())
-            .append(Util.getItemStackName(item, locale.getLocale())
-                            .append(plugin.text().of("signs.item-right").forLocale(locale.getLocale())));
+    return plugin
+        .text()
+        .of("signs.item-left")
+        .forLocale(locale.getLocale())
+        .append(
+            Util.getItemStackName(item, locale.getLocale())
+                .append(plugin.text().of("signs.item-right").forLocale(locale.getLocale())));
   }
 }

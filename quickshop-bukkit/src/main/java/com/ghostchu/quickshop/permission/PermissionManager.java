@@ -30,19 +30,23 @@ public class PermissionManager {
   /**
    * Check the permission for sender
    *
-   * @param sender     The CommandSender you want check
+   * @param sender The CommandSender you want check
    * @param permission The permission node wait to check
-   *
    * @return The result of check
    */
-  public boolean hasPermission(@NotNull final CommandSender sender, @NotNull final String permission) {
+  public boolean hasPermission(
+      @NotNull final CommandSender sender, @NotNull final String permission) {
 
     try {
       final boolean result = provider.hasPermission(sender, permission);
       Log.permission(sender.getName() + ": " + permission + "->" + result);
       return result;
-    } catch(final Exception th) {
-      plugin.logger().warn("Failed to processing permission response, This might or not a bug, we not sure, but you can report to both permission provider plugin author or QuickShop devs about this error", th);
+    } catch (final Exception th) {
+      plugin
+          .logger()
+          .warn(
+              "Failed to processing permission response, This might or not a bug, we not sure, but you can report to both permission provider plugin author or QuickShop devs about this error",
+              th);
       return false;
     }
   }
@@ -50,21 +54,24 @@ public class PermissionManager {
   /**
    * Check the permission for sender
    *
-   * @param sender     The CommandSender you want check
+   * @param sender The CommandSender you want check
    * @param permission The permission node wait to check
-   *
    * @return The result of check
    */
   public boolean hasPermission(@NotNull final QUser sender, @NotNull final String permission) {
 
     try {
       final boolean result = provider.hasPermission(sender, permission);
-      if(Util.isDevMode()) {
+      if (Util.isDevMode()) {
         Log.permission(sender.getDisplay() + " : " + permission + " -> " + result);
       }
       return result;
-    } catch(final Exception th) {
-      plugin.logger().warn("Failed to processing permission response, This might or not a bug, we not sure, but you can report to both permission provider plugin author or QuickShop devs about this error", th);
+    } catch (final Exception th) {
+      plugin
+          .logger()
+          .warn(
+              "Failed to processing permission response, This might or not a bug, we not sure, but you can report to both permission provider plugin author or QuickShop devs about this error",
+              th);
       return false;
     }
   }

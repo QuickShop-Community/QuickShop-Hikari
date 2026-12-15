@@ -20,9 +20,8 @@ package com.ghostchu.quickshop.api.shop.query.filters;
 
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.query.Filter;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.UUID;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * OwnerUUIDFilter
@@ -36,11 +35,10 @@ public class OwnerUUIDFilter implements Filter<UUID> {
    * Determines whether the specified object satisfies the criteria defined by the implementation in
    * the context of the given shop.
    *
-   * @param shop   The shop to consider when evaluating the criteria.
+   * @param shop The shop to consider when evaluating the criteria.
    * @param object The object to evaluate against the criteria.
-   *
    * @return {@code true} if the object satisfies the criteria for the given shop, {@code false}
-   * otherwise.
+   *     otherwise.
    */
   @Override
   public boolean applies(final @NotNull Shop shop, final @NotNull UUID object) {

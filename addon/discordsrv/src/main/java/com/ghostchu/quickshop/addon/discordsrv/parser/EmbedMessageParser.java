@@ -6,13 +6,12 @@ import com.google.common.reflect.TypeToken;
 import com.google.gson.annotations.SerializedName;
 import github.scarsz.discordsrv.dependencies.jda.api.EmbedBuilder;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.MessageEmbed;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class EmbedMessageParser {
 
@@ -21,49 +20,53 @@ public class EmbedMessageParser {
   @NotNull
   public MessageEmbed parse(@NotNull final String json) {
     // test json
-    if(!CommonUtil.isJson(json)) {
+    if (!CommonUtil.isJson(json)) {
       throw new IllegalArgumentException("Invalid json: " + json);
     }
     // map check
-    final Map<String, Object> map = JsonUtil.getGson().fromJson(json, new TypeToken<Map<String, Object>>() {
-    }.getType());
-    if(!map.containsKey("embed") && map.containsKey("embeds")) {
-      throw new IllegalArgumentException("json argument are multiple embeds! only single embed message is supported!");
+    final Map<String, Object> map =
+        JsonUtil.getGson().fromJson(json, new TypeToken<Map<String, Object>>() {}.getType());
+    if (!map.containsKey("embed") && map.containsKey("embeds")) {
+      throw new IllegalArgumentException(
+          "json argument are multiple embeds! only single embed message is supported!");
     }
     final PackageDTO packageDto = JsonUtil.getGson().fromJson(json, PackageDTO.class);
     final PackageDTO.EmbedDTO dto = packageDto.getEmbed();
     final EmbedBuilder builder = new EmbedBuilder();
-    if(dto.getTitle() != null) {
+    if (dto.getTitle() != null) {
       builder.setTitle(dto.getTitle());
     }
-    if(dto.getDescription() != null) {
+    if (dto.getDescription() != null) {
       builder.setDescription(dto.getDescription());
     }
-    if(dto.getColor() != null) {
+    if (dto.getColor() != null) {
       builder.setColor(dto.getColor());
     }
-    if(dto.getFooter() != null) {
+    if (dto.getFooter() != null) {
       builder.setFooter(dto.getFooter().getText(), emptyDefault(dto.getFooter().getIconUrl()));
     }
-    if(dto.getThumbnail() != null) {
+    if (dto.getThumbnail() != null) {
       builder.setThumbnail(emptyDefault(dto.getThumbnail().getUrl()));
     }
-    if(dto.getImage() != null && !CommonUtil.isBlank(dto.getImage().getUrl())) {
+    if (dto.getImage() != null && !CommonUtil.isBlank(dto.getImage().getUrl())) {
       builder.setImage(emptyDefault(dto.getImage().getUrl()));
     }
-    if(dto.getAuthor() != null) {
-      builder.setAuthor(dto.getAuthor().getName(), emptyDefault(dto.getAuthor().getUrl()), emptyDefault(dto.getAuthor().getIconUrl()));
+    if (dto.getAuthor() != null) {
+      builder.setAuthor(
+          dto.getAuthor().getName(),
+          emptyDefault(dto.getAuthor().getUrl()),
+          emptyDefault(dto.getAuthor().getIconUrl()));
     }
     builder.setTimestamp(Instant.now());
-    if(dto.getFields() != null) {
-      for(final PackageDTO.EmbedDTO.FieldsDTO field : dto.getFields()) {
-        if(field != null && field.getName() != null && field.getValue() != null) {
+    if (dto.getFields() != null) {
+      for (final PackageDTO.EmbedDTO.FieldsDTO field : dto.getFields()) {
+        if (field != null && field.getName() != null && field.getValue() != null) {
           String fieldName = field.getName();
           String fieldValue = field.getValue();
-          if(CommonUtil.isEmptyString(fieldName)) {
+          if (CommonUtil.isEmptyString(fieldName)) {
             fieldName = ZERO_WIDTH_SPACE;
           }
-          if(CommonUtil.isEmptyString(fieldValue)) {
+          if (CommonUtil.isEmptyString(fieldValue)) {
             fieldValue = ZERO_WIDTH_SPACE;
           }
           builder.addField(fieldName, fieldValue, field.inline);
@@ -76,7 +79,7 @@ public class EmbedMessageParser {
   @Nullable
   private String emptyDefault(@Nullable final String v) {
 
-    if(v == null || CommonUtil.isBlank(v) || !v.startsWith("http")) {
+    if (v == null || CommonUtil.isBlank(v) || !v.startsWith("http")) {
       return null;
     }
     return v;
@@ -91,20 +94,28 @@ public class EmbedMessageParser {
 
       @SerializedName("title")
       private String title;
+
       @SerializedName("description")
       private String description;
+
       @SerializedName("color")
       private Integer color;
+
       @SerializedName("url")
       private String url;
+
       @SerializedName("author")
       private AuthorDTO author;
+
       @SerializedName("thumbnail")
       private ThumbnailDTO thumbnail;
+
       @SerializedName("image")
       private ImageDTO image;
+
       @SerializedName("footer")
       private FooterDTO footer;
+
       @SerializedName("fields")
       private List<FieldsDTO> fields;
 
@@ -112,14 +123,14 @@ public class EmbedMessageParser {
 
         @SerializedName("name")
         private String name;
+
         @SerializedName("url")
         private String url;
+
         @SerializedName("icon_url")
         private String iconUrl;
 
-        public AuthorDTO() {
-
-      }
+        public AuthorDTO() {}
 
         public String getName() {
 
@@ -154,12 +165,13 @@ public class EmbedMessageParser {
         @Override
         public boolean equals(final Object o) {
 
-          if(o == this) return true;
-          if(!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO)) return false;
-          final EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO other = (EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO)o;
+          if (o == this) return true;
+          if (!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO)) return false;
+          final EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO other =
+              (EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO) o;
           return Objects.equals(this.getName(), other.getName())
-                 && Objects.equals(this.getUrl(), other.getUrl())
-                 && Objects.equals(this.getIconUrl(), other.getIconUrl());
+              && Objects.equals(this.getUrl(), other.getUrl())
+              && Objects.equals(this.getIconUrl(), other.getIconUrl());
         }
 
         @Override
@@ -171,7 +183,13 @@ public class EmbedMessageParser {
         @Override
         public String toString() {
 
-          return "EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO(name=" + this.getName() + ", url=" + this.getUrl() + ", iconUrl=" + this.getIconUrl() + ")";
+          return "EmbedMessageParser.PackageDTO.EmbedDTO.AuthorDTO(name="
+              + this.getName()
+              + ", url="
+              + this.getUrl()
+              + ", iconUrl="
+              + this.getIconUrl()
+              + ")";
         }
       }
 
@@ -180,9 +198,7 @@ public class EmbedMessageParser {
         @SerializedName("url")
         private String url;
 
-        public ThumbnailDTO() {
-
-      }
+        public ThumbnailDTO() {}
 
         public String getUrl() {
 
@@ -197,9 +213,10 @@ public class EmbedMessageParser {
         @Override
         public boolean equals(final Object o) {
 
-          if(o == this) return true;
-          if(!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.ThumbnailDTO)) return false;
-          final EmbedMessageParser.PackageDTO.EmbedDTO.ThumbnailDTO other = (EmbedMessageParser.PackageDTO.EmbedDTO.ThumbnailDTO)o;
+          if (o == this) return true;
+          if (!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.ThumbnailDTO)) return false;
+          final EmbedMessageParser.PackageDTO.EmbedDTO.ThumbnailDTO other =
+              (EmbedMessageParser.PackageDTO.EmbedDTO.ThumbnailDTO) o;
           return Objects.equals(this.getUrl(), other.getUrl());
         }
 
@@ -221,9 +238,7 @@ public class EmbedMessageParser {
         @SerializedName("url")
         private String url;
 
-        public ImageDTO() {
-
-      }
+        public ImageDTO() {}
 
         public String getUrl() {
 
@@ -238,9 +253,10 @@ public class EmbedMessageParser {
         @Override
         public boolean equals(final Object o) {
 
-          if(o == this) return true;
-          if(!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.ImageDTO)) return false;
-          final EmbedMessageParser.PackageDTO.EmbedDTO.ImageDTO other = (EmbedMessageParser.PackageDTO.EmbedDTO.ImageDTO)o;
+          if (o == this) return true;
+          if (!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.ImageDTO)) return false;
+          final EmbedMessageParser.PackageDTO.EmbedDTO.ImageDTO other =
+              (EmbedMessageParser.PackageDTO.EmbedDTO.ImageDTO) o;
           return Objects.equals(this.getUrl(), other.getUrl());
         }
 
@@ -261,12 +277,11 @@ public class EmbedMessageParser {
 
         @SerializedName("text")
         private String text;
+
         @SerializedName("icon_url")
         private String iconUrl;
 
-        public FooterDTO() {
-
-      }
+        public FooterDTO() {}
 
         public String getText() {
 
@@ -291,11 +306,12 @@ public class EmbedMessageParser {
         @Override
         public boolean equals(final Object o) {
 
-          if(o == this) return true;
-          if(!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO)) return false;
-          final EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO other = (EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO)o;
+          if (o == this) return true;
+          if (!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO)) return false;
+          final EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO other =
+              (EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO) o;
           return Objects.equals(this.getText(), other.getText())
-                 && Objects.equals(this.getIconUrl(), other.getIconUrl());
+              && Objects.equals(this.getIconUrl(), other.getIconUrl());
         }
 
         @Override
@@ -307,7 +323,11 @@ public class EmbedMessageParser {
         @Override
         public String toString() {
 
-          return "EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO(text=" + this.getText() + ", iconUrl=" + this.getIconUrl() + ")";
+          return "EmbedMessageParser.PackageDTO.EmbedDTO.FooterDTO(text="
+              + this.getText()
+              + ", iconUrl="
+              + this.getIconUrl()
+              + ")";
         }
       }
 
@@ -315,14 +335,14 @@ public class EmbedMessageParser {
 
         @SerializedName("name")
         private String name;
+
         @SerializedName("value")
         private String value;
+
         @SerializedName("inline")
         private Boolean inline;
 
-        public FieldsDTO() {
-
-      }
+        public FieldsDTO() {}
 
         public String getName() {
 
@@ -357,12 +377,13 @@ public class EmbedMessageParser {
         @Override
         public boolean equals(final Object o) {
 
-          if(o == this) return true;
-          if(!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO)) return false;
-          final EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO other = (EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO)o;
+          if (o == this) return true;
+          if (!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO)) return false;
+          final EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO other =
+              (EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO) o;
           return Objects.equals(this.getInline(), other.getInline())
-                 && Objects.equals(this.getName(), other.getName())
-                 && Objects.equals(this.getValue(), other.getValue());
+              && Objects.equals(this.getName(), other.getName())
+              && Objects.equals(this.getValue(), other.getValue());
         }
 
         @Override
@@ -374,13 +395,17 @@ public class EmbedMessageParser {
         @Override
         public String toString() {
 
-          return "EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO(name=" + this.getName() + ", value=" + this.getValue() + ", inline=" + this.getInline() + ")";
+          return "EmbedMessageParser.PackageDTO.EmbedDTO.FieldsDTO(name="
+              + this.getName()
+              + ", value="
+              + this.getValue()
+              + ", inline="
+              + this.getInline()
+              + ")";
         }
       }
 
-      public EmbedDTO() {
-
-      }
+      public EmbedDTO() {}
 
       public String getTitle() {
 
@@ -475,36 +500,62 @@ public class EmbedMessageParser {
       @Override
       public boolean equals(final Object o) {
 
-        if(o == this) return true;
-        if(!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO)) return false;
-        final EmbedMessageParser.PackageDTO.EmbedDTO other = (EmbedMessageParser.PackageDTO.EmbedDTO)o;
+        if (o == this) return true;
+        if (!(o instanceof EmbedMessageParser.PackageDTO.EmbedDTO)) return false;
+        final EmbedMessageParser.PackageDTO.EmbedDTO other =
+            (EmbedMessageParser.PackageDTO.EmbedDTO) o;
         return Objects.equals(this.getColor(), other.getColor())
-               && Objects.equals(this.getTitle(), other.getTitle())
-               && Objects.equals(this.getDescription(), other.getDescription())
-               && Objects.equals(this.getUrl(), other.getUrl())
-               && Objects.equals(this.getAuthor(), other.getAuthor())
-               && Objects.equals(this.getThumbnail(), other.getThumbnail())
-               && Objects.equals(this.getImage(), other.getImage())
-               && Objects.equals(this.getFooter(), other.getFooter())
-               && Objects.equals(this.getFields(), other.getFields());
+            && Objects.equals(this.getTitle(), other.getTitle())
+            && Objects.equals(this.getDescription(), other.getDescription())
+            && Objects.equals(this.getUrl(), other.getUrl())
+            && Objects.equals(this.getAuthor(), other.getAuthor())
+            && Objects.equals(this.getThumbnail(), other.getThumbnail())
+            && Objects.equals(this.getImage(), other.getImage())
+            && Objects.equals(this.getFooter(), other.getFooter())
+            && Objects.equals(this.getFields(), other.getFields());
       }
 
       @Override
       public int hashCode() {
 
-        return Objects.hash(this.getColor(), this.getTitle(), this.getDescription(), this.getUrl(), this.getAuthor(), this.getThumbnail(), this.getImage(), this.getFooter(), this.getFields());
+        return Objects.hash(
+            this.getColor(),
+            this.getTitle(),
+            this.getDescription(),
+            this.getUrl(),
+            this.getAuthor(),
+            this.getThumbnail(),
+            this.getImage(),
+            this.getFooter(),
+            this.getFields());
       }
 
       @Override
       public String toString() {
 
-        return "EmbedMessageParser.PackageDTO.EmbedDTO(title=" + this.getTitle() + ", description=" + this.getDescription() + ", color=" + this.getColor() + ", url=" + this.getUrl() + ", author=" + this.getAuthor() + ", thumbnail=" + this.getThumbnail() + ", image=" + this.getImage() + ", footer=" + this.getFooter() + ", fields=" + this.getFields() + ")";
+        return "EmbedMessageParser.PackageDTO.EmbedDTO(title="
+            + this.getTitle()
+            + ", description="
+            + this.getDescription()
+            + ", color="
+            + this.getColor()
+            + ", url="
+            + this.getUrl()
+            + ", author="
+            + this.getAuthor()
+            + ", thumbnail="
+            + this.getThumbnail()
+            + ", image="
+            + this.getImage()
+            + ", footer="
+            + this.getFooter()
+            + ", fields="
+            + this.getFields()
+            + ")";
       }
     }
 
-    public PackageDTO() {
-
-    }
+    public PackageDTO() {}
 
     public EmbedDTO getEmbed() {
 
@@ -519,9 +570,9 @@ public class EmbedMessageParser {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof EmbedMessageParser.PackageDTO)) return false;
-      final EmbedMessageParser.PackageDTO other = (EmbedMessageParser.PackageDTO)o;
+      if (o == this) return true;
+      if (!(o instanceof EmbedMessageParser.PackageDTO)) return false;
+      final EmbedMessageParser.PackageDTO other = (EmbedMessageParser.PackageDTO) o;
       return Objects.equals(this.getEmbed(), other.getEmbed());
     }
 
@@ -537,5 +588,4 @@ public class EmbedMessageParser {
       return "EmbedMessageParser.PackageDTO(embed=" + this.getEmbed() + ")";
     }
   }
-
 }

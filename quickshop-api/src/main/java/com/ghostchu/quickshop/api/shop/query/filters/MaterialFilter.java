@@ -35,11 +35,10 @@ public class MaterialFilter implements Filter<Material> {
    * Determines whether the specified object satisfies the criteria defined by the implementation in
    * the context of the given shop.
    *
-   * @param shop   The shop to consider when evaluating the criteria.
+   * @param shop The shop to consider when evaluating the criteria.
    * @param object The object to evaluate against the criteria.
-   *
    * @return {@code true} if the object satisfies the criteria for the given shop, {@code false}
-   * otherwise.
+   *     otherwise.
    */
   @Override
   public boolean applies(final @NotNull Shop shop, final @NotNull Material object) {

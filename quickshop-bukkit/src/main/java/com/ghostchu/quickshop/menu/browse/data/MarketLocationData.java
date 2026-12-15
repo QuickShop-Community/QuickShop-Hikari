@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.browse.data;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
@@ -17,11 +18,10 @@ package com.ghostchu.quickshop.menu.browse.data;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
-
-import java.util.UUID;
 
 public record MarketLocationData(UUID worldId, String worldName, int x, int y, int z) {
 

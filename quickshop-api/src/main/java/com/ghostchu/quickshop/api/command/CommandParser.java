@@ -1,17 +1,14 @@
 package com.ghostchu.quickshop.api.command;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
-/**
- * CommandParser is a utility class for parsing command arguments.
- */
+/** CommandParser is a utility class for parsing command arguments. */
 public class CommandParser {
 
   private final String raw;
@@ -70,22 +67,22 @@ public class CommandParser {
   private void parseColon() {
 
     final Iterator<String> it = args.iterator();
-    while(it.hasNext()) {
+    while (it.hasNext()) {
       final String waiting = it.next();
-      if(!waiting.startsWith("-")) {
+      if (!waiting.startsWith("-")) {
         continue;
       }
-      if(!waiting.contains(":")) {
+      if (!waiting.contains(":")) {
         continue;
       }
       final String[] spilt = waiting.split(":", 2);
-      if(spilt.length < 2) {
+      if (spilt.length < 2) {
         continue;
       }
-      if(spilt[0].isEmpty() || spilt[1].isEmpty()) {
+      if (spilt[0].isEmpty() || spilt[1].isEmpty()) {
         continue;
       }
-      if(spilt[0].endsWith("\\")) {
+      if (spilt[0].endsWith("\\")) {
         continue;
       }
       it.remove();
@@ -98,8 +95,8 @@ public class CommandParser {
   private void explode(final boolean trimTail) {
 
     StringBuilder buffer = new StringBuilder();
-    for(final char c : raw.toCharArray()) {
-      if(c == ' ') {
+    for (final char c : raw.toCharArray()) {
+      if (c == ' ') {
         final String newArg = buffer.toString();
         buffer = new StringBuilder();
         this.args.add(newArg);
@@ -107,9 +104,9 @@ public class CommandParser {
         buffer.append(c);
       }
     }
-    if(buffer.isEmpty() && !trimTail) {
+    if (buffer.isEmpty() && !trimTail) {
       this.args.add(buffer.toString());
-    } else if(!buffer.isEmpty()) {
+    } else if (!buffer.isEmpty()) {
       this.args.add(buffer.toString());
     }
   }

@@ -17,13 +17,12 @@ public class BukkitPermsProvider implements PermissionProvider {
   /**
    * Get the debug infos in provider
    *
-   * @param sender     CommandSender
+   * @param sender CommandSender
    * @param permission The permission want to check
-   *
    * @return Debug Infos
    */
   public @NotNull PermissionInformationContainer getDebugInfo(
-          @NotNull final CommandSender sender, @NotNull final String permission) {
+      @NotNull final CommandSender sender, @NotNull final String permission) {
 
     return new PermissionInformationContainer(sender, permission, null, null);
   }
@@ -35,7 +34,8 @@ public class BukkitPermsProvider implements PermissionProvider {
   }
 
   @Override
-  public boolean hasPermission(@NotNull final CommandSender sender, @NotNull final String permission) {
+  public boolean hasPermission(
+      @NotNull final CommandSender sender, @NotNull final String permission) {
 
     return sender.hasPermission(permission);
   }
@@ -44,10 +44,9 @@ public class BukkitPermsProvider implements PermissionProvider {
   public boolean hasPermission(@NotNull final QUser sender, @NotNull final String permission) {
 
     final Player player = sender.getBukkitPlayer().orElse(null);
-    if(player == null) {
+    if (player == null) {
       return false;
     }
     return player.hasPermission(permission);
   }
-
 }

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.management;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -25,7 +26,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * ShopClickEvent class represents an event where a user clicks on a shop.
  *
- * Current Phases used: - MAIN
+ * <p>Current Phases used: - MAIN
  *
  * @author creatorfromhell
  * @since 6.2.0.9
@@ -56,7 +57,6 @@ public class ShopClickEvent extends ShopEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override

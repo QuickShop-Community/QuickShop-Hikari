@@ -3,11 +3,10 @@ package com.ghostchu.quickshop.util.paste.item;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.paste.util.HTMLTable;
-import org.bukkit.Material;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Map;
 import java.util.StringJoiner;
+import org.bukkit.Material;
+import org.jetbrains.annotations.NotNull;
 
 public class MiscUtilItem implements SubPasteItem {
 
@@ -29,15 +28,17 @@ public class MiscUtilItem implements SubPasteItem {
     joiner.add("<h5>Shopable Types</h5>");
     final HTMLTable shopable = new HTMLTable(2);
     shopable.setTableTitle("Bukkit Material", "Minecraft NamespacedKey");
-    for(final Material material : Util.getShopables()) {
+    for (final Material material : Util.getShopables()) {
       shopable.insert(material.name(), material.getKey().toString());
     }
     joiner.add(shopable.render());
     joiner.add("<h5>Custom StackSize</h5>");
     final HTMLTable customStackSize = new HTMLTable(2);
-    customStackSize.setTableTitle("Bukkit Material", "Minecraft NamespacedKey", "Override StackSize");
-    for(final Map.Entry<Material, Integer> entry : Util.getCustomStacksize().entrySet()) {
-      customStackSize.insert(entry.getKey().name(), entry.getKey().getKey().toString(), entry.getValue());
+    customStackSize.setTableTitle(
+        "Bukkit Material", "Minecraft NamespacedKey", "Override StackSize");
+    for (final Map.Entry<Material, Integer> entry : Util.getCustomStacksize().entrySet()) {
+      customStackSize.insert(
+          entry.getKey().name(), entry.getKey().getKey().toString(), entry.getValue());
     }
     joiner.add(customStackSize.render());
     return joiner.toString();

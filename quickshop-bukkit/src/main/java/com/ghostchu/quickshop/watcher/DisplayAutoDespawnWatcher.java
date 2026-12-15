@@ -9,13 +9,12 @@ import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
 import com.ghostchu.simplereloadlib.Reloadable;
 import com.tcoded.folialib.wrapper.task.WrappedTask;
+import java.util.StringJoiner;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.StringJoiner;
 
 public class DisplayAutoDespawnWatcher implements Runnable, Reloadable, SubPasteItem {
 
@@ -61,31 +60,32 @@ public class DisplayAutoDespawnWatcher implements Runnable, Reloadable, SubPaste
   @Override
   public void run() {
 
-    for(final Shop shop : plugin.getShopManager().getLoadedShops()) {
-      //Shop may be deleted or unloaded when iterating
-      if(!shop.isLoaded()) {
+    for (final Shop shop : plugin.getShopManager().getLoadedShops()) {
+      // Shop may be deleted or unloaded when iterating
+      if (!shop.isLoaded()) {
         continue;
       }
-      if(shop.isDisableDisplay()) {
+      if (shop.isDisableDisplay()) {
         continue;
       }
       final Location location = shop.bukkitLocation();
-      final World world = shop.bukkitLocation().getWorld(); //Cache this, because it will took some time.
-      final AbstractDisplayItem displayItem = ((ContainerShop)shop).getDisplayItem();
-      if(displayItem != null) {
+      final World world =
+          shop.bukkitLocation().getWorld(); // Cache this, because it will took some time.
+      final AbstractDisplayItem displayItem = ((ContainerShop) shop).getDisplayItem();
+      if (displayItem != null) {
         // Check the range has player?
         boolean anyPlayerInRegion = false;
-        for(final Player player : Bukkit.getOnlinePlayers()) {
-          if((player.getWorld() == world) && (player.getLocation().distance(location) <= range)) {
+        for (final Player player : Bukkit.getOnlinePlayers()) {
+          if ((player.getWorld() == world) && (player.getLocation().distance(location) <= range)) {
             anyPlayerInRegion = true;
             break;
           }
         }
-        if(anyPlayerInRegion) {
-          if(!displayItem.isSpawned()) {
+        if (anyPlayerInRegion) {
+          if (!displayItem.isSpawned()) {
             displayItem.spawn();
           }
-        } else if(displayItem.isSpawned()) {
+        } else if (displayItem.isSpawned()) {
           displayItem.remove(false);
         }
       }
@@ -95,11 +95,11 @@ public class DisplayAutoDespawnWatcher implements Runnable, Reloadable, SubPaste
   public void stop() {
 
     try {
-      if(task != null && !task.isCancelled()) {
+      if (task != null && !task.isCancelled()) {
 
         task.cancel();
       }
-    } catch(final IllegalStateException ignore) {
+    } catch (final IllegalStateException ignore) {
     }
   }
 
@@ -115,7 +115,8 @@ public class DisplayAutoDespawnWatcher implements Runnable, Reloadable, SubPaste
   public String genBody() {
 
     final StringJoiner joiner = new StringJoiner("<br/>");
-    joiner.add("<b>Warning: DisplayAutoDespawnWatcher has been enabled, this may cause lag. This feature is not recommended</b>");
+    joiner.add(
+        "<b>Warning: DisplayAutoDespawnWatcher has been enabled, this may cause lag. This feature is not recommended</b>");
     joiner.add("<p>Range: " + range + "</p>");
     return joiner.toString();
   }

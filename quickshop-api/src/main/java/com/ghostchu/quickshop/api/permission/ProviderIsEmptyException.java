@@ -1,8 +1,6 @@
 package com.ghostchu.quickshop.api.permission;
 
-/**
- * Throw when no permission provider founded.
- */
+/** Throw when no permission provider founded. */
 public class ProviderIsEmptyException extends RuntimeException {
 
   private final String providerName;

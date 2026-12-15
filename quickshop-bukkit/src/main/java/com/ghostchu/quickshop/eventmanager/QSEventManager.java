@@ -7,6 +7,10 @@ import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
 import com.ghostchu.simplereloadlib.Reloadable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -21,11 +25,6 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.RegisteredListener;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.logging.Level;
 
 public class QSEventManager implements QuickEventManager, Listener, Reloadable {
 
@@ -43,48 +42,48 @@ public class QSEventManager implements QuickEventManager, Listener, Reloadable {
 
     this.ignoredListener.clear();
     plugin
-            .getConfig()
-            .getStringList("shop.protection-checking-listener-blacklist")
-            .forEach(
-                    input->{
-                      if(CommonUtil.isEmptyString(input)) {
-                        return;
-                      }
-                      try {
-                        final Class<?> clazz = Class.forName(input);
-                        this.ignoredListener.add(new ListenerContainer(clazz, input));
-                        Log.debug("Successfully added blacklist: [BINDING] " + clazz.getName());
-                      } catch(final Exception ignored) {
-                        this.ignoredListener.add(new ListenerContainer(null, input));
-                        Log.debug("Successfully added blacklist: [DYNAMIC] " + input);
-                      }
-                    });
+        .getConfig()
+        .getStringList("shop.protection-checking-listener-blacklist")
+        .forEach(
+            input -> {
+              if (CommonUtil.isEmptyString(input)) {
+                return;
+              }
+              try {
+                final Class<?> clazz = Class.forName(input);
+                this.ignoredListener.add(new ListenerContainer(clazz, input));
+                Log.debug("Successfully added blacklist: [BINDING] " + clazz.getName());
+              } catch (final Exception ignored) {
+                this.ignoredListener.add(new ListenerContainer(null, input));
+                Log.debug("Successfully added blacklist: [DYNAMIC] " + input);
+              }
+            });
   }
 
   @Override
-  public void callEvent(@NotNull final Event event, @Nullable Consumer<Event> callBeforePassToMonitor) {
+  public void callEvent(
+      @NotNull final Event event, @Nullable Consumer<Event> callBeforePassToMonitor) {
 
-    if(event.isAsynchronous()) {
-      if(Thread.holdsLock(Bukkit.getPluginManager())) {
+    if (event.isAsynchronous()) {
+      if (Thread.holdsLock(Bukkit.getPluginManager())) {
         throw new IllegalStateException(
-                event.getEventName()
+            event.getEventName()
                 + " cannot be triggered asynchronously from inside synchronized code.");
       }
-      if(Bukkit.getServer().isPrimaryThread()) {
+      if (Bukkit.getServer().isPrimaryThread()) {
         throw new IllegalStateException(
-                event.getEventName()
+            event.getEventName()
                 + " cannot be triggered asynchronously from primary server thread.");
       }
     } else {
-      if(!Bukkit.getServer().isPrimaryThread()) {
+      if (!Bukkit.getServer().isPrimaryThread()) {
         throw new IllegalStateException(
-                event.getEventName() + " cannot be triggered asynchronously from another thread.");
+            event.getEventName() + " cannot be triggered asynchronously from another thread.");
       }
     }
 
-    if(callBeforePassToMonitor == null) {
-      callBeforePassToMonitor = empty->{
-      };
+    if (callBeforePassToMonitor == null) {
+      callBeforePassToMonitor = empty -> {};
     }
 
     fireEvent(event, callBeforePassToMonitor);
@@ -95,53 +94,52 @@ public class QSEventManager implements QuickEventManager, Listener, Reloadable {
     boolean reachedMonitorPriority = false;
     final HandlerList handlers = event.getHandlers();
     final RegisteredListener[] listeners = handlers.getRegisteredListeners();
-    for(final RegisteredListener registration : listeners) {
-      if(!registration.getPlugin().isEnabled()) {
+    for (final RegisteredListener registration : listeners) {
+      if (!registration.getPlugin().isEnabled()) {
         continue;
       }
       final Class<?> regClass = registration.getListener().getClass();
       boolean skip = false;
-      for(final ListenerContainer container : this.ignoredListener) {
-        if(container.matches(regClass, registration.getPlugin())) {
+      for (final ListenerContainer container : this.ignoredListener) {
+        if (container.matches(regClass, registration.getPlugin())) {
           skip = true;
           break;
         }
       }
-      if(skip) {
+      if (skip) {
         continue;
       }
       try {
-        if(registration.getPriority() == EventPriority.MONITOR) {
-          if(!reachedMonitorPriority) {
+        if (registration.getPriority() == EventPriority.MONITOR) {
+          if (!reachedMonitorPriority) {
             reachedMonitorPriority = true;
             callBeforePassToMonitor.accept(event);
           }
         }
         registration.callEvent(event);
-      } catch(final AuthorNagException ex) {
+      } catch (final AuthorNagException ex) {
         final Plugin regPlugin = registration.getPlugin();
-        if(regPlugin.isNaggable()) {
+        if (regPlugin.isNaggable()) {
           regPlugin.setNaggable(false);
           regPlugin
-                  .getLogger()
-                  .log(
-                          Level.SEVERE,
-                          String.format(
-                                  "Nag author(s): '%s' of '%s' about the following: %s",
-                                  regPlugin.getDescription().getAuthors(),
-                                  regPlugin.getDescription().getFullName(),
-                                  ex.getMessage()));
+              .getLogger()
+              .log(
+                  Level.SEVERE,
+                  String.format(
+                      "Nag author(s): '%s' of '%s' about the following: %s",
+                      regPlugin.getDescription().getAuthors(),
+                      regPlugin.getDescription().getFullName(),
+                      ex.getMessage()));
         }
-      } catch(final Throwable ex) {
-        Bukkit
-                .getLogger()
-                .log(
-                        Level.SEVERE,
-                        "Could not pass event "
-                        + event.getEventName()
-                        + " to "
-                        + registration.getPlugin().getDescription().getFullName(),
-                        ex);
+      } catch (final Throwable ex) {
+        Bukkit.getLogger()
+            .log(
+                Level.SEVERE,
+                "Could not pass event "
+                    + event.getEventName()
+                    + " to "
+                    + registration.getPlugin().getDescription().getFullName(),
+                ex);
       }
     }
   }
@@ -174,10 +172,8 @@ public class QSEventManager implements QuickEventManager, Listener, Reloadable {
 
 class ListenerContainer {
 
-  @Nullable
-  private final Class<?> clazz;
-  @NotNull
-  private final String clazzName;
+  @Nullable private final Class<?> clazz;
+  @NotNull private final String clazzName;
 
   public ListenerContainer(@Nullable final Class<?> clazz, @NotNull final String clazzName) {
 
@@ -187,17 +183,17 @@ class ListenerContainer {
 
   public boolean matches(@NotNull final Class<?> matching, @NotNull final Plugin plugin) {
 
-    if(clazz != null) {
+    if (clazz != null) {
       return matching.equals(clazz);
     }
-    if(clazzName.startsWith("@")) {
+    if (clazzName.startsWith("@")) {
       return clazzName.equalsIgnoreCase("@" + plugin.getName());
     }
     final String name = matching.getName();
-    if(name.equalsIgnoreCase(clazzName)) {
+    if (name.equalsIgnoreCase(clazzName)) {
       return true;
     }
-    if(name.startsWith(clazzName)) {
+    if (name.startsWith(clazzName)) {
       return true;
     }
     return name.matches(clazzName);

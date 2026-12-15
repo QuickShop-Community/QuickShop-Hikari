@@ -2,6 +2,9 @@ package com.ghostchu.quickshop.platform;
 
 import com.vdurmont.semver4j.Semver;
 import de.tr7zw.nbtapi.NBTItem;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
@@ -21,10 +24,6 @@ import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
-
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
 
 public interface Platform {
 
@@ -51,7 +50,7 @@ public interface Platform {
     // 1.20.4-R0.1-SNAPSHOT
     final String versionString = Bukkit.getServer().getBukkitVersion();
     final Semver semver = new Semver(versionString, Semver.SemverType.LOOSE);
-    if(semver.getPatch() == null) {
+    if (semver.getPatch() == null) {
       return semver.getMajor() + "." + semver.getMinor();
     } else {
       return semver.getMajor() + "." + semver.getMinor() + "." + semver.getPatch();
@@ -61,13 +60,13 @@ public interface Platform {
   @Nullable
   default String getItemShopId(@NotNull final ItemStack stack) {
 
-    if(!Bukkit.getPluginManager().isPluginEnabled("NBTAPI")) {
+    if (!Bukkit.getPluginManager().isPluginEnabled("NBTAPI")) {
       return null;
     }
 
     final NBTItem nbtItem = new NBTItem(stack);
     final String shopId = nbtItem.getString("shopId");
-    if(shopId == null || shopId.isEmpty() || shopId.isBlank()) {
+    if (shopId == null || shopId.isEmpty() || shopId.isBlank()) {
       return null;
     }
     return shopId;
@@ -122,7 +121,12 @@ public interface Platform {
 
   void sendMessage(@NotNull CommandSender sender, @NotNull Component component);
 
-  void sendSignTextChange(@NotNull Player player, @NotNull Sign sign, boolean glowing, @Nullable final DyeColor dyeColor, @NotNull List<Component> components);
+  void sendSignTextChange(
+      @NotNull Player player,
+      @NotNull Sign sign,
+      boolean glowing,
+      @Nullable final DyeColor dyeColor,
+      @NotNull List<Component> components);
 
   void setDisplayName(@NotNull ItemStack stack, @Nullable Component component);
 

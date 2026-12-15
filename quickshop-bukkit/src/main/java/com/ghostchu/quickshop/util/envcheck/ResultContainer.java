@@ -13,7 +13,7 @@ public class ResultContainer {
 
     this.result = result;
     this.resultMessage = resultMessage;
-    if(CommonUtil.isEmptyString(this.resultMessage)) {
+    if (CommonUtil.isEmptyString(this.resultMessage)) {
       this.resultMessage = "null";
     }
   }
@@ -28,4 +28,3 @@ public class ResultContainer {
     return resultMessage;
   }
 }
-

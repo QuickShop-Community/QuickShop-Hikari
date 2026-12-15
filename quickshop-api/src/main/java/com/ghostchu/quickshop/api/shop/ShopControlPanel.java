@@ -1,25 +1,21 @@
 package com.ghostchu.quickshop.api.shop;
 
+import java.util.LinkedList;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.LinkedList;
-
-/**
- * The shop control panel impl.
- */
+/** The shop control panel impl. */
 public interface ShopControlPanel {
 
   /**
    * Generate components for the shop control panel.
    *
    * @param player The player
-   * @param shop   The shop
-   *
+   * @param shop The shop
    * @return The components, or empty list if nothing to show. Every component will be shown in a
-   * new line.
+   *     new line.
    */
   @NotNull
   LinkedList<Component> generate(@NotNull Player player, @NotNull Shop shop);

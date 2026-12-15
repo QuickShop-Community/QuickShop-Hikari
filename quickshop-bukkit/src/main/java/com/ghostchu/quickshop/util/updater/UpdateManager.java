@@ -25,15 +25,14 @@ import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.quickshop.util.paste.item.SubPasteItem;
 import com.ghostchu.quickshop.util.paste.util.HTMLTable;
 import com.vdurmont.semver4j.Semver;
-import org.bukkit.Bukkit;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
+import org.bukkit.Bukkit;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * UpdateManager
@@ -81,7 +80,10 @@ public class UpdateManager implements SubPasteItem {
   public void reloadActiveProvider() {
 
     final String configured = plugin.getConfig().getString("updater-source", "modrinth");
-    this.activeProvider = providers.getOrDefault((configured == null)? "modrinth" : configured.toLowerCase(Locale.ROOT), providers.get("nexus"));
+    this.activeProvider =
+        providers.getOrDefault(
+            (configured == null) ? "modrinth" : configured.toLowerCase(Locale.ROOT),
+            providers.get("nexus"));
   }
 
   public boolean isEnabled() {
@@ -92,7 +94,7 @@ public class UpdateManager implements SubPasteItem {
   @NotNull
   public String getLatestVersion() {
 
-    if(!isEnabled() || cachedMetadata == null) {
+    if (!isEnabled() || cachedMetadata == null) {
       return plugin.getVersion();
     }
     return cachedMetadata.getReleaseVersion();
@@ -106,17 +108,20 @@ public class UpdateManager implements SubPasteItem {
 
   public boolean isLatest() {
 
-    if(Bukkit.isPrimaryThread()) {
-      Log.debug(Level.WARNING, "Warning: isLatest shouldn't be called on PrimaryThread", Log.Caller.create());
+    if (Bukkit.isPrimaryThread()) {
+      Log.debug(
+          Level.WARNING,
+          "Warning: isLatest shouldn't be called on PrimaryThread",
+          Log.Caller.create());
       return cachedResult;
     }
-    if(!isEnabled()) {
+    if (!isEnabled()) {
       cachedResult = true;
       return true;
     }
 
     updateCacheIfRequired();
-    if(cachedMetadata == null) {
+    if (cachedMetadata == null) {
       cachedResult = true;
       return true;
     }
@@ -125,9 +130,8 @@ public class UpdateManager implements SubPasteItem {
     final Semver remoteReleaseVer = new Semver(cachedMetadata.getReleaseVersion());
     final Semver remoteLatestVer = new Semver(cachedMetadata.getLatestVersion());
 
-    final Semver selectedRemoteVer = remoteReleaseVer.isGreaterThan(remoteLatestVer)
-                                     ? remoteReleaseVer
-                                     : remoteLatestVer;
+    final Semver selectedRemoteVer =
+        remoteReleaseVer.isGreaterThan(remoteLatestVer) ? remoteReleaseVer : remoteLatestVer;
 
     cachedResult = !selectedRemoteVer.isGreaterThan(localVer);
     return cachedResult;
@@ -135,7 +139,7 @@ public class UpdateManager implements SubPasteItem {
 
   private void updateCacheIfRequired() {
 
-    if((lastCheck + CACHE_MS) < System.currentTimeMillis()) {
+    if ((lastCheck + CACHE_MS) < System.currentTimeMillis()) {
       lastCheck = System.currentTimeMillis();
       cachedMetadata = activeProvider.fetchMetadata();
     }
@@ -145,18 +149,18 @@ public class UpdateManager implements SubPasteItem {
   @NotNull
   public String genBody() {
 
-    if(cachedMetadata == null) {
+    if (cachedMetadata == null) {
       return "<p>No metadata found.</p>";
     }
     final HTMLTable table = new HTMLTable(5);
-    table.setTableTitle("Provider", "Last Update", "Latest Version", "Release Version", "Update URL");
+    table.setTableTitle(
+        "Provider", "Last Update", "Latest Version", "Release Version", "Update URL");
     table.insert(
-            activeProvider.displayName(),
-            String.valueOf(cachedMetadata.getLastUpdate()),
-            cachedMetadata.getLatestVersion(),
-            cachedMetadata.getReleaseVersion(),
-            activeProvider.updateUrl()
-                );
+        activeProvider.displayName(),
+        String.valueOf(cachedMetadata.getLastUpdate()),
+        cachedMetadata.getLatestVersion(),
+        cachedMetadata.getReleaseVersion(),
+        activeProvider.updateUrl());
     return table.render();
   }
 

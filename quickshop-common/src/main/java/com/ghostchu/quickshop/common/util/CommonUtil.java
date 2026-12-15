@@ -3,9 +3,6 @@ package com.ghostchu.quickshop.common.util;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -30,25 +27,24 @@ import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.TimeZone;
 import java.util.UUID;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class CommonUtil {
 
-  private CommonUtil() {
-
-  }
+  private CommonUtil() {}
 
   /**
    * Convert strArray to String. E.g "Foo, Bar"
    *
    * @param strArray Target array
-   *
    * @return str
    */
   @NotNull
   public static String array2String(@NotNull final String[] strArray) {
 
     final StringJoiner joiner = new StringJoiner(", ");
-    for(final String str : strArray) {
+    for (final String str : strArray) {
       joiner.add(str);
     }
     return joiner.toString();
@@ -57,7 +53,7 @@ public class CommonUtil {
   public static double min(@NotNull final List<Double> total) {
 
     double min = Double.MAX_VALUE;
-    for(final Double i : total) {
+    for (final Double i : total) {
       min = Math.min(i, min);
     }
     return min;
@@ -66,7 +62,7 @@ public class CommonUtil {
   public static double max(@NotNull final List<Double> total) {
 
     double max = Double.MIN_VALUE;
-    for(final Double i : total) {
+    for (final Double i : total) {
       max = Math.max(i, max);
     }
     return max;
@@ -75,7 +71,7 @@ public class CommonUtil {
   public static double avg(@NotNull final List<Double> total) {
 
     double t = 0;
-    for(final Double v : total) {
+    for (final Double v : total) {
       t += v;
     }
     return t / total.size();
@@ -87,7 +83,7 @@ public class CommonUtil {
     final double j;
     Collections.sort(total);
     final int size = total.size();
-    if(size % 2 == 1) {
+    if (size % 2 == 1) {
       j = total.get((size - 1) / 2);
     } else {
       j = (total.get(size / 2 - 1) + total.get(size / 2) + 0.0) / 2;
@@ -100,7 +96,7 @@ public class CommonUtil {
 
     try {
       return new Date(Long.parseLong(time) * 1000L);
-    } catch(final NumberFormatException ignore) {
+    } catch (final NumberFormatException ignore) {
 
       return parseZuluDate(time);
     }
@@ -114,7 +110,7 @@ public class CommonUtil {
     try {
       final ZonedDateTime zdt = ZonedDateTime.parse(zuluString, formatter);
       return Date.from(zdt.toInstant());
-    } catch(final DateTimeParseException e) {
+    } catch (final DateTimeParseException e) {
       return null;
     }
   }
@@ -131,11 +127,11 @@ public class CommonUtil {
 
   public static boolean strEquals(final String str1, final String str2) {
 
-    if(str1 == null && str2 == null) {
+    if (str1 == null && str2 == null) {
       return true;
     }
 
-    if(str1 == null || str2 == null) {
+    if (str1 == null || str2 == null) {
       return false;
     }
     return str1.equals(str2);
@@ -143,17 +139,18 @@ public class CommonUtil {
 
   /**
    * {@return whether the provided sequence consts of only digits}
+   *
    * @param sequence The sequence to check
    */
   public static boolean isNumeric(final CharSequence sequence) {
 
-    if(sequence == null || sequence.isEmpty()) {
+    if (sequence == null || sequence.isEmpty()) {
       return false;
     }
 
-    for(int i = 0; i < sequence.length(); i++) {
+    for (int i = 0; i < sequence.length(); i++) {
 
-      if(Character.isDigit(sequence.charAt(i))) {
+      if (Character.isDigit(sequence.charAt(i))) {
         continue;
       }
 
@@ -164,31 +161,33 @@ public class CommonUtil {
 
   /**
    * {@return whether the provided sequence is a valid non-negative integer}
+   *
    * @param sequence The sequence to check
    */
   public static boolean isInteger(final CharSequence sequence) {
 
-    // isNumeric currently returns false for the '-' character, which ensures that this only returns true for non-negative ints.
-    if(!isNumeric(sequence)) {
+    // isNumeric currently returns false for the '-' character, which ensures that this only returns
+    // true for non-negative ints.
+    if (!isNumeric(sequence)) {
       return false;
     }
 
     try {
       Integer.parseInt(sequence.toString());
       return true;
-    } catch(NumberFormatException e) {
+    } catch (NumberFormatException e) {
       return false;
     }
   }
 
   public static String subAfter(final String string, final @NotNull String separator) {
 
-    if(isEmptyString(string)) {
+    if (isEmptyString(string)) {
       return string;
     }
 
     final int pos = string.indexOf(separator);
-    if(pos == -1) {
+    if (pos == -1) {
       return "";
     }
 
@@ -197,12 +196,12 @@ public class CommonUtil {
 
   public static String subBeforeLast(final String string, final String separator) {
 
-    if(isEmptyString(string) || isEmptyString(separator)) {
+    if (isEmptyString(string) || isEmptyString(separator)) {
       return string;
     }
 
     final int pos = string.lastIndexOf(separator);
-    if(pos == -1) {
+    if (pos == -1) {
       return string;
     }
     return string.substring(0, pos);
@@ -210,12 +209,12 @@ public class CommonUtil {
 
   public static <T> boolean arrayContains(final T[] array, final T value) {
 
-    if(array == null) {
+    if (array == null) {
       return false;
     }
 
-    for(final T element : array) {
-      if(Objects.equals(element, value)) {
+    for (final T element : array) {
+      if (Objects.equals(element, value)) {
         return true;
       }
     }
@@ -226,13 +225,12 @@ public class CommonUtil {
    * Convert boolean to string status
    *
    * @param bool Boolean
-   *
    * @return Enabled or Disabled
    */
   @NotNull
   public static String boolean2Status(final boolean bool) {
 
-    if(bool) {
+    if (bool) {
       return "Enabled";
     } else {
       return "Disabled";
@@ -243,7 +241,6 @@ public class CommonUtil {
    * Create regex from glob
    *
    * @param glob glob
-   *
    * @return regex
    */
   // https://stackoverflow.com/questions/45321050/java-string-matching-with-wildcards
@@ -251,9 +248,9 @@ public class CommonUtil {
   public static String createRegexFromGlob(@NotNull final String glob) {
 
     final StringBuilder out = new StringBuilder("^");
-    for(int i = 0; i < glob.length(); ++i) {
+    for (int i = 0; i < glob.length(); ++i) {
       final char c = glob.charAt(i);
-      switch(c) {
+      switch (c) {
         case '*' -> out.append(".*");
         case '?' -> out.append('.');
         case '.' -> out.append("\\.");
@@ -267,13 +264,13 @@ public class CommonUtil {
 
   public static boolean deleteDirectory(@NotNull final File dir) {
 
-    if(dir.isDirectory()) {
+    if (dir.isDirectory()) {
       final String[] children = dir.list();
-      if(children == null) {
+      if (children == null) {
         return false;
       }
-      for(final String child : children) {
-        if(!deleteDirectory(new File(dir, child))) {
+      for (final String child : children) {
+        if (!deleteDirectory(new File(dir, child))) {
           return false;
         }
       }
@@ -285,7 +282,6 @@ public class CommonUtil {
    * Gets the location of a class inside of a jar file.
    *
    * @param clazz The class to get the location of.
-   *
    * @return The jar path which given class at.
    */
   @NotNull
@@ -298,11 +294,12 @@ public class CommonUtil {
   }
 
   @NotNull
-  public static String getRelativePath(@NotNull final File rootPath, @NotNull final File targetPath) {
+  public static String getRelativePath(
+      @NotNull final File rootPath, @NotNull final File targetPath) {
 
     try {
       return rootPath.toURI().relativize(targetPath.toURI()).getPath();
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       return targetPath.getAbsolutePath();
     }
   }
@@ -311,7 +308,6 @@ public class CommonUtil {
    * Return the Class name.
    *
    * @param c The class to get name
-   *
    * @return The class prefix
    */
   @NotNull
@@ -334,10 +330,10 @@ public class CommonUtil {
     try {
       final Class<?> c = Class.forName(className);
       className = c.getSimpleName();
-      if(!c.getSimpleName().isEmpty()) {
+      if (!c.getSimpleName().isEmpty()) {
         className = c.getSimpleName();
       }
-    } catch(final ClassNotFoundException ignored) {
+    } catch (final ClassNotFoundException ignored) {
     }
     final String methodName = Thread.currentThread().getStackTrace()[2].getMethodName();
     return "[" + className + "-" + methodName + "] ";
@@ -347,7 +343,6 @@ public class CommonUtil {
    * Convert timestamp to LocalDate instance
    *
    * @param timestamp Timestamp
-   *
    * @return LocalDate instance
    */
   // http://www.java2s.com/Tutorials/Java/Data_Type_How_to/Date_Convert/Convert_long_type_timestamp_to_LocalDate_and_LocalDateTime.htm
@@ -355,25 +350,23 @@ public class CommonUtil {
   public static LocalDate getDateFromTimestamp(final long timestamp) {
 
     final LocalDateTime date = getDateTimeFromTimestamp(timestamp);
-    return date == null? null : date.toLocalDate();
+    return date == null ? null : date.toLocalDate();
   }
 
   /**
    * Convert timestamp to LocalDateTime instance
    *
    * @param timestamp Timestamp
-   *
    * @return LocalDateTime instance
    */
   // http://www.java2s.com/Tutorials/Java/Data_Type_How_to/Date_Convert/Convert_long_type_timestamp_to_LocalDate_and_LocalDateTime.htm
   public static @NotNull LocalDateTime getDateTimeFromTimestamp(final long timestamp) {
 
-    if(timestamp == 0) {
-      return LocalDateTime.ofInstant(Instant.ofEpochMilli(0), TimeZone
-              .getDefault().toZoneId());
+    if (timestamp == 0) {
+      return LocalDateTime.ofInstant(Instant.ofEpochMilli(0), TimeZone.getDefault().toZoneId());
     }
-    return LocalDateTime.ofInstant(Instant.ofEpochMilli(timestamp), TimeZone
-            .getDefault().toZoneId());
+    return LocalDateTime.ofInstant(
+        Instant.ofEpochMilli(timestamp), TimeZone.getDefault().toZoneId());
   }
 
   /**
@@ -392,7 +385,7 @@ public class CommonUtil {
 
     try {
       return new File(".").toURI().relativize(targetPath.toURI()).getPath();
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       return targetPath.getAbsolutePath();
     }
   }
@@ -401,14 +394,13 @@ public class CommonUtil {
    * Read the InputStream to the byte array.
    *
    * @param filePath Target file
-   *
    * @return Byte array
    */
   public static byte[] inputStream2ByteArray(@NotNull final String filePath) {
 
-    try(final InputStream in = new FileInputStream(filePath)) {
+    try (final InputStream in = new FileInputStream(filePath)) {
       return toByteArray(in);
-    } catch(final IOException e) {
+    } catch (final IOException e) {
       return new byte[0];
     }
   }
@@ -418,7 +410,7 @@ public class CommonUtil {
     final ByteArrayOutputStream out = new ByteArrayOutputStream();
     final byte[] buffer = new byte[1024 * 4];
     int n;
-    while((n = in.read(buffer)) != -1) {
+    while ((n = in.read(buffer)) != -1) {
       out.write(buffer, 0, n);
     }
     return out.toByteArray();
@@ -428,7 +420,6 @@ public class CommonUtil {
    * Get this class available or not
    *
    * @param qualifiedName class qualifiedName
-   *
    * @return boolean Available
    */
   public static boolean isClassAvailable(@NotNull final String qualifiedName) {
@@ -436,7 +427,7 @@ public class CommonUtil {
     try {
       Class.forName(qualifiedName);
       return true;
-    } catch(final ClassNotFoundException e) {
+    } catch (final ClassNotFoundException e) {
       return false;
     }
   }
@@ -445,13 +436,12 @@ public class CommonUtil {
    * Check a string is or not a UUID string
    *
    * @param string Target string
-   *
    * @return is UUID
    */
   public static boolean isUUID(@NotNull final String string) {
 
     final int length = string.length();
-    if(length != 36 && length != 32) {
+    if (length != 36 && length != 32) {
       return false;
     }
     final String[] components = string.split("-");
@@ -463,11 +453,10 @@ public class CommonUtil {
     try {
       fromTrimmedUUID(string);
       return true;
-    } catch(final IllegalArgumentException e) {
+    } catch (final IllegalArgumentException e) {
       return false;
     }
   }
-
 
   public static UUID fromTrimmedUUID(@NotNull final String trimmedUUID) {
 
@@ -478,7 +467,7 @@ public class CommonUtil {
       builder.insert(16, "-");
       builder.insert(12, "-");
       builder.insert(8, "-");
-    } catch(final StringIndexOutOfBoundsException e) {
+    } catch (final StringIndexOutOfBoundsException e) {
       throw new IllegalArgumentException();
     }
 
@@ -488,22 +477,21 @@ public class CommonUtil {
   public static int multiProcessorThreadRecommended() {
 
     int processors = Runtime.getRuntime().availableProcessors();
-    if(processors >= 2) {
+    if (processors >= 2) {
       processors--;
     }
     return processors;
   }
 
-
   public static boolean isJson(final String str) {
 
-    if(str == null || str.isBlank()) {
+    if (str == null || str.isBlank()) {
       return false;
     }
     try {
       final JsonElement element = JsonParser.parseString(str);
       return element.isJsonObject() || element.isJsonArray();
-    } catch(final JsonParseException exception) {
+    } catch (final JsonParseException exception) {
       return false;
     }
   }
@@ -513,7 +501,7 @@ public class CommonUtil {
   public static <T> List<T> linkLists(final List<T>... lists) {
 
     final List<T> fList = new ArrayList<>();
-    for(final List<T> objList : lists) {
+    for (final List<T> objList : lists) {
       fList.addAll(objList);
     }
     return fList;
@@ -523,7 +511,6 @@ public class CommonUtil {
    * Convert strList to String. E.g "Foo, Bar"
    *
    * @param strList Target list
-   *
    * @return str
    */
   @NotNull
@@ -536,7 +523,6 @@ public class CommonUtil {
    * Convert strList to String. E.g "Foo, Bar"
    *
    * @param strList Target list
-   *
    * @return str
    */
   @NotNull
@@ -550,10 +536,10 @@ public class CommonUtil {
    *
    * @param list1 List1
    * @param list2 List2
-   *
    * @return Lists matches or not
    */
-  public static boolean listDisorderMatches(@NotNull final Collection<?> list1, @NotNull final Collection<?> list2) {
+  public static boolean listDisorderMatches(
+      @NotNull final Collection<?> list1, @NotNull final Collection<?> list2) {
 
     return list1.containsAll(list2) && list2.containsAll(list1);
   }
@@ -562,14 +548,13 @@ public class CommonUtil {
    * Merge args array to a String object with space
    *
    * @param args Args
-   *
    * @return String object
    */
   @NotNull
   public static String mergeArgs(@NotNull final String[] args) {
 
     final StringJoiner joiner = new StringJoiner(" ", "", "");
-    for(final String arg : args) {
+    for (final String arg : args) {
       joiner.add(arg);
     }
     return joiner.toString();
@@ -579,22 +564,22 @@ public class CommonUtil {
    * Converts a name like IRON_INGOT into Iron Ingot to improve readability
    *
    * @param ugly The string such as IRON_INGOT
-   *
    * @return A nicer version, such as Iron Ingot
    */
   @NotNull
   public static String prettifyText(@NotNull final String ugly) {
 
     final String[] nameParts = ugly.split("_");
-    if(nameParts.length == 1) {
+    if (nameParts.length == 1) {
       return firstUppercase(ugly);
     }
     final StringBuilder sb = new StringBuilder();
-    for(int i = 0; i < nameParts.length; i++) {
-      if(!nameParts[i].isEmpty()) {
-        sb.append(Character.toUpperCase(nameParts[i].charAt(0))).append(nameParts[i].substring(1).toLowerCase());
+    for (int i = 0; i < nameParts.length; i++) {
+      if (!nameParts[i].isEmpty()) {
+        sb.append(Character.toUpperCase(nameParts[i].charAt(0)))
+            .append(nameParts[i].substring(1).toLowerCase());
       }
-      if(i + 1 != nameParts.length) {
+      if (i + 1 != nameParts.length) {
         sb.append(" ");
       }
     }
@@ -606,13 +591,12 @@ public class CommonUtil {
    * First uppercase for every words the first char for a text.
    *
    * @param string text
-   *
    * @return Processed text.
    */
   @NotNull
   public static String firstUppercase(@NotNull final String string) {
 
-    if(string.length() > 1) {
+    if (string.length() > 1) {
       return Character.toUpperCase(string.charAt(0)) + string.substring(1).toLowerCase();
     } else {
       return string.toUpperCase();
@@ -623,7 +607,6 @@ public class CommonUtil {
    * Read the file to the String
    *
    * @param fileName Target file.
-   *
    * @return Target file's content.
    */
   @NotNull
@@ -637,16 +620,15 @@ public class CommonUtil {
    * Read the file to the String
    *
    * @param file Target file.
-   *
    * @return Target file's content.
    */
   @NotNull
   public static String readToString(@NotNull final File file) {
 
-    final byte[] filecontent = new byte[(int)file.length()];
-    try(final FileInputStream in = new FileInputStream(file)) {
+    final byte[] filecontent = new byte[(int) file.length()];
+    try (final FileInputStream in = new FileInputStream(file)) {
       in.read(filecontent);
-    } catch(final IOException e) {
+    } catch (final IOException e) {
       e.printStackTrace();
     }
     return new String(filecontent, StandardCharsets.UTF_8);
@@ -657,7 +639,6 @@ public class CommonUtil {
    *
    * @param list List
    * @param last The amount of elements from list tail to be added to the new list
-   *
    * @return The new list
    */
   @NotNull
@@ -670,7 +651,9 @@ public class CommonUtil {
   public static String getTZTimestamp(@NotNull final Date date) {
 
     final TimeZone tz = TimeZone.getTimeZone("UTC");
-    final DateFormat df = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm'Z'"); // Quoted "Z" to indicate UTC, no timezone offset
+    final DateFormat df =
+        new SimpleDateFormat(
+            "yyyy-MM-dd'T'HH:mm'Z'"); // Quoted "Z" to indicate UTC, no timezone offset
     df.setTimeZone(tz);
     return df.format(date);
   }
@@ -679,7 +662,6 @@ public class CommonUtil {
    * Gets the location of a class inside of a jar file.
    *
    * @param clazz The class to get the location of.
-   *
    * @return The jar path which given class at.
    */
   @NotNull

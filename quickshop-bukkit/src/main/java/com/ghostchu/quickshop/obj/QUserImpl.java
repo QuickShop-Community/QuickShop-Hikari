@@ -7,6 +7,13 @@ import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.common.util.JsonUtil;
 import com.ghostchu.quickshop.common.util.QuickExecutor;
 import com.ghostchu.quickshop.util.logger.Log;
+import java.nio.charset.StandardCharsets;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
@@ -15,32 +22,24 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.logging.Level;
-
 public final class QUserImpl implements QUser {
 
-  @JsonUtil.Hidden
-  private final PlayerFinder finder;
-  @JsonUtil.Hidden
-  private final ExecutorService executorService;
+  @JsonUtil.Hidden private final PlayerFinder finder;
+  @JsonUtil.Hidden private final ExecutorService executorService;
   private String username;
   private UUID uniqueId;
   private boolean realPlayer;
 
-  private QUserImpl(final PlayerFinder finder, final String string, final ExecutorService executorService) {
+  private QUserImpl(
+      final PlayerFinder finder, final String string, final ExecutorService executorService) {
 
     this.finder = finder;
     this.executorService = executorService;
     parseString(string);
   }
 
-  private QUserImpl(final PlayerFinder finder, final UUID uuid, final ExecutorService executorService) {
+  private QUserImpl(
+      final PlayerFinder finder, final UUID uuid, final ExecutorService executorService) {
 
     this.finder = finder;
     this.executorService = executorService;
@@ -56,32 +55,48 @@ public final class QUserImpl implements QUser {
     this.executorService = QuickExecutor.getPrimaryProfileIoExecutor();
   }
 
-  public static QUserImpl deserialize(final PlayerFinder finder, final String serialized, final ExecutorService executorService) {
+  public static QUserImpl deserialize(
+      final PlayerFinder finder, final String serialized, final ExecutorService executorService) {
 
     return new QUserImpl(finder, serialized, executorService);
   }
 
-  public static CompletableFuture<QUser> createAsync(@NotNull final PlayerFinder finder, @NotNull final String string) {
+  public static CompletableFuture<QUser> createAsync(
+      @NotNull final PlayerFinder finder, @NotNull final String string) {
 
-    return CompletableFuture.supplyAsync(()->new QUserImpl(finder, string, QuickExecutor.getPrimaryProfileIoExecutor()), QuickExecutor.getCommonExecutor());
+    return CompletableFuture.supplyAsync(
+        () -> new QUserImpl(finder, string, QuickExecutor.getPrimaryProfileIoExecutor()),
+        QuickExecutor.getCommonExecutor());
   }
 
-  public static CompletableFuture<QUser> createAsync(@NotNull final PlayerFinder finder, @NotNull final UUID uuid) {
+  public static CompletableFuture<QUser> createAsync(
+      @NotNull final PlayerFinder finder, @NotNull final UUID uuid) {
 
-    return CompletableFuture.supplyAsync(()->new QUserImpl(finder, uuid, QuickExecutor.getPrimaryProfileIoExecutor()), QuickExecutor.getCommonExecutor());
+    return CompletableFuture.supplyAsync(
+        () -> new QUserImpl(finder, uuid, QuickExecutor.getPrimaryProfileIoExecutor()),
+        QuickExecutor.getCommonExecutor());
   }
 
-  public static CompletableFuture<QUser> createAsync(@NotNull final PlayerFinder finder, @NotNull final String string, @NotNull final ExecutorService executorService) {
+  public static CompletableFuture<QUser> createAsync(
+      @NotNull final PlayerFinder finder,
+      @NotNull final String string,
+      @NotNull final ExecutorService executorService) {
 
-    return CompletableFuture.supplyAsync(()->new QUserImpl(finder, string, executorService), QuickExecutor.getCommonExecutor());
+    return CompletableFuture.supplyAsync(
+        () -> new QUserImpl(finder, string, executorService), QuickExecutor.getCommonExecutor());
   }
 
-  public static CompletableFuture<QUser> createAsync(@NotNull final PlayerFinder finder, @NotNull final UUID uuid, @NotNull final ExecutorService executorService) {
+  public static CompletableFuture<QUser> createAsync(
+      @NotNull final PlayerFinder finder,
+      @NotNull final UUID uuid,
+      @NotNull final ExecutorService executorService) {
 
-    return CompletableFuture.supplyAsync(()->new QUserImpl(finder, uuid, executorService), QuickExecutor.getCommonExecutor());
+    return CompletableFuture.supplyAsync(
+        () -> new QUserImpl(finder, uuid, executorService), QuickExecutor.getCommonExecutor());
   }
 
-  public static QUser createFullFilled(final UUID uuid, final String username, final boolean realPlayer) {
+  public static QUser createFullFilled(
+      final UUID uuid, final String username, final boolean realPlayer) {
 
     return new QUserImpl(uuid, username, realPlayer);
   }
@@ -91,15 +106,21 @@ public final class QUserImpl implements QUser {
     return new QUserImpl(player.getUniqueId(), player.getName(), true);
   }
 
-  public static QUser createSync(@NotNull final PlayerFinder finder, @NotNull final String string, @NotNull final ExecutorService executorService) {
+  public static QUser createSync(
+      @NotNull final PlayerFinder finder,
+      @NotNull final String string,
+      @NotNull final ExecutorService executorService) {
 
     return new QUserImpl(finder, string, executorService);
   }
 
-  public static QUser createSync(@NotNull final PlayerFinder finder, @NotNull final UUID uuid, @NotNull final ExecutorService executorService) {
+  public static QUser createSync(
+      @NotNull final PlayerFinder finder,
+      @NotNull final UUID uuid,
+      @NotNull final ExecutorService executorService) {
 
     return new QUserImpl(finder, uuid, executorService);
-    //return QUSER_CACHE.get(uuid, () -> new QUserImpl(finder, uuid));
+    // return QUSER_CACHE.get(uuid, () -> new QUserImpl(finder, uuid));
   }
 
   public static QUser createSync(@NotNull final PlayerFinder finder, @NotNull final String string) {
@@ -110,50 +131,60 @@ public final class QUserImpl implements QUser {
   public static QUser createSync(@NotNull final PlayerFinder finder, @NotNull final UUID uuid) {
 
     return new QUserImpl(finder, uuid, QuickExecutor.getPrimaryProfileIoExecutor());
-    //return QUSER_CACHE.get(uuid, () -> new QUserImpl(finder, uuid));
+    // return QUSER_CACHE.get(uuid, () -> new QUserImpl(finder, uuid));
   }
 
-  public static CompletableFuture<QUser> createAsync(@NotNull final PlayerFinder finder, @NotNull final CommandSender sender, final ExecutorService executorService) {
+  public static CompletableFuture<QUser> createAsync(
+      @NotNull final PlayerFinder finder,
+      @NotNull final CommandSender sender,
+      final ExecutorService executorService) {
 
-    if(sender instanceof Player player) {
-      return CompletableFuture.supplyAsync(()->createFullFilled(player));
+    if (sender instanceof Player player) {
+      return CompletableFuture.supplyAsync(() -> createFullFilled(player));
     }
-    if(sender instanceof OfflinePlayer offlinePlayer) {
+    if (sender instanceof OfflinePlayer offlinePlayer) {
       return createAsync(finder, offlinePlayer.getUniqueId(), executorService);
     }
-    if(sender instanceof ConsoleCommandSender) {
-      return CompletableFuture.supplyAsync(()->createFullFilled(CommonUtil.getNilUniqueId(), "CONSOLE", false));
+    if (sender instanceof ConsoleCommandSender) {
+      return CompletableFuture.supplyAsync(
+          () -> createFullFilled(CommonUtil.getNilUniqueId(), "CONSOLE", false));
     }
-    return CompletableFuture.supplyAsync(()->createFullFilled(CommonUtil.getNilUniqueId(), sender.getName(), false));
+    return CompletableFuture.supplyAsync(
+        () -> createFullFilled(CommonUtil.getNilUniqueId(), sender.getName(), false));
   }
 
-  public static QUser createSync(@NotNull final PlayerFinder finder, @NotNull final CommandSender sender, final ExecutorService executorService) {
+  public static QUser createSync(
+      @NotNull final PlayerFinder finder,
+      @NotNull final CommandSender sender,
+      final ExecutorService executorService) {
 
-    if(sender instanceof Player player) {
+    if (sender instanceof Player player) {
       return createFullFilled(player);
     }
-    if(sender instanceof OfflinePlayer offlinePlayer) {
+    if (sender instanceof OfflinePlayer offlinePlayer) {
       return createSync(finder, offlinePlayer.getUniqueId(), executorService);
     }
-    if(sender instanceof ConsoleCommandSender) {
+    if (sender instanceof ConsoleCommandSender) {
       return createFullFilled(CommonUtil.getNilUniqueId(), "CONSOLE", false);
     }
     return createFullFilled(CommonUtil.getNilUniqueId(), sender.getName(), false);
   }
 
-  public static CompletableFuture<QUser> createAsync(@NotNull final PlayerFinder finder, @NotNull final CommandSender sender) {
+  public static CompletableFuture<QUser> createAsync(
+      @NotNull final PlayerFinder finder, @NotNull final CommandSender sender) {
 
     return createAsync(finder, sender, QuickExecutor.getPrimaryProfileIoExecutor());
   }
 
-  public static QUser createSync(@NotNull final PlayerFinder finder, @NotNull final CommandSender sender) {
+  public static QUser createSync(
+      @NotNull final PlayerFinder finder, @NotNull final CommandSender sender) {
 
     return createSync(finder, sender, QuickExecutor.getPrimaryProfileIoExecutor());
   }
 
   private void parseString(final String string) {
 
-    if(CommonUtil.isUUID(string)) {
+    if (CommonUtil.isUUID(string)) {
       parseFromUUID(string);
     } else {
       parseFromUsername(string);
@@ -163,12 +194,11 @@ public final class QUserImpl implements QUser {
 
   private void parseFromUsername(final String string) {
 
-    if(isBracketedString(string)) {
+    if (isBracketedString(string)) {
       parseFromUsernameFromVirtualPlayer(string);
     } else {
       parseFromUsernameFromRealPlayer(string);
     }
-
   }
 
   private void parseFromUsernameFromRealPlayer(final String string) {
@@ -176,7 +206,7 @@ public final class QUserImpl implements QUser {
     this.realPlayer = true;
     this.username = string;
     this.uniqueId = this.finder.name2Uuid(username, true, executorService);
-    if(this.uniqueId == null) {
+    if (this.uniqueId == null) {
       throw new IllegalArgumentException("Cannot find uuid from username:" + username);
     }
   }
@@ -185,7 +215,9 @@ public final class QUserImpl implements QUser {
 
     final String unbracketedString = removeBrackets(string);
     this.realPlayer = false;
-    this.uniqueId = UUID.nameUUIDFromBytes(("OfflinePlayer:" + unbracketedString).getBytes(StandardCharsets.UTF_8));
+    this.uniqueId =
+        UUID.nameUUIDFromBytes(
+            ("OfflinePlayer:" + unbracketedString).getBytes(StandardCharsets.UTF_8));
     this.username = unbracketedString;
   }
 
@@ -193,21 +225,29 @@ public final class QUserImpl implements QUser {
 
     this.realPlayer = true;
     this.uniqueId = UUID.fromString(string);
-    this.finder.uuid2NameFuture(this.uniqueId, true, executorService)
-            .thenAccept(result->{
+    this.finder
+        .uuid2NameFuture(this.uniqueId, true, executorService)
+        .thenAccept(
+            result -> {
               this.username = result;
               endCheck();
             })
-            .exceptionally(throwable->{
-              Log.debug(Level.WARNING, "Failed to get username from uuid:" + throwable.getMessage());
+        .exceptionally(
+            throwable -> {
+              Log.debug(
+                  Level.WARNING, "Failed to get username from uuid:" + throwable.getMessage());
               return null;
             });
   }
 
   private void endCheck() {
 
-    if(this.username != null && CommonUtil.isUUID(this.username)) {
-      QuickShop.getInstance().logger().warn("Warning! The username of QUser is a uuid! This may cause some problems!", new IllegalStateException("The username of QUser is a uuid!"));
+    if (this.username != null && CommonUtil.isUUID(this.username)) {
+      QuickShop.getInstance()
+          .logger()
+          .warn(
+              "Warning! The username of QUser is a uuid! This may cause some problems!",
+              new IllegalStateException("The username of QUser is a uuid!"));
     }
   }
 
@@ -218,7 +258,7 @@ public final class QUserImpl implements QUser {
 
   private String removeBrackets(final String input) {
 
-    if(isBracketedString(input)) {
+    if (isBracketedString(input)) {
       return input.substring(1, input.length() - 1);
     }
     return input;
@@ -245,8 +285,8 @@ public final class QUserImpl implements QUser {
   @Override
   public @NotNull String getDisplay() {
 
-    if(this.username != null) {
-      if(isRealPlayer()) {
+    if (this.username != null) {
+      if (isRealPlayer()) {
         return this.username;
       } else {
         return "[" + this.username + "]";
@@ -258,7 +298,7 @@ public final class QUserImpl implements QUser {
   @Override
   public boolean isFull() {
 
-    if(isRealPlayer()) {
+    if (isRealPlayer()) {
       return this.username != null && this.uniqueId != null;
     }
     return this.username != null;
@@ -291,8 +331,9 @@ public final class QUserImpl implements QUser {
   @Override
   public void setRealPlayer(final boolean isRealPlayer) {
 
-    if(this.uniqueId == null) {
-      throw new IllegalStateException("Before set a QUser to realplayer, the uniqueId must be filled");
+    if (this.uniqueId == null) {
+      throw new IllegalStateException(
+          "Before set a QUser to realplayer, the uniqueId must be filled");
     }
     this.realPlayer = isRealPlayer;
   }
@@ -300,7 +341,7 @@ public final class QUserImpl implements QUser {
   @Override
   public Optional<UUID> getUniqueIdIfRealPlayer() {
 
-    if(isRealPlayer()) {
+    if (isRealPlayer()) {
       return Optional.of(this.uniqueId);
     }
     return Optional.empty();
@@ -310,7 +351,7 @@ public final class QUserImpl implements QUser {
   @NotNull
   public Optional<String> getUsernameIfRealPlayer() {
 
-    if(isRealPlayer()) {
+    if (isRealPlayer()) {
       return Optional.of(this.username);
     }
     return Optional.empty();
@@ -320,8 +361,8 @@ public final class QUserImpl implements QUser {
   public String serialize() {
 
     final String serialized;
-    if(this.realPlayer) {
-      if(this.uniqueId != null) {
+    if (this.realPlayer) {
+      if (this.uniqueId != null) {
         serialized = this.uniqueId.toString();
       } else {
         serialized = this.username;
@@ -340,11 +381,11 @@ public final class QUserImpl implements QUser {
   @Override
   public Optional<Player> getBukkitPlayer() {
 
-    if(isRealPlayer()) {
-      if(this.uniqueId != null) {
+    if (isRealPlayer()) {
+      if (this.uniqueId != null) {
         return Optional.ofNullable(Bukkit.getPlayer(this.uniqueId));
       }
-      if(this.username != null) {
+      if (this.username != null) {
         return Optional.ofNullable(Bukkit.getPlayer(this.username));
       }
     }
@@ -354,17 +395,17 @@ public final class QUserImpl implements QUser {
   @Override
   public int hashCode() {
 
-    return isRealPlayer()? Objects.hash(uniqueId, true) : Objects.hash(username, false);
+    return isRealPlayer() ? Objects.hash(uniqueId, true) : Objects.hash(username, false);
   }
 
   @Override
   public boolean equals(final Object obj) {
 
-    if(obj instanceof QUser qUser) {
-      if(this.isRealPlayer() != qUser.isRealPlayer()) {
+    if (obj instanceof QUser qUser) {
+      if (this.isRealPlayer() != qUser.isRealPlayer()) {
         return false;
       }
-      if(this.isRealPlayer()) {
+      if (this.isRealPlayer()) {
         return Objects.equals(this.uniqueId, qUser.getUniqueId());
       } else {
         return Objects.equals(this.username, qUser.getUsername());

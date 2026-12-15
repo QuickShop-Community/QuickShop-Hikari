@@ -11,7 +11,8 @@ public class ItemPreviewComponentPopulateEvent extends AbstractQSEvent {
   private final Player player;
   private Component component;
 
-  public ItemPreviewComponentPopulateEvent(@NotNull final Component component, @Nullable final Player p) {
+  public ItemPreviewComponentPopulateEvent(
+      @NotNull final Component component, @Nullable final Player p) {
 
     this.component = component;
     this.player = p;

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -32,62 +33,60 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ShopOwnerNameEvent extends ShopSettingEvent<Component> {
 
-  public ShopOwnerNameEvent(final @NotNull Phase phase, final Shop shop,
-                            final Component old) {
+  public ShopOwnerNameEvent(final @NotNull Phase phase, final Shop shop, final Component old) {
 
     super(phase, shop, old);
   }
 
-  public ShopOwnerNameEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                            final Component old, final Component updated) {
+  public ShopOwnerNameEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final Component old,
+      final Component updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopOwnerNameEvent PRE(final @NotNull Shop shop,
-                                       final Component old) {
+  public static ShopOwnerNameEvent PRE(final @NotNull Shop shop, final Component old) {
 
     return new ShopOwnerNameEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopOwnerNameEvent PRE(final @NotNull Shop shop,
-                                       final Component old, final Component updated) {
+  public static ShopOwnerNameEvent PRE(
+      final @NotNull Shop shop, final Component old, final Component updated) {
 
     return new ShopOwnerNameEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopOwnerNameEvent MAIN(final @NotNull Shop shop,
-                                        final Component old) {
+  public static ShopOwnerNameEvent MAIN(final @NotNull Shop shop, final Component old) {
 
     return new ShopOwnerNameEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopOwnerNameEvent MAIN(final @NotNull Shop shop,
-                                        final Component old, final Component updated) {
+  public static ShopOwnerNameEvent MAIN(
+      final @NotNull Shop shop, final Component old, final Component updated) {
 
     return new ShopOwnerNameEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopOwnerNameEvent POST(final @NotNull Shop shop,
-                                        final Component old) {
+  public static ShopOwnerNameEvent POST(final @NotNull Shop shop, final Component old) {
 
     return new ShopOwnerNameEvent(Phase.POST, shop, old);
   }
 
-  public static ShopOwnerNameEvent POST(final @NotNull Shop shop,
-                                        final Component old, final Component updated) {
+  public static ShopOwnerNameEvent POST(
+      final @NotNull Shop shop, final Component old, final Component updated) {
 
     return new ShopOwnerNameEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopOwnerNameEvent RETRIEVE(final @NotNull Shop shop,
-                                            final Component old) {
+  public static ShopOwnerNameEvent RETRIEVE(final @NotNull Shop shop, final Component old) {
 
     return new ShopOwnerNameEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopOwnerNameEvent RETRIEVE(final @NotNull Shop shop,
-                                            final Component old, final Component updated) {
+  public static ShopOwnerNameEvent RETRIEVE(
+      final @NotNull Shop shop, final Component old, final Component updated) {
 
     return new ShopOwnerNameEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -96,13 +95,12 @@ public class ShopOwnerNameEvent extends ShopSettingEvent<Component> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopOwnerNameEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopOwnerNameEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -115,13 +113,13 @@ public class ShopOwnerNameEvent extends ShopSettingEvent<Component> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override
-  public ShopOwnerNameEvent clone(final Phase newPhase, final Component old, final Component updated) {
+  public ShopOwnerNameEvent clone(
+      final Phase newPhase, final Component old, final Component updated) {
 
     return new ShopOwnerNameEvent(newPhase, this.shop, old, updated);
   }

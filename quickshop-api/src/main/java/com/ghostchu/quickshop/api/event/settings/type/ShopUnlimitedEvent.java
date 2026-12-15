@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -31,62 +32,61 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ShopUnlimitedEvent extends ShopSettingEvent<Boolean> {
 
-  public ShopUnlimitedEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                            final @NotNull Boolean old) {
+  public ShopUnlimitedEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final @NotNull Boolean old) {
 
     super(phase, shop, old);
   }
 
-  public ShopUnlimitedEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                            final @NotNull Boolean old, final @NotNull Boolean updated) {
+  public ShopUnlimitedEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final @NotNull Boolean old,
+      final @NotNull Boolean updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopUnlimitedEvent PRE(final @NotNull Shop shop,
-                                       final Boolean old) {
+  public static ShopUnlimitedEvent PRE(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopUnlimitedEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopUnlimitedEvent PRE(final @NotNull Shop shop,
-                                       final Boolean old, final Boolean updated) {
+  public static ShopUnlimitedEvent PRE(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopUnlimitedEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopUnlimitedEvent MAIN(final @NotNull Shop shop,
-                                        final Boolean old) {
+  public static ShopUnlimitedEvent MAIN(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopUnlimitedEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopUnlimitedEvent MAIN(final @NotNull Shop shop,
-                                        final Boolean old, final Boolean updated) {
+  public static ShopUnlimitedEvent MAIN(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopUnlimitedEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopUnlimitedEvent POST(final @NotNull Shop shop,
-                                        final Boolean old) {
+  public static ShopUnlimitedEvent POST(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopUnlimitedEvent(Phase.POST, shop, old);
   }
 
-  public static ShopUnlimitedEvent POST(final @NotNull Shop shop,
-                                        final Boolean old, final Boolean updated) {
+  public static ShopUnlimitedEvent POST(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopUnlimitedEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopUnlimitedEvent RETRIEVE(final @NotNull Shop shop,
-                                            final Boolean old) {
+  public static ShopUnlimitedEvent RETRIEVE(final @NotNull Shop shop, final Boolean old) {
 
     return new ShopUnlimitedEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopUnlimitedEvent RETRIEVE(final @NotNull Shop shop,
-                                            final Boolean old, final Boolean updated) {
+  public static ShopUnlimitedEvent RETRIEVE(
+      final @NotNull Shop shop, final Boolean old, final Boolean updated) {
 
     return new ShopUnlimitedEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -95,13 +95,12 @@ public class ShopUnlimitedEvent extends ShopSettingEvent<Boolean> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopUnlimitedEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopUnlimitedEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -114,9 +113,8 @@ public class ShopUnlimitedEvent extends ShopSettingEvent<Boolean> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override

@@ -16,7 +16,7 @@ public class WorldEditAdapter implements Listener {
 
   public WorldEditAdapter() {
 
-    this.worldEditPlugin = (WorldEditPlugin)Bukkit.getPluginManager().getPlugin("WorldEdit");
+    this.worldEditPlugin = (WorldEditPlugin) Bukkit.getPluginManager().getPlugin("WorldEdit");
     Bukkit.getPluginManager().registerEvents(this, QuickShop.getInstance().getJavaPlugin());
   }
 
@@ -26,7 +26,7 @@ public class WorldEditAdapter implements Listener {
     final Actor actor = event.getActor();
     final World world = event.getWorld();
 
-    if(actor == null) {
+    if (actor == null) {
       return;
     }
     event.setExtent(new WorldEditBlockListener(actor, world, event.getExtent()));
@@ -41,5 +41,4 @@ public class WorldEditAdapter implements Listener {
 
     worldEditPlugin.getWorldEdit().getEventBus().unregister(this);
   }
-
 }

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.browse.data;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
@@ -17,28 +18,32 @@ package com.ghostchu.quickshop.menu.browse.data;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import java.util.Locale;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import java.util.Locale;
 
 /**
  * Immutable data snapshot describing an item available in the market browser.
  *
- * Stores the item's material identity, display names, searchable normalized text,
- * display component, and a defensive copy of the template item stack used for
- * rendering or comparison.
+ * <p>Stores the item's material identity, display names, searchable normalized text, display
+ * component, and a defensive copy of the template item stack used for rendering or comparison.
  *
- * The template item stack is cloned during construction and whenever accessed,
- * preventing external mutation from changing the stored snapshot.
+ * <p>The template item stack is cloned during construction and whenever accessed, preventing
+ * external mutation from changing the stored snapshot.
  *
  * @author creatorfromhell
  * @since 6.3.0.5
  */
-public record MarketItemData(Material material, String materialName, String displayName,
-                             Component displayComponent, String searchableMaterial,
-                             String searchablePrettyName, String searchableDisplayName,
-                             ItemStack template) {
+public record MarketItemData(
+    Material material,
+    String materialName,
+    String displayName,
+    Component displayComponent,
+    String searchableMaterial,
+    String searchablePrettyName,
+    String searchableDisplayName,
+    ItemStack template) {
 
   @Override
   public ItemStack template() {
@@ -55,7 +60,7 @@ public record MarketItemData(Material material, String materialName, String disp
 
     final String normalized = query.trim().toLowerCase(Locale.ROOT);
     return searchableMaterial.contains(normalized)
-           || searchablePrettyName.contains(normalized)
-           || searchableDisplayName.contains(normalized);
+        || searchablePrettyName.contains(normalized)
+        || searchableDisplayName.contains(normalized);
   }
 }

@@ -5,9 +5,6 @@ import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import github.scarsz.discordsrv.dependencies.jda.api.EmbedBuilder;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.MessageEmbed;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.awt.*;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -16,6 +13,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.logging.Level;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class MessageManager {
 
@@ -37,51 +36,75 @@ public class MessageManager {
 
   private void scanClass(@Nullable final Object obj) {
 
-    if(obj == null) {
+    if (obj == null) {
       return;
     }
-    for(final Method declaredMethod : obj.getClass().getDeclaredMethods()) {
+    for (final Method declaredMethod : obj.getClass().getDeclaredMethods()) {
       try {
-        final AutoRegisterMessage annotation = declaredMethod.getAnnotation(AutoRegisterMessage.class);
-        if(annotation == null) {
+        final AutoRegisterMessage annotation =
+            declaredMethod.getAnnotation(AutoRegisterMessage.class);
+        if (annotation == null) {
           continue;
         }
-        if(CommonUtil.isEmptyString(annotation.key())) {
+        if (CommonUtil.isEmptyString(annotation.key())) {
           continue;
         }
 
-        if(declaredMethod.getReturnType() == String.class) {
-          this.regularMessageRegistry.put(annotation.key(), new AbstractMap.SimpleEntry<>(obj, declaredMethod));
-        } else if(declaredMethod.getReturnType() == MessageEmbed.class) {
-          this.embedMessageRegistry.put(annotation.key(), new AbstractMap.SimpleEntry<>(obj, declaredMethod));
+        if (declaredMethod.getReturnType() == String.class) {
+          this.regularMessageRegistry.put(
+              annotation.key(), new AbstractMap.SimpleEntry<>(obj, declaredMethod));
+        } else if (declaredMethod.getReturnType() == MessageEmbed.class) {
+          this.embedMessageRegistry.put(
+              annotation.key(), new AbstractMap.SimpleEntry<>(obj, declaredMethod));
         } else {
-          plugin.getLogger().warning("Skipping message " + obj.getClass().getName() + "." + declaredMethod.getName() + " for registering: Unsupported return type: " + declaredMethod.getReturnType().getName());
+          plugin
+              .getLogger()
+              .warning(
+                  "Skipping message "
+                      + obj.getClass().getName()
+                      + "."
+                      + declaredMethod.getName()
+                      + " for registering: Unsupported return type: "
+                      + declaredMethod.getReturnType().getName());
         }
-      } catch(final Throwable e) {
-        plugin.getLogger().log(Level.WARNING, "Failed to register message: " + declaredMethod.getDeclaringClass().getName() + "." + declaredMethod.getName(), e);
+      } catch (final Throwable e) {
+        plugin
+            .getLogger()
+            .log(
+                Level.WARNING,
+                "Failed to register message: "
+                    + declaredMethod.getDeclaringClass().getName()
+                    + "."
+                    + declaredMethod.getName(),
+                e);
       }
     }
   }
 
   @NotNull
-  public MessageEmbed getEmbedMessage(@NotNull final String key, @Nullable final QUser receiver, @NotNull final Map<String, String> placeholders) {
+  public MessageEmbed getEmbedMessage(
+      @NotNull final String key,
+      @Nullable final QUser receiver,
+      @NotNull final Map<String, String> placeholders) {
 
-    if(receiver == null) {
+    if (receiver == null) {
       return failSafeEmbedMessage(key);
     }
     final Map.Entry<Object, Method> method = embedMessageRegistry.get(key);
-    if(method == null) {
+    if (method == null) {
       plugin.getLogger().warning("Cannot find embed message: " + key);
       return failSafeEmbedMessage(key);
     }
     try {
       final Object returns = method.getValue().invoke(method.getKey(), receiver, placeholders);
-      if(!(returns instanceof final MessageEmbed embed)) {
-        plugin.getLogger().log(Level.WARNING, "Cannot handle embed message: " + key + " Mismatched type!");
+      if (!(returns instanceof final MessageEmbed embed)) {
+        plugin
+            .getLogger()
+            .log(Level.WARNING, "Cannot handle embed message: " + key + " Mismatched type!");
         return failSafeEmbedMessage(key);
       }
       return embed;
-    } catch(final IllegalAccessException | InvocationTargetException e) {
+    } catch (final IllegalAccessException | InvocationTargetException e) {
       plugin.getLogger().log(Level.WARNING, "Cannot handle embed message: " + key, e);
       return failSafeEmbedMessage(key);
     }
@@ -92,7 +115,10 @@ public class MessageManager {
 
     final EmbedBuilder builder = new EmbedBuilder();
     builder.setTitle(":question: Unknown embed message");
-    builder.setDescription("Sorry! We can't find the process message `" + key + "`, please report this to the server administrators!");
+    builder.setDescription(
+        "Sorry! We can't find the process message `"
+            + key
+            + "`, please report this to the server administrators!");
     builder.setColor(Color.GRAY);
     builder.setFooter("Handle - failedSafeEmbedMessage - failsafe - default");
     builder.setThumbnail(null);
@@ -102,21 +128,26 @@ public class MessageManager {
   }
 
   @NotNull
-  public String getRegularMessage(@NotNull final String key, @Nullable final UUID receiver, @NotNull final Map<String, String> placeholders) {
+  public String getRegularMessage(
+      @NotNull final String key,
+      @Nullable final UUID receiver,
+      @NotNull final Map<String, String> placeholders) {
 
     final Map.Entry<Object, Method> method = regularMessageRegistry.get(key);
-    if(method == null) {
+    if (method == null) {
       plugin.getLogger().warning("Cannot find message: " + key);
       return failSafeMessage(key);
     }
     try {
       final Object returns = method.getValue().invoke(method.getKey(), receiver, placeholders);
-      if(!(returns instanceof final String msg)) {
-        plugin.getLogger().log(Level.WARNING, "Cannot handle message: " + key + " Mismatched type!");
+      if (!(returns instanceof final String msg)) {
+        plugin
+            .getLogger()
+            .log(Level.WARNING, "Cannot handle message: " + key + " Mismatched type!");
         return failSafeMessage(key);
       }
       return msg;
-    } catch(final IllegalAccessException | InvocationTargetException e) {
+    } catch (final IllegalAccessException | InvocationTargetException e) {
       plugin.getLogger().log(Level.WARNING, "Cannot handle message: " + key, e);
       return failSafeMessage(key);
     }
@@ -125,7 +156,10 @@ public class MessageManager {
   @NotNull
   private String failSafeMessage(@NotNull final String key) {
 
-    return "**Unknown embed message**: " + "Sorry! We can't process the embed message `" + key + "`, please report this to the server administrators!";
+    return "**Unknown embed message**: "
+        + "Sorry! We can't process the embed message `"
+        + key
+        + "`, please report this to the server administrators!";
   }
 
   public boolean hasEmbedMessage(@NotNull final String key) {

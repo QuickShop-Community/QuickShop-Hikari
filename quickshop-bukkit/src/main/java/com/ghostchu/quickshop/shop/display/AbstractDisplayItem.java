@@ -41,17 +41,17 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * @author Netherfoam A display item, that spawns a block above the chest and cannot be interacted
- * with.
+ *     with.
  */
 public abstract class AbstractDisplayItem implements Reloadable {
 
   protected static final QuickShop PLUGIN = QuickShop.getInstance();
-  private static final NamespacedKey DISPLAY_MARK_NAMESPACE = new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), "display_protection");
+  private static final NamespacedKey DISPLAY_MARK_NAMESPACE =
+      new NamespacedKey(QuickShop.getInstance().getJavaPlugin(), "display_protection");
   private static boolean virtualDisplayDoesntWork = false;
   protected final ItemStack originalItemStack;
   protected final Shop shop;
-  @Nullable
-  protected ItemStack guardedStack;
+  @Nullable protected ItemStack guardedStack;
   private boolean pendingRemoval;
 
   protected AbstractDisplayItem(final Shop shop) {
@@ -70,8 +70,9 @@ public abstract class AbstractDisplayItem implements Reloadable {
   @NotNull
   public static DisplayType getNowUsing() {
 
-    final DisplayType displayType = DisplayType.fromID(PLUGIN.getConfig().getInt("shop.display-type"));
-    if(displayType == DisplayType.VIRTUALITEM && virtualDisplayDoesntWork) {
+    final DisplayType displayType =
+        DisplayType.fromID(PLUGIN.getConfig().getInt("shop.display-type"));
+    if (displayType == DisplayType.VIRTUALITEM && virtualDisplayDoesntWork) {
       return DisplayType.CUSTOM;
     }
     return displayType;
@@ -81,32 +82,31 @@ public abstract class AbstractDisplayItem implements Reloadable {
    * Check the itemStack is contains protect flag.
    *
    * @param itemStack Target ItemStack
-   *
    * @return Contains protect flag.
    */
   public static boolean checkIsGuardItemStack(@Nullable final ItemStack itemStack) {
 
-    if(!PLUGIN.isDisplayEnabled()) {
+    if (!PLUGIN.isDisplayEnabled()) {
       return false;
     }
 
-    if(getNowUsing() == DisplayType.VIRTUALITEM) {
+    if (getNowUsing() == DisplayType.VIRTUALITEM) {
       return false;
     }
 
-    if(getNowUsing() == DisplayType.DISPLAY_ENTITY) {
+    if (getNowUsing() == DisplayType.DISPLAY_ENTITY) {
       return false;
     }
 
     Util.ensureThread(false);
-    if(itemStack == null) {
+    if (itemStack == null) {
       return false;
     }
-    if(!itemStack.hasItemMeta()) {
+    if (!itemStack.hasItemMeta()) {
       return false;
     }
     final ItemMeta iMeta = itemStack.getItemMeta();
-    if(iMeta == null) {
+    if (iMeta == null) {
       return false;
     }
     return iMeta.getPersistentDataContainer().has(DISPLAY_MARK_NAMESPACE);
@@ -116,27 +116,36 @@ public abstract class AbstractDisplayItem implements Reloadable {
    * Create a new itemStack with protect flag.
    *
    * @param itemStack Old itemStack
-   * @param shop      The shop
-   *
+   * @param shop The shop
    * @return New itemStack with protect flag.
    */
   @NotNull
-  public static ItemStack createGuardItemStack(@NotNull ItemStack itemStack, @NotNull final Shop shop) {
+  public static ItemStack createGuardItemStack(
+      @NotNull ItemStack itemStack, @NotNull final Shop shop) {
 
     itemStack = itemStack.clone();
     ItemMeta iMeta = itemStack.getItemMeta();
-    if(iMeta == null) {
+    if (iMeta == null) {
       iMeta = Bukkit.getItemFactory().getItemMeta(itemStack.getType());
     }
-    if(iMeta == null) {
-      Log.debug("ItemStack " + itemStack + " cannot getting or creating ItemMeta, failed to create guarded ItemStack.");
+    if (iMeta == null) {
+      Log.debug(
+          "ItemStack "
+              + itemStack
+              + " cannot getting or creating ItemMeta, failed to create guarded ItemStack.");
       return itemStack;
     }
-    if(!PLUGIN.getConfig().getBoolean("shop.display-item-use-name")) {
+    if (!PLUGIN.getConfig().getBoolean("shop.display-item-use-name")) {
       iMeta.setDisplayName(null);
     }
     final ShopProtectionFlag shopProtectionFlag = createShopProtectionFlag(itemStack, shop);
-    itemStack.getItemMeta().getPersistentDataContainer().set(DISPLAY_MARK_NAMESPACE, PersistentDataType.STRING, JsonUtil.getGson().toJson(shopProtectionFlag));
+    itemStack
+        .getItemMeta()
+        .getPersistentDataContainer()
+        .set(
+            DISPLAY_MARK_NAMESPACE,
+            PersistentDataType.STRING,
+            JsonUtil.getGson().toJson(shopProtectionFlag));
     itemStack.setItemMeta(iMeta);
     return itemStack;
   }
@@ -145,13 +154,12 @@ public abstract class AbstractDisplayItem implements Reloadable {
    * Create the shop protection flag for display item.
    *
    * @param itemStack The item stack
-   * @param shop      The shop
-   *
+   * @param shop The shop
    * @return ShopProtectionFlag obj
    */
   @NotNull
   public static ShopProtectionFlag createShopProtectionFlag(
-          @NotNull final ItemStack itemStack, @NotNull final Shop shop) {
+      @NotNull final ItemStack itemStack, @NotNull final Shop shop) {
 
     return new ShopProtectionFlag(shop.bukkitLocation().toString(), shop.itemSerializeString());
   }
@@ -168,9 +176,10 @@ public abstract class AbstractDisplayItem implements Reloadable {
 
   protected void init() {
 
-    if(PLUGIN.getConfig().getBoolean("shop.display-allow-stacks")) {
-      //Prevent stack over the normal size
-      originalItemStack.setAmount(Math.min(originalItemStack.getAmount(), originalItemStack.getMaxStackSize()));
+    if (PLUGIN.getConfig().getBoolean("shop.display-allow-stacks")) {
+      // Prevent stack over the normal size
+      originalItemStack.setAmount(
+          Math.min(originalItemStack.getAmount(), originalItemStack.getMaxStackSize()));
     } else {
       this.originalItemStack.setAmount(1);
     }
@@ -194,19 +203,14 @@ public abstract class AbstractDisplayItem implements Reloadable {
    * Check target Entity is or not a QuickShop display Entity.
    *
    * @param entity Target entity
-   *
    * @return Is or not
    */
   public abstract boolean checkIsShopEntity(Entity entity);
 
-  /**
-   * Fix the display moved issue.
-   */
+  /** Fix the display moved issue. */
   public abstract void fixDisplayMoved();
 
-  /**
-   * Fix display need respawn issue.
-   */
+  /** Fix display need respawn issue. */
   public abstract void fixDisplayNeedRegen();
 
   /**
@@ -266,14 +270,11 @@ public abstract class AbstractDisplayItem implements Reloadable {
    * VirtualDisplayItem together as for as now.
    *
    * @param player Target player
-   *
    * @return Should display
    */
   public abstract boolean isApplicableForPlayer(Player player);
 
-  /**
-   * Sets this display item should be remove
-   */
+  /** Sets this display item should be remove */
   public void pendingRemoval() {
 
     pendingRemoval = true;
@@ -290,7 +291,7 @@ public abstract class AbstractDisplayItem implements Reloadable {
    * Remove the display entity.
    *
    * @param dontTouchWorld When it is true, display impl should avoid touch the world to avoid
-   *                       unload-load loop
+   *     unload-load loop
    */
   public abstract void remove(boolean dontTouchWorld);
 
@@ -301,9 +302,7 @@ public abstract class AbstractDisplayItem implements Reloadable {
    */
   public abstract boolean removeDupe();
 
-  /**
-   * Respawn the displays, if it not exist, it will spawn new one.
-   */
+  /** Respawn the displays, if it not exist, it will spawn new one. */
   public abstract void respawn();
 
   /**
@@ -314,9 +313,7 @@ public abstract class AbstractDisplayItem implements Reloadable {
    */
   public abstract void safeGuard(@NotNull Entity entity);
 
-  /**
-   * Spawn new Displays
-   */
+  /** Spawn new Displays */
   public abstract void spawn();
 
   /**

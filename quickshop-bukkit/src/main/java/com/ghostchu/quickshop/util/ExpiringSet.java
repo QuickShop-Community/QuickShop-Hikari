@@ -2,7 +2,6 @@ package com.ghostchu.quickshop.util;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-
 import java.util.concurrent.TimeUnit;
 
 public class ExpiringSet<T> {
@@ -12,9 +11,7 @@ public class ExpiringSet<T> {
 
   public ExpiringSet(final long lifetime, final TimeUnit timeUnit) {
 
-    this.cache = CacheBuilder
-            .newBuilder()
-            .expireAfterWrite(lifetime, timeUnit).build();
+    this.cache = CacheBuilder.newBuilder().expireAfterWrite(lifetime, timeUnit).build();
     this.lifetime = timeUnit.toMillis(lifetime);
   }
 

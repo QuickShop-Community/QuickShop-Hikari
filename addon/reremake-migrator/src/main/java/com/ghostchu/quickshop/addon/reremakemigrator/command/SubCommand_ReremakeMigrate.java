@@ -11,13 +11,12 @@ import com.ghostchu.quickshop.api.command.CommandHandler;
 import com.ghostchu.quickshop.api.command.CommandParser;
 import com.ghostchu.quickshop.util.ProgressMonitor;
 import com.ghostchu.quickshop.util.Util;
-import org.bukkit.Bukkit;
-import org.bukkit.command.ConsoleCommandSender;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.bukkit.Bukkit;
+import org.bukkit.command.ConsoleCommandSender;
+import org.jetbrains.annotations.NotNull;
 
 public class SubCommand_ReremakeMigrate implements CommandHandler<ConsoleCommandSender> {
 
@@ -26,7 +25,8 @@ public class SubCommand_ReremakeMigrate implements CommandHandler<ConsoleCommand
   private final org.maxgamer.quickshop.QuickShop reremake;
   private final AtomicBoolean running = new AtomicBoolean(false);
 
-  public SubCommand_ReremakeMigrate(final Main main, final QuickShop hikari, final org.maxgamer.quickshop.QuickShop reremake) {
+  public SubCommand_ReremakeMigrate(
+      final Main main, final QuickShop hikari, final org.maxgamer.quickshop.QuickShop reremake) {
 
     this.plugin = main;
     this.hikari = hikari;
@@ -34,16 +34,25 @@ public class SubCommand_ReremakeMigrate implements CommandHandler<ConsoleCommand
   }
 
   @Override
-  public void onCommand(final ConsoleCommandSender sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      final ConsoleCommandSender sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(running.get()) {
+    if (running.get()) {
       return;
     }
-    if(parser.getArgs().isEmpty() || parser.getArgs().size() < 2) {
-      hikari.text().of(sender, "command-incorrect", "/quickshop reremakemigrate <shouldOverrideExistShops> <shouldMigrateTransactionLogs>").send();
+    if (parser.getArgs().isEmpty() || parser.getArgs().size() < 2) {
+      hikari
+          .text()
+          .of(
+              sender,
+              "command-incorrect",
+              "/quickshop reremakemigrate <shouldOverrideExistShops> <shouldMigrateTransactionLogs>")
+          .send();
       return;
     }
-    if(!Bukkit.getOnlinePlayers().isEmpty()) {
+    if (!Bukkit.getOnlinePlayers().isEmpty()) {
       hikari.text().of(sender, "addon.reremake-migrator.server-not-empty").send();
       return;
     }
@@ -52,31 +61,58 @@ public class SubCommand_ReremakeMigrate implements CommandHandler<ConsoleCommand
     final List<MigrateComponent> migrateComponentList = new ArrayList<>();
     migrateComponentList.add(new ConfigMigrate(plugin, hikari, reremake, sender));
     migrateComponentList.add(new TranslationMigrateComponent(plugin, hikari, reremake, sender));
-    migrateComponentList.add(new ShopMigrate(plugin, hikari, reremake, sender, shouldOverrideExistShops));
-    if(shouldMigrateTransactionLogs) {
+    migrateComponentList.add(
+        new ShopMigrate(plugin, hikari, reremake, sender, shouldOverrideExistShops));
+    if (shouldMigrateTransactionLogs) {
       migrateComponentList.add(new ShopLogsMigrate(plugin, hikari, reremake, sender));
     }
-    Util.asyncThreadRun(()->{
-      running.set(true);
-      plugin.setDeniedMessage(hikari.text().of(sender, "addon.reremake-migrator.join_blocking_converting").forLocale());
-      for(final MigrateComponent migrateComponent : new ProgressMonitor<>(migrateComponentList, triple->hikari.text().of(sender, "addon.reremake-migrator.executing", triple.getRight().getClass().getSimpleName(), triple.getLeft(), triple.getMiddle()).send())) {
-        final String migrateComponentName = migrateComponent.getClass().getSimpleName();
-        try {
-          if(!migrateComponent.migrate()) {
-            // Something failed during the migration?
-            hikari.text().of(sender, "addon.reremake-migrator.failed", migrateComponentName).send();
-            running.set(false);
-            return;
+    Util.asyncThreadRun(
+        () -> {
+          running.set(true);
+          plugin.setDeniedMessage(
+              hikari
+                  .text()
+                  .of(sender, "addon.reremake-migrator.join_blocking_converting")
+                  .forLocale());
+          for (final MigrateComponent migrateComponent :
+              new ProgressMonitor<>(
+                  migrateComponentList,
+                  triple ->
+                      hikari
+                          .text()
+                          .of(
+                              sender,
+                              "addon.reremake-migrator.executing",
+                              triple.getRight().getClass().getSimpleName(),
+                              triple.getLeft(),
+                              triple.getMiddle())
+                          .send())) {
+            final String migrateComponentName = migrateComponent.getClass().getSimpleName();
+            try {
+              if (!migrateComponent.migrate()) {
+                // Something failed during the migration?
+                hikari
+                    .text()
+                    .of(sender, "addon.reremake-migrator.failed", migrateComponentName)
+                    .send();
+                running.set(false);
+                return;
+              }
+            } catch (final Exception e) {
+              hikari
+                  .logger()
+                  .warn("Failed to execute migrate component {}", migrateComponentName, e);
+              running.set(false);
+              return;
+            }
           }
-        } catch(final Exception e) {
-          hikari.logger().warn("Failed to execute migrate component {}", migrateComponentName, e);
+          hikari.text().of(sender, "addon.reremake-migrator.completed").send();
+          plugin.setDeniedMessage(
+              hikari
+                  .text()
+                  .of(sender, "addon.reremake-migrator.join_blocking_finished")
+                  .forLocale());
           running.set(false);
-          return;
-        }
-      }
-      hikari.text().of(sender, "addon.reremake-migrator.completed").send();
-      plugin.setDeniedMessage(hikari.text().of(sender, "addon.reremake-migrator.join_blocking_finished").forLocale());
-      running.set(false);
-    });
+        });
   }
 }

@@ -7,6 +7,8 @@ import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
 import com.google.common.cache.CacheBuilder;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
@@ -17,15 +19,11 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.UUID;
-import java.util.concurrent.TimeUnit;
-
 public class LockListener extends AbstractProtectionListener {
 
   public static final Object EMPTY_OBJECT = new Object();
-  public static final com.google.common.cache.Cache<UUID, Object> lockCoolDown = CacheBuilder.newBuilder()
-          .expireAfterAccess(1, TimeUnit.SECONDS)
-          .build();
+  public static final com.google.common.cache.Cache<UUID, Object> lockCoolDown =
+      CacheBuilder.newBuilder().expireAfterAccess(1, TimeUnit.SECONDS).build();
 
   public LockListener(@NotNull final QuickShop plugin) {
 
@@ -41,34 +39,34 @@ public class LockListener extends AbstractProtectionListener {
     Block b = e.getBlock();
     final Player p = e.getPlayer();
     // If the chest was a chest
-    if(Util.canBeShop(b)) {
+    if (Util.canBeShop(b)) {
       final Shop shop = getShopPlayer(b.getLocation(), true);
 
-      if(shop == null) {
+      if (shop == null) {
         return; // Wasn't a shop
       }
       // If they owned it or have bypass perms, they can destroy it
-      if(!shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE)
-         && !plugin.perm().hasPermission(p, "quickshop.other.destroy")) {
+      if (!shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE)
+          && !plugin.perm().hasPermission(p, "quickshop.other.destroy")) {
         e.setCancelled(true);
         plugin.text().of(p, "no-permission").send();
       }
-    } else if(Util.isWallSign(b.getType())) {
+    } else if (Util.isWallSign(b.getType())) {
       b = Util.getAttached(b);
 
-      if(b == null) {
+      if (b == null) {
         return;
       }
 
       final Shop shop = getShopPlayer(b.getLocation(), false);
 
-      if(shop == null) {
+      if (shop == null) {
         return;
       }
       // If they're the shop owner or have bypass perms, they can destroy
       // it.
-      if(!shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE)
-         && !plugin.perm().hasPermission(p, "quickshop.other.destroy")) {
+      if (!shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.DELETE)
+          && !plugin.perm().hasPermission(p, "quickshop.other.destroy")) {
         e.setCancelled(true);
         plugin.text().of(p, "no-permission").send();
       }
@@ -123,18 +121,18 @@ public class LockListener extends AbstractProtectionListener {
 
     final Block b = e.getBlock();
 
-    if(b.getType() != Material.HOPPER) {
+    if (b.getType() != Material.HOPPER) {
       return;
     }
 
     final Player p = e.getPlayer();
 
-    if(!Util.isOtherShopWithinHopperReach(b, p)) {
+    if (!Util.isOtherShopWithinHopperReach(b, p)) {
       return;
     }
 
-    if(plugin.perm().hasPermission(p, "quickshop.other.open")) {
-      if(lockCoolDown.getIfPresent(p.getUniqueId()) == null) {
+    if (plugin.perm().hasPermission(p, "quickshop.other.open")) {
+      if (lockCoolDown.getIfPresent(p.getUniqueId()) == null) {
         plugin.text().of(p, "bypassing-lock").send();
         lockCoolDown.put(p.getUniqueId(), EMPTY_OBJECT);
       }
@@ -152,20 +150,20 @@ public class LockListener extends AbstractProtectionListener {
   public void onSignPlace(final BlockPlaceEvent event) {
 
     final Block placedBlock = event.getBlock();
-    if(!(placedBlock.getState(false) instanceof Sign)) {
+    if (!(placedBlock.getState(false) instanceof Sign)) {
       return;
     }
     final Block posShopBlock = Util.getAttached(placedBlock);
-    if(posShopBlock == null) {
+    if (posShopBlock == null) {
       return;
     }
     final Shop shop = plugin.getShopManager().getShopIncludeAttached(posShopBlock.getLocation());
-    if(shop == null) {
+    if (shop == null) {
       return;
     }
     final Player player = event.getPlayer();
-    if(!shop.playerAuthorize(player.getUniqueId(), BuiltInShopPermission.DELETE)
-       && !plugin.perm().hasPermission(player, "quickshop.other.open")) {
+    if (!shop.playerAuthorize(player.getUniqueId(), BuiltInShopPermission.DELETE)
+        && !plugin.perm().hasPermission(player, "quickshop.other.open")) {
       plugin.text().of(player, "that-is-locked").send();
       event.setCancelled(true);
     }
@@ -186,11 +184,10 @@ public class LockListener extends AbstractProtectionListener {
   @Override
   public void register() {
 
-    if(plugin.getConfig().getBoolean("shop.lock")) {
+    if (plugin.getConfig().getBoolean("shop.lock")) {
       super.register();
     } else {
       super.unregister();
     }
   }
-
 }

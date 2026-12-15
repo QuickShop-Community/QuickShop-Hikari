@@ -28,14 +28,9 @@ public final class TradeOptions {
 
   public static final TradeOptions DEFAULT = builder().build();
 
-  public static final TradeOptions SILENT = builder()
-          .updateSigns(true)
-          .build();
+  public static final TradeOptions SILENT = builder().updateSigns(true).build();
 
-  public static final TradeOptions PREVIEW = builder()
-          .updateSigns(false)
-          .commit(false)
-          .build();
+  public static final TradeOptions PREVIEW = builder().updateSigns(false).commit(false).build();
 
   private final boolean updateSigns;
   private final boolean commit;
@@ -71,7 +66,7 @@ public final class TradeOptions {
     private boolean updateSigns = true;
     private boolean commit = true;
 
-    private Builder() { }
+    private Builder() {}
 
     private Builder(final TradeOptions copy) {
 

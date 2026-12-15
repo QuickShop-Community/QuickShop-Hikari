@@ -17,21 +17,6 @@ import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.performance.BatchBukkitExecutor;
 import com.google.common.cache.Cache;
 import com.google.common.hash.Hashing;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.World;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Item;
-import org.bukkit.entity.ItemDisplay;
-import org.bukkit.entity.Player;
-import org.bukkit.event.HandlerList;
-import org.bukkit.plugin.RegisteredListener;
-import org.jetbrains.annotations.NotNull;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -49,19 +34,34 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.BiConsumer;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.World;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.Player;
+import org.bukkit.event.HandlerList;
+import org.bukkit.plugin.RegisteredListener;
+import org.jetbrains.annotations.NotNull;
 
 public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
   private final QuickShop plugin;
-  private final Map<String, BiConsumer<CommandSender, List<String>>> subParamMapping = new HashMap<>();
+  private final Map<String, BiConsumer<CommandSender, List<String>>> subParamMapping =
+      new HashMap<>();
 
   public SubCommand_Debug(final QuickShop plugin) {
 
     this.plugin = plugin;
-    subParamMapping.put("debug", (sender, subParams)->switchDebug(sender));
-    subParamMapping.put("dev", (sender, subParams)->switchDebug(sender));
-    subParamMapping.put("devmode", (sender, subParams)->switchDebug(sender));
-    subParamMapping.put("signs", (sender, subParams)->handleSigns(sender));
+    subParamMapping.put("debug", (sender, subParams) -> switchDebug(sender));
+    subParamMapping.put("dev", (sender, subParams) -> switchDebug(sender));
+    subParamMapping.put("devmode", (sender, subParams) -> switchDebug(sender));
+    subParamMapping.put("signs", (sender, subParams) -> handleSigns(sender));
     subParamMapping.put("database", this::handleDatabase);
     subParamMapping.put("updateplayersigns", this::handleSignsUpdate);
     subParamMapping.put("force-shops-reload", this::handleShopsReload);
@@ -85,15 +85,15 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   private void handleDisplayEntities(final CommandSender sender, final List<String> strings) {
 
     final List<Entity> entities = new ArrayList<>();
-    for(final World world : Bukkit.getWorlds()) {
-      for(final Entity entity : world.getEntities()) {
-        if(entity instanceof final Item itemEntity) {
-          if(AbstractDisplayItem.checkIsGuardItemStack(itemEntity.getItemStack())) {
+    for (final World world : Bukkit.getWorlds()) {
+      for (final Entity entity : world.getEntities()) {
+        if (entity instanceof final Item itemEntity) {
+          if (AbstractDisplayItem.checkIsGuardItemStack(itemEntity.getItemStack())) {
             entities.add(entity);
           }
         }
-        if(entity instanceof final ItemDisplay itemDisplay) {
-          if(AbstractDisplayItem.checkIsGuardItemStack(itemDisplay.getItemStack())) {
+        if (entity instanceof final ItemDisplay itemDisplay) {
+          if (AbstractDisplayItem.checkIsGuardItemStack(itemDisplay.getItemStack())) {
             entities.add(entity);
           }
         }
@@ -104,9 +104,12 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   }
 
   @Override
-  public void onCommand(@NotNull final CommandSender sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final CommandSender sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(parser.getArgs().isEmpty()) {
+    if (parser.getArgs().isEmpty()) {
       switchDebug(sender);
       return;
     }
@@ -115,7 +118,7 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
     final String arg = parser.getArgs().getFirst();
 
     final BiConsumer<CommandSender, List<String>> executor = subParamMapping.get(arg);
-    if(executor == null) {
+    if (executor == null) {
       plugin.text().of(sender, "debug.arguments-invalid", parser.getArgs().getFirst()).send();
       return;
     }
@@ -131,21 +134,41 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
   private void handleItemInfo(final CommandSender sender, final List<String> subParams) {
 
-    if(!(sender instanceof final Player player)) {
+    if (!(sender instanceof final Player player)) {
       return;
     }
-    if(player.getInventory().getItemInMainHand().getType().isAir()) {
+    if (player.getInventory().getItemInMainHand().getType().isAir()) {
       plugin.text().of(sender, "no-anythings-in-your-hand").send();
       return;
     }
     final String hand = player.getInventory().getItemInMainHand().getItemMeta().getAsString();
-    plugin.text().of(sender, "debug.item-info-hand-as-string", hand, Hashing.crc32().hashString(hand, StandardCharsets.UTF_8).toString()).send();
+    plugin
+        .text()
+        .of(
+            sender,
+            "debug.item-info-hand-as-string",
+            hand,
+            Hashing.crc32().hashString(hand, StandardCharsets.UTF_8).toString())
+        .send();
     final Shop shop = getLookingShop(sender);
-    if(shop != null) {
+    if (shop != null) {
       final String store = shop.getItem().getItemMeta().getAsString();
-      plugin.text().of(sender, "debug.item-info-store-as-string", store, Hashing.crc32().hashString(store, StandardCharsets.UTF_8).toString()).send();
-      final boolean hand2Store = plugin.getItemMatcher().matches(player.getInventory().getItemInMainHand(), shop.getItem());
-      final boolean store2Hand = plugin.getItemMatcher().matches(shop.getItem(), player.getInventory().getItemInMainHand());
+      plugin
+          .text()
+          .of(
+              sender,
+              "debug.item-info-store-as-string",
+              store,
+              Hashing.crc32().hashString(store, StandardCharsets.UTF_8).toString())
+          .send();
+      final boolean hand2Store =
+          plugin
+              .getItemMatcher()
+              .matches(player.getInventory().getItemInMainHand(), shop.getItem());
+      final boolean store2Hand =
+          plugin
+              .getItemMatcher()
+              .matches(shop.getItem(), player.getInventory().getItemInMainHand());
       plugin.text().of(sender, "debug.item-matching-result", hand2Store, store2Hand).send();
     }
   }
@@ -153,7 +176,8 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   private void handleSetHikariCPCapacity(final CommandSender sender, final List<String> subParams) {
 
     final int size = Integer.parseInt(subParams.getFirst());
-    final HikariDataSource hikariDataSource = (HikariDataSource)plugin.getSqlManager().getDataSource();
+    final HikariDataSource hikariDataSource =
+        (HikariDataSource) plugin.getSqlManager().getDataSource();
     hikariDataSource.setMaximumPoolSize(size);
     hikariDataSource.setMinimumIdle(size);
     plugin.text().of(sender, "debug.hikari-cp-size-tweak", size).send();
@@ -163,22 +187,24 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
     plugin.text().of(sender, "debug.hikari-cp-testing").send();
     try {
-      CompletableFuture.supplyAsync(()->{
-        try(final Connection connection = plugin.getSqlManager().getConnection()) {
-          if(connection.isValid(1000)) {
-            plugin.text().of(sender, "debug.hikari-cp-working").send();
-          } else {
-            plugin.text().of(sender, "debug.hikari-cp-not-working");
-          }
-        } catch(final SQLException e) {
-          plugin.text().of(sender, "internal-error").send();
-          e.printStackTrace();
-        }
-        return null;
-      }).get(5, TimeUnit.SECONDS);
-    } catch(final TimeoutException e) {
+      CompletableFuture.supplyAsync(
+              () -> {
+                try (final Connection connection = plugin.getSqlManager().getConnection()) {
+                  if (connection.isValid(1000)) {
+                    plugin.text().of(sender, "debug.hikari-cp-working").send();
+                  } else {
+                    plugin.text().of(sender, "debug.hikari-cp-not-working");
+                  }
+                } catch (final SQLException e) {
+                  plugin.text().of(sender, "internal-error").send();
+                  e.printStackTrace();
+                }
+                return null;
+              })
+          .get(5, TimeUnit.SECONDS);
+    } catch (final TimeoutException e) {
       plugin.text().of(sender, "debug.hikari-cp-timeout").send();
-    } catch(final ExecutionException | InterruptedException e) {
+    } catch (final ExecutionException | InterruptedException e) {
       plugin.text().of(sender, "internal-error").send();
       e.printStackTrace();
     }
@@ -193,7 +219,8 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
   private void handleDumpHikariCPStatus(final CommandSender sender, final List<String> subParams) {
 
-    final HikariDataSource hikariDataSource = (HikariDataSource)plugin.getSqlManager().getDataSource();
+    final HikariDataSource hikariDataSource =
+        (HikariDataSource) plugin.getSqlManager().getDataSource();
 
     sender.sendMessage("Catalog: " + hikariDataSource.getCatalog());
     sender.sendMessage("PoolName: " + hikariDataSource.getPoolName());
@@ -207,12 +234,13 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
     try {
       final Field poolField = hikariDataSource.getClass().getDeclaredField("pool");
       poolField.setAccessible(true);
-      final HikariPool hikariPool = (HikariPool)poolField.get(hikariDataSource);
+      final HikariPool hikariPool = (HikariPool) poolField.get(hikariDataSource);
       sender.sendMessage("Active connections: " + hikariPool.getActiveConnections());
       sender.sendMessage("Idle connections: " + hikariPool.getIdleConnections());
       sender.sendMessage("Total connections: " + hikariPool.getTotalConnections());
-      sender.sendMessage("Threads Awaiting connections: " + hikariPool.getThreadsAwaitingConnection());
-    } catch(final Exception e) {
+      sender.sendMessage(
+          "Threads Awaiting connections: " + hikariPool.getThreadsAwaitingConnection());
+    } catch (final Exception e) {
       plugin.logger().warn("Failed retrieve HikariPool internal state.", e);
     }
   }
@@ -226,7 +254,7 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   private void handleDumpDbConnections(final CommandSender sender, final List<String> subParams) {
 
     plugin.text().of(sender, "debug.queries-dumping").send();
-    for(final Map.Entry<UUID, SQLQuery> e : plugin.getSqlManager().getActiveQuery().entrySet()) {
+    for (final Map.Entry<UUID, SQLQuery> e : plugin.getSqlManager().getActiveQuery().entrySet()) {
       sender.sendMessage(e.getKey().toString() + ": " + e.getValue());
     }
   }
@@ -236,9 +264,23 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
     plugin.text().of(sender, "debug.restart-database-manager").send();
     EasySQL.shutdownManager(this.plugin.getSqlManager());
     plugin.text().of(sender, "debug.restart-database-manager-clear-executors").send();
-    QuickExecutor.getHikaricpExecutor().shutdownNow().forEach(r->plugin.text().of(sender, "debug.restart-database-manager-unfinished-task", r).send());
+    QuickExecutor.getHikaricpExecutor()
+        .shutdownNow()
+        .forEach(
+            r ->
+                plugin
+                    .text()
+                    .of(sender, "debug.restart-database-manager-unfinished-task", r)
+                    .send());
     QuickExecutor.setHikaricpExecutor(QuickExecutor.provideHikariCPExecutor());
-    QuickExecutor.getShopHistoryQueryExecutor().shutdownNow().forEach(r->plugin.text().of(sender, "debug.restart-database-manager-unfinished-task-history-query", r).send());
+    QuickExecutor.getShopHistoryQueryExecutor()
+        .shutdownNow()
+        .forEach(
+            r ->
+                plugin
+                    .text()
+                    .of(sender, "debug.restart-database-manager-unfinished-task-history-query", r)
+                    .send());
     QuickExecutor.setShopHistoryQueryExecutor(QuickExecutor.provideShopHistoryQueryExecutor());
     plugin.text().of(sender, "debug.restart-database-manager-reconnect").send();
     Util.asyncThreadRun(plugin::setupDatabase);
@@ -247,37 +289,37 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
   private void handleShopCacheResetting(final CommandSender sender, final List<String> subParams) {
 
-    final SimpleShopManager shopManager = (SimpleShopManager)plugin.getShopManager();
-    final SimpleShopCache simpleShopCache = (SimpleShopCache)shopManager.getShopCache();
+    final SimpleShopManager shopManager = (SimpleShopManager) plugin.getShopManager();
+    final SimpleShopCache simpleShopCache = (SimpleShopCache) shopManager.getShopCache();
     simpleShopCache.getCaches().values().forEach(Cache::invalidateAll);
     sender.sendMessage("Cleared!");
   }
 
   private void handleProperty(final CommandSender sender, final List<String> subParams) {
 
-    if(subParams.isEmpty()) {
+    if (subParams.isEmpty()) {
       plugin.text().of(sender, "debug.property-incorrect").send();
       return;
     }
-    if(subParams.size() > 1) {
+    if (subParams.size() > 1) {
       plugin.text().of(sender, "debug.property-incorrect").send();
       return;
     }
     final String[] split = subParams.getFirst().split("=");
-    if(split.length < 1) {
+    if (split.length < 1) {
       plugin.text().of(sender, "debug.property-incorrect").send();
       return;
     }
     final String key = split[0];
     String value = null;
-    if(split.length > 1) {
+    if (split.length > 1) {
       value = split[1];
     }
-    if(!key.startsWith("com.ghostchu.quickshop") && !key.startsWith("quickshop")) {
+    if (!key.startsWith("com.ghostchu.quickshop") && !key.startsWith("quickshop")) {
       plugin.text().of(sender, "debug.property-security-block").send();
       return;
     }
-    if(value == null) {
+    if (value == null) {
       System.clearProperty(key);
       plugin.text().of(sender, "debug.property-removed", key).send();
     } else {
@@ -289,7 +331,7 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   private void handleShopInfo(final CommandSender sender, final List<String> subParams) {
 
     final Shop shop = getLookingShop(sender);
-    if(shop == null) {
+    if (shop == null) {
       plugin.text().of(sender, "not-looking-at-shop").send();
       return;
     }
@@ -299,11 +341,11 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   private void handleShopLoading(final CommandSender sender, final List<String> remove) {
 
     final Shop shop = getLookingShop(sender);
-    if(shop == null) {
+    if (shop == null) {
       plugin.text().of(sender, "not-looking-at-shop").send();
       return;
     }
-    if(shop.isLoaded()) {
+    if (shop.isLoaded()) {
       plugin.getShopManager().unloadShop(shop);
     } else {
       plugin.getShopManager().loadShop(shop);
@@ -314,7 +356,7 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   private void handleShopDebug(final CommandSender sender, final List<String> remove) {
 
     final Shop shop = getLookingShop(sender);
-    if(shop == null) {
+    if (shop == null) {
       plugin.text().of(sender, "not-looking-at-shop").send();
       return;
     }
@@ -325,30 +367,33 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
     plugin.text().of(sender, "debug.force-shop-loader-reload").send();
     final List<Shop> allShops = new ArrayList<>(plugin.getShopManager().getAllShops());
-    plugin.text().of(sender, "debug.force-shop-loader-reload-unloading-shops-from-memory", allShops.size()).send();
-    allShops.forEach(shop->plugin.getShopManager().unloadShop(shop));
+    plugin
+        .text()
+        .of(sender, "debug.force-shop-loader-reload-unloading-shops-from-memory", allShops.size())
+        .send();
+    allShops.forEach(shop -> plugin.getShopManager().unloadShop(shop));
     plugin.text().of(sender, "debug.force-shop-loader-reload-reloading-shop-loader").send();
-    Util.asyncThreadRun(()->{
-      plugin.getShopLoader().loadShops();
-      plugin.text().of(sender, "debug.force-shop-loader-reload-complete").send();
-    });
+    Util.asyncThreadRun(
+        () -> {
+          plugin.getShopLoader().loadShops();
+          plugin.text().of(sender, "debug.force-shop-loader-reload-complete").send();
+        });
   }
 
   private void handleShopsReload(final CommandSender sender, final List<String> remove) {
 
     plugin.text().of(sender, "debug.force-shop-reload").send();
     final List<Shop> shops = new ArrayList<>(plugin.getShopManager().getLoadedShops());
-    shops.forEach(s->plugin.getShopManager().unloadShop(s));
-    shops.forEach(s->plugin.getShopManager().loadShop(s));
+    shops.forEach(s -> plugin.getShopManager().unloadShop(s));
+    shops.forEach(s -> plugin.getShopManager().loadShop(s));
     plugin.text().of(sender, "debug.force-shop-reload-complete", shops.size()).send();
   }
-
 
   public void switchDebug(@NotNull final CommandSender sender) {
 
     final boolean debug = plugin.getConfig().getBoolean("dev-mode");
 
-    if(debug) {
+    if (debug) {
       plugin.getJavaPlugin().reloadConfig();
       plugin.getConfig().set("dev-mode", false);
       plugin.getJavaPlugin().saveConfig();
@@ -366,7 +411,7 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
   private void handleHandlerList(@NotNull final CommandSender sender, final List<String> remove) {
 
-    if(remove.isEmpty()) {
+    if (remove.isEmpty()) {
       plugin.text().of(sender, "debug.handler-list-not-valid-bukkit-event-class", "null");
       return;
     }
@@ -376,16 +421,18 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   private void handleSigns(@NotNull final CommandSender sender) {
 
     final Shop shop = getLookingShop(sender);
-    if(shop == null) {
+    if (shop == null) {
       plugin.text().of(sender, "not-looking-at-shop").send();
       return;
     }
-    shop.getSigns().forEach(sign->plugin.text().of(sender, "debug.sign-located", sign.getLocation()).send());
+    shop.getSigns()
+        .forEach(sign -> plugin.text().of(sender, "debug.sign-located", sign.getLocation()).send());
   }
 
-  private void handleDatabase(@NotNull final CommandSender sender, @NotNull final List<String> remove) {
+  private void handleDatabase(
+      @NotNull final CommandSender sender, @NotNull final List<String> remove) {
 
-    if(remove.isEmpty()) {
+    if (remove.isEmpty()) {
       plugin.text().of("debug.operation-missing");
       return;
     }
@@ -394,32 +441,47 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
 
   private void handleSignsUpdate(final CommandSender sender, final List<String> remove) {
 
-    if(remove.isEmpty()) {
+    if (remove.isEmpty()) {
       plugin.text().of(sender, "debug.update-player-shops-signs-no-username-given").send();
       return;
     }
     plugin.text().of(sender, "debug.update-player-shops-signs-create-async-task").send();
-    plugin.getPlayerFinder().name2UuidFuture(remove.getFirst()).whenComplete((uuid, throwable)->{
-      if(throwable != null) {
-        plugin.text().of(sender, "internal-error", throwable.getMessage()).send();
-        return;
-      }
-      plugin.text().of(sender, "debug.update-player-shops-player-selected", uuid).send();
-      final List<Shop> shops = plugin.getShopManager().getAllShops(uuid);
-      plugin.text().of(sender, "debug.update-player-shops-player-shops", shops.size()).send();
-      final BatchBukkitExecutor<Shop> updateExecutor = new BatchBukkitExecutor<>();
-      updateExecutor.addTasks(shops);
-      plugin.text().of(sender, "debug.update-player-shops-task-started", shops.size()).send();
-      updateExecutor.startHandle(plugin.getJavaPlugin(), Shop::setSignText).whenComplete((aVoid, th)->{
-        if(th != null) {
-          plugin.text().of(sender, "internal-error", th.getMessage()).send();
-          return;
-        }
-        final long usedTime = updateExecutor.getStartTime().until(Instant.now(), java.time.temporal.ChronoUnit.MILLIS);
-        plugin.text().of(sender, "debug.update-player-shops-complete", usedTime);
-      });
-    });
-
+    plugin
+        .getPlayerFinder()
+        .name2UuidFuture(remove.getFirst())
+        .whenComplete(
+            (uuid, throwable) -> {
+              if (throwable != null) {
+                plugin.text().of(sender, "internal-error", throwable.getMessage()).send();
+                return;
+              }
+              plugin.text().of(sender, "debug.update-player-shops-player-selected", uuid).send();
+              final List<Shop> shops = plugin.getShopManager().getAllShops(uuid);
+              plugin
+                  .text()
+                  .of(sender, "debug.update-player-shops-player-shops", shops.size())
+                  .send();
+              final BatchBukkitExecutor<Shop> updateExecutor = new BatchBukkitExecutor<>();
+              updateExecutor.addTasks(shops);
+              plugin
+                  .text()
+                  .of(sender, "debug.update-player-shops-task-started", shops.size())
+                  .send();
+              updateExecutor
+                  .startHandle(plugin.getJavaPlugin(), Shop::setSignText)
+                  .whenComplete(
+                      (aVoid, th) -> {
+                        if (th != null) {
+                          plugin.text().of(sender, "internal-error", th.getMessage()).send();
+                          return;
+                        }
+                        final long usedTime =
+                            updateExecutor
+                                .getStartTime()
+                                .until(Instant.now(), java.time.temporal.ChronoUnit.MILLIS);
+                        plugin.text().of(sender, "debug.update-player-shops-complete", usedTime);
+                      });
+            });
   }
 
   public void printHandlerList(@NotNull final CommandSender sender, final String event) {
@@ -428,19 +490,23 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
       final Class<?> clazz = Class.forName(event);
       final Method method = clazz.getMethod("getHandlerList");
       final Object[] obj = new Object[0];
-      final HandlerList list = (HandlerList)method.invoke(null, obj);
+      final HandlerList list = (HandlerList) method.invoke(null, obj);
 
-      for(final RegisteredListener listener1 : list.getRegisteredListeners()) {
-        MsgUtil.sendDirectMessage(sender,
-                                  LegacyComponentSerializer.legacySection().deserialize(ChatColor.AQUA
-                                                                                        + listener1.getPlugin().getName()
-                                                                                        + ChatColor.YELLOW
-                                                                                        + " # "
-                                                                                        + ChatColor.GREEN
-                                                                                        + listener1.getListener().getClass().getCanonicalName()));
+      for (final RegisteredListener listener1 : list.getRegisteredListeners()) {
+        MsgUtil.sendDirectMessage(
+            sender,
+            LegacyComponentSerializer.legacySection()
+                .deserialize(
+                    ChatColor.AQUA
+                        + listener1.getPlugin().getName()
+                        + ChatColor.YELLOW
+                        + " # "
+                        + ChatColor.GREEN
+                        + listener1.getListener().getClass().getCanonicalName()));
       }
-    } catch(final Exception th) {
-      MsgUtil.sendDirectMessage(sender, Component.text("ERR " + th.getMessage()).color(NamedTextColor.RED));
+    } catch (final Exception th) {
+      MsgUtil.sendDirectMessage(
+          sender, Component.text("ERR " + th.getMessage()).color(NamedTextColor.RED));
       plugin.logger().warn("An error has occurred while getting the HandlerList", th);
     }
   }
@@ -448,12 +514,15 @@ public class SubCommand_Debug implements CommandHandler<CommandSender> {
   @NotNull
   @Override
   public List<String> onTabComplete(
-          @NotNull final CommandSender sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+      @NotNull final CommandSender sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(parser.getArgs().size() == 1) {
-      return List.copyOf(subParamMapping.keySet()).stream().filter(s->s.startsWith(parser.getArgs().getFirst())).toList();
+    if (parser.getArgs().size() == 1) {
+      return List.copyOf(subParamMapping.keySet()).stream()
+          .filter(s -> s.startsWith(parser.getArgs().getFirst()))
+          .toList();
     }
     return Collections.emptyList();
   }
-
 }

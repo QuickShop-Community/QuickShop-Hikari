@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -49,12 +50,18 @@ public class ShopBrowseMenu extends Menu {
   public ShopBrowseMenu() {
 
     // Load rows from GUI config
-    final GuiConfig.MenuConfig menuConfig = QuickShop.getInstance().getGuiConfig().getMenuConfig("browse");
-    this.rows = (menuConfig != null? menuConfig.getRows() : 6);
+    final GuiConfig.MenuConfig menuConfig =
+        QuickShop.getInstance().getGuiConfig().getMenuConfig("browse");
+    this.rows = (menuConfig != null ? menuConfig.getRows() : 6);
     this.name = "qs:browse";
     this.title = "Shop Browse";
 
-    setOpen((open)->open.getMenu().setTitle(QuickShopMenu.getTitle(open.getPlayer().identifier(), menuConfig, this.title, null)));
+    setOpen(
+        (open) ->
+            open.getMenu()
+                .setTitle(
+                    QuickShopMenu.getTitle(
+                        open.getPlayer().identifier(), menuConfig, this.title, null)));
 
     // Page 1: Grouped item view (market overview)
     final Page groupedPage = new Page(1);

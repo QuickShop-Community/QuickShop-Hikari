@@ -13,8 +13,8 @@ public enum DisplayOption {
 
   public static DisplayOption fromId(final int id) {
 
-    for(final DisplayOption value : values()) {
-      if(value.id == id) {
+    for (final DisplayOption value : values()) {
+      if (value.id == id) {
         return value;
       }
     }
@@ -23,7 +23,7 @@ public enum DisplayOption {
 
   public boolean isDisplayAvailable(final boolean bedrock) {
 
-    if(this == AUTO) {
+    if (this == AUTO) {
       return !bedrock;
     }
     return this == ENABLED;

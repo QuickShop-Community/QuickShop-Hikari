@@ -8,16 +8,12 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Calling when previewing a Shop item
- */
+/** Calling when previewing a Shop item */
 public class ShopInventoryPreviewEvent extends AbstractQSEvent implements QSCancellable {
 
-  @NotNull
-  private final ItemStack itemStack;
+  @NotNull private final ItemStack itemStack;
 
-  @NotNull
-  private final Player player;
+  @NotNull private final Player player;
 
   private boolean cancelled;
   private @Nullable Component cancelReason;
@@ -25,10 +21,11 @@ public class ShopInventoryPreviewEvent extends AbstractQSEvent implements QSCanc
   /**
    * Called when player using GUI preview
    *
-   * @param player    Target plugin
+   * @param player Target plugin
    * @param itemStack The preview item, with preview flag.
    */
-  public ShopInventoryPreviewEvent(@NotNull final Player player, @NotNull final ItemStack itemStack) {
+  public ShopInventoryPreviewEvent(
+      @NotNull final Player player, @NotNull final ItemStack itemStack) {
 
     this.player = player;
     this.itemStack = itemStack;

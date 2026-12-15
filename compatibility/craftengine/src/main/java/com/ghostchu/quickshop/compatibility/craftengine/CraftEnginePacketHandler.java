@@ -20,11 +20,10 @@ package com.ghostchu.quickshop.compatibility.craftengine;
 
 import com.ghostchu.quickshop.api.shop.display.PacketFactory;
 import com.ghostchu.quickshop.api.shop.display.PacketHandler;
-import org.bukkit.inventory.ItemStack;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * CraftEnginePacketHandler
@@ -32,7 +31,7 @@ import java.util.logging.Logger;
  * <p>A {@link PacketHandler} which is registered into QuickShop's virtual display manager and wraps
  * the packet handler QuickShop already selected (PacketEvents or ProtocolLib). Everything is
  * delegated to that handler, only the display item metadata packet is deferred so that the
- * CraftEngine client bound item can be built for each receiving player.</p>
+ * CraftEngine client bound item can be built for each receiving player.
  *
  * @author YuanYuanOwO
  * @since 6.3.0.3
@@ -45,9 +44,10 @@ final class CraftEnginePacketHandler implements PacketHandler<Object> {
   private final Map<String, PacketFactory<?>> wrappedFactories = new HashMap<>();
   private boolean initialized;
 
-  CraftEnginePacketHandler(final Logger logger,
-                           final CraftEngineItemConverter converter,
-                           final PacketHandler<?> delegate) {
+  CraftEnginePacketHandler(
+      final Logger logger,
+      final CraftEngineItemConverter converter,
+      final PacketHandler<?> delegate) {
 
     this.logger = logger;
     this.converter = converter;
@@ -57,22 +57,29 @@ final class CraftEnginePacketHandler implements PacketHandler<Object> {
   /**
    * Builds the wrapped packet factories of the underlying packet library.
    *
-   * <p>May be called multiple times, only the first call does the work.</p>
+   * <p>May be called multiple times, only the first call does the work.
    */
   @Override
   public void initialize() {
 
-    if(this.initialized) return;
-    if(this.delegate.factories().isEmpty()) {
-      //The wrapped handler was not initialized yet (happens while QuickShop rebuilds its manager)
+    if (this.initialized) return;
+    if (this.delegate.factories().isEmpty()) {
+      // The wrapped handler was not initialized yet (happens while QuickShop rebuilds its manager)
       this.delegate.initialize();
     }
-    this.delegate.factories().forEach((version, factory)->this.wrappedFactories.put(
-            version,
-            new CraftEnginePacketFactory(factory, this.converter)));
+    this.delegate
+        .factories()
+        .forEach(
+            (version, factory) ->
+                this.wrappedFactories.put(
+                    version, new CraftEnginePacketFactory(factory, this.converter)));
     this.initialized = true;
-    this.logger.info("Hooked the " + this.delegate.identifier() + " packet factory ("
-                             + this.wrappedFactories.size() + " supported version(s)) to convert CraftEngine display items.");
+    this.logger.info(
+        "Hooked the "
+            + this.delegate.identifier()
+            + " packet factory ("
+            + this.wrappedFactories.size()
+            + " supported version(s)) to convert CraftEngine display items.");
   }
 
   @Override
@@ -86,7 +93,7 @@ final class CraftEnginePacketHandler implements PacketHandler<Object> {
    *
    * <p>QuickShop selects the virtual display protocol by identifier, so registering this adapter
    * under the very same identifier as the handler QuickShop currently uses makes it take over the
-   * display packets without any configuration change.</p>
+   * display packets without any configuration change.
    */
   @Override
   public String identifier() {

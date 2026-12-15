@@ -1,9 +1,7 @@
 package com.ghostchu.quickshop.api.inventory;
 
+import java.util.Map;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Map;
-
-public record ItemRemoveResult(Map<Integer, ItemStack> leftovers, Map<Integer, ItemStack> removed) {
-
-}
+public record ItemRemoveResult(
+    Map<Integer, ItemStack> leftovers, Map<Integer, ItemStack> removed) {}

@@ -29,29 +29,23 @@ import org.jetbrains.annotations.Nullable;
  */
 public interface UpdateProvider {
 
-  /**
-   * Stable id used in config, e.g. "nexus", "modrinth".
-   */
+  /** Stable id used in config, e.g. "nexus", "modrinth". */
   @NotNull
   String id();
 
-  /**
-   * Human readable name for logs / paste output.
-   */
+  /** Human readable name for logs / paste output. */
   @NotNull
   String displayName();
 
-  /**
-   * Where users should download updates (project page, etc).
-   */
+  /** Where users should download updates (project page, etc). */
   @NotNull
   default String updateUrl() {
     return "https://modrinth.com/plugin/quickshop-hikari";
   }
 
   /**
-   * Fetch remote metadata. Return null if unavailable (network / parse issues).
-   * Should be called async (never on the primary thread).
+   * Fetch remote metadata. Return null if unavailable (network / parse issues). Should be called
+   * async (never on the primary thread).
    */
   @Nullable
   UpdateMetadata fetchMetadata();

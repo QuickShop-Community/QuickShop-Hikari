@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.economy;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -19,13 +20,12 @@ package com.ghostchu.quickshop.economy;
 
 import com.ghostchu.quickshop.api.economy.EconomyManager;
 import com.ghostchu.quickshop.api.economy.EconomyProvider;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * QSEconomyManager
@@ -65,9 +65,8 @@ public class QSEconomyManager implements EconomyManager {
    * Retrieves an Optional instance of EconomyProvider associated with the given id.
    *
    * @param id The unique identifier of the EconomyProvider to retrieve.
-   *
    * @return An Optional instance containing the EconomyProvider if found, or an empty Optional if
-   * not found.
+   *     not found.
    */
   @Override
   public Optional<EconomyProvider> provider(final @NotNull String id) {

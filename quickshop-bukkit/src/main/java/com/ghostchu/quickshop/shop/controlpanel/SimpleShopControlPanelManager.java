@@ -19,11 +19,6 @@ import com.ghostchu.quickshop.shop.controlpanel.component.ShopModeComponent;
 import com.ghostchu.quickshop.shop.controlpanel.component.UnlimitedComponent;
 import com.ghostchu.quickshop.util.ChatSheetPrinter;
 import com.ghostchu.quickshop.util.paste.item.SubPasteItem;
-import net.kyori.adventure.text.Component;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -31,6 +26,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import net.kyori.adventure.text.Component;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
 
 public class SimpleShopControlPanelManager implements ShopControlPanelManager, SubPasteItem {
 
@@ -38,7 +37,8 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
   private final Lock LOCK = new ReentrantLock();
   private final Map<ShopControlPanel, Integer> registry = new LinkedHashMap<>();
 
-  private final LinkedHashMap<String, ControlComponent> controlPanelComponents = new LinkedHashMap<>();
+  private final LinkedHashMap<String, ControlComponent> controlPanelComponents =
+      new LinkedHashMap<>();
 
   private final LinkedList<String> enabledComponents = new LinkedList<>();
 
@@ -56,18 +56,27 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
     chatSheetPrinter.printHeader();
     chatSheetPrinter.printLine(plugin.text().of(player, "controlpanel.infomation").forLocale());
 
-    for(final ShopControlPanel entry : registry.keySet()) {
+    for (final ShopControlPanel entry : registry.keySet()) {
       try {
 
         total.addAll(entry.generate(player, shop));
-      } catch(final Exception e) {
+      } catch (final Exception e) {
 
         try {
 
-          plugin.logger().warn("Failed to generate control panel for {}. Contact the developer of the plugin {}.", entry.getPlugin().getName(), entry.getClass().getName());
-        } catch(final Exception e2) {
+          plugin
+              .logger()
+              .warn(
+                  "Failed to generate control panel for {}. Contact the developer of the plugin {}.",
+                  entry.getPlugin().getName(),
+                  entry.getClass().getName());
+        } catch (final Exception e2) {
 
-          plugin.logger().warn("Failed to generate control panel for {}. Contact the developer of that plugin", entry.getClass().getName());
+          plugin
+              .logger()
+              .warn(
+                  "Failed to generate control panel for {}. Contact the developer of that plugin",
+                  entry.getClass().getName());
         }
       }
     }
@@ -80,7 +89,7 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
    * Retrieves a map of control components associated with the shop control panel manager.
    *
    * @return A map containing control components where the key is a string identifier and the value
-   * is a ControlComponent object.
+   *     is a ControlComponent object.
    */
   @Override
   public LinkedHashMap<String, ControlComponent> controlComponents() {
@@ -111,9 +120,7 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
     controlPanelComponents.put(component.identifier(), component);
   }
 
-  /**
-   * Initializes the Shop Control Panel Manager and registers necessary components.
-   */
+  /** Initializes the Shop Control Panel Manager and registers necessary components. */
   @Override
   public void initialize() {
 
@@ -130,10 +137,12 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
     addComponent(new HistoryComponent());
     addComponent(new RemoveComponent());
 
+    for (final Object component :
+        plugin
+            .getConfig()
+            .getList("shop.control-panel", new LinkedList<>(controlPanelComponents.keySet()))) {
 
-    for(final Object component : plugin.getConfig().getList("shop.control-panel", new LinkedList<>(controlPanelComponents.keySet()))) {
-
-      if(component instanceof final String str) {
+      if (component instanceof final String str) {
 
         enabledComponents.add(str);
       }
@@ -154,13 +163,13 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
 
   private void resort() {
 
-    if(!LOCK.tryLock()) {
+    if (!LOCK.tryLock()) {
       throw new IllegalStateException("Cannot resort while another thread is sorting");
     }
     final List<Map.Entry<ShopControlPanel, Integer>> list = new ArrayList<>(registry.entrySet());
-    list.sort((o1, o2)->o2.getValue().compareTo(o1.getValue()));
+    list.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));
     registry.clear();
-    list.forEach(k->registry.put(k.getKey(), k.getValue())); // Re-sort
+    list.forEach(k -> registry.put(k.getKey(), k.getValue())); // Re-sort
     LOCK.unlock();
   }
 
@@ -170,8 +179,8 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
     LOCK.lock();
     try {
       final List<ShopControlPanel> pending = new ArrayList<>();
-      for(final Map.Entry<ShopControlPanel, Integer> entry : registry.entrySet()) {
-        if(entry.getKey().getPlugin().equals(plugin)) {
+      for (final Map.Entry<ShopControlPanel, Integer> entry : registry.entrySet()) {
+        if (entry.getKey().getPlugin().equals(plugin)) {
           pending.add(entry.getKey());
         }
       }
@@ -179,7 +188,6 @@ public class SimpleShopControlPanelManager implements ShopControlPanelManager, S
     } finally {
       LOCK.unlock();
     }
-
   }
 
   @Override

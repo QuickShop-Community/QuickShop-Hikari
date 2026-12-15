@@ -21,14 +21,13 @@ package org.quickshophikari.community.compatibility.bolt;
 import com.ghostchu.quickshop.api.event.Phase;
 import com.ghostchu.quickshop.api.event.management.ShopCreateEvent;
 import com.ghostchu.quickshop.compatibility.CompatibilityModule;
+import java.util.Optional;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.popcraft.bolt.BoltAPI;
-
-import java.util.Optional;
 
 /**
  * @author creatorfromhell
@@ -44,7 +43,7 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler(ignoreCancelled = true)
   public void onPreCreation(final ShopCreateEvent event) {
 
-    if(event.isPhase(Phase.PRE_CANCELLABLE) && event.location().getWorld() != null) {
+    if (event.isPhase(Phase.PRE_CANCELLABLE) && event.location().getWorld() != null) {
 
       final Optional<Player> player = event.user().getBukkitPlayer();
       if (player.isEmpty()) {
@@ -57,7 +56,7 @@ public final class Main extends CompatibilityModule implements Listener {
         return;
       }
 
-      if(bolt.isProtected(loc.getBlock()) && !bolt.canAccess(loc.getBlock(), player.get())) {
+      if (bolt.isProtected(loc.getBlock()) && !bolt.canAccess(loc.getBlock(), player.get())) {
         event.setCancelled(true, "You can't create a shop on a protected block");
       }
     }

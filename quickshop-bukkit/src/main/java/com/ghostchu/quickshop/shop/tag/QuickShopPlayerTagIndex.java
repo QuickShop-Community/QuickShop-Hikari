@@ -19,7 +19,6 @@ package com.ghostchu.quickshop.shop.tag;
  */
 
 import com.ghostchu.quickshop.api.shop.tag.PlayerTagIndex;
-
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -28,13 +27,14 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Default QuickShop implementation of {@link PlayerTagIndex}.
  *
- * <p>This implementation maintains two concurrent indexes:</p>
+ * <p>This implementation maintains two concurrent indexes:
+ *
  * <ul>
- *   <li>shopId → tags</li>
- *   <li>tag → shopIds</li>
+ *   <li>shopId → tags
+ *   <li>tag → shopIds
  * </ul>
  *
- * <p>This allows fast lookups in both directions.</p>
+ * <p>This allows fast lookups in both directions.
  *
  * @author creatorfromhell
  * @since 6.3.0.0
@@ -47,30 +47,26 @@ public class QuickShopPlayerTagIndex implements PlayerTagIndex {
   @Override
   public void addTag(final long shopId, final String tag) {
 
-    shopToTags
-            .computeIfAbsent(shopId, id->ConcurrentHashMap.newKeySet())
-            .add(tag);
+    shopToTags.computeIfAbsent(shopId, id -> ConcurrentHashMap.newKeySet()).add(tag);
 
-    tagToShops
-            .computeIfAbsent(tag, t->ConcurrentHashMap.newKeySet())
-            .add(shopId);
+    tagToShops.computeIfAbsent(tag, t -> ConcurrentHashMap.newKeySet()).add(shopId);
   }
 
   @Override
   public void removeTag(final long shopId, final String tag) {
 
     final Set<String> tags = shopToTags.get(shopId);
-    if(tags != null) {
+    if (tags != null) {
       tags.remove(tag);
-      if(tags.isEmpty()) {
+      if (tags.isEmpty()) {
         shopToTags.remove(shopId);
       }
     }
 
     final Set<Long> shops = tagToShops.get(tag);
-    if(shops != null) {
+    if (shops != null) {
       shops.remove(shopId);
-      if(shops.isEmpty()) {
+      if (shops.isEmpty()) {
         tagToShops.remove(tag);
       }
     }
@@ -98,7 +94,7 @@ public class QuickShopPlayerTagIndex implements PlayerTagIndex {
   public int totalTags() {
 
     int total = 0;
-    for(final Set<String> tags : shopToTags.values()) {
+    for (final Set<String> tags : shopToTags.values()) {
       total += tags.size();
     }
     return total;

@@ -13,9 +13,7 @@ public class MckFileConfiguration extends FileConfiguration {
   }
 
   @Override
-  public void loadFromString(@NotNull final String s) {
-
-  }
+  public void loadFromString(@NotNull final String s) {}
 
   @NotNull
   @Override

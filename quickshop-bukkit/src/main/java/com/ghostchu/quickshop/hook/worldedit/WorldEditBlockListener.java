@@ -17,9 +17,7 @@ import com.sk89q.worldedit.world.block.BlockState;
 import com.sk89q.worldedit.world.block.BlockStateHolder;
 import org.bukkit.Location;
 
-/**
- * Proxy class to handle WorldEdit actions
- */
+/** Proxy class to handle WorldEdit actions */
 public class WorldEditBlockListener extends AbstractDelegateExtent {
 
   private final Actor actor;
@@ -36,27 +34,43 @@ public class WorldEditBlockListener extends AbstractDelegateExtent {
   }
 
   @Override
-  public <T extends BlockStateHolder<T>> boolean setBlock(final BlockVector3 position, final T block) throws WorldEditException {
+  public <T extends BlockStateHolder<T>> boolean setBlock(
+      final BlockVector3 position, final T block) throws WorldEditException {
 
-    if(!(this.world instanceof BukkitWorld)) {
+    if (!(this.world instanceof BukkitWorld)) {
       return super.setBlock(position, block);
     }
-    final org.bukkit.World bukkitWorld = ((BukkitWorld)this.world).getWorld();
+    final org.bukkit.World bukkitWorld = ((BukkitWorld) this.world).getWorld();
     final BlockState oldBlock = extent.getBlock(position);
     final BlockState newBlock = block.toImmutableState();
 
     final Location location = new Location(bukkitWorld, position.x(), position.y(), position.z());
 
-    if(extent.setBlock(position, block)) {
+    if (extent.setBlock(position, block)) {
       // Block Changed
-      if(oldBlock.getBlockType().getMaterial().hasContainer() && !newBlock.getBlockType().getMaterial().hasContainer()) {
+      if (oldBlock.getBlockType().getMaterial().hasContainer()
+          && !newBlock.getBlockType().getMaterial().hasContainer()) {
 
-        final Shop shop = QuickShop.getInstance().getShopManager().getShop(location, true); // Because WorldEdit can only remove half of shop, so we can keep another half as shop if it is doublechest shop.
-        if(shop != null) {
-          Util.regionThread(shop.bukkitLocation(), () -> {
-            QuickShop.getInstance().logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "WorldEdit", false), "WorldEdit", shop.saveToInfoStorage()));
-            QuickShop.getInstance().getShopManager().deleteShop(shop);
-          });
+        final Shop shop =
+            QuickShop.getInstance()
+                .getShopManager()
+                .getShop(
+                    location,
+                    true); // Because WorldEdit can only remove half of shop, so we can keep another
+        // half as shop if it is doublechest shop.
+        if (shop != null) {
+          Util.regionThread(
+              shop.bukkitLocation(),
+              () -> {
+                QuickShop.getInstance()
+                    .logEvent(
+                        new ShopRemoveLog(
+                            QUserImpl.createFullFilled(
+                                CommonUtil.getNilUniqueId(), "WorldEdit", false),
+                            "WorldEdit",
+                            shop.saveToInfoStorage()));
+                QuickShop.getInstance().getShopManager().deleteShop(shop);
+              });
         }
       }
     }

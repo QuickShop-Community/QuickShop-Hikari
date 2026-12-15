@@ -9,6 +9,13 @@ import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
 import com.ghostchu.simplereloadlib.Reloadable;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.ShulkerBox;
@@ -35,14 +42,6 @@ import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-
 public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
 
   private final QuickShop plugin;
@@ -51,7 +50,6 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
 
   private int workType;
 
-
   public QuickShopItemMatcherImpl(@NotNull final QuickShop plugin) {
 
     this.plugin = plugin;
@@ -59,7 +57,8 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
     init();
   }
 
-  public QuickShopItemMatcherImpl(final QuickShop plugin, final ItemMetaMatcher itemMetaMatcher, final int workType) {
+  public QuickShopItemMatcherImpl(
+      final QuickShop plugin, final ItemMetaMatcher itemMetaMatcher, final int workType) {
 
     this.plugin = plugin;
     this.itemMetaMatcher = itemMetaMatcher;
@@ -99,32 +98,34 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
    * results
    *
    * @param requireStack The original ItemStack
-   * @param givenStack   The ItemStack will test matches with original itemstack.
-   *
+   * @param givenStack The ItemStack will test matches with original itemstack.
    * @return The result of tests
    */
-  public boolean matches(@Nullable final ItemStack[] requireStack, @Nullable final ItemStack[] givenStack) {
+  public boolean matches(
+      @Nullable final ItemStack[] requireStack, @Nullable final ItemStack[] givenStack) {
 
-    if(requireStack == null && givenStack == null) {
+    if (requireStack == null && givenStack == null) {
       return true;
     }
 
-    if(requireStack == null || givenStack == null) {
+    if (requireStack == null || givenStack == null) {
       return false;
     }
 
-    if(requireStack.length != givenStack.length) {
+    if (requireStack.length != givenStack.length) {
       return false;
     }
-    //For performance, we just check really equals in each index,check isn't contain or match will cost n^n time in most
-    for(int i = 0; i < requireStack.length; i++) {
-      if((requireStack[i] != null) && (givenStack[i] != null) &&
-         (requireStack[i].getAmount() != givenStack[i].getAmount())) {
+    // For performance, we just check really equals in each index,check isn't contain or match will
+    // cost n^n time in most
+    for (int i = 0; i < requireStack.length; i++) {
+      if ((requireStack[i] != null)
+          && (givenStack[i] != null)
+          && (requireStack[i].getAmount() != givenStack[i].getAmount())) {
         Log.debug("Fail: Amount mismatch!");
         return false;
       }
 
-      if(!matches(requireStack[i], givenStack[i])) {
+      if (!matches(requireStack[i], givenStack[i])) {
         Log.debug("Fail: Item comparing mismatch!!");
         return false;
       }
@@ -138,20 +139,19 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
    * hashCode.
    *
    * @param requireStack The first item stack
-   * @param givenStack   The second item stack
-   *
+   * @param givenStack The second item stack
    * @return true if the itemstacks match. (Material, durability, enchants, name)
    */
   @Override
   public boolean matches(@Nullable ItemStack requireStack, @Nullable ItemStack givenStack) {
 
-    if(requireStack == null && givenStack == null) {
+    if (requireStack == null && givenStack == null) {
       return true;
     }
 
-    if(requireStack == null || givenStack == null) {
+    if (requireStack == null || givenStack == null) {
       Log.debug(
-              "Match failed: A stack is null: "
+          "Match failed: A stack is null: "
               + "requireStack["
               + requireStack
               + "] givenStack["
@@ -160,22 +160,27 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
       return false; // One of them is null (Can't be both, see above)
     }
 
-    if(requireStack.isSimilar(givenStack)) {
+    if (requireStack.isSimilar(givenStack)) {
       return true;
     }
 
-    final ShopItemMatchEvent shopItemMatchEvent = new ShopItemMatchEvent(requireStack.clone(), givenStack.clone());
+    final ShopItemMatchEvent shopItemMatchEvent =
+        new ShopItemMatchEvent(requireStack.clone(), givenStack.clone());
     shopItemMatchEvent.callEvent();
 
-    if(shopItemMatchEvent.matches()) {
+    if (shopItemMatchEvent.matches()) {
       return true;
     }
 
     final String shopIdOrigin = plugin.platform().getItemShopId(requireStack);
-    if(shopIdOrigin != null) {
-      Log.debug("ShopId compare -> Origin: " + shopIdOrigin + "  Given: " + plugin.platform().getItemShopId(givenStack));
+    if (shopIdOrigin != null) {
+      Log.debug(
+          "ShopId compare -> Origin: "
+              + shopIdOrigin
+              + "  Given: "
+              + plugin.platform().getItemShopId(givenStack));
       final String shopIdTester = plugin.platform().getItemShopId(givenStack);
-      if(shopIdOrigin.equals(shopIdTester)) {
+      if (shopIdOrigin.equals(shopIdTester)) {
         return true;
       }
     }
@@ -184,18 +189,18 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
     requireStack.setAmount(1);
     givenStack = givenStack.clone();
     givenStack.setAmount(1);
-    if(workType == 1) {
+    if (workType == 1) {
       return requireStack.isSimilar(givenStack);
     }
-    if(workType == 2) {
+    if (workType == 2) {
       return requireStack.equals(givenStack);
     }
 
-    if(!typeMatches(requireStack, givenStack)) {
+    if (!typeMatches(requireStack, givenStack)) {
       return false;
     }
 
-    if(requireStack.hasItemMeta() && givenStack.hasItemMeta()) {
+    if (requireStack.hasItemMeta() && givenStack.hasItemMeta()) {
       return itemMetaMatcher.matches(requireStack, givenStack);
     }
 
@@ -223,344 +228,438 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
 
     private final List<Matcher> matcherList = new ArrayList<>();
 
-    public ItemMetaMatcher(@NotNull final Section itemMatcherConfig, @NotNull final QuickShopItemMatcherImpl itemMatcher) {
+    public ItemMetaMatcher(
+        @NotNull final Section itemMatcherConfig,
+        @NotNull final QuickShopItemMatcherImpl itemMatcher) {
 
       final QuickShop plugin = QuickShop.getInstance();
-      addIfEnable(itemMatcherConfig, "damage", (meta1, meta2)->{
-        if(meta1 instanceof Damageable != meta2 instanceof Damageable) {
-          return false;
-        }
-        if(meta1 instanceof final Damageable damage1) {
-          final Damageable damage2 = (Damageable)meta2;
-          //Given item damaged but matching item doesn't, allow it
-          if(damage1.hasDamage() && !damage2.hasDamage()) {
+      addIfEnable(
+          itemMatcherConfig,
+          "damage",
+          (meta1, meta2) -> {
+            if (meta1 instanceof Damageable != meta2 instanceof Damageable) {
+              return false;
+            }
+            if (meta1 instanceof final Damageable damage1) {
+              final Damageable damage2 = (Damageable) meta2;
+              // Given item damaged but matching item doesn't, allow it
+              if (damage1.hasDamage() && !damage2.hasDamage()) {
+                return true;
+              }
+              // Given item NOT damaged but matching item damaged, denied it
+              if (!damage1.hasDamage() && damage2.hasDamage()) {
+                return false;
+              }
+              // last condition: Check them damages, if givenDamage >= requireDamage, allow it.
+              return damage2.getDamage() <= damage1.getDamage();
+            }
             return true;
-          }
-          //Given item NOT damaged but matching item damaged, denied it
-          if(!damage1.hasDamage() && damage2.hasDamage()) {
-            return false;
-          }
-          //last condition: Check them damages, if givenDamage >= requireDamage, allow it.
-          return damage2.getDamage() <= damage1.getDamage();
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "repaircost", (meta1, meta2)->{
-        if(meta1 instanceof Repairable != meta2 instanceof Repairable) {
-          return false;
-        }
-        if(meta1 instanceof final Repairable repairable1) {
-          final Repairable repairable2 = (Repairable)meta2;
-          final boolean hasRepairCost1 = repairable1.hasRepairCost();
-          final boolean hasRepairCost2 = repairable2.hasRepairCost();
-          //Given item have repair cost but matching item doesn't, allow it
-          if(hasRepairCost1 && !hasRepairCost2) {
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "repaircost",
+          (meta1, meta2) -> {
+            if (meta1 instanceof Repairable != meta2 instanceof Repairable) {
+              return false;
+            }
+            if (meta1 instanceof final Repairable repairable1) {
+              final Repairable repairable2 = (Repairable) meta2;
+              final boolean hasRepairCost1 = repairable1.hasRepairCost();
+              final boolean hasRepairCost2 = repairable2.hasRepairCost();
+              // Given item have repair cost but matching item doesn't, allow it
+              if (hasRepairCost1 && !hasRepairCost2) {
+                return true;
+              }
+              // Given item DOESN'T have repair cost but matching item have, denied it
+              if (!hasRepairCost1 && hasRepairCost2) {
+                return false;
+              }
+              // last condition: both having repair cost, so allow items lesser than or equals given
+              // item Repair Cost
+              return repairable2.getRepairCost() <= repairable1.getRepairCost();
+            }
             return true;
-          }
-          //Given item DOESN'T have repair cost but matching item have, denied it
-          if(!hasRepairCost1 && hasRepairCost2) {
-            return false;
-          }
-          //last condition: both having repair cost, so allow items lesser than or equals given item Repair Cost
-          return repairable2.getRepairCost() <= repairable1.getRepairCost();
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "displayname", ((meta1, meta2)->Objects.equals(plugin.platform().getDisplayName(meta1), plugin.platform().getDisplayName(meta2))));
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "displayname",
+          ((meta1, meta2) ->
+              Objects.equals(
+                  plugin.platform().getDisplayName(meta1),
+                  plugin.platform().getDisplayName(meta2))));
       // We didn't touch the loresMatches because many plugin use this check item.
-      addIfEnable(itemMatcherConfig, "lores", ((meta1, meta2)->Objects.equals(plugin.platform().getLore(meta1), plugin.platform().getLore(meta2))));
-      addIfEnable(itemMatcherConfig, "enchs", ((meta1, meta2)->{
-        if(meta1.hasEnchants() != meta2.hasEnchants()) {
-          return false;
-        }
-        if(meta1.hasEnchants()) {
-          final Map<Enchantment, Integer> enchMap1 = meta1.getEnchants();
-          final Map<Enchantment, Integer> enchMap2 = meta2.getEnchants();
-          return CommonUtil.listDisorderMatches(enchMap1.entrySet(), enchMap2.entrySet());
-        }
-        if(meta1 instanceof EnchantmentStorageMeta != meta2 instanceof EnchantmentStorageMeta) {
-          return false;
-        }
-        if(meta1 instanceof final EnchantmentStorageMeta storageMeta1) {
-          final Map<Enchantment, Integer> stor1 = storageMeta1.getStoredEnchants();
-          final Map<Enchantment, Integer> stor2 = ((EnchantmentStorageMeta)meta2).getStoredEnchants();
-          return CommonUtil.listDisorderMatches(stor1.entrySet(), stor2.entrySet());
-        }
-        return true;
-      }));
-      addIfEnable(itemMatcherConfig, "potions", ((meta1, meta2)->{
-        if(meta1 instanceof PotionMeta != meta2 instanceof PotionMeta) {
-          return false;
-        }
-        if(meta1 instanceof final PotionMeta potion1) {
-          final PotionMeta potion2 = (PotionMeta)meta2;
-          if(potion1.hasColor() != potion2.hasColor()) {
-            return false;
-          }
-          if(potion1.hasColor() && !Objects.equals(potion1.getColor(), potion2.getColor())) {
-            return false;
-          }
+      addIfEnable(
+          itemMatcherConfig,
+          "lores",
+          ((meta1, meta2) ->
+              Objects.equals(plugin.platform().getLore(meta1), plugin.platform().getLore(meta2))));
+      addIfEnable(
+          itemMatcherConfig,
+          "enchs",
+          ((meta1, meta2) -> {
+            if (meta1.hasEnchants() != meta2.hasEnchants()) {
+              return false;
+            }
+            if (meta1.hasEnchants()) {
+              final Map<Enchantment, Integer> enchMap1 = meta1.getEnchants();
+              final Map<Enchantment, Integer> enchMap2 = meta2.getEnchants();
+              return CommonUtil.listDisorderMatches(enchMap1.entrySet(), enchMap2.entrySet());
+            }
+            if (meta1 instanceof EnchantmentStorageMeta
+                != meta2 instanceof EnchantmentStorageMeta) {
+              return false;
+            }
+            if (meta1 instanceof final EnchantmentStorageMeta storageMeta1) {
+              final Map<Enchantment, Integer> stor1 = storageMeta1.getStoredEnchants();
+              final Map<Enchantment, Integer> stor2 =
+                  ((EnchantmentStorageMeta) meta2).getStoredEnchants();
+              return CommonUtil.listDisorderMatches(stor1.entrySet(), stor2.entrySet());
+            }
+            return true;
+          }));
+      addIfEnable(
+          itemMatcherConfig,
+          "potions",
+          ((meta1, meta2) -> {
+            if (meta1 instanceof PotionMeta != meta2 instanceof PotionMeta) {
+              return false;
+            }
+            if (meta1 instanceof final PotionMeta potion1) {
+              final PotionMeta potion2 = (PotionMeta) meta2;
+              if (potion1.hasColor() != potion2.hasColor()) {
+                return false;
+              }
+              if (potion1.hasColor() && !Objects.equals(potion1.getColor(), potion2.getColor())) {
+                return false;
+              }
 
-          if(potion1.hasCustomEffects() != potion2.hasCustomEffects()) {
-            return false;
-          }
-          if(potion1.hasCustomEffects() && !Arrays.deepEquals(potion1.getCustomEffects().toArray(), potion2.getCustomEffects().toArray())) {
-            return false;
-          }
+              if (potion1.hasCustomEffects() != potion2.hasCustomEffects()) {
+                return false;
+              }
+              if (potion1.hasCustomEffects()
+                  && !Arrays.deepEquals(
+                      potion1.getCustomEffects().toArray(), potion2.getCustomEffects().toArray())) {
+                return false;
+              }
 
-          if(plugin.getGameVersion().isNewPotionAPI()) {
-            final List<PotionEffect> effects1 = new ArrayList<>();
-            final List<PotionEffect> effects2 = new ArrayList<>();
-            if(potion1.getBasePotionType() != null) {
-              effects1.addAll(potion1.getBasePotionType().getPotionEffects());
-            }
-            if(potion1.hasCustomEffects()) {
-              effects1.addAll(potion1.getCustomEffects());
-            }
-            if(potion2.getBasePotionType() != null) {
-              effects2.addAll(potion2.getBasePotionType().getPotionEffects());
-            }
-            if(potion2.hasCustomEffects()) {
-              effects2.addAll(potion2.getCustomEffects());
-            }
-            return CommonUtil.listDisorderMatches(effects1, effects2);
-          } else {
+              if (plugin.getGameVersion().isNewPotionAPI()) {
+                final List<PotionEffect> effects1 = new ArrayList<>();
+                final List<PotionEffect> effects2 = new ArrayList<>();
+                if (potion1.getBasePotionType() != null) {
+                  effects1.addAll(potion1.getBasePotionType().getPotionEffects());
+                }
+                if (potion1.hasCustomEffects()) {
+                  effects1.addAll(potion1.getCustomEffects());
+                }
+                if (potion2.getBasePotionType() != null) {
+                  effects2.addAll(potion2.getBasePotionType().getPotionEffects());
+                }
+                if (potion2.hasCustomEffects()) {
+                  effects2.addAll(potion2.getCustomEffects());
+                }
+                return CommonUtil.listDisorderMatches(effects1, effects2);
+              } else {
 
-            //Can be removed once we drop support for versions lower than 1.20.4
-            final PotionData data1 = potion1.getBasePotionData();
-            final PotionData data2 = potion2.getBasePotionData();
-            if(!data1.equals(data2)) {
+                // Can be removed once we drop support for versions lower than 1.20.4
+                final PotionData data1 = potion1.getBasePotionData();
+                final PotionData data2 = potion2.getBasePotionData();
+                if (!data1.equals(data2)) {
+                  return false;
+                }
+                if (!data2.getType().equals(data1.getType())) {
+                  return false;
+                }
+                if (data1.isExtended() != data2.isExtended()) {
+                  return false;
+                }
+                return data1.isUpgraded() == data2.isUpgraded();
+              }
+            }
+            return true;
+          }));
+      addIfEnable(
+          itemMatcherConfig,
+          "attributes",
+          (meta1, meta2) -> {
+            if (meta1.hasAttributeModifiers() != meta2.hasAttributeModifiers()) {
               return false;
             }
-            if(!data2.getType().equals(data1.getType())) {
+            if (meta1.hasAttributeModifiers() && meta2.hasAttributeModifiers()) {
+              final Set<Attribute> set1 =
+                  Objects.requireNonNull(meta1.getAttributeModifiers()).keySet();
+              final Set<Attribute> set2 =
+                  Objects.requireNonNull(meta2.getAttributeModifiers()).keySet();
+              for (final Attribute att : set1) {
+                if (!set2.contains(att)) {
+                  return false;
+                } else if (!meta1
+                    .getAttributeModifiers()
+                    .get(att)
+                    .equals(meta2.getAttributeModifiers().get(att))) {
+                  return false;
+                }
+              }
+            }
+            return true;
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "itemflags",
+          ((meta1, meta2) ->
+              Arrays.deepEquals(meta1.getItemFlags().toArray(), meta2.getItemFlags().toArray())));
+      addIfEnable(
+          itemMatcherConfig,
+          "books",
+          ((meta1, meta2) -> {
+            if (meta1 instanceof BookMeta != meta2 instanceof BookMeta) {
               return false;
             }
-            if(data1.isExtended() != data2.isExtended()) {
+            if (meta1 instanceof final BookMeta book1) {
+              final BookMeta book2 = (BookMeta) meta2;
+              if (book1.hasTitle() != book2.hasTitle()) {
+                return false;
+              }
+              if (book1.hasTitle() && !Objects.equals(book1.getTitle(), book2.getTitle())) {
+                return false;
+              }
+              if (book1.hasPages() != book2.hasPages()) {
+                return false;
+              }
+              if (book1.hasPages() && !book1.getPages().equals(book2.getPages())) {
+                return false;
+              }
+              if (book1.hasAuthor() != book2.hasAuthor()) {
+                return false;
+              }
+              if (book1.hasAuthor() && !Objects.equals(book1.getAuthor(), book2.getAuthor())) {
+                return false;
+              }
+              if (book1.hasGeneration() != book2.hasGeneration()) {
+                return false;
+              }
+              return !book1.hasGeneration()
+                  || Objects.equals(book1.getGeneration(), book2.getGeneration());
+            }
+            return true;
+          }));
+      addIfEnable(
+          itemMatcherConfig,
+          "banner",
+          ((meta1, meta2) -> {
+            if (meta1 instanceof BannerMeta != meta2 instanceof BannerMeta) {
               return false;
             }
-            return data1.isUpgraded() == data2.isUpgraded();
-          }
-        }
-        return true;
-      }));
-      addIfEnable(itemMatcherConfig, "attributes", (meta1, meta2)->{
-        if(meta1.hasAttributeModifiers() != meta2.hasAttributeModifiers()) {
-          return false;
-        }
-        if(meta1.hasAttributeModifiers() && meta2.hasAttributeModifiers()) {
-          final Set<Attribute> set1 = Objects.requireNonNull(meta1.getAttributeModifiers()).keySet();
-          final Set<Attribute> set2 = Objects.requireNonNull(meta2.getAttributeModifiers()).keySet();
-          for(final Attribute att : set1) {
-            if(!set2.contains(att)) {
-              return false;
-            } else if(!meta1.getAttributeModifiers().get(att).equals(meta2.getAttributeModifiers().get(att))) {
+            if (meta1 instanceof final BannerMeta bannerMeta1) {
+              final BannerMeta bannerMeta2 = (BannerMeta) meta2;
+              if (bannerMeta1.numberOfPatterns() != bannerMeta2.numberOfPatterns()) {
+                return false;
+              }
+              return new HashSet<>(bannerMeta1.getPatterns())
+                  .containsAll(bannerMeta2.getPatterns());
+            }
+            return true;
+          }));
+      addIfEnable(
+          itemMatcherConfig,
+          "skull",
+          (meta1, meta2) -> {
+            if (meta1 instanceof SkullMeta != meta2 instanceof SkullMeta) {
               return false;
             }
-          }
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "itemflags", ((meta1, meta2)->Arrays.deepEquals(meta1.getItemFlags().toArray(), meta2.getItemFlags().toArray())));
-      addIfEnable(itemMatcherConfig, "books", ((meta1, meta2)->{
-        if(meta1 instanceof BookMeta != meta2 instanceof BookMeta) {
-          return false;
-        }
-        if(meta1 instanceof final BookMeta book1) {
-          final BookMeta book2 = (BookMeta)meta2;
-          if(book1.hasTitle() != book2.hasTitle()) {
-            return false;
-          }
-          if(book1.hasTitle() && !Objects.equals(book1.getTitle(), book2.getTitle())) {
-            return false;
-          }
-          if(book1.hasPages() != book2.hasPages()) {
-            return false;
-          }
-          if(book1.hasPages() && !book1.getPages().equals(book2.getPages())) {
-            return false;
-          }
-          if(book1.hasAuthor() != book2.hasAuthor()) {
-            return false;
-          }
-          if(book1.hasAuthor() && !Objects.equals(book1.getAuthor(), book2.getAuthor())) {
-            return false;
-          }
-          if(book1.hasGeneration() != book2.hasGeneration()) {
-            return false;
-          }
-          return !book1.hasGeneration() || Objects.equals(book1.getGeneration(), book2.getGeneration());
-        }
-        return true;
-      }));
-      addIfEnable(itemMatcherConfig, "banner", ((meta1, meta2)->{
-        if(meta1 instanceof BannerMeta != meta2 instanceof BannerMeta) {
-          return false;
-        }
-        if(meta1 instanceof final BannerMeta bannerMeta1) {
-          final BannerMeta bannerMeta2 = (BannerMeta)meta2;
-          if(bannerMeta1.numberOfPatterns() != bannerMeta2.numberOfPatterns()) {
-            return false;
-          }
-          return new HashSet<>(bannerMeta1.getPatterns()).containsAll(bannerMeta2.getPatterns());
-        }
-        return true;
-      }));
-      addIfEnable(itemMatcherConfig, "skull", (meta1, meta2)->{
-        if(meta1 instanceof SkullMeta != meta2 instanceof SkullMeta) {
-          return false;
-        }
-        if(meta1 instanceof final SkullMeta skullMeta1) {
-          //getOwningPlayer will let server query playerProfile in server thread
-          //Causing huge lag, so using String instead
-          final OfflinePlayer player1 = skullMeta1.getOwningPlayer();
-          final OfflinePlayer player2 = skullMeta1.getOwningPlayer();
-          return Objects.equals(player1, player2);
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "bundle", (meta1, meta2)->{
-        if(meta1 instanceof BundleMeta != meta2 instanceof BundleMeta) {
-          return false;
-        }
-        if(meta1 instanceof final BundleMeta bundleMeta1) {
-          //getOwningPlayer will let server query playerProfile in server thread
-          //Causing huge lag, so using String instead
-          final BundleMeta bundleMeta2 = (BundleMeta)meta2;
-          if(bundleMeta1.hasItems() != bundleMeta2.hasItems()) {
-            return false;
-          }
-          if(bundleMeta1.hasItems()) {
-            return CommonUtil.listDisorderMatches(bundleMeta1.getItems(), bundleMeta2.getItems());
-          }
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "map", (meta1, meta2)->{
-        if(meta1 instanceof MapMeta != meta2 instanceof MapMeta) {
-          return false;
-        }
-        if(meta1 instanceof final MapMeta mapMeta1) {
-          final MapMeta mapMeta2 = ((MapMeta)meta2);
-          if(mapMeta1.hasMapView() != mapMeta2.hasMapView()) {
-            return false;
-          }
-          if(mapMeta1.hasMapView() && mapMeta2.hasMapView() && !Objects.equals(mapMeta1.getMapView(), mapMeta2.getMapView())) {
-            return false;
-          }
-          if(mapMeta1.hasColor() != mapMeta2.hasColor()) {
-            return false;
-          }
-          if(mapMeta1.hasColor() && mapMeta2.hasColor() && !Objects.equals(mapMeta1.getColor(), mapMeta2.getColor())) {
-            return false;
-          }
-          if(mapMeta1.hasLocationName() != mapMeta2.hasLocationName()) {
-            return false;
-          }
-          return !mapMeta1.hasLocationName() || !mapMeta2.hasLocationName() || Objects.equals(mapMeta1.getLocationName(), mapMeta2.getLocationName());
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "firework", (meta1, meta2)->{
-        if((meta1 instanceof FireworkMeta) != (meta2 instanceof FireworkMeta)) {
-          return false;
-        }
-        if(meta1 instanceof final FireworkMeta fireworkMeta1) {
-          final FireworkMeta fireworkMeta2 = ((FireworkMeta)meta2);
-          if(fireworkMeta1.hasEffects() != fireworkMeta2.hasEffects()) {
-            return false;
-          }
-          if(!fireworkMeta1.getEffects().equals(fireworkMeta2.getEffects())) {
-            return false;
-          }
-          return fireworkMeta1.getPower() == fireworkMeta2.getPower();
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "leatherArmor", ((meta1, meta2)->{
-        if((meta1 instanceof LeatherArmorMeta) != (meta2 instanceof LeatherArmorMeta)) {
-          return false;
-        }
-        if(meta1 instanceof final LeatherArmorMeta leatherArmorMeta1) {
-          return leatherArmorMeta1.getColor().equals(((LeatherArmorMeta)meta2).getColor());
-        }
-        return true;
-      }));
-      addIfEnable(itemMatcherConfig, "fishBucket", (meta1, meta2)->{
-        if((meta1 instanceof TropicalFishBucketMeta) != (meta2 instanceof TropicalFishBucketMeta)) {
-          return false;
-        }
-        if(meta1 instanceof final TropicalFishBucketMeta fishBucketMeta1) {
-          final TropicalFishBucketMeta fishBucketMeta2 = ((TropicalFishBucketMeta)meta2);
-          if(fishBucketMeta1.hasVariant() != fishBucketMeta2.hasVariant()) {
-            return false;
-          }
-          return !fishBucketMeta1.hasVariant()
-                 || (fishBucketMeta1.getPattern() == fishBucketMeta2.getPattern()
-                     && fishBucketMeta1.getBodyColor().equals(fishBucketMeta2.getBodyColor())
-                     && fishBucketMeta1.getPatternColor().equals(fishBucketMeta2.getPatternColor()));
-        }
-        return true;
-      });
-      addIfEnable(itemMatcherConfig, "shulkerBox", ((meta1, meta2)->{
-        //https://www.spigotmc.org/threads/getting-the-inventory-of-a-shulker-box-itemstack.212369
-        if((meta1 instanceof BlockStateMeta) != (meta2 instanceof BlockStateMeta)) {
-          return false;
-        }
-        if(meta1 instanceof final BlockStateMeta blockStateMeta1) {
-          if((blockStateMeta1.getBlockState() instanceof ShulkerBox) != ((BlockStateMeta)meta2).getBlockState() instanceof ShulkerBox) {
-            return false;
-          }
-          if(((BlockStateMeta)meta1).getBlockState() instanceof final ShulkerBox shulkerBox1) {
-            return itemMatcher.matches(shulkerBox1.getInventory().getContents(), ((ShulkerBox)((BlockStateMeta)meta2).getBlockState()).getInventory().getContents());
-          }
-        }
-        return true;
-      }));
-      addIfEnable(itemMatcherConfig, "custommodeldata", ((meta1, meta2)->{
-        if(meta1.hasCustomModelData() != meta2.hasCustomModelData()) {
-          return false;
-        }
-        if(meta1.hasCustomModelData()) {
-          return meta1.getCustomModelData() == meta2.getCustomModelData();
-        }
-        return true;
-      }));
-      addIfEnable(itemMatcherConfig, "suspiciousStew", ((meta1, meta2)->{
-        if((meta1 instanceof SuspiciousStewMeta) != (meta2 instanceof SuspiciousStewMeta)) {
-          return false;
-        }
-        if(meta1 instanceof final SuspiciousStewMeta stewMeta1) {
-          final SuspiciousStewMeta stewMeta2 = ((SuspiciousStewMeta)meta2);
-          if(stewMeta1.hasCustomEffects() != stewMeta2.hasCustomEffects()) {
-            return false;
-          }
-          if(stewMeta1.hasCustomEffects()) {
-            return CommonUtil.listDisorderMatches(stewMeta1.getCustomEffects(), stewMeta2.getCustomEffects());
-          }
-        }
-        return true;
-      }));
+            if (meta1 instanceof final SkullMeta skullMeta1) {
+              // getOwningPlayer will let server query playerProfile in server thread
+              // Causing huge lag, so using String instead
+              final OfflinePlayer player1 = skullMeta1.getOwningPlayer();
+              final OfflinePlayer player2 = skullMeta1.getOwningPlayer();
+              return Objects.equals(player1, player2);
+            }
+            return true;
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "bundle",
+          (meta1, meta2) -> {
+            if (meta1 instanceof BundleMeta != meta2 instanceof BundleMeta) {
+              return false;
+            }
+            if (meta1 instanceof final BundleMeta bundleMeta1) {
+              // getOwningPlayer will let server query playerProfile in server thread
+              // Causing huge lag, so using String instead
+              final BundleMeta bundleMeta2 = (BundleMeta) meta2;
+              if (bundleMeta1.hasItems() != bundleMeta2.hasItems()) {
+                return false;
+              }
+              if (bundleMeta1.hasItems()) {
+                return CommonUtil.listDisorderMatches(
+                    bundleMeta1.getItems(), bundleMeta2.getItems());
+              }
+            }
+            return true;
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "map",
+          (meta1, meta2) -> {
+            if (meta1 instanceof MapMeta != meta2 instanceof MapMeta) {
+              return false;
+            }
+            if (meta1 instanceof final MapMeta mapMeta1) {
+              final MapMeta mapMeta2 = ((MapMeta) meta2);
+              if (mapMeta1.hasMapView() != mapMeta2.hasMapView()) {
+                return false;
+              }
+              if (mapMeta1.hasMapView()
+                  && mapMeta2.hasMapView()
+                  && !Objects.equals(mapMeta1.getMapView(), mapMeta2.getMapView())) {
+                return false;
+              }
+              if (mapMeta1.hasColor() != mapMeta2.hasColor()) {
+                return false;
+              }
+              if (mapMeta1.hasColor()
+                  && mapMeta2.hasColor()
+                  && !Objects.equals(mapMeta1.getColor(), mapMeta2.getColor())) {
+                return false;
+              }
+              if (mapMeta1.hasLocationName() != mapMeta2.hasLocationName()) {
+                return false;
+              }
+              return !mapMeta1.hasLocationName()
+                  || !mapMeta2.hasLocationName()
+                  || Objects.equals(mapMeta1.getLocationName(), mapMeta2.getLocationName());
+            }
+            return true;
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "firework",
+          (meta1, meta2) -> {
+            if ((meta1 instanceof FireworkMeta) != (meta2 instanceof FireworkMeta)) {
+              return false;
+            }
+            if (meta1 instanceof final FireworkMeta fireworkMeta1) {
+              final FireworkMeta fireworkMeta2 = ((FireworkMeta) meta2);
+              if (fireworkMeta1.hasEffects() != fireworkMeta2.hasEffects()) {
+                return false;
+              }
+              if (!fireworkMeta1.getEffects().equals(fireworkMeta2.getEffects())) {
+                return false;
+              }
+              return fireworkMeta1.getPower() == fireworkMeta2.getPower();
+            }
+            return true;
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "leatherArmor",
+          ((meta1, meta2) -> {
+            if ((meta1 instanceof LeatherArmorMeta) != (meta2 instanceof LeatherArmorMeta)) {
+              return false;
+            }
+            if (meta1 instanceof final LeatherArmorMeta leatherArmorMeta1) {
+              return leatherArmorMeta1.getColor().equals(((LeatherArmorMeta) meta2).getColor());
+            }
+            return true;
+          }));
+      addIfEnable(
+          itemMatcherConfig,
+          "fishBucket",
+          (meta1, meta2) -> {
+            if ((meta1 instanceof TropicalFishBucketMeta)
+                != (meta2 instanceof TropicalFishBucketMeta)) {
+              return false;
+            }
+            if (meta1 instanceof final TropicalFishBucketMeta fishBucketMeta1) {
+              final TropicalFishBucketMeta fishBucketMeta2 = ((TropicalFishBucketMeta) meta2);
+              if (fishBucketMeta1.hasVariant() != fishBucketMeta2.hasVariant()) {
+                return false;
+              }
+              return !fishBucketMeta1.hasVariant()
+                  || (fishBucketMeta1.getPattern() == fishBucketMeta2.getPattern()
+                      && fishBucketMeta1.getBodyColor().equals(fishBucketMeta2.getBodyColor())
+                      && fishBucketMeta1
+                          .getPatternColor()
+                          .equals(fishBucketMeta2.getPatternColor()));
+            }
+            return true;
+          });
+      addIfEnable(
+          itemMatcherConfig,
+          "shulkerBox",
+          ((meta1, meta2) -> {
+            // https://www.spigotmc.org/threads/getting-the-inventory-of-a-shulker-box-itemstack.212369
+            if ((meta1 instanceof BlockStateMeta) != (meta2 instanceof BlockStateMeta)) {
+              return false;
+            }
+            if (meta1 instanceof final BlockStateMeta blockStateMeta1) {
+              if ((blockStateMeta1.getBlockState() instanceof ShulkerBox)
+                  != ((BlockStateMeta) meta2).getBlockState() instanceof ShulkerBox) {
+                return false;
+              }
+              if (((BlockStateMeta) meta1).getBlockState()
+                  instanceof final ShulkerBox shulkerBox1) {
+                return itemMatcher.matches(
+                    shulkerBox1.getInventory().getContents(),
+                    ((ShulkerBox) ((BlockStateMeta) meta2).getBlockState())
+                        .getInventory()
+                        .getContents());
+              }
+            }
+            return true;
+          }));
+      addIfEnable(
+          itemMatcherConfig,
+          "custommodeldata",
+          ((meta1, meta2) -> {
+            if (meta1.hasCustomModelData() != meta2.hasCustomModelData()) {
+              return false;
+            }
+            if (meta1.hasCustomModelData()) {
+              return meta1.getCustomModelData() == meta2.getCustomModelData();
+            }
+            return true;
+          }));
+      addIfEnable(
+          itemMatcherConfig,
+          "suspiciousStew",
+          ((meta1, meta2) -> {
+            if ((meta1 instanceof SuspiciousStewMeta) != (meta2 instanceof SuspiciousStewMeta)) {
+              return false;
+            }
+            if (meta1 instanceof final SuspiciousStewMeta stewMeta1) {
+              final SuspiciousStewMeta stewMeta2 = ((SuspiciousStewMeta) meta2);
+              if (stewMeta1.hasCustomEffects() != stewMeta2.hasCustomEffects()) {
+                return false;
+              }
+              if (stewMeta1.hasCustomEffects()) {
+                return CommonUtil.listDisorderMatches(
+                    stewMeta1.getCustomEffects(), stewMeta2.getCustomEffects());
+              }
+            }
+            return true;
+          }));
     }
 
-    private void addIfEnable(final Section itemMatcherConfig, final String path, final Matcher matcher) {
+    private void addIfEnable(
+        final Section itemMatcherConfig, final String path, final Matcher matcher) {
 
-      if(itemMatcherConfig.getBoolean(path)) {
+      if (itemMatcherConfig.getBoolean(path)) {
         matcherList.add(matcher);
       }
     }
 
     boolean matches(final ItemStack requireStack, final ItemStack givenStack) {
 
-      if(!requireStack.hasItemMeta()) {
+      if (!requireStack.hasItemMeta()) {
         return true; // Passed check. no meta need to check.
       }
       final ItemMeta meta1 = requireStack.getItemMeta();
       final ItemMeta meta2 = givenStack.getItemMeta();
-      //If givenStack don't have meta, try to generate one
-      if(meta1 != null && meta2 != null) {
-        for(final Matcher matcher : matcherList) {
+      // If givenStack don't have meta, try to generate one
+      if (meta1 != null && meta2 != null) {
+        for (final Matcher matcher : matcherList) {
           final boolean result = matcher.match(meta1, meta2);
-          if(!result) {
+          if (!result) {
             return false;
           }
         }
@@ -581,11 +680,9 @@ public class QuickShopItemMatcherImpl implements ItemMatcher, Reloadable {
        *
        * @param meta1 ItemMeta 1
        * @param meta2 ItemMeta 2
-       *
        * @return is same
        */
       boolean match(ItemMeta meta1, ItemMeta meta2);
     }
-
   }
 }

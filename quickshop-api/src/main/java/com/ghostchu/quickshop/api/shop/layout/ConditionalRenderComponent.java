@@ -30,9 +30,9 @@ import com.ghostchu.quickshop.api.shop.SignRenderSnapshot;
 public interface ConditionalRenderComponent extends RenderComponent {
 
   /**
-   * Determines if the specified shop represents a full-line replacement.
-   * A full-line replacement indicates that no other rendering components
-   * will be processed for the same line, and rendering will proceed to the next line.
+   * Determines if the specified shop represents a full-line replacement. A full-line replacement
+   * indicates that no other rendering components will be processed for the same line, and rendering
+   * will proceed to the next line.
    *
    * @param shop the shop instance to evaluate, must not be null
    * @return {@code true} if the shop is a full-line replacement, {@code false} otherwise
@@ -40,13 +40,14 @@ public interface ConditionalRenderComponent extends RenderComponent {
   boolean isFullLine(final Shop shop);
 
   /**
-   * Determines if a specific render component for a shop sign is designated as a full-line replacement.
-   * If it is a full-line replacement, this indicates that no other renderers
-   * will be processed on the same line, and rendering proceeds to the next line.
+   * Determines if a specific render component for a shop sign is designated as a full-line
+   * replacement. If it is a full-line replacement, this indicates that no other renderers will be
+   * processed on the same line, and rendering proceeds to the next line.
    *
    * @param snapshot the {@link SignRenderSnapshot} containing data about the shop's current state,
-   *             must not be null
-   * @return {@code true} if the render component is a full-line replacement, {@code false} otherwise
+   *     must not be null
+   * @return {@code true} if the render component is a full-line replacement, {@code false}
+   *     otherwise
    */
   boolean isFullLine(final SignRenderSnapshot snapshot);
 }

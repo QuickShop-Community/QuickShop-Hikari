@@ -26,7 +26,7 @@ public final class Main extends CompatibilityModule implements Listener {
   public void onLoad() {
 
     super.onLoad();
-    openInv = (IOpenInv)Bukkit.getPluginManager().getPlugin("OpenInv");
+    openInv = (IOpenInv) Bukkit.getPluginManager().getPlugin("OpenInv");
     manager = new OpenInvInventoryManager(openInv, this);
     getApi().getInventoryWrapperRegistry().register(this, manager);
   }
@@ -35,7 +35,18 @@ public final class Main extends CompatibilityModule implements Listener {
   public void onEnable() {
 
     super.onEnable();
-    getApi().getCommandManager().registerCmd(CommandContainer.builder().prefix("echest").permission("quickshop.echest").description((locale)->LegacyComponentSerializer.legacySection().deserialize(getConfig().getString("messages.description"))).executor(new OpenInvCommand(this)).build());
+    getApi()
+        .getCommandManager()
+        .registerCmd(
+            CommandContainer.builder()
+                .prefix("echest")
+                .permission("quickshop.echest")
+                .description(
+                    (locale) ->
+                        LegacyComponentSerializer.legacySection()
+                            .deserialize(getConfig().getString("messages.description")))
+                .executor(new OpenInvCommand(this))
+                .build());
   }
 
   @Override

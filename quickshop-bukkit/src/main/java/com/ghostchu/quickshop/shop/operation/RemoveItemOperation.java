@@ -5,15 +5,12 @@ import com.ghostchu.quickshop.api.inventory.ItemRemoveResult;
 import com.ghostchu.quickshop.api.operation.Operation;
 import com.ghostchu.quickshop.api.operation.result.ItemRemoveOperationResult;
 import com.ghostchu.quickshop.util.logger.Log;
+import java.util.ArrayList;
+import java.util.List;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.List;
-
-/**
- * Operation to remove items
- */
+/** Operation to remove items */
 public class RemoveItemOperation implements Operation {
 
   private final ItemStack item;
@@ -27,17 +24,17 @@ public class RemoveItemOperation implements Operation {
   /**
    * Constructor
    *
-   * @param item   ItemStack to remove
+   * @param item ItemStack to remove
    * @param amount Amount to remove
-   * @param inv    The {@link InventoryWrapper} that remove from
+   * @param inv The {@link InventoryWrapper} that remove from
    */
-  public RemoveItemOperation(@NotNull final ItemStack item, final int amount, @NotNull final InventoryWrapper inv) {
+  public RemoveItemOperation(
+      @NotNull final ItemStack item, final int amount, @NotNull final InventoryWrapper inv) {
 
     this.item = item.clone();
     this.amount = amount;
     this.inv = inv;
     this.itemMaxStackSize = item.getMaxStackSize();
-
   }
 
   @Override
@@ -49,7 +46,7 @@ public class RemoveItemOperation implements Operation {
 
     final List<ItemStack> itemsToRemove = new ArrayList<>();
 
-    while(remains > 0) {
+    while (remains > 0) {
       final int stackSize = Math.min(remains, itemMaxStackSize);
       remains -= stackSize;
 
@@ -63,7 +60,11 @@ public class RemoveItemOperation implements Operation {
 
     final ItemRemoveResult result = inv.removeItem(itemsToRemove.toArray(new ItemStack[0]));
 
-    Log.debug("Remove item operation results, leftover: " + result.leftovers() + ", removed: " + result.removed());
+    Log.debug(
+        "Remove item operation results, leftover: "
+            + result.leftovers()
+            + ", removed: "
+            + result.removed());
     return new ItemRemoveOperationResult(result.leftovers().isEmpty(), result);
   }
 

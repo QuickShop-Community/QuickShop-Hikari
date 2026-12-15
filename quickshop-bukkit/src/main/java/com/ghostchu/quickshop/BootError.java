@@ -1,11 +1,10 @@
 package com.ghostchu.quickshop;
 
+import java.util.Arrays;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
-
-import java.util.Arrays;
 
 /**
  * BootError class contains print errors on /quickshop command when plugin failed launched.
@@ -19,7 +18,7 @@ public class BootError {
   public BootError(@NotNull final Logger logger, @NotNull final String... errors) {
 
     this.errors = errors;
-    for(final String err : errors) {
+    for (final String err : errors) {
       logger.error(err);
     }
   }
@@ -36,10 +35,11 @@ public class BootError {
    *
    * @param sender The sender you want output the errors.
    */
-  public void printErrors(final CommandSender sender) { //Do not use any method that not in CraftBukkit
+  public void printErrors(
+      final CommandSender sender) { // Do not use any method that not in CraftBukkit
     sender.sendMessage(ChatColor.RED + "#####################################################");
     sender.sendMessage(ChatColor.RED + " QuickShop is disabled, Please fix any errors and restart");
-    for(final String issue : errors) {
+    for (final String issue : errors) {
       sender.sendMessage(ChatColor.WHITE + "- " + ChatColor.YELLOW + issue);
     }
     sender.sendMessage(ChatColor.RED + "#####################################################");
@@ -48,11 +48,11 @@ public class BootError {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof BootError)) return false;
-    final BootError other = (BootError)o;
-    if(!other.canEqual((Object)this)) return false;
-    if(!java.util.Arrays.deepEquals(this.getErrors(), other.getErrors())) return false;
+    if (o == this) return true;
+    if (!(o instanceof BootError)) return false;
+    final BootError other = (BootError) o;
+    if (!other.canEqual((Object) this)) return false;
+    if (!java.util.Arrays.deepEquals(this.getErrors(), other.getErrors())) return false;
     return true;
   }
 

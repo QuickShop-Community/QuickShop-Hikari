@@ -1,23 +1,18 @@
 package com.ghostchu.quickshop.api.inventory;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
-/**
- * Iterator for InventoryWrapper
- */
+/** Iterator for InventoryWrapper */
 public interface InventoryWrapperIterator extends Iterator<ItemStack> {
-
 
   /**
    * Return the default implementation for bukkit inventory
    *
    * @param inventory bukkit inventory
-   *
    * @return the default implementation for bukkit inventory
    */
   static InventoryWrapperIterator ofBukkitInventory(final Inventory inventory) {
@@ -35,7 +30,7 @@ public interface InventoryWrapperIterator extends Iterator<ItemStack> {
       @Override
       public @Nullable ItemStack next() {
 
-        if(!hasNext()) {
+        if (!hasNext()) {
           throw new NoSuchElementException();
         }
         return inventory.getStorageContents()[currentIndex++];
@@ -55,7 +50,6 @@ public interface InventoryWrapperIterator extends Iterator<ItemStack> {
    * Return the default implementation for itemStack array
    *
    * @param itemStacks itemStack array
-   *
    * @return the default implementation for itemStack array
    */
   static InventoryWrapperIterator ofItemStacks(final ItemStack[] itemStacks) {
@@ -72,7 +66,7 @@ public interface InventoryWrapperIterator extends Iterator<ItemStack> {
       @Override
       public @Nullable ItemStack next() {
 
-        if(!hasNext()) {
+        if (!hasNext()) {
           throw new NoSuchElementException();
         }
         return itemStacks[currentIndex++];
@@ -98,9 +92,7 @@ public interface InventoryWrapperIterator extends Iterator<ItemStack> {
   @Nullable
   ItemStack next();
 
-  /**
-   * Remove the current ItemStack from inventory
-   */
+  /** Remove the current ItemStack from inventory */
   @Override
   default void remove() {
 

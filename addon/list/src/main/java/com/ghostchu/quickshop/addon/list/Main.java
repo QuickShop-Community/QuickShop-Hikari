@@ -23,7 +23,7 @@ public final class Main extends JavaPlugin implements Listener {
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
   }
 
   @Override
@@ -33,14 +33,16 @@ public final class Main extends JavaPlugin implements Listener {
     plugin = QuickShop.getInstance();
     getLogger().info("Registering the per shop permissions...");
     Bukkit.getPluginManager().registerEvents(this, this);
-    plugin.getCommandManager().registerCmd(
-            CommandContainer
-                    .builder()
-                    .prefix("list")
-                    .description((locale)->plugin.text().of("addon.list.commands.list").forLocale(locale))
-                    .selectivePermission("quickshopaddon.list.self")
-                    .selectivePermission("quickshopaddon.list.other")
-                    .executor(new SubCommand_List(plugin))
-                    .build());
+    plugin
+        .getCommandManager()
+        .registerCmd(
+            CommandContainer.builder()
+                .prefix("list")
+                .description(
+                    (locale) -> plugin.text().of("addon.list.commands.list").forLocale(locale))
+                .selectivePermission("quickshopaddon.list.self")
+                .selectivePermission("quickshopaddon.list.other")
+                .executor(new SubCommand_List(plugin))
+                .build());
   }
 }

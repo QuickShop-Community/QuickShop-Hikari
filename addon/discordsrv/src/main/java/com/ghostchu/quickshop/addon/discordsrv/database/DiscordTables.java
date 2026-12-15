@@ -13,44 +13,46 @@ import cc.carm.lib.easysql.api.enums.IndexType;
 import cc.carm.lib.easysql.api.function.SQLHandler;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
-import org.jetbrains.annotations.NotNull;
-
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import org.jetbrains.annotations.NotNull;
 
 public enum DiscordTables {
-
-  DISCORD_PLAYERS("discord_players", (table)->{
-    table.addAutoIncrementColumn("id", true); // SHOP DATA ID
-    table.addColumn("player", "VARCHAR(36) NOT NULL"); // SHOP DATA OWNER (ALL-ZERO if this is server)
-    table.addColumn("notifaction", "TEXT NOT NULL"); // NOTIFACTION SETTINGS, JSON ENCODE
-    table.setIndex(IndexType.INDEX, "idx_qs_addon_discord_players", "player");
-  });
+  DISCORD_PLAYERS(
+      "discord_players",
+      (table) -> {
+        table.addAutoIncrementColumn("id", true); // SHOP DATA ID
+        table.addColumn(
+            "player", "VARCHAR(36) NOT NULL"); // SHOP DATA OWNER (ALL-ZERO if this is server)
+        table.addColumn("notifaction", "TEXT NOT NULL"); // NOTIFACTION SETTINGS, JSON ENCODE
+        table.setIndex(IndexType.INDEX, "idx_qs_addon_discord_players", "player");
+      });
   private final @NotNull String name;
   private final @NotNull SQLHandler<TableCreateBuilder> tableHandler;
 
   private String prefix;
   private SQLManager manager;
 
-  DiscordTables(@NotNull final String name,
-                @NotNull final SQLHandler<TableCreateBuilder> tableHandler) {
+  DiscordTables(
+      @NotNull final String name, @NotNull final SQLHandler<TableCreateBuilder> tableHandler) {
 
     this.name = name;
     this.tableHandler = tableHandler;
   }
 
-  public static void initializeTables(@NotNull final SQLManager sqlManager,
-                                      @NotNull final String tablePrefix) throws SQLException {
+  public static void initializeTables(
+      @NotNull final SQLManager sqlManager, @NotNull final String tablePrefix) throws SQLException {
 
-    for(final DiscordTables value : values()) {
+    for (final DiscordTables value : values()) {
       value.create(sqlManager, tablePrefix);
     }
   }
 
-  private void create(@NotNull final SQLManager sqlManager, @NotNull final String tablePrefix) throws SQLException {
+  private void create(@NotNull final SQLManager sqlManager, @NotNull final String tablePrefix)
+      throws SQLException {
 
-    if(this.manager == null) {
+    if (this.manager == null) {
       this.manager = sqlManager;
     }
     this.prefix = tablePrefix;
@@ -81,7 +83,8 @@ public enum DiscordTables {
     return this.createInsert(this.manager);
   }
 
-  public @NotNull InsertBuilder<PreparedSQLUpdateAction<Integer>> createInsert(@NotNull final SQLManager sqlManager) {
+  public @NotNull InsertBuilder<PreparedSQLUpdateAction<Integer>> createInsert(
+      @NotNull final SQLManager sqlManager) {
 
     return sqlManager.createInsert(this.getName());
   }
@@ -91,7 +94,8 @@ public enum DiscordTables {
     return this.createInsertBatch(this.manager);
   }
 
-  public @NotNull InsertBuilder<PreparedSQLUpdateBatchAction<Integer>> createInsertBatch(@NotNull final SQLManager sqlManager) {
+  public @NotNull InsertBuilder<PreparedSQLUpdateBatchAction<Integer>> createInsertBatch(
+      @NotNull final SQLManager sqlManager) {
 
     return sqlManager.createInsertBatch(this.getName());
   }
@@ -111,7 +115,8 @@ public enum DiscordTables {
     return this.createReplace(this.manager);
   }
 
-  public @NotNull ReplaceBuilder<PreparedSQLUpdateAction<Integer>> createReplace(@NotNull final SQLManager sqlManager) {
+  public @NotNull ReplaceBuilder<PreparedSQLUpdateAction<Integer>> createReplace(
+      @NotNull final SQLManager sqlManager) {
 
     return sqlManager.createReplace(this.getName());
   }
@@ -121,7 +126,8 @@ public enum DiscordTables {
     return this.createReplaceBatch(this.manager);
   }
 
-  public @NotNull ReplaceBuilder<PreparedSQLUpdateBatchAction<Integer>> createReplaceBatch(@NotNull final SQLManager sqlManager) {
+  public @NotNull ReplaceBuilder<PreparedSQLUpdateBatchAction<Integer>> createReplaceBatch(
+      @NotNull final SQLManager sqlManager) {
 
     return sqlManager.createReplaceBatch(this.getName());
   }
@@ -145,16 +151,17 @@ public enum DiscordTables {
 
     boolean match = false;
     try {
-      try(Connection connection = manager.getConnection(); ResultSet rs = connection.getMetaData().getTables(null, null, "%", null)) {
-        while(rs.next()) {
-          if(getName().equalsIgnoreCase(rs.getString("TABLE_NAME"))) {
+      try (Connection connection = manager.getConnection();
+          ResultSet rs = connection.getMetaData().getTables(null, null, "%", null)) {
+        while (rs.next()) {
+          if (getName().equalsIgnoreCase(rs.getString("TABLE_NAME"))) {
             match = true;
             break;
           }
         }
       }
-    } catch(SQLException e) {
-      if(Util.isDevMode()) {
+    } catch (SQLException e) {
+      if (Util.isDevMode()) {
         e.printStackTrace();
       }
       Log.debug("Error while checking table existence: " + getName());
@@ -170,11 +177,9 @@ public enum DiscordTables {
   public boolean purgeTable(@NotNull final SQLManager sqlManager) {
 
     try {
-      sqlManager.createDelete(this.getName())
-              .addCondition("1=1")
-              .build().execute();
+      sqlManager.createDelete(this.getName()).addCondition("1=1").build().execute();
       return true;
-    } catch(SQLException e) {
+    } catch (SQLException e) {
       Log.debug("Failed to purge table " + this.getName() + e);
       return false;
     }

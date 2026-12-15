@@ -1,7 +1,6 @@
 package com.ghostchu.quickshop.util.logging.container;
 
 import com.ghostchu.quickshop.api.obj.QUser;
-
 import java.util.Objects;
 
 public class EconomyTransactionLog {
@@ -16,7 +15,15 @@ public class EconomyTransactionLog {
   private double amount;
   private String lastError;
 
-  public EconomyTransactionLog(final boolean success, final QUser from, final QUser to, final String currency, final double tax, final QUser taxAccount, final double amount, final String lastError) {
+  public EconomyTransactionLog(
+      final boolean success,
+      final QUser from,
+      final QUser to,
+      final String currency,
+      final double tax,
+      final QUser taxAccount,
+      final double amount,
+      final String lastError) {
 
     this.success = success;
     this.from = from.serialize();
@@ -111,28 +118,52 @@ public class EconomyTransactionLog {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof EconomyTransactionLog)) return false;
-    final EconomyTransactionLog other = (EconomyTransactionLog)o;
+    if (o == this) return true;
+    if (!(o instanceof EconomyTransactionLog)) return false;
+    final EconomyTransactionLog other = (EconomyTransactionLog) o;
     return this.isSuccess() == other.isSuccess()
-           && Double.compare(this.getTax(), other.getTax()) == 0
-           && Double.compare(this.getAmount(), other.getAmount()) == 0
-           && Objects.equals(this.getFrom(), other.getFrom())
-           && Objects.equals(this.getTo(), other.getTo())
-           && Objects.equals(this.getCurrency(), other.getCurrency())
-           && Objects.equals(this.getTaxAccount(), other.getTaxAccount())
-           && Objects.equals(this.getLastError(), other.getLastError());
+        && Double.compare(this.getTax(), other.getTax()) == 0
+        && Double.compare(this.getAmount(), other.getAmount()) == 0
+        && Objects.equals(this.getFrom(), other.getFrom())
+        && Objects.equals(this.getTo(), other.getTo())
+        && Objects.equals(this.getCurrency(), other.getCurrency())
+        && Objects.equals(this.getTaxAccount(), other.getTaxAccount())
+        && Objects.equals(this.getLastError(), other.getLastError());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.isSuccess(), this.getTax(), this.getAmount(), this.getFrom(), this.getTo(), this.getCurrency(), this.getTaxAccount(), this.getLastError());
+    return Objects.hash(
+        this.isSuccess(),
+        this.getTax(),
+        this.getAmount(),
+        this.getFrom(),
+        this.getTo(),
+        this.getCurrency(),
+        this.getTaxAccount(),
+        this.getLastError());
   }
 
   @Override
   public String toString() {
 
-    return "EconomyTransactionLog(success=" + this.isSuccess() + ", from=" + this.getFrom() + ", to=" + this.getTo() + ", currency=" + this.getCurrency() + ", tax=" + this.getTax() + ", taxAccount=" + this.getTaxAccount() + ", amount=" + this.getAmount() + ", lastError=" + this.getLastError() + ")";
+    return "EconomyTransactionLog(success="
+        + this.isSuccess()
+        + ", from="
+        + this.getFrom()
+        + ", to="
+        + this.getTo()
+        + ", currency="
+        + this.getCurrency()
+        + ", tax="
+        + this.getTax()
+        + ", taxAccount="
+        + this.getTaxAccount()
+        + ", amount="
+        + this.getAmount()
+        + ", lastError="
+        + this.getLastError()
+        + ")";
   }
 }

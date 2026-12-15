@@ -3,9 +3,7 @@ package com.ghostchu.quickshop.api.shop;
 import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Shop chunk based searching
- */
+/** Shop chunk based searching */
 public interface ShopChunk {
 
   String getWorld();

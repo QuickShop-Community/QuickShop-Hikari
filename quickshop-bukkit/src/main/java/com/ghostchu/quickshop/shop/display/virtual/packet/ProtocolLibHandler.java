@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.display.virtual.packet;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -19,22 +20,13 @@ package com.ghostchu.quickshop.shop.display.virtual.packet;
 
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.ProtocolManager;
-import com.comphenix.protocol.events.PacketContainer;
-import com.comphenix.protocol.wrappers.ChunkCoordIntPair;
-import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.shop.display.PacketFactory;
 import com.ghostchu.quickshop.api.shop.display.PacketHandler;
 import com.ghostchu.quickshop.shop.display.virtual.packet.protocollib.PacketFactoryv1_20;
 import com.ghostchu.quickshop.shop.display.virtual.packet.protocollib.PacketFactoryv1_21;
 import com.ghostchu.quickshop.shop.display.virtual.packet.protocollib.PacketFactoryv1_21_10;
-import com.vdurmont.semver4j.Semver;
-import net.tnemc.item.providers.VersionUtil;
-import org.bukkit.Bukkit;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 /**
  * ProtocolLibHandler
@@ -91,9 +83,7 @@ public class ProtocolLibHandler implements PacketHandler<ProtocolManager> {
     return "ProtocolLib";
   }
 
-  /**
-   * Initializes the object or resource.
-   */
+  /** Initializes the object or resource. */
   @Override
   public void initialize() {
 

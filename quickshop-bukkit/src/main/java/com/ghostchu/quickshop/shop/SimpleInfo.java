@@ -4,17 +4,14 @@ import com.ghostchu.quickshop.api.shop.Info;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.ShopAction;
 import com.ghostchu.quickshop.common.util.JsonUtil;
+import java.util.Objects;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
-
-/**
- * A class contains shop's infomations
- */
+/** A class contains shop's infomations */
 public class SimpleInfo implements Info {
 
   private final Block last;
@@ -27,38 +24,38 @@ public class SimpleInfo implements Info {
   private String shopData;
 
   public SimpleInfo(
-          @NotNull final Location loc,
-          @NotNull final ShopAction action,
-          @Nullable final ItemStack item,
-          @Nullable final Block last,
-          final boolean bypass) {
+      @NotNull final Location loc,
+      @NotNull final ShopAction action,
+      @Nullable final ItemStack item,
+      @Nullable final Block last,
+      final boolean bypass) {
 
     this.loc = loc;
     this.action = action;
     this.last = last;
     this.bypass = bypass;
-    if(item != null) {
+    if (item != null) {
       this.item = item.clone();
     }
     this.dirty = true;
   }
 
   public SimpleInfo(
-          @NotNull final Location loc,
-          @NotNull final ShopAction action,
-          @Nullable final ItemStack item,
-          @Nullable final Block last,
-          @Nullable final Shop shop,
-          final boolean bypass) {
+      @NotNull final Location loc,
+      @NotNull final ShopAction action,
+      @Nullable final ItemStack item,
+      @Nullable final Block last,
+      @Nullable final Shop shop,
+      final boolean bypass) {
 
     this.loc = loc;
     this.action = action;
     this.last = last;
     this.bypass = bypass;
-    if(item != null) {
+    if (item != null) {
       this.item = item.clone();
     }
-    if(shop != null) {
+    if (shop != null) {
       this.shop = shop;
       this.shopData = JsonUtil.getGson().toJson(shop.saveToInfoStorage());
       this.dirty = shop.isDirty();
@@ -93,7 +90,6 @@ public class SimpleInfo implements Info {
     return this.item;
   }
 
-
   /**
    * @return Location loc, Get shop's location,
    */
@@ -118,7 +114,6 @@ public class SimpleInfo implements Info {
    * Get shop is or not has changed.
    *
    * @param shop, The need checked with this shop.
-   *
    * @return hasChanged
    */
   @Override
@@ -136,28 +131,52 @@ public class SimpleInfo implements Info {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof SimpleInfo)) return false;
-    final SimpleInfo other = (SimpleInfo)o;
+    if (o == this) return true;
+    if (!(o instanceof SimpleInfo)) return false;
+    final SimpleInfo other = (SimpleInfo) o;
     return this.dirty == other.dirty
-           && this.bypass == other.bypass
-           && Objects.equals(this.last, other.last)
-           && Objects.equals(this.loc, other.loc)
-           && Objects.equals(this.getAction(), other.getAction())
-           && Objects.equals(this.getItem(), other.getItem())
-           && Objects.equals(this.shop, other.shop)
-           && Objects.equals(this.shopData, other.shopData);
+        && this.bypass == other.bypass
+        && Objects.equals(this.last, other.last)
+        && Objects.equals(this.loc, other.loc)
+        && Objects.equals(this.getAction(), other.getAction())
+        && Objects.equals(this.getItem(), other.getItem())
+        && Objects.equals(this.shop, other.shop)
+        && Objects.equals(this.shopData, other.shopData);
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.dirty, this.bypass, this.last, this.loc, this.getAction(), this.getItem(), this.shop, this.shopData);
+    return Objects.hash(
+        this.dirty,
+        this.bypass,
+        this.last,
+        this.loc,
+        this.getAction(),
+        this.getItem(),
+        this.shop,
+        this.shopData);
   }
 
   @Override
   public String toString() {
 
-    return "SimpleInfo(last=" + this.last + ", loc=" + this.loc + ", dirty=" + this.dirty + ", bypass=" + this.bypass + ", action=" + this.getAction() + ", item=" + this.getItem() + ", shop=" + this.shop + ", shopData=" + this.shopData + ")";
+    return "SimpleInfo(last="
+        + this.last
+        + ", loc="
+        + this.loc
+        + ", dirty="
+        + this.dirty
+        + ", bypass="
+        + this.bypass
+        + ", action="
+        + this.getAction()
+        + ", item="
+        + this.getItem()
+        + ", shop="
+        + this.shop
+        + ", shopData="
+        + this.shopData
+        + ")";
   }
 }

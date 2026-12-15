@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.display.virtual.packet;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -23,7 +24,6 @@ import com.ghostchu.quickshop.shop.display.virtual.packet.packetevents.PacketFac
 import com.ghostchu.quickshop.shop.display.virtual.packet.packetevents.PacketFactoryv1_21;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.PacketEventsAPI;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -82,9 +82,7 @@ public class PacketEventsHandler implements PacketHandler<PacketEventsAPI<?>> {
     return "packetevents";
   }
 
-  /**
-   * Initializes the object or resource.
-   */
+  /** Initializes the object or resource. */
   @Override
   public void initialize() {
 
@@ -123,23 +121,29 @@ public class PacketEventsHandler implements PacketHandler<PacketEventsAPI<?>> {
   }
 
   @Override
-  public org.bukkit.inventory.ItemStack filterEnchantments(final org.bukkit.inventory.ItemStack itemStack) {
+  public org.bukkit.inventory.ItemStack filterEnchantments(
+      final org.bukkit.inventory.ItemStack itemStack) {
 
     final org.bukkit.inventory.ItemStack cloned = itemStack.asOne();
-    if(cloned.getEnchantments().isEmpty()) return cloned;
+    if (cloned.getEnchantments().isEmpty()) return cloned;
 
     final int count = cloned.getEnchantments().size();
     boolean removed = false;
 
-    for(final org.bukkit.enchantments.Enchantment e : new java.util.ArrayList<>(cloned.getEnchantments().keySet())) {
+    for (final org.bukkit.enchantments.Enchantment e :
+        new java.util.ArrayList<>(cloned.getEnchantments().keySet())) {
 
-      if(com.github.retrooper.packetevents.protocol.item.enchantment.type.EnchantmentTypes.getRegistry().getByName(e.key().asString()) == null) {
+      if (com.github.retrooper.packetevents.protocol.item.enchantment.type.EnchantmentTypes
+              .getRegistry()
+              .getByName(e.key().asString())
+          == null) {
         cloned.removeEnchantment(e);
         removed = true;
       }
     }
 
-    if(count == 1 && removed) cloned.addUnsafeEnchantment(org.bukkit.enchantments.Enchantment.UNBREAKING, 1);
+    if (count == 1 && removed)
+      cloned.addUnsafeEnchantment(org.bukkit.enchantments.Enchantment.UNBREAKING, 1);
     return cloned;
   }
 }

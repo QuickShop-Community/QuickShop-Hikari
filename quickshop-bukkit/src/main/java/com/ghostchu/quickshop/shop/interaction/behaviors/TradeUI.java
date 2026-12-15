@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.interaction.behaviors;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -25,6 +26,7 @@ import com.ghostchu.quickshop.api.shop.interaction.InteractionClick;
 import com.ghostchu.quickshop.api.shop.interaction.InteractionType;
 import com.ghostchu.quickshop.menu.ShopKeeperMenu;
 import com.ghostchu.quickshop.util.Util;
+import java.util.concurrent.CompletableFuture;
 import net.tnemc.menu.core.compatibility.MenuPlayer;
 import net.tnemc.menu.core.manager.MenuManager;
 import net.tnemc.menu.core.viewer.MenuViewer;
@@ -37,8 +39,6 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.concurrent.CompletableFuture;
 
 /**
  * TradeUI
@@ -62,53 +62,63 @@ public class TradeUI implements InteractionBehavior {
   /**
    * Used to handle interactions that a player has with a shop.
    *
-   * @param shop        The shop involved in the interaction, not null.
-   * @param player      The player involved in the interaction, not null.
-   * @param event       The PlayerInteractEvent that triggered the interaction, not null.
-   * @param clickType   The type of click that triggered the interaction, not null.
+   * @param shop The shop involved in the interaction, not null.
+   * @param player The player involved in the interaction, not null.
+   * @param event The PlayerInteractEvent that triggered the interaction, not null.
+   * @param clickType The type of click that triggered the interaction, not null.
    * @param interaction The type of interaction that occurred, can be null.
    */
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull PlayerInteractEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
 
-    if(shop == null) {
-      if(event.getItem() != null && event.getHand() != null && Util.createShop(event.getPlayer(),
-                                                                               event.getClickedBlock(),
-                                                                               event.getBlockFace(),
-                                                                               event.getHand(),
-                                                                               event.getItem())) {
+    if (shop == null) {
+      if (event.getItem() != null
+          && event.getHand() != null
+          && Util.createShop(
+              event.getPlayer(),
+              event.getClickedBlock(),
+              event.getBlockFace(),
+              event.getHand(),
+              event.getItem())) {
 
-        //cancel our interaction.
+        // cancel our interaction.
         event.setCancelled(true);
         event.setUseInteractedBlock(Event.Result.DENY);
         event.setUseItemInHand(Event.Result.DENY);
       }
     } else {
 
-      if(shop.isFrozen()) {
-        ((QuickShop)plugin).text().of(event.getPlayer(), "shop-cannot-trade-when-freezing").send();
+      if (shop.isFrozen()) {
+        ((QuickShop) plugin).text().of(event.getPlayer(), "shop-cannot-trade-when-freezing").send();
         return;
       }
 
-      //open our menus.
-      if(event.getPlayer().getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
+      // open our menus.
+      if (event.getPlayer().getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
         return;
       }
 
-      final CompletableFuture<Integer> remainingStockFuture = shop.shopType().remainingStockAsync(shop);
-      remainingStockFuture.thenAccept(remainingStock -> {
+      final CompletableFuture<Integer> remainingStockFuture =
+          shop.shopType().remainingStockAsync(shop);
+      remainingStockFuture.thenAccept(
+          remainingStock -> {
+            final MenuViewer viewer = new MenuViewer(event.getPlayer().getUniqueId());
+            viewer.addData(ShopKeeperMenu.SHOP_DATA_ID, shop.getShopId());
+            viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
+            MenuManager.instance().addViewer(viewer);
 
+            final MenuPlayer menuPlayer =
+                QuickShop.getInstance().createMenuPlayer(event.getPlayer());
+            MenuManager.instance().open("qs:trade", 1, menuPlayer);
+          });
 
-        final MenuViewer viewer = new MenuViewer(event.getPlayer().getUniqueId());
-        viewer.addData(ShopKeeperMenu.SHOP_DATA_ID, shop.getShopId());
-        viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
-        MenuManager.instance().addViewer(viewer);
-
-        final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(event.getPlayer());
-        MenuManager.instance().open("qs:trade", 1, menuPlayer);
-      });
-
-      //cancel our item use
+      // cancel our item use
       event.setCancelled(true);
       event.setUseInteractedBlock(Event.Result.DENY);
       event.setUseItemInHand(Event.Result.DENY);
@@ -116,52 +126,69 @@ public class TradeUI implements InteractionBehavior {
   }
 
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull PlayerInteractEntityEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
-    if(shop == null) return;
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull PlayerInteractEntityEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
+    if (shop == null) return;
 
-    //send control panel
+    // send control panel
     handle(plugin, event, shop, player);
 
-    //cancel event stuff
+    // cancel event stuff
     event.setCancelled(true);
   }
 
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull EntityDamageByEntityEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
-    if(shop == null) return;
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull EntityDamageByEntityEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
+    if (shop == null) return;
 
-    //send control panel
+    // send control panel
     handle(plugin, event, shop, player);
 
-    //cancel event stuff
+    // cancel event stuff
     event.setCancelled(true);
   }
 
-  private void handle(final @NotNull QuickShopAPI plugin, final Cancellable event, @NotNull final Shop shop, final @NotNull Player player) {
+  private void handle(
+      final @NotNull QuickShopAPI plugin,
+      final Cancellable event,
+      @NotNull final Shop shop,
+      final @NotNull Player player) {
 
-    if(shop.isFrozen()) {
-      ((QuickShop)plugin).text().of(player, "shop-cannot-trade-when-freezing").send();
+    if (shop.isFrozen()) {
+      ((QuickShop) plugin).text().of(player, "shop-cannot-trade-when-freezing").send();
       return;
     }
 
-    //open our menus.
-    if(player.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
+    // open our menus.
+    if (player.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
       return;
     }
 
-    final CompletableFuture<Integer> remainingStockFuture = shop.shopType().remainingStockAsync(shop);
-    remainingStockFuture.thenAccept(remainingStock ->{
+    final CompletableFuture<Integer> remainingStockFuture =
+        shop.shopType().remainingStockAsync(shop);
+    remainingStockFuture.thenAccept(
+        remainingStock -> {
+          final MenuViewer viewer = new MenuViewer(player.getUniqueId());
+          viewer.addData(ShopKeeperMenu.SHOP_DATA_ID, shop.getShopId());
+          viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
+          MenuManager.instance().addViewer(viewer);
 
-      final MenuViewer viewer = new MenuViewer(player.getUniqueId());
-      viewer.addData(ShopKeeperMenu.SHOP_DATA_ID, shop.getShopId());
-      viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
-      MenuManager.instance().addViewer(viewer);
+          final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(player);
+          MenuManager.instance().open("qs:trade", 1, menuPlayer);
+        });
 
-      final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(player);
-      MenuManager.instance().open("qs:trade", 1, menuPlayer);
-    });
-
-    //cancel our item use
+    // cancel our item use
     event.setCancelled(true);
   }
 }

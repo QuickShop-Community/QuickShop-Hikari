@@ -7,6 +7,7 @@ import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.common.util.JsonUtil;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.quickshop.util.performance.PerfMonitor;
+import java.util.Objects;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -15,22 +16,20 @@ import org.bukkit.block.BlockState;
 import org.bukkit.inventory.InventoryHolder;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
-
 public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
 
   @Override
   @NotNull
   public InventoryWrapper locate(@NotNull final String symbolLink) throws IllegalArgumentException {
 
-    try(PerfMonitor ignored = new PerfMonitor("Locate inventory wrapper")) {
-      if(CommonUtil.isJson(symbolLink)) {
+    try (PerfMonitor ignored = new PerfMonitor("Locate inventory wrapper")) {
+      if (CommonUtil.isJson(symbolLink)) {
         Log.debug("Reading the old format symbol link: " + symbolLink);
         return locateOld(symbolLink);
       } else {
         return locateNew(symbolLink);
       }
-    } catch(final Exception exception) {
+    } catch (final Exception exception) {
       throw new IllegalArgumentException(exception.getMessage());
     }
   }
@@ -39,10 +38,11 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
 
     final BlockPos blockPos = BlockPos.deserialize(symbolLink);
     final World world = Bukkit.getWorld(blockPos.getWorld());
-    if(world == null) {
+    if (world == null) {
       throw new IllegalArgumentException("Invalid symbol link: Invalid world name.");
     }
-    return new BukkitInventoryWrapper(fromLocation(world, blockPos.getX(), blockPos.getY(), blockPos.getZ()).getInventory());
+    return new BukkitInventoryWrapper(
+        fromLocation(world, blockPos.getX(), blockPos.getY(), blockPos.getZ()).getInventory());
   }
 
   @Deprecated
@@ -50,14 +50,17 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
 
     final CommonHolder commonHolder = JsonUtil.standard().fromJson(symbolLink, CommonHolder.class);
     //noinspection SwitchStatementWithTooFewBranches
-    switch(commonHolder.getHolder()) {
+    switch (commonHolder.getHolder()) {
       case BLOCK -> {
-        final BlockHolder blockHolder = JsonUtil.standard().fromJson(commonHolder.getContent(), BlockHolder.class);
+        final BlockHolder blockHolder =
+            JsonUtil.standard().fromJson(commonHolder.getContent(), BlockHolder.class);
         final World world = Bukkit.getWorld(blockHolder.getWorld());
-        if(world == null) {
+        if (world == null) {
           throw new IllegalArgumentException("Invalid symbol link: Invalid world name.");
         }
-        return new BukkitInventoryWrapper(fromLocation(world, blockHolder.getX(), blockHolder.getY(), blockHolder.getZ()).getInventory());
+        return new BukkitInventoryWrapper(
+            fromLocation(world, blockHolder.getX(), blockHolder.getY(), blockHolder.getZ())
+                .getInventory());
       }
       default -> throw new IllegalArgumentException("Invalid symbol link: Invalid holder type.");
     }
@@ -68,13 +71,15 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
     try {
 
       final BlockState block = world.getBlockAt(x, y, z).getState(false);
-      if(!(block instanceof InventoryHolder holder)) {
-        throw new IllegalArgumentException("Invalid symbol link: Target block not a Container (map changed/resetted?)");
+      if (!(block instanceof InventoryHolder holder)) {
+        throw new IllegalArgumentException(
+            "Invalid symbol link: Target block not a Container (map changed/resetted?)");
       }
       return holder;
-    } catch(final NoSuchMethodError ignore) {
-      if(!(world.getBlockAt(x, y, z).getState(false) instanceof InventoryHolder holder)) {
-        throw new IllegalArgumentException("Invalid symbol link: Target block not a Container (map changed/resetted?)");
+    } catch (final NoSuchMethodError ignore) {
+      if (!(world.getBlockAt(x, y, z).getState(false) instanceof InventoryHolder holder)) {
+        throw new IllegalArgumentException(
+            "Invalid symbol link: Target block not a Container (map changed/resetted?)");
       }
       return holder;
     }
@@ -84,8 +89,8 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
   @NotNull
   public String mklink(@NotNull final InventoryWrapper wrapper) throws IllegalArgumentException {
 
-    try(PerfMonitor ignored = new PerfMonitor("Mklink inventory wrapper")) {
-      if(wrapper.getLocation() != null) {
+    try (PerfMonitor ignored = new PerfMonitor("Mklink inventory wrapper")) {
+      if (wrapper.getLocation() != null) {
         final Block block = wrapper.getLocation().getBlock();
         return new BlockPos(block.getLocation()).serialize();
       }
@@ -96,14 +101,15 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
   @NotNull
   public String mklink(@NotNull final Location location) throws IllegalArgumentException {
 
-    try(PerfMonitor ignored = new PerfMonitor("Mklink inventory wrapper")) {
+    try (PerfMonitor ignored = new PerfMonitor("Mklink inventory wrapper")) {
       return new BlockPos(location).serialize();
     }
   }
 
   @Deprecated
   public enum HolderType {
-    BLOCK("block"), UNKNOWN("unknown");
+    BLOCK("block"),
+    UNKNOWN("unknown");
     private final String typeString;
 
     HolderType(final String typeString) {
@@ -114,8 +120,8 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
     @NotNull
     public HolderType fromType(@NotNull final String str) {
 
-      for(final HolderType value : values()) {
-        if(value.typeString.equals(str)) {
+      for (final HolderType value : values()) {
+        if (value.typeString.equals(str)) {
           return value;
         }
       }
@@ -146,17 +152,17 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
       private HolderType holder;
       private String content;
 
-      CommonHolderBuilder() {
+      CommonHolderBuilder() {}
 
-  }
-
-      public BukkitInventoryWrapperManager.CommonHolder.CommonHolderBuilder holder(final HolderType holder) {
+      public BukkitInventoryWrapperManager.CommonHolder.CommonHolderBuilder holder(
+          final HolderType holder) {
 
         this.holder = holder;
         return this;
       }
 
-      public BukkitInventoryWrapperManager.CommonHolder.CommonHolderBuilder content(final String content) {
+      public BukkitInventoryWrapperManager.CommonHolder.CommonHolderBuilder content(
+          final String content) {
 
         this.content = content;
         return this;
@@ -170,7 +176,11 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
       @Override
       public String toString() {
 
-        return "BukkitInventoryWrapperManager.CommonHolder.CommonHolderBuilder(holder=" + this.holder + ", content=" + this.content + ")";
+        return "BukkitInventoryWrapperManager.CommonHolder.CommonHolderBuilder(holder="
+            + this.holder
+            + ", content="
+            + this.content
+            + ")";
       }
     }
 
@@ -202,11 +212,12 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof BukkitInventoryWrapperManager.CommonHolder)) return false;
-      final BukkitInventoryWrapperManager.CommonHolder other = (BukkitInventoryWrapperManager.CommonHolder)o;
+      if (o == this) return true;
+      if (!(o instanceof BukkitInventoryWrapperManager.CommonHolder)) return false;
+      final BukkitInventoryWrapperManager.CommonHolder other =
+          (BukkitInventoryWrapperManager.CommonHolder) o;
       return Objects.equals(this.getHolder(), other.getHolder())
-             && Objects.equals(this.getContent(), other.getContent());
+          && Objects.equals(this.getContent(), other.getContent());
     }
 
     @Override
@@ -218,7 +229,11 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
     @Override
     public String toString() {
 
-      return "BukkitInventoryWrapperManager.CommonHolder(holder=" + this.getHolder() + ", content=" + this.getContent() + ")";
+      return "BukkitInventoryWrapperManager.CommonHolder(holder="
+          + this.getHolder()
+          + ", content="
+          + this.getContent()
+          + ")";
     }
   }
 
@@ -245,11 +260,10 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
       private int y;
       private int z;
 
-      BlockHolderBuilder() {
+      BlockHolderBuilder() {}
 
-      }
-
-      public BukkitInventoryWrapperManager.BlockHolder.BlockHolderBuilder world(final String world) {
+      public BukkitInventoryWrapperManager.BlockHolder.BlockHolderBuilder world(
+          final String world) {
 
         this.world = world;
         return this;
@@ -281,9 +295,17 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
       @Override
       public String toString() {
 
-        return "BukkitInventoryWrapperManager.BlockHolder.BlockHolderBuilder(world=" + this.world + ", x=" + this.x + ", y=" + this.y + ", z=" + this.z + ")";
-  }
-  }
+        return "BukkitInventoryWrapperManager.BlockHolder.BlockHolderBuilder(world="
+            + this.world
+            + ", x="
+            + this.x
+            + ", y="
+            + this.y
+            + ", z="
+            + this.z
+            + ")";
+      }
+    }
 
     public static BukkitInventoryWrapperManager.BlockHolder.BlockHolderBuilder builder() {
 
@@ -333,13 +355,14 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof BukkitInventoryWrapperManager.BlockHolder)) return false;
-      final BukkitInventoryWrapperManager.BlockHolder other = (BukkitInventoryWrapperManager.BlockHolder)o;
+      if (o == this) return true;
+      if (!(o instanceof BukkitInventoryWrapperManager.BlockHolder)) return false;
+      final BukkitInventoryWrapperManager.BlockHolder other =
+          (BukkitInventoryWrapperManager.BlockHolder) o;
       return this.getX() == other.getX()
-             && this.getY() == other.getY()
-             && this.getZ() == other.getZ()
-             && Objects.equals(this.getWorld(), other.getWorld());
+          && this.getY() == other.getY()
+          && this.getZ() == other.getZ()
+          && Objects.equals(this.getWorld(), other.getWorld());
     }
 
     @Override
@@ -351,7 +374,15 @@ public class BukkitInventoryWrapperManager implements InventoryWrapperManager {
     @Override
     public String toString() {
 
-      return "BukkitInventoryWrapperManager.BlockHolder(world=" + this.getWorld() + ", x=" + this.getX() + ", y=" + this.getY() + ", z=" + this.getZ() + ")";
+      return "BukkitInventoryWrapperManager.BlockHolder(world="
+          + this.getWorld()
+          + ", x="
+          + this.getX()
+          + ", y="
+          + this.getY()
+          + ", z="
+          + this.getZ()
+          + ")";
     }
   }
 }

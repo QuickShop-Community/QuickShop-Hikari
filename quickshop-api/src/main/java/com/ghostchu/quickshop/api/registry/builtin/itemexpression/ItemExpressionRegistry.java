@@ -2,10 +2,9 @@ package com.ghostchu.quickshop.api.registry.builtin.itemexpression;
 
 import com.ghostchu.quickshop.api.registry.PrefixAlreadyRegisteredException;
 import com.ghostchu.quickshop.api.registry.Registry;
+import java.util.Set;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
-
-import java.util.Set;
 
 public interface ItemExpressionRegistry extends Registry {
 

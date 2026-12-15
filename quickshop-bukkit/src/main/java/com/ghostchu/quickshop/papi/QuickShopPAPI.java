@@ -53,7 +53,8 @@ public class QuickShopPAPI extends PlaceholderExpansion {
   }
 
   @Override
-  public @Nullable String onRequest(@NotNull final OfflinePlayer player, @NotNull final String params) {
+  public @Nullable String onRequest(
+      @NotNull final OfflinePlayer player, @NotNull final String params) {
 
     return manager.handle(player, params);
   }

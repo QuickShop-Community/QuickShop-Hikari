@@ -27,11 +27,11 @@ public class IsolatedScanResult<T> {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof IsolatedScanResult)) return false;
-    final IsolatedScanResult<?> other = (IsolatedScanResult<?>)o;
+    if (o == this) return true;
+    if (!(o instanceof IsolatedScanResult)) return false;
+    final IsolatedScanResult<?> other = (IsolatedScanResult<?>) o;
     return Objects.equals(this.getTotal(), other.getTotal())
-           && Objects.equals(this.getIsolated(), other.getIsolated());
+        && Objects.equals(this.getIsolated(), other.getIsolated());
   }
 
   @Override

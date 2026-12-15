@@ -9,7 +9,10 @@ import org.jetbrains.annotations.Nullable;
 public interface ShopCache {
 
   @Nullable
-  Shop get(@NotNull ShopCacheNamespacedKey namespacedKey, @NotNull Location location, boolean allowLoading);
+  Shop get(
+      @NotNull ShopCacheNamespacedKey namespacedKey,
+      @NotNull Location location,
+      boolean allowLoading);
 
   void invalidateAll(@Nullable ShopCacheNamespacedKey namespacedKey);
 

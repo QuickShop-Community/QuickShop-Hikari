@@ -25,7 +25,6 @@ package com.ghostchu.quickshop.menu.browse;
  * @since 6.3.0.0
  */
 public enum PriceIndicator {
-
   GREAT("great"),
   GOOD("good"),
   AVERAGE("average"),
@@ -43,14 +42,14 @@ public enum PriceIndicator {
   }
 
   public String colorPath(final boolean selling) {
-    return "indicators." + key + "." + ((selling)? "sell" : "buy") + ".color";
+    return "indicators." + key + "." + ((selling) ? "sell" : "buy") + ".color";
   }
 
   public String ratioPath(final boolean selling) {
-    return "indicators." + key + "." + ((selling)? "sell" : "buy") + ".ratio";
+    return "indicators." + key + "." + ((selling) ? "sell" : "buy") + ".ratio";
   }
 
   public String labelPath(final boolean selling) {
-    return "indicators." + key + "." + ((selling)? "sell" : "buy") + ".label";
+    return "indicators." + key + "." + ((selling) ? "sell" : "buy") + ".label";
   }
 }

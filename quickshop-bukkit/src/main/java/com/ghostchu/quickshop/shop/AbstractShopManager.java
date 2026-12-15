@@ -21,18 +21,6 @@ import com.google.common.cache.Cache;
 import com.google.common.collect.MapMaker;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
-import org.apache.commons.lang3.tuple.ImmutablePair;
-import org.apache.commons.lang3.tuple.Pair;
-import org.bukkit.Chunk;
-import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockState;
-import org.bukkit.inventory.InventoryHolder;
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,6 +33,17 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.Pair;
+import org.bukkit.Chunk;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.inventory.InventoryHolder;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 // This class is extract from SimpleShopManager because it is too big...
 @ApiStatus.Experimental
@@ -56,9 +55,9 @@ public abstract class AbstractShopManager implements ShopManager {
   protected final EconomyFormatter formatter;
   protected final Map<String, Map<ShopChunk, Map<Location, Shop>>> shops = Maps.newConcurrentMap();
   protected final Map<UUID, Shop> allShops = Maps.newConcurrentMap();
-  protected final Set<Shop> loadedShops = Sets.newConcurrentHashSet(); // Handle it by collection to reduce
+  protected final Set<Shop> loadedShops =
+      Sets.newConcurrentHashSet(); // Handle it by collection to reduce
   protected ShopCache shopCache;
-
 
   public AbstractShopManager(@NotNull final QuickShop plugin) {
 
@@ -70,10 +69,15 @@ public abstract class AbstractShopManager implements ShopManager {
 
   public void init() {
 
-    final Map<@NotNull ShopCacheNamespacedKey, @NotNull Pair<@NotNull Function<Location, Shop>, @Nullable Cache<Location, BoxedShop>>> map = new HashMap<>();
+    final Map<
+            @NotNull ShopCacheNamespacedKey,
+            @NotNull Pair<@NotNull Function<Location, Shop>, @Nullable Cache<Location, BoxedShop>>>
+        map = new HashMap<>();
     // SINGLE
     map.put(ShopCacheNamespacedKey.SINGLE, new ImmutablePair<>(this::getShop, null));
-    map.put(ShopCacheNamespacedKey.INCLUDE_ATTACHED, new ImmutablePair<>(this::getShopIncludeAttached, null));
+    map.put(
+        ShopCacheNamespacedKey.INCLUDE_ATTACHED,
+        new ImmutablePair<>(this::getShopIncludeAttached, null));
     shopCache = new SimpleShopCache(plugin, map);
   }
 
@@ -86,7 +90,8 @@ public abstract class AbstractShopManager implements ShopManager {
   protected void addShopToLookupTable(@NotNull final Shop shop) {
 
     final String world = shop.bukkitLocation().getWorld().getName();
-    final Map<ShopChunk, Map<Location, Shop>> inWorld = shops.computeIfAbsent(world, k->new MapMaker().initialCapacity(3).makeMap());
+    final Map<ShopChunk, Map<Location, Shop>> inWorld =
+        shops.computeIfAbsent(world, k -> new MapMaker().initialCapacity(3).makeMap());
     // There's no world storage yet. We need to create that map.
     // Put it in the data universe
     // Calculate the chunks coordinates. These are 1,2,3 for each chunk, NOT
@@ -96,7 +101,7 @@ public abstract class AbstractShopManager implements ShopManager {
     // Get the chunk set from the world info
     final ShopChunk shopChunk = new SimpleShopChunk(world, x, z);
     final Map<Location, Shop> inChunk =
-            inWorld.computeIfAbsent(shopChunk, k->new MapMaker().initialCapacity(1).makeMap());
+        inWorld.computeIfAbsent(shopChunk, k -> new MapMaker().initialCapacity(1).makeMap());
     // That chunk data hasn't been created yet - Create it!
     // Put it in the world
     // Put the shop in its location in the chunk list.
@@ -109,12 +114,12 @@ public abstract class AbstractShopManager implements ShopManager {
    * Format the price use formatter
    *
    * @param d price
-   *
    * @return formatted price
    */
   @Override
   @NotNull
-  public String format(final double d, @NotNull final World world, @Nullable final String currency) {
+  public String format(
+      final double d, @NotNull final World world, @Nullable final String currency) {
 
     return formatter.format(d, world, currency);
   }
@@ -123,7 +128,6 @@ public abstract class AbstractShopManager implements ShopManager {
    * Format the price use formatter
    *
    * @param d price
-   *
    * @return formatted price
    */
   @Override
@@ -135,11 +139,16 @@ public abstract class AbstractShopManager implements ShopManager {
 
   @NotNull
   @Override
-  public CompletableFuture<@NotNull List<Shop>> queryTaggedShops(@NotNull final UUID tagger, @NotNull final String tag) {
+  public CompletableFuture<@NotNull List<Shop>> queryTaggedShops(
+      @NotNull final UUID tagger, @NotNull final String tag) {
 
     Util.ensureThread(true);
-    return CompletableFuture.supplyAsync(()->plugin.getDatabaseHelper().listShopsTaggedBy(tagger, tag).stream().map(this::getShop).toList(), QuickExecutor.getCommonExecutor());
-
+    return CompletableFuture.supplyAsync(
+        () ->
+            plugin.getDatabaseHelper().listShopsTaggedBy(tagger, tag).stream()
+                .map(this::getShop)
+                .toList(),
+        QuickExecutor.getCommonExecutor());
   }
 
   @Override
@@ -173,14 +182,14 @@ public abstract class AbstractShopManager implements ShopManager {
     final Location loc = shop.bukkitLocation();
     final String world = Objects.requireNonNull(loc.getWorld()).getName();
     final Map<ShopChunk, Map<Location, Shop>> inWorld = this.getShops().get(world);
-    if(inWorld == null) {
+    if (inWorld == null) {
       return;
     }
     final int x = loc.getBlockX() >> 4;
     final int z = loc.getBlockZ() >> 4;
     final ShopChunk shopChunk = new SimpleShopChunk(world, x, z);
     final Map<Location, Shop> inChunk = inWorld.get(shopChunk);
-    if(inChunk == null) {
+    if (inChunk == null) {
       return;
     }
     inChunk.remove(loc);
@@ -188,28 +197,34 @@ public abstract class AbstractShopManager implements ShopManager {
     allShops.remove(shop.getRuntimeRandomUniqueId());
   }
 
+  protected void processCreationFail(
+      @NotNull final Shop shop, @NotNull final QUser owner, @NotNull final Throwable e2) {
 
-  protected void processCreationFail(@NotNull final Shop shop, @NotNull final QUser owner, @NotNull final Throwable e2) {
-
-    plugin.logger().error("Shop create failed, auto fix failed, the changes may won't commit to database.", e2);
+    plugin
+        .logger()
+        .error(
+            "Shop create failed, auto fix failed, the changes may won't commit to database.", e2);
     plugin.text().of(owner, "shop-creation-failed").send();
-    Util.regionThread(shop.bukkitLocation(), () -> {
-      deleteShop(shop);
-      unloadShop(shop);
-      unregisterShop(shop, true);
-      removeShopFromLookupTable(shop);
-    });
-
+    Util.regionThread(
+        shop.bukkitLocation(),
+        () -> {
+          deleteShop(shop);
+          unloadShop(shop);
+          unregisterShop(shop, true);
+          removeShopFromLookupTable(shop);
+        });
   }
 
   @Override
-  public CompletableFuture<@Nullable Integer> clearShopTags(@NotNull final UUID tagger, @NotNull final Shop shop) {
+  public CompletableFuture<@Nullable Integer> clearShopTags(
+      @NotNull final UUID tagger, @NotNull final Shop shop) {
 
     return plugin.getDatabaseHelper().removeAllShopTagsBy(tagger, shop.getShopId());
   }
 
   @Override
-  public CompletableFuture<@Nullable Integer> clearTagFromShops(@NotNull final UUID tagger, @NotNull String tag) {
+  public CompletableFuture<@Nullable Integer> clearTagFromShops(
+      @NotNull final UUID tagger, @NotNull String tag) {
 
     tag = tag.trim().toLowerCase(Locale.ROOT);
     tag = tag.replace(" ", "_");
@@ -217,7 +232,8 @@ public abstract class AbstractShopManager implements ShopManager {
   }
 
   @Override
-  public CompletableFuture<@Nullable Integer> removeTag(@NotNull final UUID tagger, @NotNull final Shop shop, @NotNull String tag) {
+  public CompletableFuture<@Nullable Integer> removeTag(
+      @NotNull final UUID tagger, @NotNull final Shop shop, @NotNull String tag) {
 
     tag = tag.trim().toLowerCase(Locale.ROOT);
     tag = tag.replace(" ", "_");
@@ -225,7 +241,8 @@ public abstract class AbstractShopManager implements ShopManager {
   }
 
   @Override
-  public CompletableFuture<@Nullable Integer> tagShop(@NotNull final UUID tagger, @NotNull final Shop shop, @NotNull String tag) {
+  public CompletableFuture<@Nullable Integer> tagShop(
+      @NotNull final UUID tagger, @NotNull final Shop shop, @NotNull String tag) {
 
     tag = tag.trim().toLowerCase(Locale.ROOT);
     tag = tag.replace(" ", "_");
@@ -244,11 +261,14 @@ public abstract class AbstractShopManager implements ShopManager {
   public CompletableFuture<?> unregisterShop(@NotNull final Shop shop, final boolean persist) {
 
     removeShopFromLookupTable(shop);
-    if(!persist) return CompletableFuture.completedFuture(null);
+    if (!persist) return CompletableFuture.completedFuture(null);
     final Location loc = shop.bukkitLocation();
-    return plugin.getDatabaseHelper().removeShopMap(loc.getWorld().getName(), loc.getBlockX(), loc.getBlockY(), loc.getBlockZ())
-            .thenCombine(plugin.getDatabaseHelper().removeShop(shop.getShopId()), (a, b)->null)
-            .exceptionally(throwable->{
+    return plugin
+        .getDatabaseHelper()
+        .removeShopMap(loc.getWorld().getName(), loc.getBlockX(), loc.getBlockY(), loc.getBlockZ())
+        .thenCombine(plugin.getDatabaseHelper().removeShop(shop.getShopId()), (a, b) -> null)
+        .exceptionally(
+            throwable -> {
               plugin.logger().warn("Failed to remove shop from database", throwable);
               return null;
             });
@@ -279,7 +299,6 @@ public abstract class AbstractShopManager implements ShopManager {
    * <p>Make sure you have caching this, because this need a while to get player's all shops
    *
    * @param playerUUID The player's uuid.
-   *
    * @return The list have this player's all shops.
    */
   @Override
@@ -287,8 +306,8 @@ public abstract class AbstractShopManager implements ShopManager {
   public List<Shop> getAllShops(@NotNull final QUser playerUUID) {
 
     final List<Shop> playerShops = new ArrayList<>(10);
-    for(final Shop shop : this.allShops.values()) {
-      if(shop.getOwner().equals(playerUUID)) {
+    for (final Shop shop : this.allShops.values()) {
+      if (shop.getOwner().equals(playerUUID)) {
         playerShops.add(shop);
       }
     }
@@ -300,29 +319,27 @@ public abstract class AbstractShopManager implements ShopManager {
   public List<Shop> getAllShops(@NotNull final UUID playerUUID) {
 
     final List<Shop> playerShops = new ArrayList<>(10);
-    for(final Shop shop : this.allShops.values()) {
+    for (final Shop shop : this.allShops.values()) {
       final UUID shopUuid = shop.getOwner().getUniqueIdIfRealPlayer().orElse(null);
-      if(playerUUID.equals(shopUuid)) {
+      if (playerUUID.equals(shopUuid)) {
         playerShops.add(shop);
       }
     }
     return playerShops;
   }
 
-
   /**
    * Gets a shop by shop Id
    *
    * @param shopId shop Id
-   *
    * @return The shop object
    */
   @Override
   @Nullable
   public Shop getShop(final long shopId) {
 
-    for(final Shop shop : this.allShops.values()) {
-      if(shop.getShopId() == shopId) {
+    for (final Shop shop : this.allShops.values()) {
+      if (shop.getShopId() == shopId) {
         return shop;
       }
     }
@@ -332,21 +349,20 @@ public abstract class AbstractShopManager implements ShopManager {
   /**
    * Gets a shop in a specific location
    *
-   * @param loc                  The location to get the shop from
+   * @param loc The location to get the shop from
    * @param skipShopableChecking whether to check is shopable, this will cause chunk loading
-   *
    * @return The shop at that location
    */
   @Override
   @Nullable
   public Shop getShop(@NotNull Location loc, final boolean skipShopableChecking) {
 
-    if(!skipShopableChecking && !Util.isShoppables(loc.getBlock().getType())) {
+    if (!skipShopableChecking && !Util.isShoppables(loc.getBlock().getType())) {
       return null;
     }
     final ShopChunk shopChunk = SimpleShopChunk.fromLocation(loc);
     final Map<Location, Shop> inChunk = getShops(shopChunk);
-    if(inChunk == null) {
+    if (inChunk == null) {
       return null;
     }
     loc = loc.clone();
@@ -369,12 +385,13 @@ public abstract class AbstractShopManager implements ShopManager {
   @Override
   @Nullable
   public Shop getShopFromRuntimeRandomUniqueId(
-          @NotNull final UUID runtimeRandomUniqueId, final boolean includeInvalid) {
+      @NotNull final UUID runtimeRandomUniqueId, final boolean includeInvalid) {
 
     final Shop shop = allShops.get(runtimeRandomUniqueId);
-    if(includeInvalid
-       || (plugin.onFolia() && !QuickShop.folia().getScheduler().isOwnedByCurrentRegion(shop.bukkitLocation()))
-       || shop.isValid()) {
+    if (includeInvalid
+        || (plugin.onFolia()
+            && !QuickShop.folia().getScheduler().isOwnedByCurrentRegion(shop.bukkitLocation()))
+        || shop.isValid()) {
       return shop;
     }
     return null;
@@ -386,28 +403,28 @@ public abstract class AbstractShopManager implements ShopManager {
     Shop shop = getShop(loc);
 
     // failed, get attached shop
-    if(shop == null) {
+    if (shop == null) {
 
       final Block block = loc.getBlock();
-      if(!Util.isShoppables(block.getType())) {
+      if (!Util.isShoppables(block.getType())) {
         return null;
       }
       final Block currentBlock = loc.getBlock();
-      if(!fromAttach) {
+      if (!fromAttach) {
         // sign
-        if(Util.isWallSign(currentBlock.getType())) {
+        if (Util.isWallSign(currentBlock.getType())) {
           final Block attached = Util.getAttached(currentBlock);
-          if(attached != null) {
+          if (attached != null) {
             shop = this.findShopIncludeAttached(attached.getLocation(), true);
           }
         } else {
           // optimize for performance
           final BlockState state = currentBlock.getState(false);
-          if(!(state instanceof InventoryHolder)) {
+          if (!(state instanceof InventoryHolder)) {
             return null;
           }
           @Nullable final Block half = Util.getSecondHalf(currentBlock);
-          if(half != null) {
+          if (half != null) {
             shop = getShop(half.getLocation());
           }
         }
@@ -420,14 +437,13 @@ public abstract class AbstractShopManager implements ShopManager {
    * Gets a shop in a specific location Include the attached shop, e.g DoubleChest shop.
    *
    * @param loc The location to get the shop from
-   *
    * @return The shop at that location
    */
   @Override
   @Nullable
   public Shop getShopIncludeAttached(@Nullable final Location loc) {
 
-    if(loc == null) {
+    if (loc == null) {
       Log.debug("Location is null.");
       return null;
     }
@@ -438,26 +454,32 @@ public abstract class AbstractShopManager implements ShopManager {
   public CompletableFuture<?> registerShop(@NotNull final Shop shop, final boolean persist) {
     // save to database
     addShopToLookupTable(shop);
-    if(!persist) return CompletableFuture.completedFuture(null);
-    return plugin.getDatabaseHelper().createData(shop).thenCompose(plugin.getDatabaseHelper()::createShop)
-            .thenCompose(id->{
+    if (!persist) return CompletableFuture.completedFuture(null);
+    return plugin
+        .getDatabaseHelper()
+        .createData(shop)
+        .thenCompose(plugin.getDatabaseHelper()::createShop)
+        .thenCompose(
+            id -> {
               Log.debug("DEBUG: Setting shop id");
               shop.setShopId(id);
               Log.debug("DEBUG: Creating shop map");
               return plugin.getDatabaseHelper().createShopMap(id, shop.bukkitLocation());
             })
-            .thenAccept(v->{
+        .thenAccept(
+            v -> {
               Log.debug("DEBUG: Creating shop successfully");
               shop.setDirty();
 
-              new ShopCreateEvent(Phase.POST, shop, shop.getOwner(), shop.bukkitLocation()).callEvent();
+              new ShopCreateEvent(Phase.POST, shop, shop.getOwner(), shop.bukkitLocation())
+                  .callEvent();
             })
-            .exceptionally(err->{
+        .exceptionally(
+            err -> {
               processCreationFail(shop, shop.getOwner(), err);
               return null;
             });
   }
-
 
   /**
    * Returns a map of World - Chunk - Shop
@@ -475,7 +497,6 @@ public abstract class AbstractShopManager implements ShopManager {
    * Returns a map of Shops
    *
    * @param c The chunk to search. Referencing doesn't matter, only coordinates and world are used.
-   *
    * @return Shops
    */
   @Override
@@ -487,10 +508,11 @@ public abstract class AbstractShopManager implements ShopManager {
 
   @Override
   @NotNull
-  public Map<Location, Shop> getShops(@NotNull final String world, final int chunkX, final int chunkZ) {
+  public Map<Location, Shop> getShops(
+      @NotNull final String world, final int chunkX, final int chunkZ) {
 
     final Map<ShopChunk, Map<Location, Shop>> inWorld = this.getShops(world);
-    if(inWorld.isEmpty()) {
+    if (inWorld.isEmpty()) {
 
       return Collections.emptyMap();
     }
@@ -510,7 +532,6 @@ public abstract class AbstractShopManager implements ShopManager {
    * Returns a map of Chunk - Shop
    *
    * @param world The name of the world (case sensitive) to get the list of shops from
-   *
    * @return a map of Chunk - Shop
    */
   @Override
@@ -518,7 +539,7 @@ public abstract class AbstractShopManager implements ShopManager {
   public Map<ShopChunk, Map<Location, Shop>> getShops(@NotNull final String world) {
 
     final Map<ShopChunk, Map<Location, Shop>> shopsInWorld = this.shops.get(world);
-    if(shopsInWorld == null) {
+    if (shopsInWorld == null) {
       return Collections.emptyMap();
     }
 
@@ -529,7 +550,6 @@ public abstract class AbstractShopManager implements ShopManager {
    * Get the all shops in the world.
    *
    * @param world The world you want get the shops.
-   *
    * @return The list have this world all shops
    */
   @Override
@@ -546,18 +566,18 @@ public abstract class AbstractShopManager implements ShopManager {
     final List<Shop> worldShops = new ArrayList<>();
 
     final Map<ShopChunk, Map<Location, Shop>> shopsInWorld = getShops(worldName);
-    for(final Map<Location, Shop> chunkEntry : shopsInWorld.values()) {
+    for (final Map<Location, Shop> chunkEntry : shopsInWorld.values()) {
 
-        worldShops.addAll(chunkEntry.values());
+      worldShops.addAll(chunkEntry.values());
     }
 
     return worldShops;
   }
 
-
   @Override
   @NotNull
-  public CompletableFuture<@NotNull ShopInventoryCountCache> queryShopInventoryCacheInDatabase(@NotNull final Shop shop) {
+  public CompletableFuture<@NotNull ShopInventoryCountCache> queryShopInventoryCacheInDatabase(
+      @NotNull final Shop shop) {
 
     Util.ensureThread(true);
     return plugin.getDatabaseHelper().queryInventoryCache(shop.getShopId());
@@ -567,7 +587,7 @@ public abstract class AbstractShopManager implements ShopManager {
    * Retrieves the TradeService associated with the EconomyManager.
    *
    * @return A non-null instance of TradeService, which provides functionality for executing and
-   * previewing trade operations such as buying from and selling to shops.
+   *     previewing trade operations such as buying from and selling to shops.
    */
   @Override
   @NotNull

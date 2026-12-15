@@ -25,7 +25,6 @@ package com.ghostchu.quickshop.api.shop.tag;
  * @since 6.3.0.0
  */
 public enum TaggingResult {
-
   SUCCESS,
   NOT_FOUND,
   ALREADY_EXISTS,

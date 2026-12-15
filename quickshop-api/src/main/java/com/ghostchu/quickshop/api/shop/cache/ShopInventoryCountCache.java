@@ -6,7 +6,7 @@ public interface ShopInventoryCountCache {
    * Gets the stock
    *
    * @return the stock, returns -1 for never calculated or unlimited shop returns -2 for records not
-   * cached into database yet
+   *     cached into database yet
    */
   int getStock();
 
@@ -14,7 +14,7 @@ public interface ShopInventoryCountCache {
    * Gets the space
    *
    * @return the space, returns -1 for never calculated or unlimited shop returns -2 for records not
-   * cached into database yet
+   *     cached into database yet
    */
   int getSpace();
 
@@ -24,5 +24,4 @@ public interface ShopInventoryCountCache {
    * @return true if the cache has been initialized, false otherwise
    */
   boolean initialized();
-
 }

@@ -33,44 +33,50 @@ import org.jetbrains.annotations.NotNull;
 public interface TradeService {
 
   @NotNull
-  TradeResult executeBuyFromShop(@NotNull Shop shop,
-                                 @NotNull QUser buyer,
-                                 @NotNull InventoryWrapper buyerInventory,
-                                 @NotNull Location dropLocation,
-                                 int amount);
+  TradeResult executeBuyFromShop(
+      @NotNull Shop shop,
+      @NotNull QUser buyer,
+      @NotNull InventoryWrapper buyerInventory,
+      @NotNull Location dropLocation,
+      int amount);
 
   @NotNull
-  TradeResult executeBuyFromShop(@NotNull Shop shop,
-                                 @NotNull QUser buyer,
-                                 @NotNull InventoryWrapper buyerInventory,
-                                 @NotNull Location dropLocation,
-                                 int amount,
-                                 @NotNull TradeOptions options);
+  TradeResult executeBuyFromShop(
+      @NotNull Shop shop,
+      @NotNull QUser buyer,
+      @NotNull InventoryWrapper buyerInventory,
+      @NotNull Location dropLocation,
+      int amount,
+      @NotNull TradeOptions options);
 
   @NotNull
-  TradeResult executeSellToShop(@NotNull Shop shop,
-                                @NotNull QUser seller,
-                                @NotNull InventoryWrapper sellerInventory,
-                                @NotNull Location dropLocation,
-                                int amount);
+  TradeResult executeSellToShop(
+      @NotNull Shop shop,
+      @NotNull QUser seller,
+      @NotNull InventoryWrapper sellerInventory,
+      @NotNull Location dropLocation,
+      int amount);
 
   @NotNull
-  TradeResult executeSellToShop(@NotNull Shop shop,
-                                @NotNull QUser seller,
-                                @NotNull InventoryWrapper sellerInventory,
-                                @NotNull Location dropLocation,
-                                int amount,
-                                @NotNull TradeOptions options);
+  TradeResult executeSellToShop(
+      @NotNull Shop shop,
+      @NotNull QUser seller,
+      @NotNull InventoryWrapper sellerInventory,
+      @NotNull Location dropLocation,
+      int amount,
+      @NotNull TradeOptions options);
 
   @NotNull
-  TradePreview previewBuyFromShop(@NotNull Shop shop,
-                                  @NotNull QUser buyer,
-                                  @NotNull InventoryWrapper buyerInventory,
-                                  int amount);
+  TradePreview previewBuyFromShop(
+      @NotNull Shop shop,
+      @NotNull QUser buyer,
+      @NotNull InventoryWrapper buyerInventory,
+      int amount);
 
   @NotNull
-  TradePreview previewSellToShop(@NotNull Shop shop,
-                                 @NotNull QUser seller,
-                                 @NotNull InventoryWrapper sellerInventory,
-                                 int amount);
+  TradePreview previewSellToShop(
+      @NotNull Shop shop,
+      @NotNull QUser seller,
+      @NotNull InventoryWrapper sellerInventory,
+      int amount);
 }

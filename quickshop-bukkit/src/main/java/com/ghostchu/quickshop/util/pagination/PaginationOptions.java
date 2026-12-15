@@ -103,7 +103,7 @@ public final class PaginationOptions<I> {
     private int currentPage;
     private BiConsumer<Integer, I> entryConsumer;
 
-    private Builder() { }
+    private Builder() {}
 
     public Builder(final PaginationOptions<I> copy) {
 

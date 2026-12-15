@@ -3,16 +3,13 @@ package com.ghostchu.quickshop.api.localization.text;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * The Texts of the translation.
- */
+/** The Texts of the translation. */
 public interface Text {
 
   /**
    * Getting the text that use specify locale
    *
    * @param locale The minecraft locale code (like en_us)
-   *
    * @return The text
    */
   @NotNull
@@ -38,10 +35,8 @@ public interface Text {
    * Getting the plain text for player locale
    *
    * @param locale The minecraft locale code (like en_us)
-   *
    * @return The plain text for player locale
    */
-
   @NotNull
   String plain(@NotNull String locale);
 
@@ -57,10 +52,8 @@ public interface Text {
    * Getting the legacy text for player locale
    *
    * @param locale The minecraft locale code (like en_us)
-   *
    * @return The legacy text for player locale
    */
-
   @NotNull
   String legacy(@NotNull String locale);
 
@@ -71,8 +64,6 @@ public interface Text {
    */
   boolean isPresent();
 
-  /**
-   * Send text to the player
-   */
+  /** Send text to the player */
   void send();
 }

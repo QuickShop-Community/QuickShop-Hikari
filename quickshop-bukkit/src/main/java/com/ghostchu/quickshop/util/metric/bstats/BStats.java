@@ -38,7 +38,8 @@ public class BStats implements MetricPlatform<CustomChart> {
   public BStats(final StatCollector collector) {
 
     this.collector = collector;
-    this.metrics = new Metrics(QuickShop.getInstance().getJavaPlugin(), Integer.parseInt(projectID()));
+    this.metrics =
+        new Metrics(QuickShop.getInstance().getJavaPlugin(), Integer.parseInt(projectID()));
   }
 
   /**
@@ -80,7 +81,7 @@ public class BStats implements MetricPlatform<CustomChart> {
    * type associated with this MetricPlatform.
    *
    * @param metric the metric of type {@code T} to be added; must not be null and should conform to
-   *               the expectations of the underlying system or validation logic.
+   *     the expectations of the underlying system or validation logic.
    */
   @Override
   public void addMetric(final CustomChart metric) {

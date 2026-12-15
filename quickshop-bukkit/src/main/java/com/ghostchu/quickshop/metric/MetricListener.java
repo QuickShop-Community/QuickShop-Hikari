@@ -24,22 +24,24 @@ public class MetricListener extends AbstractQSListener implements Listener {
   @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
   public void onCreate(final ShopCreateEvent event) {
 
-    if(!event.isPhase(Phase.POST) || event.shop().isEmpty()) {
+    if (!event.isPhase(Phase.POST) || event.shop().isEmpty()) {
 
       return;
     }
 
-    plugin.getDatabaseHelper().insertMetricRecord(
-                    ShopMetricRecord.builder()
-                            .time(System.currentTimeMillis())
-                            .shopId(event.shop().get().getShopId())
-                            .player(event.user())
-                            .tax(0.0d)
-                            .total(plugin.getConfig().getDouble("shop.cost"))
-                            .type(ShopOperationEnum.CREATE)
-                            .build()
-                                                 )
-            .exceptionally(e->{
+    plugin
+        .getDatabaseHelper()
+        .insertMetricRecord(
+            ShopMetricRecord.builder()
+                .time(System.currentTimeMillis())
+                .shopId(event.shop().get().getShopId())
+                .player(event.user())
+                .tax(0.0d)
+                .total(plugin.getConfig().getDouble("shop.cost"))
+                .type(ShopOperationEnum.CREATE)
+                .build())
+        .exceptionally(
+            e -> {
               Log.debug("Failed to insert shop metric record: " + e.getMessage());
               return 0;
             });
@@ -48,42 +50,48 @@ public class MetricListener extends AbstractQSListener implements Listener {
   @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
   public void onDelete(final ShopDeleteEvent event) {
 
-    if(!event.isPhase(Phase.POST) || event.shop().isEmpty()) {
+    if (!event.isPhase(Phase.POST) || event.shop().isEmpty()) {
 
       return;
     }
 
-    plugin.getDatabaseHelper().insertMetricRecord(
-                    ShopMetricRecord.builder()
-                            .time(System.currentTimeMillis())
-                            .shopId(event.shop().get().getShopId())
-                            .player(event.shop().get().getOwner())
-                            .tax(0.0d)
-                            .total(plugin.getConfig().getBoolean("shop.refund")? plugin.getConfig().getDouble("shop.cost", 0.0d) : 0.0d)
-                            .type(ShopOperationEnum.DELETE)
-                            .build()
-                                                 )
-            .exceptionally(e->{
+    plugin
+        .getDatabaseHelper()
+        .insertMetricRecord(
+            ShopMetricRecord.builder()
+                .time(System.currentTimeMillis())
+                .shopId(event.shop().get().getShopId())
+                .player(event.shop().get().getOwner())
+                .tax(0.0d)
+                .total(
+                    plugin.getConfig().getBoolean("shop.refund")
+                        ? plugin.getConfig().getDouble("shop.cost", 0.0d)
+                        : 0.0d)
+                .type(ShopOperationEnum.DELETE)
+                .build())
+        .exceptionally(
+            e -> {
               Log.debug("Failed to insert shop metric record: " + e.getMessage());
               return 0;
             });
-
   }
 
   @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
   public void onDelete(final ShopOngoingFeeEvent event) {
 
-    plugin.getDatabaseHelper().insertMetricRecord(
-                    ShopMetricRecord.builder()
-                            .time(System.currentTimeMillis())
-                            .shopId(event.getShop().getShopId())
-                            .player(event.getShop().getOwner())
-                            .tax(0.0d)
-                            .total(event.getCost())
-                            .type(ShopOperationEnum.ONGOING_FEE)
-                            .build()
-                                                 )
-            .exceptionally(e->{
+    plugin
+        .getDatabaseHelper()
+        .insertMetricRecord(
+            ShopMetricRecord.builder()
+                .time(System.currentTimeMillis())
+                .shopId(event.getShop().getShopId())
+                .player(event.getShop().getOwner())
+                .tax(0.0d)
+                .total(event.getCost())
+                .type(ShopOperationEnum.ONGOING_FEE)
+                .build())
+        .exceptionally(
+            e -> {
               Log.debug("Failed to insert shop metric record: " + e.getMessage());
               return 0;
             });
@@ -92,18 +100,20 @@ public class MetricListener extends AbstractQSListener implements Listener {
   @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
   public void onPurchase(final ShopSuccessPurchaseEvent event) {
 
-    plugin.getDatabaseHelper().insertMetricRecord(
-                    ShopMetricRecord.builder()
-                            .time(System.currentTimeMillis())
-                            .shopId(event.getShop().getShopId())
-                            .player(event.getPurchaser())
-                            .tax(event.getTax())
-                            .total(event.getBalanceWithoutTax())
-                            .type(event.getShop().shopType().operationType())
-                            .amount(event.getAmount())
-                            .build()
-                                                 )
-            .exceptionally(e->{
+    plugin
+        .getDatabaseHelper()
+        .insertMetricRecord(
+            ShopMetricRecord.builder()
+                .time(System.currentTimeMillis())
+                .shopId(event.getShop().getShopId())
+                .player(event.getPurchaser())
+                .tax(event.getTax())
+                .total(event.getBalanceWithoutTax())
+                .type(event.getShop().shopType().operationType())
+                .amount(event.getAmount())
+                .build())
+        .exceptionally(
+            e -> {
               Log.debug("Failed to insert shop metric record: " + e.getMessage());
               return 0;
             });

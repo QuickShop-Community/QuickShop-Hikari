@@ -7,14 +7,13 @@ import com.ghostchu.quickshop.api.command.CommandHandler;
 import com.ghostchu.quickshop.api.command.CommandParser;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
-import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class SubCommand_DisplayControl implements CommandHandler<Player> {
 
@@ -28,38 +27,49 @@ public class SubCommand_DisplayControl implements CommandHandler<Player> {
   }
 
   @Override
-  public void onCommand(final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(parser.getArgs().isEmpty()) {
-      qs.text().of(sender, "command-incorrect", "/quickshop displaycontrol <auto/enable/disable>").send();
+    if (parser.getArgs().isEmpty()) {
+      qs.text()
+          .of(sender, "command-incorrect", "/quickshop displaycontrol <auto/enable/disable>")
+          .send();
       return;
     }
     DisplayOption option = DisplayOption.AUTO;
     final String userInput = parser.getArgs().getFirst().trim();
-    if("enable".equalsIgnoreCase(userInput)) {
+    if ("enable".equalsIgnoreCase(userInput)) {
       option = DisplayOption.ENABLED;
     }
-    if("disable".equalsIgnoreCase(userInput)) {
+    if ("disable".equalsIgnoreCase(userInput)) {
       option = DisplayOption.DISABLED;
     }
     final DisplayOption optionFinCopy = option;
-    Util.asyncThreadRun(()->{
-      try {
-        final Integer i = plugin.getDatabaseHelper().setDisplayDisableForPlayer(sender.getUniqueId(), optionFinCopy);
-        Log.debug("Execute DisplayToggle with id " + i + " affected");
-        qs.text().of(sender, "addon.displaycontrol.toggle", optionFinCopy.name()).send();
-      } catch(SQLException e) {
-        qs.text().of(sender, "addon.displaycontrol.toggle-exception").send();
-        plugin.getLogger().log(Level.WARNING, "Cannot save the player display status", e);
-      }
-    });
+    Util.asyncThreadRun(
+        () -> {
+          try {
+            final Integer i =
+                plugin
+                    .getDatabaseHelper()
+                    .setDisplayDisableForPlayer(sender.getUniqueId(), optionFinCopy);
+            Log.debug("Execute DisplayToggle with id " + i + " affected");
+            qs.text().of(sender, "addon.displaycontrol.toggle", optionFinCopy.name()).send();
+          } catch (SQLException e) {
+            qs.text().of(sender, "addon.displaycontrol.toggle-exception").send();
+            plugin.getLogger().log(Level.WARNING, "Cannot save the player display status", e);
+          }
+        });
   }
 
-
   @Override
-  public @Nullable List<String> onTabComplete(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public @Nullable List<String> onTabComplete(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(parser.getArgs().size() == 1) {
+    if (parser.getArgs().size() == 1) {
       return List.of("enable", "disable");
     }
     return Collections.emptyList();

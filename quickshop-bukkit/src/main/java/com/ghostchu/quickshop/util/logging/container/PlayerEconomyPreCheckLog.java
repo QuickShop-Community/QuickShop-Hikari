@@ -1,7 +1,6 @@
 package com.ghostchu.quickshop.util.logging.container;
 
 import com.ghostchu.quickshop.api.obj.QUser;
-
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -12,7 +11,8 @@ public class PlayerEconomyPreCheckLog {
   private String player;
   private BigDecimal holding;
 
-  public PlayerEconomyPreCheckLog(final boolean beforeTrading, final QUser player, final BigDecimal holding) {
+  public PlayerEconomyPreCheckLog(
+      final boolean beforeTrading, final QUser player, final BigDecimal holding) {
 
     this.beforeTrading = beforeTrading;
     this.player = player.serialize();
@@ -52,12 +52,12 @@ public class PlayerEconomyPreCheckLog {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof PlayerEconomyPreCheckLog)) return false;
-    final PlayerEconomyPreCheckLog other = (PlayerEconomyPreCheckLog)o;
+    if (o == this) return true;
+    if (!(o instanceof PlayerEconomyPreCheckLog)) return false;
+    final PlayerEconomyPreCheckLog other = (PlayerEconomyPreCheckLog) o;
     return this.isBeforeTrading() == other.isBeforeTrading()
-           && Objects.equals(this.getPlayer(), other.getPlayer())
-           && Objects.equals(this.getHolding(), other.getHolding());
+        && Objects.equals(this.getPlayer(), other.getPlayer())
+        && Objects.equals(this.getHolding(), other.getHolding());
   }
 
   @Override
@@ -69,6 +69,12 @@ public class PlayerEconomyPreCheckLog {
   @Override
   public String toString() {
 
-    return "PlayerEconomyPreCheckLog(beforeTrading=" + this.isBeforeTrading() + ", player=" + this.getPlayer() + ", holding=" + this.getHolding() + ")";
+    return "PlayerEconomyPreCheckLog(beforeTrading="
+        + this.isBeforeTrading()
+        + ", player="
+        + this.getPlayer()
+        + ", holding="
+        + this.getHolding()
+        + ")";
   }
 }

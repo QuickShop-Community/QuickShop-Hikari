@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.browse;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -25,24 +26,16 @@ package com.ghostchu.quickshop.menu.browse;
  */
 public enum BrowseSortMode {
 
-  /**
-   * Sort by price, lowest first
-   */
+  /** Sort by price, lowest first */
   PRICE_ASC("price-low-high", "gui.browse.sort.price-asc"),
 
-  /**
-   * Sort by price, highest first
-   */
+  /** Sort by price, highest first */
   PRICE_DESC("price-high-low", "gui.browse.sort.price-desc"),
 
-  /**
-   * Sort by stock amount, highest first
-   */
+  /** Sort by stock amount, highest first */
   STOCK("stock", "gui.browse.sort.stock"),
 
-  /**
-   * Sort by item name alphabetically
-   */
+  /** Sort by item name alphabetically */
   NAME("name", "gui.browse.sort.name");
 
   private final String id;
@@ -58,13 +51,12 @@ public enum BrowseSortMode {
    * Get sort mode from id string
    *
    * @param id The id string
-   *
    * @return The sort mode, or PRICE_ASC if not found
    */
   public static BrowseSortMode fromId(final String id) {
 
-    for(final BrowseSortMode mode : values()) {
-      if(mode.getId().equalsIgnoreCase(id)) {
+    for (final BrowseSortMode mode : values()) {
+      if (mode.getId().equalsIgnoreCase(id)) {
         return mode;
       }
     }

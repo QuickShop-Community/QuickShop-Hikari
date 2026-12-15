@@ -22,14 +22,13 @@ import com.ghostchu.quickshop.api.localization.text.ProxiedLocale;
 import com.ghostchu.quickshop.api.shop.layout.ConditionalRenderComponent;
 import com.ghostchu.quickshop.api.shop.layout.ItemComponent;
 import com.ghostchu.quickshop.api.shop.layout.RenderComponent;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * IShopLayoutProvider
@@ -40,8 +39,8 @@ import java.util.concurrent.CompletableFuture;
 public interface IShopLayoutProvider {
 
   /**
-   * Provides a list of {@link ItemComponent} objects, each representing a component associated
-   * with an item in the context of a shop layout.
+   * Provides a list of {@link ItemComponent} objects, each representing a component associated with
+   * an item in the context of a shop layout.
    *
    * @return a list of {@link ItemComponent} objects representing the item components.
    */
@@ -58,7 +57,8 @@ public interface IShopLayoutProvider {
   /**
    * Filters the list of render components to include only those that are full line replacements.
    *
-   * @return a list of {@link RenderComponent} objects representing components that replace entire lines
+   * @return a list of {@link RenderComponent} objects representing components that replace entire
+   *     lines
    * @since 6.3.0.0
    */
   default List<RenderComponent> fullLineRenderComponents() {
@@ -67,9 +67,11 @@ public interface IShopLayoutProvider {
   }
 
   /**
-   * Filters the list of render components to include only those that are not full line replacements.
+   * Filters the list of render components to include only those that are not full line
+   * replacements.
    *
-   * @return a list of {@link RenderComponent} objects representing components that do not replace entire lines
+   * @return a list of {@link RenderComponent} objects representing components that do not replace
+   *     entire lines
    * @since 6.3.0.0
    */
   default List<RenderComponent> inlineRenderComponents() {
@@ -85,15 +87,16 @@ public interface IShopLayoutProvider {
   LinkedList<String> layoutTemplate(final Shop shop);
 
   /**
-   * Creates a snapshot of a shop sign that encapsulates the visual and structural data required
-   * to render the sign, based on the specified shop and locale.
+   * Creates a snapshot of a shop sign that encapsulates the visual and structural data required to
+   * render the sign, based on the specified shop and locale.
    *
    * @param shop the shop instance for which the sign snapshot is to be created
    * @param locale the locale to be used for formatting and rendering the snapshot
-   * @return a CompletableFuture that completes with a SignRenderSnapshot, representing
-   *         the state of the shop sign
+   * @return a CompletableFuture that completes with a SignRenderSnapshot, representing the state of
+   *     the shop sign
    */
-  CompletableFuture<SignRenderSnapshot> createSignSnapshot(@NotNull Shop shop, @NotNull final ProxiedLocale locale);
+  CompletableFuture<SignRenderSnapshot> createSignSnapshot(
+      @NotNull Shop shop, @NotNull final ProxiedLocale locale);
 
   /**
    * Renders a snapshot of a shop sign into a list of components based on the provided locale.
@@ -102,7 +105,8 @@ public interface IShopLayoutProvider {
    * @param locale the locale to be used for rendering the components
    * @return a list of components representing the rendered shop sign snapshot
    */
-  default List<Component> renderSnapshot(final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  default List<Component> renderSnapshot(
+      final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     final List<Component> rendered = new ArrayList<>(4);
 
@@ -128,7 +132,6 @@ public interface IShopLayoutProvider {
         rendered.add(component.renderSnapshot(snapshot, locale));
         isFullLine = true;
         break;
-
       }
 
       if (isFullLine) {
@@ -146,14 +149,18 @@ public interface IShopLayoutProvider {
           continue;
         }
 
-        if (component instanceof final ConditionalRenderComponent conditionalComponent && conditionalComponent.isFullLine(snapshot)) {
+        if (component instanceof final ConditionalRenderComponent conditionalComponent
+            && conditionalComponent.isFullLine(snapshot)) {
           lineComponent = conditionalComponent.renderSnapshot(snapshot, locale);
           break;
         }
 
-        lineComponent = lineComponent.replaceText(builder -> builder
-                .matchLiteral(component.placeholder())
-                .replacement(component.renderSnapshot(snapshot, locale)));
+        lineComponent =
+            lineComponent.replaceText(
+                builder ->
+                    builder
+                        .matchLiteral(component.placeholder())
+                        .replacement(component.renderSnapshot(snapshot, locale)));
       }
       rendered.add(lineComponent);
     }
@@ -162,43 +169,46 @@ public interface IShopLayoutProvider {
   }
 
   /**
-   * Renders the header section of a shop sign snapshot into a component based on the provided locale.
+   * Renders the header section of a shop sign snapshot into a component based on the provided
+   * locale.
    *
-   * @param snapshot the snapshot representing the current state of the shop sign's header to be rendered
+   * @param snapshot the snapshot representing the current state of the shop sign's header to be
+   *     rendered
    * @param locale the locale to be used for rendering the header component
    * @return a component representing the rendered header section of the shop sign snapshot
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   Component renderHeaderSnapshot(final SignRenderSnapshot snapshot, final ProxiedLocale locale);
 
   /**
-   * Renders the trading section of a shop sign snapshot into a component based on the provided locale.
+   * Renders the trading section of a shop sign snapshot into a component based on the provided
+   * locale.
    *
-   * @param snapshot the snapshot representing the current state of the shop sign's trading section to be rendered
+   * @param snapshot the snapshot representing the current state of the shop sign's trading section
+   *     to be rendered
    * @param locale the locale to be used for rendering the trading component
    * @return a component representing the rendered trading section of the shop sign snapshot
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   Component renderTradingSnapshot(final SignRenderSnapshot snapshot, final ProxiedLocale locale);
 
   /**
-   * Renders the price section of a shop sign snapshot into a component based on the provided locale.
+   * Renders the price section of a shop sign snapshot into a component based on the provided
+   * locale.
    *
    * @param snapshot the snapshot representing the current state of the shop sign to be rendered
    * @param locale the locale to be used for rendering the price component
    * @return a component representing the rendered price section of the shop sign snapshot
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   Component renderPriceSnapshot(final SignRenderSnapshot snapshot, final ProxiedLocale locale);
 
   /**
-   * Renders the layout of the specified shop into a list of components based on the provided locale.
+   * Renders the layout of the specified shop into a list of components based on the provided
+   * locale.
    *
    * @param shop the shop instance for which the components are to be rendered
    * @param locale the locale to be used for rendering the components
@@ -212,7 +222,6 @@ public interface IShopLayoutProvider {
    * @param shop the shop instance for which the header component is to be rendered
    * @param locale the locale to be used for rendering the header component
    * @return a component representing the visual header of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
@@ -224,7 +233,6 @@ public interface IShopLayoutProvider {
    * @param shop the shop instance for which the trading component is to be rendered
    * @param locale the locale to be used for rendering the trading component
    * @return a component representing the visual trading section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
@@ -236,7 +244,6 @@ public interface IShopLayoutProvider {
    * @param shop the shop instance for which the item component is to be rendered
    * @param locale the locale to be used for rendering the item component
    * @return a component representing the visual item section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
@@ -248,19 +255,18 @@ public interface IShopLayoutProvider {
    * @param shop the shop instance for which the price component is to be rendered
    * @param locale the locale to be used for rendering the price component
    * @return a component representing the visual price section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   Component renderPrice(@NotNull final Shop shop, @NotNull final ProxiedLocale locale);
 
   /**
-   * Renders the enchantment level for books, or the duration for potions into a component based on the provided locale.
+   * Renders the enchantment level for books, or the duration for potions into a component based on
+   * the provided locale.
    *
    * @param shop the shop instance for which the level component is to be rendered
    * @param locale the locale to be used for rendering the level component
    * @return a component representing the visual level section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")

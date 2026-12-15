@@ -21,6 +21,8 @@ package com.ghostchu.quickshop.util.updater;
 import com.ghostchu.quickshop.api.updater.UpdateMetadata;
 import com.ghostchu.quickshop.api.updater.UpdateProvider;
 import com.ghostchu.quickshop.util.logger.Log;
+import java.io.StringReader;
+import java.util.Optional;
 import kong.unirest.HttpResponse;
 import kong.unirest.Unirest;
 import kong.unirest.UnirestException;
@@ -33,9 +35,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.xml.sax.SAXException;
 
-import java.io.StringReader;
-import java.util.Optional;
-
 /**
  * NexuUpdateProvider
  *
@@ -44,7 +43,8 @@ import java.util.Optional;
  */
 public class NexusUpdateProvider implements UpdateProvider {
 
-  private static final String NEXUS_ROOT_METADATA_URL = "https://repo.codemc.io/repository/ghost-chu/com/ghostchu/quickshop-hikari/maven-metadata.xml";
+  private static final String NEXUS_ROOT_METADATA_URL =
+      "https://repo.codemc.io/repository/ghost-chu/com/ghostchu/quickshop-hikari/maven-metadata.xml";
 
   @Override
   public @NotNull String id() {
@@ -65,20 +65,24 @@ public class NexusUpdateProvider implements UpdateProvider {
   public @Nullable UpdateMetadata fetchMetadata() {
     try {
       final HttpResponse<String> resp = Unirest.get(NEXUS_ROOT_METADATA_URL).asString();
-      if(!resp.isSuccess()) {
+      if (!resp.isSuccess()) {
         final Optional<UnirestParsingException> exceptionOptional = resp.getParsingError();
-        if(exceptionOptional.isPresent()) {
+        if (exceptionOptional.isPresent()) {
           Log.debug("Failed to fetch metadata from Nexus: " + exceptionOptional.get().getMessage());
         } else {
-          Log.debug("Failed to fetch metadata from CodeMC.io nexus:" + resp.getStatus() + "-" + resp.getStatusText());
+          Log.debug(
+              "Failed to fetch metadata from CodeMC.io nexus:"
+                  + resp.getStatus()
+                  + "-"
+                  + resp.getStatusText());
         }
         return null;
       }
       return parse(resp.getBody());
-    } catch(final UnirestException e) {
+    } catch (final UnirestException e) {
       Log.debug("Failed to fetch version metadata from CodeMC.io Nexus: " + e.getMessage());
       return null;
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       Log.debug("Failed to parse metadata from Nexus: " + e.getMessage());
       return null;
     }
@@ -86,31 +90,28 @@ public class NexusUpdateProvider implements UpdateProvider {
 
   @NotNull
   private static UpdateMetadata parse(@NotNull final String xml)
-          throws DocumentException, IllegalStateException, SAXException {
+      throws DocumentException, IllegalStateException, SAXException {
 
     final SAXReader reader = new SAXReader();
     reader.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
 
     final Document document = reader.read(new StringReader(xml));
     final Element metadataElement = document.getRootElement();
-    if(metadataElement == null) throw new IllegalStateException("No root element found");
+    if (metadataElement == null) throw new IllegalStateException("No root element found");
 
     final Element versioning = metadataElement.element("versioning");
-    if(versioning == null) throw new IllegalStateException("No versioning element found");
+    if (versioning == null) throw new IllegalStateException("No versioning element found");
 
     final Element latest = versioning.element("latest");
-    if(latest == null) throw new IllegalStateException("No latest element found");
+    if (latest == null) throw new IllegalStateException("No latest element found");
 
     final Element release = versioning.element("release");
-    if(release == null) throw new IllegalStateException("No release element found");
+    if (release == null) throw new IllegalStateException("No release element found");
 
     final Element lastUpdate = versioning.element("lastUpdated");
-    if(lastUpdate == null) throw new IllegalStateException("No lastUpdated element found");
+    if (lastUpdate == null) throw new IllegalStateException("No lastUpdated element found");
 
     return new UpdateMetadata(
-            Long.parseLong(lastUpdate.getText()),
-            latest.getText(),
-            release.getText()
-    );
+        Long.parseLong(lastUpdate.getText()), latest.getText(), release.getText());
   }
 }

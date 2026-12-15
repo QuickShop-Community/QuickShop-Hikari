@@ -1,10 +1,9 @@
 package com.ghostchu.quickshop.shop;
 
-import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Map;
 import java.util.Objects;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Storage the extra data that QuickShop needs or from 3rd-addon
@@ -15,10 +14,8 @@ import java.util.Objects;
 @ApiStatus.ScheduledForRemoval(inVersion = "6.4.0.0")
 public class SimpleShopExtra {
 
-  @NotNull
-  private String namespace;
-  @NotNull
-  private Map<String, Object> data;
+  @NotNull private String namespace;
+  @NotNull private Map<String, Object> data;
 
   public SimpleShopExtra(@NotNull final String namespace, @NotNull final Map<String, Object> data) {
 
@@ -40,7 +37,7 @@ public class SimpleShopExtra {
 
   public void setNamespace(@NotNull final String namespace) {
 
-    if(namespace == null) {
+    if (namespace == null) {
       throw new NullPointerException("namespace is marked non-null but is null");
     }
     this.namespace = namespace;
@@ -48,7 +45,7 @@ public class SimpleShopExtra {
 
   public void setData(@NotNull final Map<String, Object> data) {
 
-    if(data == null) {
+    if (data == null) {
       throw new NullPointerException("data is marked non-null but is null");
     }
     this.data = data;
@@ -57,11 +54,11 @@ public class SimpleShopExtra {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof SimpleShopExtra)) return false;
-    final SimpleShopExtra other = (SimpleShopExtra)o;
+    if (o == this) return true;
+    if (!(o instanceof SimpleShopExtra)) return false;
+    final SimpleShopExtra other = (SimpleShopExtra) o;
     return Objects.equals(this.getNamespace(), other.getNamespace())
-           && Objects.equals(this.getData(), other.getData());
+        && Objects.equals(this.getData(), other.getData());
   }
 
   @Override

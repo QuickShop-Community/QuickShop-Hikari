@@ -9,17 +9,16 @@ import com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermissionGroup;
 import com.ghostchu.quickshop.util.MsgUtil;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BlockIterator;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 
 public class SubCommand_Staff implements CommandHandler<Player> {
 
@@ -32,38 +31,60 @@ public class SubCommand_Staff implements CommandHandler<Player> {
   }
 
   @Override
-  public void onCommand(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     final BlockIterator bIt = new BlockIterator(sender, 10);
-    while(bIt.hasNext()) {
+    while (bIt.hasNext()) {
       final Block b = bIt.next();
       final Shop shop = plugin.getShopManager().getShop(b.getLocation());
-      if(shop == null
-         || (!shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.MANAGEMENT_PERMISSION)
-             && !plugin.perm().hasPermission(sender, "quickshop.other.staff"))) {
+      if (shop == null
+          || (!shop.playerAuthorize(
+                  sender.getUniqueId(), BuiltInShopPermission.MANAGEMENT_PERMISSION)
+              && !plugin.perm().hasPermission(sender, "quickshop.other.staff"))) {
         continue;
       }
-      switch(parser.getArgs().size()) {
+      switch (parser.getArgs().size()) {
         case 1 -> {
-          switch(parser.getArgs().getFirst()) {
+          switch (parser.getArgs().getFirst()) {
             case "clear" -> {
-              shop.playersCanAuthorize(BuiltInShopPermissionGroup.STAFF).forEach(staff->shop.setPlayerGroup(staff, BuiltInShopPermissionGroup.EVERYONE));
+              shop.playersCanAuthorize(BuiltInShopPermissionGroup.STAFF)
+                  .forEach(
+                      staff -> shop.setPlayerGroup(staff, BuiltInShopPermissionGroup.EVERYONE));
               plugin.text().of(sender, "shop-staff-cleared").send();
               return;
             }
             case "list" -> {
               final List<UUID> staffs = shop.playersCanAuthorize(BuiltInShopPermissionGroup.STAFF);
-              if(staffs.isEmpty()) {
-                MsgUtil.sendDirectMessage(sender, plugin.text().of(sender, "tableformat.left_begin").forLocale()
+              if (staffs.isEmpty()) {
+                MsgUtil.sendDirectMessage(
+                    sender,
+                    plugin
+                        .text()
+                        .of(sender, "tableformat.left_begin")
+                        .forLocale()
                         .append(plugin.text().of(sender, "shop-staff-empty").forLocale()));
                 return;
               }
-              Util.asyncThreadRun(()->{
-                for(final UUID uuid : staffs) {
-                  MsgUtil.sendDirectMessage(sender, plugin.text().of(sender, "tableformat.left_begin").forLocale()
-                          .append(Component.text(Optional.ofNullable(plugin.getPlayerFinder().uuid2Name(uuid)).orElse("Unknown")).color(NamedTextColor.GRAY)));
-                }
-              });
+              Util.asyncThreadRun(
+                  () -> {
+                    for (final UUID uuid : staffs) {
+                      MsgUtil.sendDirectMessage(
+                          sender,
+                          plugin
+                              .text()
+                              .of(sender, "tableformat.left_begin")
+                              .forLocale()
+                              .append(
+                                  Component.text(
+                                          Optional.ofNullable(
+                                                  plugin.getPlayerFinder().uuid2Name(uuid))
+                                              .orElse("Unknown"))
+                                      .color(NamedTextColor.GRAY)));
+                    }
+                  });
 
               return;
             }
@@ -75,10 +96,13 @@ public class SubCommand_Staff implements CommandHandler<Player> {
         }
         case 2 -> {
           final String name = parser.getArgs().get(1);
-          plugin.getPlayerFinder().name2UuidFuture(parser.getArgs().get(1))
-                  .thenAccept(uuid->{
+          plugin
+              .getPlayerFinder()
+              .name2UuidFuture(parser.getArgs().get(1))
+              .thenAccept(
+                  uuid -> {
                     BuiltInShopPermissionGroup permissionGroup = null;
-                    switch(parser.getArgs().getFirst()) {
+                    switch (parser.getArgs().getFirst()) {
                       case "add" -> {
                         permissionGroup = BuiltInShopPermissionGroup.STAFF;
                         plugin.text().of(sender, "shop-staff-added", name).send();
@@ -89,11 +113,12 @@ public class SubCommand_Staff implements CommandHandler<Player> {
                       }
                       default -> plugin.text().of(sender, "command.wrong-args").send();
                     }
-                    if(permissionGroup != null) {
+                    if (permissionGroup != null) {
                       shop.setPlayerGroup(uuid, permissionGroup);
                     }
                   })
-                  .exceptionally(throwable->{
+              .exceptionally(
+                  throwable -> {
                     Log.debug("Failed set the user group: " + throwable.getMessage());
                     plugin.text().of(sender, "internal-error", throwable.getMessage()).send();
                     return null;
@@ -106,20 +131,22 @@ public class SubCommand_Staff implements CommandHandler<Player> {
         }
       }
     }
-    //no match shop
+    // no match shop
     plugin.text().of(sender, "not-looking-at-shop").send();
   }
 
   @NotNull
   @Override
   public List<String> onTabComplete(
-          @NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(parser.getArgs().size() == 1) {
+    if (parser.getArgs().size() == 1) {
       return tabCompleteList;
-    } else if(parser.getArgs().size() == 2) {
+    } else if (parser.getArgs().size() == 2) {
       final String prefix = parser.getArgs().getFirst().toLowerCase();
-      if("add".equals(prefix) || "del".equals(parser.getArgs().getFirst())) {
+      if ("add".equals(prefix) || "del".equals(parser.getArgs().getFirst())) {
         return Util.getPlayerList(sender);
       }
     }

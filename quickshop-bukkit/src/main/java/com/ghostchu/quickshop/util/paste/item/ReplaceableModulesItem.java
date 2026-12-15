@@ -16,14 +16,19 @@ public class ReplaceableModulesItem implements SubPasteItem {
   public ReplaceableModulesItem() {
 
     final QuickShop plugin = QuickShop.getInstance();
-    itemMatcher = plugin.getItemMatcher().getName() + "@" + plugin.getItemMatcher().getPlugin().getName();
-    if(plugin.getEconomyManager().provider() == null) {
+    itemMatcher =
+        plugin.getItemMatcher().getName() + "@" + plugin.getItemMatcher().getPlugin().getName();
+    if (plugin.getEconomyManager().provider() == null) {
       economyCore = "undefined@unknown";
     } else {
-      economyCore = plugin.getEconomyManager().provider().name() + "@" + plugin.getEconomyManager().provider().providerName();
+      economyCore =
+          plugin.getEconomyManager().provider().name()
+              + "@"
+              + plugin.getEconomyManager().provider().providerName();
     }
-    final DisplayProvider provider = ServiceInjector.getInjectedService(DisplayProvider.class, null);
-    if(provider == null) {
+    final DisplayProvider provider =
+        ServiceInjector.getInjectedService(DisplayProvider.class, null);
+    if (provider == null) {
       displayItem = AbstractDisplayItem.getNowUsing().name() + "@QuickShop-Hikari";
     } else {
       displayItem = provider.getClass().getSimpleName() + "@" + provider.getProvider().getName();

@@ -22,7 +22,7 @@ public class CustomInventoryListener extends AbstractQSListener {
   @EventHandler(ignoreCancelled = true)
   public void invEvent(final InventoryInteractEvent e) {
 
-    if(e.getInventory().getHolder(false) instanceof QuickShopPreviewGUIHolder) {
+    if (e.getInventory().getHolder(false) instanceof QuickShopPreviewGUIHolder) {
       e.setCancelled(true);
     }
   }
@@ -30,7 +30,7 @@ public class CustomInventoryListener extends AbstractQSListener {
   @EventHandler(ignoreCancelled = true)
   public void invEvent(final InventoryClickEvent e) {
 
-    if(e.getInventory().getHolder(false) instanceof QuickShopPreviewGUIHolder) {
+    if (e.getInventory().getHolder(false) instanceof QuickShopPreviewGUIHolder) {
       e.setCancelled(true);
     }
   }
@@ -38,17 +38,16 @@ public class CustomInventoryListener extends AbstractQSListener {
   @EventHandler(ignoreCancelled = true)
   public void invEvent(final InventoryDragEvent e) {
 
-    if(e.getInventory().getHolder(false) instanceof QuickShopPreviewGUIHolder) {
+    if (e.getInventory().getHolder(false) instanceof QuickShopPreviewGUIHolder) {
       e.setCancelled(true);
     }
   }
 
   /**
-   * Workaround for TNML's 6-second inventory click blocking after GUI close.
-   * TNML adds players to a "recentlyClosed" map when they close a menu GUI,
-   * and blocks all inventory clicks for 6 seconds. This is excessive and
-   * prevents normal inventory usage after closing a shop GUI.
-   * This handler clears the player from that map immediately after close.
+   * Workaround for TNML's 6-second inventory click blocking after GUI close. TNML adds players to a
+   * "recentlyClosed" map when they close a menu GUI, and blocks all inventory clicks for 6 seconds.
+   * This is excessive and prevents normal inventory usage after closing a shop GUI. This handler
+   * clears the player from that map immediately after close.
    */
   @EventHandler(priority = EventPriority.MONITOR)
   public void onInventoryClose(final InventoryCloseEvent e) {

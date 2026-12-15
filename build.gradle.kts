@@ -1,5 +1,8 @@
+import com.diffplug.gradle.spotless.SpotlessExtension
+
 plugins {
     alias(libs.plugins.versions)
+    alias(libs.plugins.spotless) apply false
 }
 
 allprojects {
@@ -7,6 +10,23 @@ allprojects {
         configurations.all {
             resolutionStrategy {
                 force("org.jetbrains:annotations:26.0.2-1")
+            }
+        }
+    }
+}
+
+// Apply Google Java formatting to every Java module, including addons and compatibility modules.
+subprojects {
+    pluginManager.withPlugin("java") {
+        pluginManager.apply("com.diffplug.spotless")
+
+        extensions.configure<SpotlessExtension> {
+            java {
+                target("src/**/*.java")
+                targetExclude("**/build/**", "**/generated/**")
+                googleJavaFormat("1.28.0")
+                trimTrailingWhitespace()
+                endWithNewline()
             }
         }
     }

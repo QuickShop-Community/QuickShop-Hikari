@@ -11,7 +11,8 @@ public class ItemPreviewComponentPrePopulateEvent extends AbstractQSEvent {
   private final Player player;
   private ItemStack itemStack;
 
-  public ItemPreviewComponentPrePopulateEvent(@NotNull final ItemStack itemStack, @Nullable final Player player) {
+  public ItemPreviewComponentPrePopulateEvent(
+      @NotNull final ItemStack itemStack, @Nullable final Player player) {
 
     this.itemStack = itemStack;
     this.player = player;

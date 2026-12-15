@@ -26,9 +26,7 @@ public class ShopTransactionRecord {
     private double taxAmount;
     private String error;
 
-    ShopTransactionRecordBuilder() {
-
-  }
+    ShopTransactionRecordBuilder() {}
 
     public ShopTransactionRecord.ShopTransactionRecordBuilder time(final Date time) {
 
@@ -80,13 +78,37 @@ public class ShopTransactionRecord {
 
     public ShopTransactionRecord build() {
 
-      return new ShopTransactionRecord(this.time, this.from, this.to, this.currency, this.amount, this.taxAccount, this.taxAmount, this.error);
+      return new ShopTransactionRecord(
+          this.time,
+          this.from,
+          this.to,
+          this.currency,
+          this.amount,
+          this.taxAccount,
+          this.taxAmount,
+          this.error);
     }
 
     @Override
     public String toString() {
 
-      return "ShopTransactionRecord.ShopTransactionRecordBuilder(time=" + this.time + ", from=" + this.from + ", to=" + this.to + ", currency=" + this.currency + ", amount=" + this.amount + ", taxAccount=" + this.taxAccount + ", taxAmount=" + this.taxAmount + ", error=" + this.error + ")";
+      return "ShopTransactionRecord.ShopTransactionRecordBuilder(time="
+          + this.time
+          + ", from="
+          + this.from
+          + ", to="
+          + this.to
+          + ", currency="
+          + this.currency
+          + ", amount="
+          + this.amount
+          + ", taxAccount="
+          + this.taxAccount
+          + ", taxAmount="
+          + this.taxAmount
+          + ", error="
+          + this.error
+          + ")";
     }
   }
 
@@ -178,32 +200,64 @@ public class ShopTransactionRecord {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopTransactionRecord)) return false;
-    final ShopTransactionRecord other = (ShopTransactionRecord)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopTransactionRecord)) return false;
+    final ShopTransactionRecord other = (ShopTransactionRecord) o;
     return Double.compare(this.getAmount(), other.getAmount()) == 0
-           && Double.compare(this.getTaxAmount(), other.getTaxAmount()) == 0
-           && Objects.equals(this.getTime(), other.getTime())
-           && Objects.equals(this.getFrom(), other.getFrom())
-           && Objects.equals(this.getTo(), other.getTo())
-           && Objects.equals(this.getCurrency(), other.getCurrency())
-           && Objects.equals(this.getTaxAccount(), other.getTaxAccount())
-           && Objects.equals(this.getError(), other.getError());
+        && Double.compare(this.getTaxAmount(), other.getTaxAmount()) == 0
+        && Objects.equals(this.getTime(), other.getTime())
+        && Objects.equals(this.getFrom(), other.getFrom())
+        && Objects.equals(this.getTo(), other.getTo())
+        && Objects.equals(this.getCurrency(), other.getCurrency())
+        && Objects.equals(this.getTaxAccount(), other.getTaxAccount())
+        && Objects.equals(this.getError(), other.getError());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.getAmount(), this.getTaxAmount(), this.getTime(), this.getFrom(), this.getTo(), this.getCurrency(), this.getTaxAccount(), this.getError());
+    return Objects.hash(
+        this.getAmount(),
+        this.getTaxAmount(),
+        this.getTime(),
+        this.getFrom(),
+        this.getTo(),
+        this.getCurrency(),
+        this.getTaxAccount(),
+        this.getError());
   }
 
   @Override
   public String toString() {
 
-    return "ShopTransactionRecord(time=" + this.getTime() + ", from=" + this.getFrom() + ", to=" + this.getTo() + ", currency=" + this.getCurrency() + ", amount=" + this.getAmount() + ", taxAccount=" + this.getTaxAccount() + ", taxAmount=" + this.getTaxAmount() + ", error=" + this.getError() + ")";
+    return "ShopTransactionRecord(time="
+        + this.getTime()
+        + ", from="
+        + this.getFrom()
+        + ", to="
+        + this.getTo()
+        + ", currency="
+        + this.getCurrency()
+        + ", amount="
+        + this.getAmount()
+        + ", taxAccount="
+        + this.getTaxAccount()
+        + ", taxAmount="
+        + this.getTaxAmount()
+        + ", error="
+        + this.getError()
+        + ")";
   }
 
-  public ShopTransactionRecord(final Date time, final UUID from, final UUID to, final String currency, final double amount, final UUID taxAccount, final double taxAmount, final String error) {
+  public ShopTransactionRecord(
+      final Date time,
+      final UUID from,
+      final UUID to,
+      final String currency,
+      final double amount,
+      final UUID taxAccount,
+      final double taxAmount,
+      final String error) {
 
     this.time = time;
     this.from = from;

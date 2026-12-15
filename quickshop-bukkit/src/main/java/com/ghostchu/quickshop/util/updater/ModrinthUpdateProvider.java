@@ -22,14 +22,13 @@ import com.ghostchu.quickshop.api.updater.UpdateMetadata;
 import com.ghostchu.quickshop.api.updater.UpdateProvider;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.vdurmont.semver4j.Semver;
+import java.time.Instant;
 import kong.unirest.HttpResponse;
 import kong.unirest.Unirest;
 import kong.unirest.json.JSONArray;
 import kong.unirest.json.JSONObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.time.Instant;
 
 /**
  * ModrinthUpdateProvider
@@ -40,7 +39,8 @@ import java.time.Instant;
 public class ModrinthUpdateProvider implements UpdateProvider {
 
   private final String projectId;
-  private final String apiUrl = "https://api.modrinth.com/v2/project/quickshop-hikari/version?include_changelog=false";
+  private final String apiUrl =
+      "https://api.modrinth.com/v2/project/quickshop-hikari/version?include_changelog=false";
 
   public ModrinthUpdateProvider(@NotNull final String projectId) {
     this.projectId = projectId;
@@ -59,17 +59,22 @@ public class ModrinthUpdateProvider implements UpdateProvider {
   @Override
   public @Nullable UpdateMetadata fetchMetadata() {
     try {
-      final HttpResponse<String> resp = Unirest.get(apiUrl)
+      final HttpResponse<String> resp =
+          Unirest.get(apiUrl)
               .header("User-Agent", "QuickShop-Hikari Updater (" + projectId + ")")
               .asString();
 
-      if(!resp.isSuccess()) {
-        Log.debug("Failed to fetch metadata from Modrinth: " + resp.getStatus() + "-" + resp.getStatusText());
+      if (!resp.isSuccess()) {
+        Log.debug(
+            "Failed to fetch metadata from Modrinth: "
+                + resp.getStatus()
+                + "-"
+                + resp.getStatusText());
         return null;
       }
 
       final JSONArray arr = new JSONArray(resp.getBody());
-      if(arr.isEmpty()) {
+      if (arr.isEmpty()) {
         Log.debug("Modrinth returned empty versions list for: " + projectId);
         return null;
       }
@@ -78,61 +83,63 @@ public class ModrinthUpdateProvider implements UpdateProvider {
       Semver bestRelease = null;
       long lastUpdate = 0;
 
-      for(int i = 0; i < arr.length(); i++) {
+      for (int i = 0; i < arr.length(); i++) {
         final JSONObject v = arr.getJSONObject(i);
 
         final String versionNumberRaw = v.optString("version_number", "");
-        if(versionNumberRaw.isEmpty()) continue;
+        if (versionNumberRaw.isEmpty()) continue;
 
         final String versionNumber = stripLeadingV(versionNumberRaw);
 
         final Semver semver;
         try {
           semver = new Semver(versionNumber);
-        } catch(final Exception ignored) {
-          //Skip non-semver version labels
+        } catch (final Exception ignored) {
+          // Skip non-semver version labels
           continue;
         }
 
-        //Track latest by semver
-        if(bestAny == null || semver.isGreaterThan(bestAny)) {
+        // Track latest by semver
+        if (bestAny == null || semver.isGreaterThan(bestAny)) {
           bestAny = semver;
         }
 
         final String versionType = v.optString("version_type", "release");
-        if("release".equalsIgnoreCase(versionType)) {
-          if(bestRelease == null || semver.isGreaterThan(bestRelease)) {
+        if ("release".equalsIgnoreCase(versionType)) {
+          if (bestRelease == null || semver.isGreaterThan(bestRelease)) {
             bestRelease = semver;
           }
         }
 
         final String published = v.optString("date_published", "");
-        if(!published.isEmpty()) {
+        if (!published.isEmpty()) {
           try {
             final long ts = Instant.parse(published).toEpochMilli();
-            if(ts > lastUpdate) lastUpdate = ts;
-          } catch(final Exception ignored) {
+            if (ts > lastUpdate) lastUpdate = ts;
+          } catch (final Exception ignored) {
           }
         }
       }
 
-      if(bestAny == null) {
+      if (bestAny == null) {
         Log.debug("Modrinth: no semver-compatible versions found for: " + projectId);
         return null;
       }
-      if(bestRelease == null) {
+      if (bestRelease == null) {
         bestRelease = bestAny;
       }
 
       return new UpdateMetadata(lastUpdate, bestAny.getValue(), bestRelease.getValue());
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       Log.debug("Failed to fetch/parse metadata from Modrinth: " + e.getMessage());
       return null;
     }
   }
 
   private static String stripLeadingV(@NotNull final String s) {
-    if(s.length() >= 2 && (s.charAt(0) == 'v' || s.charAt(0) == 'V') && Character.isDigit(s.charAt(1))) {
+    if (s.length() >= 2
+        && (s.charAt(0) == 'v' || s.charAt(0) == 'V')
+        && Character.isDigit(s.charAt(1))) {
       return s.substring(1);
     }
     return s;
