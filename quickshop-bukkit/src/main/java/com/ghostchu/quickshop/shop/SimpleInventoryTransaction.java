@@ -105,7 +105,7 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
                                           new AddItemOperation(item, amount, to);
 
 
-    final OperationResult<?> addResult = this.executeOperation(new AddItemOperation(item, amount, to));
+    final OperationResult<?> addResult = this.executeOperation(addOperation);
 
 
     if(!addResult.success()) {
