@@ -13,8 +13,8 @@ public enum PermissionProviderType {
 
   public static PermissionProviderType fromID(final int id) throws IllegalArgumentException {
 
-    for(final PermissionProviderType child : PermissionProviderType.values()) {
-      if(child.toID() == id) {
+    for (final PermissionProviderType child : PermissionProviderType.values()) {
+      if (child.toID() == id) {
         return child;
       }
     }

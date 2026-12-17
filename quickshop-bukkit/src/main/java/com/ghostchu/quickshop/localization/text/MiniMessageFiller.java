@@ -18,16 +18,15 @@ package com.ghostchu.quickshop.localization.text;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 /**
  * MiniMessageFiller
@@ -39,17 +38,17 @@ public final class MiniMessageFiller {
 
   private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
 
-  private MiniMessageFiller() { }
+  private MiniMessageFiller() {}
 
   @NotNull
   public static String fillRaw(@NotNull final String message, @Nullable final Component... args) {
     String filled = message;
 
-    if(args == null || args.length == 0) {
+    if (args == null || args.length == 0) {
       return filled;
     }
 
-    for(int i = 0; i < args.length; i++) {
+    for (int i = 0; i < args.length; i++) {
       final String placeholder = "{" + i + "}";
       final String replacement = serializeForMiniMessage(args[i]);
       filled = filled.replace(placeholder, replacement);
@@ -59,7 +58,11 @@ public final class MiniMessageFiller {
   }
 
   @NotNull
-  public static Component fill(@NotNull String message, @NotNull final MiniMessage miniMessage, @NotNull final TagResolver[] extraResolvers, @Nullable final Component... args) {
+  public static Component fill(
+      @NotNull String message,
+      @NotNull final MiniMessage miniMessage,
+      @NotNull final TagResolver[] extraResolvers,
+      @Nullable final Component... args) {
 
     final List<TagResolver> resolvers = new ArrayList<>(Arrays.asList(extraResolvers));
 
@@ -76,7 +79,7 @@ public final class MiniMessageFiller {
 
   @NotNull
   private static String serializeForMiniMessage(@Nullable final Component component) {
-    if(component == null) {
+    if (component == null) {
       return "";
     }
 

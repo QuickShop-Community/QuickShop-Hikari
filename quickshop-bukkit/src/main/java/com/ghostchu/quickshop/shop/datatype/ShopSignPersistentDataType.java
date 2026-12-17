@@ -6,8 +6,7 @@ import org.bukkit.persistence.PersistentDataAdapterContext;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
-public class ShopSignPersistentDataType
-        implements PersistentDataType<String, ShopSignStorage> {
+public class ShopSignPersistentDataType implements PersistentDataType<String, ShopSignStorage> {
 
   public static final ShopSignPersistentDataType INSTANCE = new ShopSignPersistentDataType();
 
@@ -26,16 +25,15 @@ public class ShopSignPersistentDataType
   @NotNull
   @Override
   public String toPrimitive(
-          @NotNull final ShopSignStorage complex, @NotNull final PersistentDataAdapterContext context) {
+      @NotNull final ShopSignStorage complex, @NotNull final PersistentDataAdapterContext context) {
 
     return JsonUtil.getGson().toJson(complex);
   }
 
   @Override
   public @NotNull ShopSignStorage fromPrimitive(
-          @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
+      @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
 
     return JsonUtil.getGson().fromJson(primitive, ShopSignStorage.class);
   }
-
 }

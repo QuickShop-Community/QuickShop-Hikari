@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.economy.transaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -19,7 +20,6 @@ package com.ghostchu.quickshop.economy.transaction;
 
 import com.ghostchu.quickshop.api.economy.benefit.BenefitProvider;
 import com.ghostchu.quickshop.api.obj.QUser;
-
 import java.math.BigDecimal;
 
 /**
@@ -40,9 +40,7 @@ public class QSEconomyTransactionBuilder {
   private QUser to;
   private QUser taxer;
 
-  public QSEconomyTransactionBuilder() {
-
-  }
+  public QSEconomyTransactionBuilder() {}
 
   public QSEconomyTransactionBuilder benefitManager(final BenefitProvider benefitManager) {
 
@@ -101,15 +99,14 @@ public class QSEconomyTransactionBuilder {
   public QSEconomyTransaction build() {
 
     return new QSEconomyTransaction(
-            benefitManager,
-            world,
-            currency,
-            amount,
-            (toTax != null)? toTax : BigDecimal.ZERO,
-            (fromTax != null)? fromTax : BigDecimal.ZERO,
-            from,
-            to,
-            taxer
-    );
+        benefitManager,
+        world,
+        currency,
+        amount,
+        (toTax != null) ? toTax : BigDecimal.ZERO,
+        (fromTax != null) ? fromTax : BigDecimal.ZERO,
+        from,
+        to,
+        taxer);
   }
 }

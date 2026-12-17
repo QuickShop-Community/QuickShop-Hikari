@@ -1,8 +1,6 @@
 package com.ghostchu.quickshop.api.event.general;
 
-/**
- * The status about protection check current status.
- */
+/** The status about protection check current status. */
 public enum ProtectionCheckStatus {
   BEGIN(0),
   END(1);

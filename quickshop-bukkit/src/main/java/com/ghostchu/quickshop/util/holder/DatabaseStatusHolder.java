@@ -1,7 +1,6 @@
 package com.ghostchu.quickshop.util.holder;
 
 import com.ghostchu.quickshop.database.bean.IsolatedScanResult;
-
 import java.util.Objects;
 
 public class DatabaseStatusHolder {
@@ -11,7 +10,11 @@ public class DatabaseStatusHolder {
   private IsolatedScanResult<Long> shopIds;
   private long reportGeneratedAt;
 
-  public DatabaseStatusHolder(final Status status, final IsolatedScanResult<Long> dataIds, final IsolatedScanResult<Long> shopIds, final long reportGeneratedAt) {
+  public DatabaseStatusHolder(
+      final Status status,
+      final IsolatedScanResult<Long> dataIds,
+      final IsolatedScanResult<Long> shopIds,
+      final long reportGeneratedAt) {
 
     this.status = status;
     this.dataIds = dataIds;
@@ -20,7 +23,8 @@ public class DatabaseStatusHolder {
   }
 
   public enum Status {
-    GOOD, MAINTENANCE_REQUIRED;
+    GOOD,
+    MAINTENANCE_REQUIRED;
   }
 
   public Status getStatus() {
@@ -66,27 +70,33 @@ public class DatabaseStatusHolder {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof DatabaseStatusHolder)) return false;
-    final DatabaseStatusHolder other = (DatabaseStatusHolder)o;
+    if (o == this) return true;
+    if (!(o instanceof DatabaseStatusHolder)) return false;
+    final DatabaseStatusHolder other = (DatabaseStatusHolder) o;
     return this.getReportGeneratedAt() == other.getReportGeneratedAt()
-           && Objects.equals(this.getStatus(), other.getStatus())
-           && Objects.equals(this.getDataIds(), other.getDataIds())
-           && Objects.equals(this.getShopIds(), other.getShopIds());
+        && Objects.equals(this.getStatus(), other.getStatus())
+        && Objects.equals(this.getDataIds(), other.getDataIds())
+        && Objects.equals(this.getShopIds(), other.getShopIds());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.getReportGeneratedAt(), this.getStatus(), this.getDataIds(), this.getShopIds());
+    return Objects.hash(
+        this.getReportGeneratedAt(), this.getStatus(), this.getDataIds(), this.getShopIds());
   }
 
   @Override
   public String toString() {
 
-    return "DatabaseStatusHolder(status=" + this.getStatus() + ", dataIds=" + this.getDataIds() + ", shopIds=" + this.getShopIds() + ", reportGeneratedAt=" + this.getReportGeneratedAt() + ")";
+    return "DatabaseStatusHolder(status="
+        + this.getStatus()
+        + ", dataIds="
+        + this.getDataIds()
+        + ", shopIds="
+        + this.getShopIds()
+        + ", reportGeneratedAt="
+        + this.getReportGeneratedAt()
+        + ")";
   }
 }
-
-
-

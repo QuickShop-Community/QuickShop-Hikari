@@ -12,9 +12,7 @@ public class NotificationSettings {
     this.settings = settings;
   }
 
-  public NotificationSettings() {
-
-  }
+  public NotificationSettings() {}
 
   public Map<NotificationFeature, Boolean> getSettings() {
 
@@ -29,9 +27,9 @@ public class NotificationSettings {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof NotificationSettings)) return false;
-    final NotificationSettings other = (NotificationSettings)o;
+    if (o == this) return true;
+    if (!(o instanceof NotificationSettings)) return false;
+    final NotificationSettings other = (NotificationSettings) o;
     return Objects.equals(this.getSettings(), other.getSettings());
   }
 

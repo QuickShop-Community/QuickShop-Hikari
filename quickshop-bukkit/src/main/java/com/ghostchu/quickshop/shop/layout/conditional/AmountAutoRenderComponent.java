@@ -34,7 +34,8 @@ import org.jetbrains.annotations.NotNull;
  * @author creatorfromhell
  * @since 6.3.0.0
  */
-public class AmountAutoRenderComponent extends AmountRenderComponent implements ConditionalRenderComponent {
+public class AmountAutoRenderComponent extends AmountRenderComponent
+    implements ConditionalRenderComponent {
 
   @Override
   public String placeholder() {
@@ -49,43 +50,61 @@ public class AmountAutoRenderComponent extends AmountRenderComponent implements 
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
-    final String baseKey = (snapshot.stackingShop())? snapshot.stackTradingKey() : snapshot.tradingKey();
-    final String finalKey = (snapshot.overrideShopTypeText())? snapshot.shopStateKey() : baseKey;
+    final String baseKey =
+        (snapshot.stackingShop()) ? snapshot.stackTradingKey() : snapshot.tradingKey();
+    final String finalKey = (snapshot.overrideShopTypeText()) ? snapshot.shopStateKey() : baseKey;
 
-    if(snapshot.remainingStock() == 0) {
-      return (snapshot.overrideShopTypeText())? plugin.text().of(snapshot.shopStateKey()).forLocale(locale.getLocale())
-                                              : plugin.text().of(snapshot.outOfStockKey()).forLocale(locale.getLocale());
+    if (snapshot.remainingStock() == 0) {
+      return (snapshot.overrideShopTypeText())
+          ? plugin.text().of(snapshot.shopStateKey()).forLocale(locale.getLocale())
+          : plugin.text().of(snapshot.outOfStockKey()).forLocale(locale.getLocale());
     }
 
-    if(snapshot.remainingStock() == -1) {
-      return QuickShop.getInstance().text().of(finalKey, plugin.text().of("signs.unlimited").forLocale(locale.getLocale())).forLocale(locale.getLocale());
+    if (snapshot.remainingStock() == -1) {
+      return QuickShop.getInstance()
+          .text()
+          .of(finalKey, plugin.text().of("signs.unlimited").forLocale(locale.getLocale()))
+          .forLocale(locale.getLocale());
     }
     return Component.text(snapshot.itemAmount());
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, final @NotNull ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, final @NotNull ItemStack item, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
-    final String tradingStringKey = (shop.isStackingShop()? shop.shopType().stackTradingTranslationKey() : shop.shopType().tradingTranslationKey());
-    final String finalTradingStringKey = (shop.shopState().overrideShopTypeText())? shop.shopState().translationKey() : tradingStringKey;
+    final String tradingStringKey =
+        (shop.isStackingShop()
+            ? shop.shopType().stackTradingTranslationKey()
+            : shop.shopType().tradingTranslationKey());
+    final String finalTradingStringKey =
+        (shop.shopState().overrideShopTypeText())
+            ? shop.shopState().translationKey()
+            : tradingStringKey;
     final String noRemainingStringKey = shop.shopType().outOfStockTranslationKey();
     final int remainingStock = shop.shopType().remainingStock(shop);
 
-    if(remainingStock == 0) {
-      if(shop.shopState().overrideShopTypeText()) {
+    if (remainingStock == 0) {
+      if (shop.shopState().overrideShopTypeText()) {
         return plugin.text().of(shop.shopState().translationKey()).forLocale(locale.getLocale());
       }
       return plugin.text().of(noRemainingStringKey).forLocale(locale.getLocale());
     }
 
-    if(remainingStock == -1) {
-      return QuickShop.getInstance().text().of(finalTradingStringKey, plugin.text().of("signs.unlimited").forLocale(locale.getLocale())).forLocale(locale.getLocale());
+    if (remainingStock == -1) {
+      return QuickShop.getInstance()
+          .text()
+          .of(
+              finalTradingStringKey,
+              plugin.text().of("signs.unlimited").forLocale(locale.getLocale()))
+          .forLocale(locale.getLocale());
     }
 
     return super.render(shop, item, locale);
@@ -97,7 +116,6 @@ public class AmountAutoRenderComponent extends AmountRenderComponent implements 
    * will proceed to the next line.
    *
    * @param shop the shop instance to evaluate, must not be null
-   *
    * @return {@code true} if the shop is a full-line replacement, {@code false} otherwise
    */
   @Override
@@ -111,11 +129,10 @@ public class AmountAutoRenderComponent extends AmountRenderComponent implements 
    * replacement. If it is a full-line replacement, this indicates that no other renderers will be
    * processed on the same line, and rendering proceeds to the next line.
    *
-   * @param snapshot the {@link SignRenderSnapshot} containing data about the shop's current state, must
-   *             not be null
-   *
+   * @param snapshot the {@link SignRenderSnapshot} containing data about the shop's current state,
+   *     must not be null
    * @return {@code true} if the render component is a full-line replacement, {@code false}
-   * otherwise
+   *     otherwise
    */
   @Override
   public boolean isFullLine(final SignRenderSnapshot snapshot) {

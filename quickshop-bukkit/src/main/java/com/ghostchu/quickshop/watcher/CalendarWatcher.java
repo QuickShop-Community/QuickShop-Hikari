@@ -5,11 +5,10 @@ import com.ghostchu.quickshop.api.event.CalendarEvent;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.tcoded.folialib.wrapper.task.WrappedTask;
-import org.bukkit.configuration.file.YamlConfiguration;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.Calendar;
+import org.bukkit.configuration.file.YamlConfiguration;
 
 /**
  * CalendarWatcher check-call calendar events related stuffs
@@ -26,28 +25,31 @@ public class CalendarWatcher implements Runnable {
   public CalendarWatcher(final QuickShop plugin) {
 
     this.plugin = plugin;
-    if(!calendarFile.exists()) {
+    if (!calendarFile.exists()) {
       try {
         calendarFile.createNewFile();
-      } catch(final IOException ioException) {
-        plugin.logger().warn("Cannot create calendar cache file at {}, scheduled tasks may cannot or execute wrongly!", calendarFile.getAbsolutePath(), ioException);
+      } catch (final IOException ioException) {
+        plugin
+            .logger()
+            .warn(
+                "Cannot create calendar cache file at {}, scheduled tasks may cannot or execute wrongly!",
+                calendarFile.getAbsolutePath(),
+                ioException);
       }
     }
     configuration = YamlConfiguration.loadConfiguration(calendarFile);
   }
 
-  /**
-   * The action to be performed by this timer task.
-   */
+  /** The action to be performed by this timer task. */
   @Override
   public void run() {
 
-    if(!plugin.getJavaPlugin().isEnabled()) {
+    if (!plugin.getJavaPlugin().isEnabled()) {
       return;
     }
 
     final CalendarEvent.CalendarTriggerType type = getAndUpdate();
-    Util.mainThreadRun(()->new CalendarEvent(type).callEvent());
+    Util.mainThreadRun(() -> new CalendarEvent(type).callEvent());
   }
 
   public CalendarEvent.CalendarTriggerType getAndUpdate() {
@@ -68,28 +70,27 @@ public class CalendarWatcher implements Runnable {
     final int weekNow = c.get(Calendar.WEEK_OF_MONTH);
     final int monthNow = c.get(Calendar.MONTH);
     final int yearNow = c.get(Calendar.YEAR);
-    if(secondNow != secondRecord) {
+    if (secondNow != secondRecord) {
       type = CalendarEvent.CalendarTriggerType.SECOND;
     }
-    if(minuteNow != minuteRecord) {
+    if (minuteNow != minuteRecord) {
       type = CalendarEvent.CalendarTriggerType.MINUTE;
     }
-    if(hourNow != hourRecord) {
+    if (hourNow != hourRecord) {
       type = CalendarEvent.CalendarTriggerType.HOUR;
     }
-    if(dayNow != dayRecord) {
+    if (dayNow != dayRecord) {
       type = CalendarEvent.CalendarTriggerType.DAY;
     }
-    if(weekNow != weekRecord) {
+    if (weekNow != weekRecord) {
       type = CalendarEvent.CalendarTriggerType.WEEK;
     }
-    if(monthNow != monthRecord) {
+    if (monthNow != monthRecord) {
       type = CalendarEvent.CalendarTriggerType.MONTH;
     }
-    if(yearNow != yearRecord) {
+    if (yearNow != yearRecord) {
       type = CalendarEvent.CalendarTriggerType.YEAR;
     }
-
 
     configuration.set("second", secondNow);
     configuration.set("minute", minuteNow);
@@ -98,11 +99,10 @@ public class CalendarWatcher implements Runnable {
     configuration.set("week", weekNow);
     configuration.set("month", monthNow);
     configuration.set("year", yearNow);
-    //We can use ordinal() to check we need update or not
-    //If we need update every minute, use type.ordinal() >= MINUTE
+    // We can use ordinal() to check we need update or not
+    // If we need update every minute, use type.ordinal() >= MINUTE
 
-
-    if(type.ordinal() >= CalendarEvent.CalendarTriggerType.HOUR.ordinal()) {
+    if (type.ordinal() >= CalendarEvent.CalendarTriggerType.HOUR.ordinal()) {
       save();
     }
 
@@ -113,8 +113,13 @@ public class CalendarWatcher implements Runnable {
 
     try {
       configuration.save(calendarFile);
-    } catch(final IOException ioException) {
-      plugin.logger().warn("Cannot save calendar cache file at {}, scheduled tasks may cannot or execute wrongly!", calendarFile.getAbsolutePath(), ioException);
+    } catch (final IOException ioException) {
+      plugin
+          .logger()
+          .warn(
+              "Cannot save calendar cache file at {}, scheduled tasks may cannot or execute wrongly!",
+              calendarFile.getAbsolutePath(),
+              ioException);
     }
   }
 
@@ -127,11 +132,11 @@ public class CalendarWatcher implements Runnable {
 
     save();
     try {
-      if(task != null && !task.isCancelled()) {
+      if (task != null && !task.isCancelled()) {
         task.cancel();
       }
       task = null;
-    } catch(final IllegalStateException ex) {
+    } catch (final IllegalStateException ex) {
       Log.debug("Calendar watcher task already cancelled: " + ex.getMessage());
     }
   }

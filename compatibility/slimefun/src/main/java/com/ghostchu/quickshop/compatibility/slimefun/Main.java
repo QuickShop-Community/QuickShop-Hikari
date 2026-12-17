@@ -11,6 +11,7 @@ import io.github.thebusybiscuit.slimefun4.api.SlimefunAddon;
 import io.github.thebusybiscuit.slimefun4.api.events.ExplosiveToolBreakBlocksEvent;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
+import java.util.Map;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.inventory.ItemStack;
@@ -18,16 +19,16 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
-
-public final class Main extends CompatibilityModule implements SlimefunAddon, ItemExpressionHandler {
+public final class Main extends CompatibilityModule
+    implements SlimefunAddon, ItemExpressionHandler {
 
   @Override
   public void init() {
 
-    final Registry registry = QuickShop.getInstance().getRegistry().getRegistry(BuiltInRegistry.ITEM_EXPRESSION);
-    if(registry instanceof ItemExpressionRegistry itemExpressionRegistry) {
-      if(itemExpressionRegistry.registerHandlerSafely(this)) {
+    final Registry registry =
+        QuickShop.getInstance().getRegistry().getRegistry(BuiltInRegistry.ITEM_EXPRESSION);
+    if (registry instanceof ItemExpressionRegistry itemExpressionRegistry) {
+      if (itemExpressionRegistry.registerHandlerSafely(this)) {
         getLogger().info("Register Slimefun ItemExpressionHandler successfully!");
       }
     }
@@ -65,19 +66,19 @@ public final class Main extends CompatibilityModule implements SlimefunAddon, It
     Shop primaryShop = QuickShop.getInstance().getShopManager().getShop(primaryBlock.getLocation());
 
     // check if it's not null
-    if(primaryShop != null) {
+    if (primaryShop != null) {
       // cancel the explosion
       event.setCancelled(true);
       return;
     }
 
     // get all additional block such as it's radius.
-    for(Block block : event.getAdditionalBlocks()) {
+    for (Block block : event.getAdditionalBlocks()) {
       // get variable for shop
       Shop shop = QuickShop.getInstance().getShopManager().getShop(block.getLocation());
 
       // check if it's not null
-      if(shop != null) {
+      if (shop != null) {
         // cancel the explosion on that block
         event.setCancelled(true);
         return;
@@ -90,7 +91,7 @@ public final class Main extends CompatibilityModule implements SlimefunAddon, It
 
     final Map<String, SlimefunItem> slimefunItemMap = Slimefun.getRegistry().getSlimefunItemIds();
     final SlimefunItem slimefunItem = slimefunItemMap.get(expression);
-    if(slimefunItem == null) {
+    if (slimefunItem == null) {
       return false;
     }
     return slimefunItem.isItem(stack);

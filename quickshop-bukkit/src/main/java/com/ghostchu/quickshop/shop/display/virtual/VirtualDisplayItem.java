@@ -33,6 +33,12 @@ import com.ghostchu.quickshop.shop.display.AbstractDisplayItem;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.simplereloadlib.Reloadable;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentSkipListSet;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -40,18 +46,11 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentSkipListSet;
-
 public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reloadable {
 
   private final int entityID;
   private final int textEntityID;
-  //The List which store packet sender
+  // The List which store packet sender
   private final Set<UUID> packetSenders = new ConcurrentSkipListSet<>();
   private final PacketFactory<T> packetFactory;
 
@@ -65,14 +64,18 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   private final T destroyPacket;
   private final T textDestroyPacket;
 
-  //cache chunk x and z
+  // cache chunk x and z
   private ShopChunk chunkLocation;
 
-  //If packet initialized
+  // If packet initialized
   private boolean isSpawned = false;
-  //packets
 
-  VirtualDisplayItem(final VirtualDisplayItemManager manager, final PacketFactory<T> packetFactory, final Shop shop) {
+  // packets
+
+  VirtualDisplayItem(
+      final VirtualDisplayItemManager manager,
+      final PacketFactory<T> packetFactory,
+      final Shop shop) {
 
     super(shop);
 
@@ -82,16 +85,28 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
     this.manager.shopEntities.put(shop.getShopId(), entityID);
     this.packetFactory = packetFactory;
 
-    if(getDisplayLocation() != null) {
+    if (getDisplayLocation() != null) {
 
       this.spawnPacket = packetFactory.createSpawnPacket(entityID, getDisplayLocation());
-      this.metaPacket = packetFactory.createMetaDataPacket(entityID, checkEnchants(getOriginalItemStack().clone()));
+      this.metaPacket =
+          packetFactory.createMetaDataPacket(
+              entityID, checkEnchants(getOriginalItemStack().clone()));
 
-      //text
-      this.textSpawnPacket = packetFactory.createTextDisplaySpawnPacket(textEntityID,
-                                                                        getDisplayLocation().clone().add(0,
-                                                                                                         QuickShop.getInstance().getConfig().getDouble("shop.text-display.y-offset", 0.8), 0));
-      this.textMetaPacket = packetFactory.createTextDisplayVisiblePacket(textEntityID, shop, getOriginalItemStack().clone());
+      // text
+      this.textSpawnPacket =
+          packetFactory.createTextDisplaySpawnPacket(
+              textEntityID,
+              getDisplayLocation()
+                  .clone()
+                  .add(
+                      0,
+                      QuickShop.getInstance()
+                          .getConfig()
+                          .getDouble("shop.text-display.y-offset", 0.8),
+                      0));
+      this.textMetaPacket =
+          packetFactory.createTextDisplayVisiblePacket(
+              textEntityID, shop, getOriginalItemStack().clone());
 
       this.velocityPacket = packetFactory.createVelocityPacket(entityID);
       this.destroyPacket = packetFactory.createDestroyPacket(entityID);
@@ -113,14 +128,16 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   public ItemStack checkEnchants(final ItemStack itemStack) {
 
     final ItemStack cloned = itemStack.asOne();
-    if(cloned.getEnchantments().isEmpty()) return cloned;
+    if (cloned.getEnchantments().isEmpty()) return cloned;
 
-    if(!manager.allowEnchants()) {
+    if (!manager.allowEnchants()) {
 
       cloned.getEnchantments().clear();
       return cloned;
     }
-    return (manager.packetHandler() != null)? manager.packetHandler().filterEnchantments(cloned) : cloned;
+    return (manager.packetHandler() != null)
+        ? manager.packetHandler().filterEnchantments(cloned)
+        : cloned;
   }
 
   @Override
@@ -142,14 +159,10 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   }
 
   @Override
-  public void fixDisplayMoved() {
-
-  }
+  public void fixDisplayMoved() {}
 
   @Override
-  public void fixDisplayNeedRegen() {
-
-  }
+  public void fixDisplayNeedRegen() {}
 
   @Override
   public @Nullable Entity getDisplay() {
@@ -166,7 +179,8 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   @Override
   public boolean isApplicableForPlayer(final Player player) {
 
-    final DisplayApplicableCheckEvent event = new DisplayApplicableCheckEvent(shop, player.getUniqueId());
+    final DisplayApplicableCheckEvent event =
+        new DisplayApplicableCheckEvent(shop, player.getUniqueId());
 
     event.setApplicable(true);
     event.callEvent();
@@ -178,10 +192,10 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   public void remove(final boolean dontTouchWorld) {
 
     final Iterator<UUID> iterator = packetSenders.iterator();
-    while(iterator.hasNext()) {
+    while (iterator.hasNext()) {
 
       final Player nextPlayer = Bukkit.getPlayer(iterator.next());
-      if(nextPlayer == null) {
+      if (nextPlayer == null) {
 
         iterator.remove();
       } else {
@@ -190,7 +204,7 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
       }
     }
 
-    if(isSpawned()) {
+    if (isSpawned()) {
 
       unload();
       isSpawned = false;
@@ -212,56 +226,54 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   }
 
   @Override
-  public void safeGuard(@Nullable final Entity entity) {
-
-  }
+  public void safeGuard(@Nullable final Entity entity) {}
 
   @Override
   public void spawn() {
 
     Util.ensureThread(false);
-    if(isSpawned || !shop.isLoaded()) {
+    if (isSpawned || !shop.isLoaded()) {
       return;
     }
-    if(new ShopDisplayItemSpawnEvent(shop, originalItemStack, DisplayType.VIRTUALITEM).callCancellableEvent()) {
+    if (new ShopDisplayItemSpawnEvent(shop, originalItemStack, DisplayType.VIRTUALITEM)
+        .callCancellableEvent()) {
       Log.debug(
-              "Canceled the displayItem spawning because a plugin setCancelled the spawning event, usually this is a QuickShop Add on");
+          "Canceled the displayItem spawning because a plugin setCancelled the spawning event, usually this is a QuickShop Add on");
       return;
     }
     load();
 
     // Can't rely on the attachedShop cache to be accurate
     // So just try it and if it fails, no biggie
-        /*try {
-            shop.getAttachedShop().updateAttachedShop();
-        } catch (NullPointerException ignored) {
-        }*/
+    /*try {
+        shop.getAttachedShop().updateAttachedShop();
+    } catch (NullPointerException ignored) {
+    }*/
 
     sendFakeItemToAll();
     isSpawned = true;
   }
 
-
-  //Due to the delay task in ChunkListener
-  //We must move load task to first spawn to prevent some bug and make the check lesser
+  // Due to the delay task in ChunkListener
+  // We must move load task to first spawn to prevent some bug and make the check lesser
   private void load() {
 
     Util.ensureThread(false);
-    //some time shop can be loaded when world isn't loaded
+    // some time shop can be loaded when world isn't loaded
     chunkLocation = SimpleShopChunk.fromLocation(shop.bukkitLocation());
     manager.put(chunkLocation, entityID, this);
-    //Let nearby player can saw fake item
+    // Let nearby player can saw fake item
     final List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers());
-    onlinePlayers.removeIf(p->!p.getWorld().equals(shop.bukkitLocation().getWorld()));
+    onlinePlayers.removeIf(p -> !p.getWorld().equals(shop.bukkitLocation().getWorld()));
 
-    for(final Player onlinePlayer : onlinePlayers) {
+    for (final Player onlinePlayer : onlinePlayers) {
 
       final double distance = onlinePlayer.getLocation().distance(shop.bukkitLocation());
-      if(Math.abs(distance) > Bukkit.getViewDistance() * 16) {
+      if (Math.abs(distance) > Bukkit.getViewDistance() * 16) {
 
         continue;
       }
-      if(isApplicableForPlayer(onlinePlayer)) { // TODO: Refactor with better way
+      if (isApplicableForPlayer(onlinePlayer)) { // TODO: Refactor with better way
 
         packetSenders.add(onlinePlayer.getUniqueId());
       }
@@ -270,10 +282,9 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
 
   public void sendSpawnPacket(@NotNull final Player player) {
 
-    final PacketHandlerSendSpawnEvent<T> event = new PacketHandlerSendSpawnEvent<>(manager.packetHandler(),
-                                                                                   this.packetFactory,
-                                                                                   spawnPacket);
-    if(event.callCancellableEvent()) {
+    final PacketHandlerSendSpawnEvent<T> event =
+        new PacketHandlerSendSpawnEvent<>(manager.packetHandler(), this.packetFactory, spawnPacket);
+    if (event.callCancellableEvent()) {
 
       Log.debug("Canceled the sending of the spawn packet: " + shop.getShopId());
     } else {
@@ -284,10 +295,9 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
 
   public void sendMetaPacket(@NotNull final Player player) {
 
-    final PacketHandlerSendMetaEvent<T> event = new PacketHandlerSendMetaEvent<>(manager.packetHandler(),
-                                                                                 this.packetFactory,
-                                                                                 metaPacket);
-    if(event.callCancellableEvent()) {
+    final PacketHandlerSendMetaEvent<T> event =
+        new PacketHandlerSendMetaEvent<>(manager.packetHandler(), this.packetFactory, metaPacket);
+    if (event.callCancellableEvent()) {
 
       Log.debug("Canceled the sending of the meta packet: " + shop.getShopId());
     } else {
@@ -295,7 +305,8 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
       this.packetFactory.sendPacket(player, event.metaPacket());
     }
   }
-  //TODO: Events
+
+  // TODO: Events
   public void sendTextSpawnPacket(@NotNull final Player player) {
     this.packetFactory.sendPacket(player, textSpawnPacket);
   }
@@ -306,10 +317,10 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
 
   public void sendDestroyPacket(@NotNull final Player player) {
 
-    final PacketHandlerSendDestroyEvent<T> event = new PacketHandlerSendDestroyEvent<>(manager.packetHandler(),
-                                                                                       this.packetFactory,
-                                                                                       destroyPacket);
-    if(event.callCancellableEvent()) {
+    final PacketHandlerSendDestroyEvent<T> event =
+        new PacketHandlerSendDestroyEvent<>(
+            manager.packetHandler(), this.packetFactory, destroyPacket);
+    if (event.callCancellableEvent()) {
 
       Log.debug("Canceled the sending of the destroy packet: " + shop.getShopId());
     } else {
@@ -325,13 +336,13 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
     this.sendSpawnPacket(player);
     this.sendMetaPacket(player);
 
-    if(QuickShop.getInstance().getConfig().getBoolean("shop.text-display.enabled")) {
+    if (QuickShop.getInstance().getConfig().getBoolean("shop.text-display.enabled")) {
 
       this.sendTextSpawnPacket(player);
       this.sendTextMetaPacket(player);
     }
 
-    if(velocityPacket != null) {
+    if (velocityPacket != null) {
 
       this.packetFactory.sendPacket(player, velocityPacket);
     }
@@ -340,10 +351,10 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
   public void sendFakeItemToAll() {
 
     final Iterator<UUID> iterator = packetSenders.iterator();
-    while(iterator.hasNext()) {
+    while (iterator.hasNext()) {
 
       final Player nextPlayer = Bukkit.getPlayer(iterator.next());
-      if(nextPlayer == null) {
+      if (nextPlayer == null) {
 
         iterator.remove();
       } else {

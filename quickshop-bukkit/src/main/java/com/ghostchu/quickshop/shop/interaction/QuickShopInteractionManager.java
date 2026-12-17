@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.interaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -50,17 +51,16 @@ import com.ghostchu.quickshop.util.paste.item.SubPasteItem;
 import com.ghostchu.quickshop.util.paste.util.HTMLTable;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.Reloadable;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * InteractionManager
@@ -87,25 +87,25 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
 
   public void loadDefaults() {
 
-    //Container Interactions
+    // Container Interactions
     interaction(new SneakingLeftClickContainer());
     interaction(new SneakingRightClickContainer());
     interaction(new StandingLeftClickContainer());
     interaction(new StandingRightClickContainer());
-    
-    //Shop Interactions
+
+    // Shop Interactions
     interaction(new SneakingLeftClickShop());
     interaction(new SneakingRightClickShop());
     interaction(new StandingLeftClickShop());
     interaction(new StandingRightClickShop());
-    
-    //Sign Interactions
+
+    // Sign Interactions
     interaction(new SneakingLeftClickSign());
     interaction(new SneakingRightClickSign());
     interaction(new StandingLeftClickSign());
     interaction(new StandingRightClickSign());
 
-    //Display Interactions
+    // Display Interactions
     interaction(new SneakingLeftClickDisplay());
     interaction(new StandingLeftClickDisplay());
     interaction(new SneakingRightClickDisplay());
@@ -135,10 +135,9 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
    * InteractionManager's internal Map.
    *
    * @param identifier a String key representing the identifier of the desired InteractionBehavior,
-   *                   not null.
-   *
+   *     not null.
    * @return an Optional containing the InteractionBehavior associated with the specified key if
-   * found, or an empty Optional if no matching InteractionBehavior exists.
+   *     found, or an empty Optional if no matching InteractionBehavior exists.
    */
   public Optional<InteractionBehavior> behavior(final @NotNull String identifier) {
 
@@ -149,15 +148,15 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
    * Retrieves the InteractionBehavior that applies to the provided InteractionType.
    *
    * @param interaction The InteractionType to find behavior for, not null.
-   *
    * @return an Optional containing the InteractionBehavior that applies to the provided
-   * InteractionType if found, or an empty Optional if no matching InteractionBehavior exists.
+   *     InteractionType if found, or an empty Optional if no matching InteractionBehavior exists.
    */
   public Optional<InteractionBehavior> behavior(final @NotNull InteractionType interaction) {
 
-    if(behaviorMapping.containsKey(interaction.identifier().toLowerCase(Locale.ROOT))) {
+    if (behaviorMapping.containsKey(interaction.identifier().toLowerCase(Locale.ROOT))) {
 
-      return Optional.ofNullable(behaviors.get(behaviorMapping.get(interaction.identifier().toLowerCase(Locale.ROOT))));
+      return Optional.ofNullable(
+          behaviors.get(behaviorMapping.get(interaction.identifier().toLowerCase(Locale.ROOT))));
     }
     return Optional.empty();
   }
@@ -166,8 +165,7 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
    * Checks if the provided key exists in the behaviors Map.
    *
    * @param identifier a String representing the key to be checked for existence in the behaviors
-   *                   Map, not null.
-   *
+   *     Map, not null.
    * @return true if the key exists in the behaviors Map (case-insensitive), false otherwise.
    */
   public boolean hasBehavior(final @NotNull String identifier) {
@@ -201,42 +199,44 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
    * Retrieves the InteractionType associated with the specified identifier.
    *
    * @param identifier the identifier of the desired InteractionType, not null.
-   *
    * @return an Optional containing the InteractionType associated with the specified identifier if
-   * found, or an empty Optional if no matching InteractionType exists.
+   *     found, or an empty Optional if no matching InteractionType exists.
    */
   public Optional<InteractionType> interaction(final @NotNull String identifier) {
 
     return Optional.ofNullable(interactions.get(identifier.toLowerCase(Locale.ROOT)));
   }
 
-  public Optional<InteractionType> interaction(final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick click) {
+  public Optional<InteractionType> interaction(
+      final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick click) {
 
-    for(final InteractionType interaction : interactions.values()) {
+    for (final InteractionType interaction : interactions.values()) {
 
-      if(interaction.applies(event, click)) {
+      if (interaction.applies(event, click)) {
         return Optional.of(interaction);
       }
     }
     return Optional.empty();
   }
 
-  public Optional<InteractionType> interaction(final @NotNull PlayerInteractEntityEvent event, final @NotNull InteractionClick click) {
+  public Optional<InteractionType> interaction(
+      final @NotNull PlayerInteractEntityEvent event, final @NotNull InteractionClick click) {
 
-    for(final InteractionType interaction : interactions.values()) {
+    for (final InteractionType interaction : interactions.values()) {
 
-      if(interaction.applies(event, click)) {
+      if (interaction.applies(event, click)) {
         return Optional.of(interaction);
       }
     }
     return Optional.empty();
   }
 
-  public Optional<InteractionType> interaction(final @NotNull EntityDamageByEntityEvent event, final @NotNull InteractionClick click) {
+  public Optional<InteractionType> interaction(
+      final @NotNull EntityDamageByEntityEvent event, final @NotNull InteractionClick click) {
 
-    for(final InteractionType interaction : interactions.values()) {
+    for (final InteractionType interaction : interactions.values()) {
 
-      if(interaction.applies(event, click)) {
+      if (interaction.applies(event, click)) {
         return Optional.of(interaction);
       }
     }
@@ -247,9 +247,8 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
    * Checks if an interaction with the specified identifier exists in the InteractionManager.
    *
    * @param identifier The identifier of the interaction to check for existence, not null.
-   *
    * @return true if an interaction with the specified identifier exists in the InteractionManager
-   * (case-insensitive), false otherwise.
+   *     (case-insensitive), false otherwise.
    */
   public boolean hasInteraction(final @NotNull String identifier) {
 
@@ -277,7 +276,7 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
 
     Log.debug("Interaction Config Loading.");
     final InteractionConfig config = new InteractionConfig();
-    if(!config.load()) {
+    if (!config.load()) {
 
       plugin.logger().warn("Failed to copy interaction.yml to plugin folder!");
     }
@@ -293,10 +292,10 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
     final FileConfiguration config = YamlConfiguration.loadConfiguration(configFile);*/
     behaviorMapping.clear();
 
-    for(final String interaction : interactions.keySet()) {
+    for (final String interaction : interactions.keySet()) {
 
       final String behavior = config.getYaml().getString(interaction.toUpperCase(Locale.ROOT));
-      if(behavior == null) {
+      if (behavior == null) {
         continue;
       }
 
@@ -304,8 +303,12 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
 
       behaviorMapping.put(interaction.toLowerCase(Locale.ROOT), behavior.toLowerCase(Locale.ROOT));
 
-      if(interaction.toUpperCase(Locale.ROOT).contains("RIGHT_CLICK_SHOPBLOCK") && !behavior.toUpperCase(Locale.ROOT).contains("NONE")) {
-        plugin.logger().warn("Define a action for right shopblock clicking may prevent player from opening the shop container!");
+      if (interaction.toUpperCase(Locale.ROOT).contains("RIGHT_CLICK_SHOPBLOCK")
+          && !behavior.toUpperCase(Locale.ROOT).contains("NONE")) {
+        plugin
+            .logger()
+            .warn(
+                "Define a action for right shopblock clicking may prevent player from opening the shop container!");
       }
     }
   }
@@ -320,10 +323,10 @@ public class QuickShopInteractionManager implements InteractionManager, Reloadab
 
     final HTMLTable table = new HTMLTable(2);
     table.setTableTitle("Interaction", "Behavior");
-    for(final InteractionType interaction : interactions.values()) {
+    for (final InteractionType interaction : interactions.values()) {
 
       final Optional<InteractionBehavior> behavior = behavior(interaction);
-      final String behaviorID = (behavior.isEmpty())? "None" : behavior.get().identifier();
+      final String behaviorID = (behavior.isEmpty()) ? "None" : behavior.get().identifier();
 
       table.insert(interaction.identifier(), behaviorID);
     }

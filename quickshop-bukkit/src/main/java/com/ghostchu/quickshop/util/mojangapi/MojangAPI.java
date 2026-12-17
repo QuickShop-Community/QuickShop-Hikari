@@ -7,14 +7,13 @@ import com.google.common.cache.CacheBuilder;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.concurrent.TimeUnit;
 import kong.unirest.HttpResponse;
 import kong.unirest.Unirest;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Objects;
-import java.util.Optional;
-import java.util.concurrent.TimeUnit;
 
 public class MojangAPI {
 
@@ -24,7 +23,6 @@ public class MojangAPI {
 
     this.mirror = mirror;
   }
-
 
   @NotNull
   public AssetsAPI getAssetsAPI(@NotNull final String serverVersion) {
@@ -49,7 +47,6 @@ public class MojangAPI {
     return new ResourcesAPI(mirror);
   }
 
-
   public static class AssetsFileData {
 
     private String content;
@@ -66,7 +63,7 @@ public class MojangAPI {
     public String getContent() {
 
       return this.content;
-  }
+    }
 
     public String getSha1() {
 
@@ -96,12 +93,12 @@ public class MojangAPI {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof MojangAPI.AssetsFileData)) return false;
-      final MojangAPI.AssetsFileData other = (MojangAPI.AssetsFileData)o;
+      if (o == this) return true;
+      if (!(o instanceof MojangAPI.AssetsFileData)) return false;
+      final MojangAPI.AssetsFileData other = (MojangAPI.AssetsFileData) o;
       return Objects.equals(this.getContent(), other.getContent())
-             && Objects.equals(this.getSha1(), other.getSha1())
-             && Objects.equals(this.getId(), other.getId());
+          && Objects.equals(this.getSha1(), other.getSha1())
+          && Objects.equals(this.getId(), other.getId());
     }
 
     @Override
@@ -113,15 +110,20 @@ public class MojangAPI {
     @Override
     public String toString() {
 
-      return "MojangAPI.AssetsFileData(content=" + this.getContent() + ", sha1=" + this.getSha1() + ", id=" + this.getId() + ")";
+      return "MojangAPI.AssetsFileData(content="
+          + this.getContent()
+          + ", sha1="
+          + this.getSha1()
+          + ", id="
+          + this.getId()
+          + ")";
     }
   }
 
   public static class ResourcesAPI {
 
-    protected final Cache<String, String> requestCachePool = CacheBuilder.newBuilder()
-            .expireAfterWrite(7, TimeUnit.DAYS)
-            .build();
+    protected final Cache<String, String> requestCachePool =
+        CacheBuilder.newBuilder().expireAfterWrite(7, TimeUnit.DAYS).build();
     private final MojangApiMirror apiMirror;
 
     public ResourcesAPI(final MojangApiMirror mirror) {
@@ -131,9 +133,10 @@ public class MojangAPI {
 
     public Optional<String> get(@NotNull final String hash) {
 
-      final String url = apiMirror.getResourcesDownloadRoot() + "/" + hash.substring(0, 2) + "/" + hash;
+      final String url =
+          apiMirror.getResourcesDownloadRoot() + "/" + hash.substring(0, 2) + "/" + hash;
       final HttpResponse<String> response = Unirest.get(url).asString();
-      if(!response.isSuccess()) {
+      if (!response.isSuccess()) {
         return Optional.empty();
       }
       return Optional.ofNullable(response.getBody());
@@ -152,11 +155,11 @@ public class MojangAPI {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof MojangAPI.ResourcesAPI)) return false;
-      final MojangAPI.ResourcesAPI other = (MojangAPI.ResourcesAPI)o;
+      if (o == this) return true;
+      if (!(o instanceof MojangAPI.ResourcesAPI)) return false;
+      final MojangAPI.ResourcesAPI other = (MojangAPI.ResourcesAPI) o;
       return Objects.equals(this.getRequestCachePool(), other.getRequestCachePool())
-             && Objects.equals(this.getApiMirror(), other.getApiMirror());
+          && Objects.equals(this.getApiMirror(), other.getApiMirror());
     }
 
     @Override
@@ -168,10 +171,13 @@ public class MojangAPI {
     @Override
     public String toString() {
 
-      return "MojangAPI.ResourcesAPI(requestCachePool=" + this.getRequestCachePool() + ", apiMirror=" + this.getApiMirror() + ")";
+      return "MojangAPI.ResourcesAPI(requestCachePool="
+          + this.getRequestCachePool()
+          + ", apiMirror="
+          + this.getApiMirror()
+          + ")";
     }
   }
-
 
   public static class AssetsAPI {
 
@@ -190,24 +196,27 @@ public class MojangAPI {
     public Optional<AssetsFileData> getGameAssetsFile() {
 
       final Optional<GameInfoAPI.DataBean> bean = getAssetsJson();
-      if(bean.isEmpty()) {
+      if (bean.isEmpty()) {
         return Optional.empty();
       }
       final GameInfoAPI.DataBean.AssetIndexBean assetIndexBean = bean.get().getAssetIndex();
-      if(assetIndexBean == null || assetIndexBean.getUrl() == null || assetIndexBean.getId() == null) {
+      if (assetIndexBean == null
+          || assetIndexBean.getUrl() == null
+          || assetIndexBean.getId() == null) {
         return Optional.empty();
       }
       final String data = Unirest.get(assetIndexBean.getUrl()).asString().getBody();
-      return Optional.of(new AssetsFileData(data, assetIndexBean.getSha1(), assetIndexBean.getId()));
+      return Optional.of(
+          new AssetsFileData(data, assetIndexBean.getSha1(), assetIndexBean.getId()));
     }
 
     private Optional<GameInfoAPI.DataBean> getAssetsJson() {
 
-      if(!isAvailable()) {
+      if (!isAvailable()) {
         return Optional.empty();
       }
       final Optional<String> content = this.metaAPI.get();
-      if(content.isEmpty()) {
+      if (content.isEmpty()) {
         return Optional.empty();
       }
       final GameInfoAPI gameInfoAPI = new GameInfoAPI(content.get());
@@ -218,14 +227,12 @@ public class MojangAPI {
 
       return this.metaAPI.get().isPresent();
     }
-
   }
 
   public static class GameInfoAPI {
 
-    protected final Cache<String, String> requestCachePool = CacheBuilder.newBuilder()
-            .expireAfterWrite(7, TimeUnit.DAYS)
-            .build();
+    protected final Cache<String, String> requestCachePool =
+        CacheBuilder.newBuilder().expireAfterWrite(7, TimeUnit.DAYS).build();
     private final String json;
     private final Gson gson = JsonUtil.getGson();
 
@@ -242,10 +249,8 @@ public class MojangAPI {
 
     static class DataBean {
 
-      @Nullable
-      private AssetIndexBean assetIndex;
-      @Nullable
-      private String assets;
+      @Nullable private AssetIndexBean assetIndex;
+      @Nullable private String assets;
 
       public static class AssetIndexBean {
 
@@ -254,16 +259,12 @@ public class MojangAPI {
          * 330604420 url : <a
          * href="https://launchermeta.mojang.com/v1/packages/3a5d110a6ab102c7083bae4296d2de4b8fcf92eb/1.16.json">https://launchermeta.mojang.com/v1/packages/3a5d110a6ab102c7083bae4296d2de4b8fcf92eb/1.16.json</a>
          */
-        @Nullable
-        private String id;
-        @Nullable
-        private String sha1;
-        @Nullable
-        private String url;
+        @Nullable private String id;
 
-        public AssetIndexBean() {
+        @Nullable private String sha1;
+        @Nullable private String url;
 
-    }
+        public AssetIndexBean() {}
 
         /**
          * id : 1.16 sha1 : 3a5d110a6ab102c7083bae4296d2de4b8fcf92eb size : 295421 totalSize :
@@ -311,12 +312,13 @@ public class MojangAPI {
         @Override
         public boolean equals(final Object o) {
 
-          if(o == this) return true;
-          if(!(o instanceof MojangAPI.GameInfoAPI.DataBean.AssetIndexBean)) return false;
-          final MojangAPI.GameInfoAPI.DataBean.AssetIndexBean other = (MojangAPI.GameInfoAPI.DataBean.AssetIndexBean)o;
+          if (o == this) return true;
+          if (!(o instanceof MojangAPI.GameInfoAPI.DataBean.AssetIndexBean)) return false;
+          final MojangAPI.GameInfoAPI.DataBean.AssetIndexBean other =
+              (MojangAPI.GameInfoAPI.DataBean.AssetIndexBean) o;
           return Objects.equals(this.getId(), other.getId())
-                 && Objects.equals(this.getSha1(), other.getSha1())
-                 && Objects.equals(this.getUrl(), other.getUrl());
+              && Objects.equals(this.getSha1(), other.getSha1())
+              && Objects.equals(this.getUrl(), other.getUrl());
         }
 
         @Override
@@ -328,13 +330,17 @@ public class MojangAPI {
         @Override
         public String toString() {
 
-          return "MojangAPI.GameInfoAPI.DataBean.AssetIndexBean(id=" + this.getId() + ", sha1=" + this.getSha1() + ", url=" + this.getUrl() + ")";
+          return "MojangAPI.GameInfoAPI.DataBean.AssetIndexBean(id="
+              + this.getId()
+              + ", sha1="
+              + this.getSha1()
+              + ", url="
+              + this.getUrl()
+              + ")";
         }
       }
 
-      public DataBean() {
-
-      }
+      public DataBean() {}
 
       @Nullable
       public AssetIndexBean getAssetIndex() {
@@ -361,11 +367,11 @@ public class MojangAPI {
       @Override
       public boolean equals(final Object o) {
 
-        if(o == this) return true;
-        if(!(o instanceof MojangAPI.GameInfoAPI.DataBean)) return false;
-        final MojangAPI.GameInfoAPI.DataBean other = (MojangAPI.GameInfoAPI.DataBean)o;
+        if (o == this) return true;
+        if (!(o instanceof MojangAPI.GameInfoAPI.DataBean)) return false;
+        final MojangAPI.GameInfoAPI.DataBean other = (MojangAPI.GameInfoAPI.DataBean) o;
         return Objects.equals(this.getAssetIndex(), other.getAssetIndex())
-               && Objects.equals(this.getAssets(), other.getAssets());
+            && Objects.equals(this.getAssets(), other.getAssets());
       }
 
       @Override
@@ -377,7 +383,11 @@ public class MojangAPI {
       @Override
       public String toString() {
 
-        return "MojangAPI.GameInfoAPI.DataBean(assetIndex=" + this.getAssetIndex() + ", assets=" + this.getAssets() + ")";
+        return "MojangAPI.GameInfoAPI.DataBean(assetIndex="
+            + this.getAssetIndex()
+            + ", assets="
+            + this.getAssets()
+            + ")";
       }
     }
 
@@ -399,12 +409,12 @@ public class MojangAPI {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof MojangAPI.GameInfoAPI)) return false;
-      final MojangAPI.GameInfoAPI other = (MojangAPI.GameInfoAPI)o;
+      if (o == this) return true;
+      if (!(o instanceof MojangAPI.GameInfoAPI)) return false;
+      final MojangAPI.GameInfoAPI other = (MojangAPI.GameInfoAPI) o;
       return Objects.equals(this.getRequestCachePool(), other.getRequestCachePool())
-             && Objects.equals(this.getJson(), other.getJson())
-             && Objects.equals(this.getGson(), other.getGson());
+          && Objects.equals(this.getJson(), other.getJson())
+          && Objects.equals(this.getGson(), other.getGson());
     }
 
     @Override
@@ -416,7 +426,13 @@ public class MojangAPI {
     @Override
     public String toString() {
 
-      return "MojangAPI.GameInfoAPI(requestCachePool=" + this.getRequestCachePool() + ", json=" + this.getJson() + ", gson=" + this.getGson() + ")";
+      return "MojangAPI.GameInfoAPI(requestCachePool="
+          + this.getRequestCachePool()
+          + ", json="
+          + this.getJson()
+          + ", gson="
+          + this.getGson()
+          + ")";
     }
   }
 
@@ -439,27 +455,28 @@ public class MojangAPI {
     public Optional<String> get() {
 
       final HttpResponse<String> response = Unirest.get(metaEndpoint).asString();
-      if(!response.isSuccess()) {
+      if (!response.isSuccess()) {
         Log.debug("Request Meta Endpoint failed.");
         return Optional.empty();
       }
       final String result = response.getBody();
       try {
         final JsonElement index = JsonParser.parseString(result);
-        if(!index.isJsonObject()) {
+        if (!index.isJsonObject()) {
           return Optional.empty();
         }
         final JsonElement availableVersions = index.getAsJsonObject().get("versions");
-        if(!availableVersions.isJsonArray()) {
+        if (!availableVersions.isJsonArray()) {
           return Optional.empty();
         }
-        for(final JsonElement gameVersionData : availableVersions.getAsJsonArray()) {
-          if(gameVersionData.isJsonObject()) {
+        for (final JsonElement gameVersionData : availableVersions.getAsJsonArray()) {
+          if (gameVersionData.isJsonObject()) {
             final JsonElement gameId = gameVersionData.getAsJsonObject().get("id");
             final JsonElement gameIndexUrl = gameVersionData.getAsJsonObject().get("url");
-            if(Objects.equals(gameId.getAsString(), version)) {
-              final HttpResponse<String> response1 = Unirest.get(gameIndexUrl.getAsString()).asString();
-              if(!response1.isSuccess()) {
+            if (Objects.equals(gameId.getAsString(), version)) {
+              final HttpResponse<String> response1 =
+                  Unirest.get(gameIndexUrl.getAsString()).asString();
+              if (!response1.isSuccess()) {
                 return Optional.empty();
               }
               return Optional.ofNullable(response1.getBody());
@@ -467,10 +484,9 @@ public class MojangAPI {
           }
         }
         return Optional.empty();
-      } catch(RuntimeException exception) {
+      } catch (RuntimeException exception) {
         return Optional.empty();
       }
     }
   }
-
 }

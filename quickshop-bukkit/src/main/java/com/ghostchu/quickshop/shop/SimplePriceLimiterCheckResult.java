@@ -2,7 +2,6 @@ package com.ghostchu.quickshop.shop;
 
 import com.ghostchu.quickshop.api.shop.PriceLimiterCheckResult;
 import com.ghostchu.quickshop.api.shop.PriceLimiterStatus;
-
 import java.util.Objects;
 
 public class SimplePriceLimiterCheckResult implements PriceLimiterCheckResult {
@@ -11,7 +10,8 @@ public class SimplePriceLimiterCheckResult implements PriceLimiterCheckResult {
   double min;
   double max;
 
-  public SimplePriceLimiterCheckResult(final PriceLimiterStatus status, final double min, final double max) {
+  public SimplePriceLimiterCheckResult(
+      final PriceLimiterStatus status, final double min, final double max) {
 
     this.status = status;
     this.min = min;
@@ -51,12 +51,12 @@ public class SimplePriceLimiterCheckResult implements PriceLimiterCheckResult {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof SimplePriceLimiterCheckResult)) return false;
-    final SimplePriceLimiterCheckResult other = (SimplePriceLimiterCheckResult)o;
+    if (o == this) return true;
+    if (!(o instanceof SimplePriceLimiterCheckResult)) return false;
+    final SimplePriceLimiterCheckResult other = (SimplePriceLimiterCheckResult) o;
     return Double.compare(this.getMin(), other.getMin()) == 0
-           && Double.compare(this.getMax(), other.getMax()) == 0
-           && Objects.equals(this.getStatus(), other.getStatus());
+        && Double.compare(this.getMax(), other.getMax()) == 0
+        && Objects.equals(this.getStatus(), other.getStatus());
   }
 
   @Override
@@ -68,6 +68,12 @@ public class SimplePriceLimiterCheckResult implements PriceLimiterCheckResult {
   @Override
   public String toString() {
 
-    return "SimplePriceLimiterCheckResult(status=" + this.getStatus() + ", min=" + this.getMin() + ", max=" + this.getMax() + ")";
+    return "SimplePriceLimiterCheckResult(status="
+        + this.getStatus()
+        + ", min="
+        + this.getMin()
+        + ", max="
+        + this.getMax()
+        + ")";
   }
 }

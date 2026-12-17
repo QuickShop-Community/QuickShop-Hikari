@@ -1,9 +1,8 @@
 package com.ghostchu.quickshop.util;
 
 import com.ghostchu.quickshop.util.logger.Log;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Objects;
+import org.jetbrains.annotations.NotNull;
 
 public class PackageUtil {
 
@@ -11,11 +10,11 @@ public class PackageUtil {
    * Parse the given name with package.class prefix (all-lowercases) from property
    *
    * @param name name
-   *
    * @return ParseResult
    */
   @NotNull
-  public static PackageUtil.SysPropertiesParseResult parsePackageProperly(@NotNull final String name) {
+  public static PackageUtil.SysPropertiesParseResult parsePackageProperly(
+      @NotNull final String name) {
 
     final Log.Caller caller = Log.Caller.createSync(false);
     final String str = caller.getClassName() + "." + name;
@@ -41,7 +40,7 @@ public class PackageUtil {
 
     public boolean asBoolean(final boolean def) {
 
-      if(value == null) {
+      if (value == null) {
         return def;
       }
       return Boolean.parseBoolean(value);
@@ -49,60 +48,60 @@ public class PackageUtil {
 
     public byte asByte(final byte def) {
 
-      if(value == null) {
+      if (value == null) {
         return def;
       }
       try {
         return Byte.parseByte(value);
-      } catch(NumberFormatException exception) {
+      } catch (NumberFormatException exception) {
         return def;
       }
     }
 
     public double asDouble(final double def) {
 
-      if(value == null) {
+      if (value == null) {
         return def;
       }
       try {
         return Double.parseDouble(value);
-      } catch(NumberFormatException exception) {
+      } catch (NumberFormatException exception) {
         return def;
       }
     }
 
     public int asInteger(final int def) {
 
-      if(value == null) {
+      if (value == null) {
         return def;
       }
       try {
         return Integer.parseInt(value);
-      } catch(NumberFormatException exception) {
+      } catch (NumberFormatException exception) {
         return def;
       }
     }
 
     public long asLong(final long def) {
 
-      if(value == null) {
+      if (value == null) {
         return def;
       }
       try {
         return Long.parseLong(value);
-      } catch(NumberFormatException exception) {
+      } catch (NumberFormatException exception) {
         return def;
       }
     }
 
     public short asShort(final short def) {
 
-      if(value == null) {
+      if (value == null) {
         return def;
       }
       try {
         return Short.parseShort(value);
-      } catch(NumberFormatException exception) {
+      } catch (NumberFormatException exception) {
         return def;
       }
     }
@@ -110,7 +109,7 @@ public class PackageUtil {
     @NotNull
     public String asString(@NotNull final String def) {
 
-      if(value == null) {
+      if (value == null) {
         return def;
       }
       return value;
@@ -140,11 +139,11 @@ public class PackageUtil {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof PackageUtil.SysPropertiesParseResult)) return false;
-      final PackageUtil.SysPropertiesParseResult other = (PackageUtil.SysPropertiesParseResult)o;
+      if (o == this) return true;
+      if (!(o instanceof PackageUtil.SysPropertiesParseResult)) return false;
+      final PackageUtil.SysPropertiesParseResult other = (PackageUtil.SysPropertiesParseResult) o;
       return Objects.equals(this.getKey(), other.getKey())
-             && Objects.equals(this.getValue(), other.getValue());
+          && Objects.equals(this.getValue(), other.getValue());
     }
 
     @Override
@@ -156,7 +155,11 @@ public class PackageUtil {
     @Override
     public String toString() {
 
-      return "PackageUtil.SysPropertiesParseResult(key=" + this.getKey() + ", value=" + this.getValue() + ")";
-  }
+      return "PackageUtil.SysPropertiesParseResult(key="
+          + this.getKey()
+          + ", value="
+          + this.getValue()
+          + ")";
+    }
   }
 }

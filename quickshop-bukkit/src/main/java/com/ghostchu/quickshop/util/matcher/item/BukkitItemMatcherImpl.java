@@ -50,34 +50,36 @@ public class BukkitItemMatcherImpl implements ItemMatcher {
    * results
    *
    * @param original The original ItemStack
-   * @param tester   The ItemStack will test matches with original itemstack.
-   *
+   * @param tester The ItemStack will test matches with original itemstack.
    * @return The result of tests
    */
   @Override
   public boolean matches(@Nullable ItemStack original, @Nullable ItemStack tester) {
 
-    if(original == null && tester == null) {
+    if (original == null && tester == null) {
 
       return true;
     }
 
     final boolean originalNull = original == null;
     final boolean testerNull = tester == null;
-    if(originalNull || testerNull) {
+    if (originalNull || testerNull) {
 
       return false;
     }
 
-    if(original.isSimilar(tester)) {
+    if (original.isSimilar(tester)) {
 
       return true;
     }
 
-    final ShopItemMatchEvent shopItemMatchEvent = new ShopItemMatchEvent(original.clone(), tester.clone()); //clone so the originals don't get messed up by implementations.
+    final ShopItemMatchEvent shopItemMatchEvent =
+        new ShopItemMatchEvent(
+            original.clone(),
+            tester.clone()); // clone so the originals don't get messed up by implementations.
     shopItemMatchEvent.callEvent();
 
-    if(shopItemMatchEvent.matches()) {
+    if (shopItemMatchEvent.matches()) {
 
       return true;
     }
@@ -88,10 +90,10 @@ public class BukkitItemMatcherImpl implements ItemMatcher {
     tester.setAmount(1);
 
     final String shopIdOrigin = plugin.platform().getItemShopId(original);
-    if(shopIdOrigin != null) {
+    if (shopIdOrigin != null) {
 
       final String shopIdTester = plugin.platform().getItemShopId(tester);
-      if(shopIdOrigin.equals(shopIdTester)) {
+      if (shopIdOrigin.equals(shopIdTester)) {
 
         return true;
       }

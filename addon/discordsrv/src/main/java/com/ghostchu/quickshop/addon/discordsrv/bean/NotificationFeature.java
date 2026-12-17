@@ -3,7 +3,8 @@ package com.ghostchu.quickshop.addon.discordsrv.bean;
 import org.jetbrains.annotations.NotNull;
 
 public enum NotificationFeature {
-  USER_SHOP_PERMISSION_CHANGED("notify-shop-permission-changed", "user.shop.permission_changed", true),
+  USER_SHOP_PERMISSION_CHANGED(
+      "notify-shop-permission-changed", "user.shop.permission_changed", true),
   USER_SHOP_PRICE_CHANGED("notify-shop-price-changed", "user.shop.price_changed", true),
   USER_SHOP_TRANSFER("notify-shop-transfer", "user.shop.transfer", true),
   USER_SHOP_OUT_OF_STOCK("notify-shop-out-of-stock", "user.shop.out_of_stock", true),
@@ -18,7 +19,8 @@ public enum NotificationFeature {
   private final String configNode;
   private final boolean playerToggleable;
 
-  NotificationFeature(final String configNode, final String databaseNode, final boolean playerToggleable) {
+  NotificationFeature(
+      final String configNode, final String databaseNode, final boolean playerToggleable) {
 
     this.configNode = configNode;
     this.databaseNode = databaseNode;

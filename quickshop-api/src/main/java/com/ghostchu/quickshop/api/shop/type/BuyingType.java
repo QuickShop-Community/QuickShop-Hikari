@@ -1,6 +1,5 @@
 package com.ghostchu.quickshop.api.shop.type;
 
-
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -115,7 +114,6 @@ public class BuyingType implements IShopType {
    * Calculates the remaining stock for the given shop.
    *
    * @param shop the shop for which the remaining stock is to be calculated
-   *
    * @return the remaining stock as an Integer, or null if it cannot be determined
    */
   @Override

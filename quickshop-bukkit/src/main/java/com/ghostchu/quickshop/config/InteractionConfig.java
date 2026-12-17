@@ -1,6 +1,5 @@
 package com.ghostchu.quickshop.config;
 
-
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -24,7 +23,6 @@ import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.dvs.versioning.BasicVersioning;
 import dev.dejvokep.boostedyaml.settings.loader.LoaderSettings;
 import dev.dejvokep.boostedyaml.settings.updater.UpdaterSettings;
-
 import java.util.Collections;
 
 /**
@@ -39,9 +37,15 @@ public class InteractionConfig extends QSConfig {
 
   public InteractionConfig() {
 
-    super("interaction.yml", "interaction.yml", Collections.emptyList(),
-          LoaderSettings.builder().setAutoUpdate(true).build(),
-          UpdaterSettings.builder().setAutoSave(true).setVersioning(new BasicVersioning("version")).build());
+    super(
+        "interaction.yml",
+        "interaction.yml",
+        Collections.emptyList(),
+        LoaderSettings.builder().setAutoUpdate(true).build(),
+        UpdaterSettings.builder()
+            .setAutoSave(true)
+            .setVersioning(new BasicVersioning("version"))
+            .build());
 
     instance = this;
   }

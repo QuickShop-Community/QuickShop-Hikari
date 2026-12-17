@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.shared;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -39,12 +40,15 @@ public class ClearSearchAction extends IconAction {
    * Creates a ClearSearchAction for right-click
    *
    * @param searchDataKey The data key for the search query
-   * @param pageDataKey   The data key for the page number
-   * @param menuName      The menu name to reopen
-   * @param menuPage      The menu page to reopen
+   * @param pageDataKey The data key for the page number
+   * @param menuName The menu name to reopen
+   * @param menuPage The menu page to reopen
    */
-  public ClearSearchAction(final String searchDataKey, final String pageDataKey,
-                           final String menuName, final int menuPage) {
+  public ClearSearchAction(
+      final String searchDataKey,
+      final String pageDataKey,
+      final String menuName,
+      final int menuPage) {
 
     super(ActionType.RIGHT_CLICK);
     this.searchDataKey = searchDataKey;
@@ -57,7 +61,7 @@ public class ClearSearchAction extends IconAction {
   public boolean onClick(final MenuClickHandler handler) {
     // Get existing viewer and modify data directly
     final java.util.Optional<MenuViewer> viewerOpt = handler.player().viewer();
-    if(viewerOpt.isPresent()) {
+    if (viewerOpt.isPresent()) {
       final MenuViewer viewer = viewerOpt.get();
 
       // Clear search and reset page on existing viewer

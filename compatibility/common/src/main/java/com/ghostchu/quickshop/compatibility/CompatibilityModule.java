@@ -7,6 +7,9 @@ import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.obj.QUserImpl;
 import com.ghostchu.quickshop.util.logging.container.ShopRemoveLog;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
@@ -19,10 +22,6 @@ import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 public abstract class CompatibilityModule extends JavaPlugin implements Listener {
 
   private QuickShopAPI api;
@@ -32,28 +31,36 @@ public abstract class CompatibilityModule extends JavaPlugin implements Listener
     return api;
   }
 
-  public List<Shop> getShops(@NotNull final String worldName, final int minX, final int minZ, final int maxX, final int maxZ) {
+  public List<Shop> getShops(
+      @NotNull final String worldName,
+      final int minX,
+      final int minZ,
+      final int maxX,
+      final int maxZ) {
 
     final List<Shop> shopsList = new ArrayList<>();
-    for(int x = minX >> 4; x <= maxX >> 4; x++) {
-      for(int z = minZ >> 4; z <= maxZ >> 4; z++) {
+    for (int x = minX >> 4; x <= maxX >> 4; x++) {
+      for (int z = minZ >> 4; z <= maxZ >> 4; z++) {
         final Map<Location, Shop> shops = this.api.getShopManager().getShops(worldName, x, z);
-        if(shops != null) {
+        if (shops != null) {
           shopsList.addAll(shops.values());
         }
       }
     }
-    final BoundingBox boundingBox = new BoundingBox(minX, Integer.MIN_VALUE, minZ, maxX, Integer.MAX_VALUE, maxZ);
-    return shopsList.stream().filter(s->boundingBox.contains(s.bukkitLocation().toVector())).toList();
+    final BoundingBox boundingBox =
+        new BoundingBox(minX, Integer.MIN_VALUE, minZ, maxX, Integer.MAX_VALUE, maxZ);
+    return shopsList.stream()
+        .filter(s -> boundingBox.contains(s.bukkitLocation().toVector()))
+        .toList();
   }
 
   public List<Shop> getShops(@NotNull final String worldName, final int chunkX, final int chunkZ) {
 
     final List<Shop> shopsList = new ArrayList<>();
-    for(int x = chunkX; x <= chunkX; x++) {
-      for(int z = chunkZ; z <= chunkZ; z++) {
+    for (int x = chunkX; x <= chunkX; x++) {
+      for (int z = chunkZ; z <= chunkZ; z++) {
         final Map<Location, Shop> shops = this.api.getShopManager().getShops(worldName, x, z);
-        if(shops != null) {
+        if (shops != null) {
           shopsList.addAll(shops.values());
         }
       }
@@ -66,7 +73,7 @@ public abstract class CompatibilityModule extends JavaPlugin implements Listener
 
     try {
       saveDefaultConfig();
-    } catch(final IllegalArgumentException ignored) {
+    } catch (final IllegalArgumentException ignored) {
     }
     this.api = QuickShopAPI.getInstance();
     getLogger().info("Loading up...");
@@ -75,7 +82,7 @@ public abstract class CompatibilityModule extends JavaPlugin implements Listener
   @Override
   public void onDisable() {
     // Plugin shutdown logic
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
     getLogger().info("Unloading...");
   }
 
@@ -84,7 +91,7 @@ public abstract class CompatibilityModule extends JavaPlugin implements Listener
     // Plugin startup logic
     try {
       saveDefaultConfig();
-    } catch(final IllegalArgumentException ignored) {
+    } catch (final IllegalArgumentException ignored) {
     }
     this.api = QuickShopAPI.getInstance();
     Bukkit.getPluginManager().registerEvents(this, this);
@@ -102,9 +109,10 @@ public abstract class CompatibilityModule extends JavaPlugin implements Listener
     getLogger().info("Reloading configuration...");
   }
 
-  public void recordDeletion(@Nullable QUser qUser, @NotNull final Shop shop, @NotNull final String reason) {
+  public void recordDeletion(
+      @Nullable QUser qUser, @NotNull final Shop shop, @NotNull final String reason) {
 
-    if(qUser == null) {
+    if (qUser == null) {
       qUser = QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "UNKNOWN", false);
     }
     this.api.logEvent(new ShopRemoveLog(qUser, reason, shop.saveToInfoStorage()));

@@ -7,9 +7,7 @@ import com.ghostchu.quickshop.api.shop.Shop;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Fire when watcher processing the shop ongoing fee
- */
+/** Fire when watcher processing the shop ongoing fee */
 public class ShopOngoingFeeEvent extends AbstractQSEvent implements QSCancellable {
 
   private final QUser player;

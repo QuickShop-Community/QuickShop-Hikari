@@ -54,13 +54,15 @@ public class ItemNameRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     return snapshot.itemName();
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
 
     return Util.getItemStackName(item, locale.getLocale());
   }

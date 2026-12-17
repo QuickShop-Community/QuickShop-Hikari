@@ -18,6 +18,9 @@ package com.ghostchu.quickshop.shop.tag;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import static com.ghostchu.quickshop.api.shop.tag.TagService.TOTAL_INDEX;
+import static com.ghostchu.quickshop.api.shop.tag.TaggingResult.NOT_FOUND;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.database.DatabaseHelper;
 import com.ghostchu.quickshop.api.shop.Shop;
@@ -28,9 +31,6 @@ import com.ghostchu.quickshop.api.shop.tag.TaggingResult;
 import com.ghostchu.quickshop.util.MsgUtil;
 import com.ghostchu.quickshop.util.pagination.Pagination;
 import com.ghostchu.quickshop.util.pagination.PaginationOptions;
-import net.kyori.adventure.text.Component;
-import org.bukkit.entity.Player;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -40,9 +40,8 @@ import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-
-import static com.ghostchu.quickshop.api.shop.tag.TagService.TOTAL_INDEX;
-import static com.ghostchu.quickshop.api.shop.tag.TaggingResult.NOT_FOUND;
+import net.kyori.adventure.text.Component;
+import org.bukkit.entity.Player;
 
 /**
  * The TagManager class handles the management of tags associated with shops and players. It allows
@@ -70,17 +69,17 @@ public class QuickShopTagManager implements TagManager {
 
   private PlayerTagIndex playerIndex(final UUID player) {
 
-    return playerIndexes.computeIfAbsent(player, id->new QuickShopPlayerTagIndex());
+    return playerIndexes.computeIfAbsent(player, id -> new QuickShopPlayerTagIndex());
   }
 
   private void cleanupPlayerIndex(final UUID player) {
 
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index == null) {
+    if (index == null) {
       return;
     }
 
-    if(index.totalTags() <= 0) {
+    if (index.totalTags() <= 0) {
       playerIndexes.remove(player);
     }
   }
@@ -88,33 +87,34 @@ public class QuickShopTagManager implements TagManager {
   /**
    * Loads all tag-related data from the database into memory.
    *
-   * This method initializes or refreshes the in-memory representation of tags and their
+   * <p>This method initializes or refreshes the in-memory representation of tags and their
    * associations by retrieving the complete tag data set from the underlying database. It should be
    * called during application startup or when a full reload of tag data is needed.
    */
   @Override
   public void loadAllFromDB() {
 
-    CompletableFuture.runAsync(() -> {
-
-      final DatabaseHelper db = plugin.getDatabaseHelper();
-      db.loadAllTags();
-    });
+    CompletableFuture.runAsync(
+        () -> {
+          final DatabaseHelper db = plugin.getDatabaseHelper();
+          db.loadAllTags();
+        });
   }
 
   @Override
-  public TaggingResult addTag(final long shopId, final UUID player, final String tag, final boolean db) {
+  public TaggingResult addTag(
+      final long shopId, final UUID player, final String tag, final boolean db) {
 
-    final ShopTags shopTags = tags.computeIfAbsent(shopId, id->new ShopTags());
-    if(shopTags.hasTag(player, tag)) {
+    final ShopTags shopTags = tags.computeIfAbsent(shopId, id -> new ShopTags());
+    if (shopTags.hasTag(player, tag)) {
       return TaggingResult.ALREADY_EXISTS;
     }
 
     shopTags.addTag(player, tag);
-    //update our index service
+    // update our index service
     playerIndex(player).addTag(shopId, tag);
-    //update our database
-    if(db) {
+    // update our database
+    if (db) {
       service.addShopTag(player, shopId, tag);
     }
     return TaggingResult.SUCCESS;
@@ -123,7 +123,7 @@ public class QuickShopTagManager implements TagManager {
   @Override
   public TaggingResult toggleTag(final long shopId, final UUID player, final String tag) {
 
-    if(hasTag(shopId, player, tag)) {
+    if (hasTag(shopId, player, tag)) {
       return removeTag(shopId, player, tag);
     }
     return addTag(shopId, player, tag);
@@ -133,7 +133,7 @@ public class QuickShopTagManager implements TagManager {
   public boolean removeAllTags() {
 
     final Iterator<Long> iterator = tags.keySet().iterator();
-    while(iterator.hasNext()) {
+    while (iterator.hasNext()) {
 
       final Long shopId = iterator.next();
       removeAllShopTags(shopId);
@@ -145,16 +145,16 @@ public class QuickShopTagManager implements TagManager {
   public boolean removeAllShopTags(final long shopId) {
 
     final ShopTags shopTags = tags.get(shopId);
-    if(shopTags == null) {
+    if (shopTags == null) {
       return false;
     }
 
-    for(final PlayerTags playerTags : shopTags.getTags()) {
+    for (final PlayerTags playerTags : shopTags.getTags()) {
       final UUID player = playerTags.player();
 
       final PlayerTagIndex index = playerIndexes.get(player);
-      if(index != null) {
-        for(final String tag : playerTags.getTags()) {
+      if (index != null) {
+        for (final String tag : playerTags.getTags()) {
           index.removeTag(shopId, tag);
         }
         cleanupPlayerIndex(player);
@@ -171,27 +171,27 @@ public class QuickShopTagManager implements TagManager {
   public boolean removeAllShopTagsBy(final long shopId, final UUID player) {
 
     final ShopTags shopTags = tags.get(shopId);
-    if(shopTags == null) {
+    if (shopTags == null) {
       return false;
     }
 
     final PlayerTags playerTags = shopTags.getTags(player);
-    if(playerTags == null || playerTags.getTags().isEmpty()) {
+    if (playerTags == null || playerTags.getTags().isEmpty()) {
       return false;
     }
 
-    //update our index service
+    // update our index service
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index != null) {
-      for(final String tag : playerTags.getTags()) {
+    if (index != null) {
+      for (final String tag : playerTags.getTags()) {
         index.removeTag(shopId, tag);
       }
       cleanupPlayerIndex(player);
     }
 
     shopTags.removeAllTags(player);
-    //remove our shop object if empty to save memory
-    if(shopTags.isEmpty()) {
+    // remove our shop object if empty to save memory
+    if (shopTags.isEmpty()) {
       tags.remove(shopId);
     }
 
@@ -202,20 +202,20 @@ public class QuickShopTagManager implements TagManager {
   @Override
   public boolean removeAllPlayerTags(final UUID player) {
 
-    //update our index service
+    // update our index service
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index == null || index.totalTags() <= 0) {
+    if (index == null || index.totalTags() <= 0) {
       return false;
     }
 
     final Iterator<Long> iterator = tags.keySet().iterator();
-    while(iterator.hasNext()) {
+    while (iterator.hasNext()) {
 
       final Long shopId = iterator.next();
       removeAllShopTagsBy(shopId, player);
     }
 
-    //update our index service
+    // update our index service
     playerIndexes.remove(player);
     return true;
   }
@@ -224,7 +224,7 @@ public class QuickShopTagManager implements TagManager {
   public int totalTags() {
 
     int total = 0;
-    for(final PlayerTagIndex index : playerIndexes.values()) {
+    for (final PlayerTagIndex index : playerIndexes.values()) {
       total += index.totalTags();
     }
     return total;
@@ -234,7 +234,7 @@ public class QuickShopTagManager implements TagManager {
   public int totalTagsByPlayer(final UUID player) {
 
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index == null) {
+    if (index == null) {
       return 0;
     }
     return index.totalTags();
@@ -245,16 +245,16 @@ public class QuickShopTagManager implements TagManager {
 
     final TreeMap<Long, Integer> count = new TreeMap<>();
     final PlayerTagIndex index = playerIndexes.get(player);
-    //check out index service
-    if(index == null) {
+    // check out index service
+    if (index == null) {
       count.put(TOTAL_INDEX, 0);
       return count;
     }
 
     int total = 0;
-    for(final Long shopId : index.shops()) {
+    for (final Long shopId : index.shops()) {
       final int size = index.getTags(shopId).size();
-      if(size <= 0) {
+      if (size <= 0) {
         continue;
       }
 
@@ -262,7 +262,7 @@ public class QuickShopTagManager implements TagManager {
       total += size;
     }
 
-    //our total count
+    // our total count
     count.put(TOTAL_INDEX, total);
     return count;
   }
@@ -271,17 +271,17 @@ public class QuickShopTagManager implements TagManager {
   public Set<String> tagsFilteredByShop(final UUID player, final long shopId) {
 
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index != null) {
+    if (index != null) {
       return index.getTags(shopId);
     }
 
     final ShopTags shopTags = tags.get(shopId);
-    if(shopTags == null) {
+    if (shopTags == null) {
       return Collections.emptySet();
     }
 
     final PlayerTags playerTags = shopTags.getTags(player);
-    if(playerTags == null) {
+    if (playerTags == null) {
       return Collections.emptySet();
     }
 
@@ -292,7 +292,7 @@ public class QuickShopTagManager implements TagManager {
   public List<Long> shopsFilteredByTag(final UUID player, final String tag) {
 
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index == null) {
+    if (index == null) {
       return Collections.emptyList();
     }
 
@@ -303,89 +303,100 @@ public class QuickShopTagManager implements TagManager {
   public List<Long> shopsFilteredByTags(final UUID player, final List<String> filterTags) {
 
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index == null || filterTags.isEmpty()) {
+    if (index == null || filterTags.isEmpty()) {
       return Collections.emptyList();
     }
 
     Set<Long> result = null;
 
-    for(final String tag : filterTags) {
+    for (final String tag : filterTags) {
       final Set<Long> shops = index.getShops(tag);
-      if(shops.isEmpty()) {
+      if (shops.isEmpty()) {
         return Collections.emptyList();
       }
 
-      if(result == null) {
+      if (result == null) {
         result = ConcurrentHashMap.newKeySet();
         result.addAll(shops);
         continue;
       }
 
       result.retainAll(shops);
-      if(result.isEmpty()) {
+      if (result.isEmpty()) {
         return Collections.emptyList();
       }
     }
 
-    return result == null? Collections.emptyList() : Collections.unmodifiableList(new ArrayList<>(result));
+    return result == null
+        ? Collections.emptyList()
+        : Collections.unmodifiableList(new ArrayList<>(result));
   }
 
   @Override
-  public void listShopsByFilter(final Player player,
-                                final String commandLabel,
-                                final int page,
-                                final List<String> filterTags,
-                                final String type,
-                                final String titleNode,
-                                final String noEntries) {
+  public void listShopsByFilter(
+      final Player player,
+      final String commandLabel,
+      final int page,
+      final List<String> filterTags,
+      final String type,
+      final String titleNode,
+      final String noEntries) {
 
     final List<Long> shopIds = shopsFilteredByTags(player.getUniqueId(), filterTags);
-    if(shopIds.isEmpty()) {
+    if (shopIds.isEmpty()) {
       plugin.text().of(player, noEntries).send();
       return;
     }
 
-    final PaginationOptions<Long> options = PaginationOptions
-            .builder()
+    final PaginationOptions<Long> options =
+        PaginationOptions.builder()
             .setCommand(commandLabel + " " + type + " list")
             .setCurrentPage(page)
             .setEntries(shopIds)
             .setMaxPerPage(MAX_PER_PAGE)
-            .setEntryConsumer((pos, entry)->{
+            .setEntryConsumer(
+                (pos, entry) -> {
+                  final Shop shop = plugin.getShopManager().getShop((Long) entry);
+                  if (shop == null) {
+                    return;
+                  }
 
-              final Shop shop = plugin.getShopManager().getShop((Long)entry);
-              if(shop == null) {
-                return;
-              }
+                  // TODO: Option to teleport through list? Maybe add a /qs teleport command for
+                  // this?
+                  // final boolean canTeleport = plugin.perm().hasPermission(sender,
+                  // "quickshop.tagged.teleport");
+                  // final Component tpComponent = plugin.text().of(sender,
+                  // "tags.tag.list-tag-shop-entry-tp", commandLabel + " tp ").forLocale();
 
-              //TODO: Option to teleport through list? Maybe add a /qs teleport command for this?
-              //final boolean canTeleport = plugin.perm().hasPermission(sender, "quickshop.tagged.teleport");
-              //final Component tpComponent = plugin.text().of(sender, "tags.tag.list-tag-shop-entry-tp", commandLabel + " tp ").forLocale();
-
-
-              MsgUtil.sendDirectMessage(player, MsgUtil.buildShopHoverTag(player, shop, true,
-                                                                          (int)pos, commandLabel + " " + type + " " + entry));
-            })
+                  MsgUtil.sendDirectMessage(
+                      player,
+                      MsgUtil.buildShopHoverTag(
+                          player, shop, true, (int) pos, commandLabel + " " + type + " " + entry));
+                })
             .setHeaderLanguageKey("pagination.header")
-            .setFooterLanguageKey("pagination.footer").build();
+            .setFooterLanguageKey("pagination.footer")
+            .build();
 
     final Pagination<Long> shops = new Pagination<>(options);
 
-
-    final Component titleComponent = plugin.text().of(player, titleNode, shopIds.size()).forLocale();
+    final Component titleComponent =
+        plugin.text().of(player, titleNode, shopIds.size()).forLocale();
 
     shops.printHeader(player, titleComponent, shops.page(), shops.totalPages());
     shops.printEntries(player);
-    shops.printFooter(player, options.command() + " " + shops.previousPage(),
-                      shops.page(), shops.totalPages(),
-                      options.command() + " " + shops.nextPage());
+    shops.printFooter(
+        player,
+        options.command() + " " + shops.previousPage(),
+        shops.page(),
+        shops.totalPages(),
+        options.command() + " " + shops.nextPage());
   }
 
   @Override
   public boolean hasTag(final long shopId, final UUID player, final String tag) {
 
     final ShopTags shopTags = tags.get(shopId);
-    if(shopTags == null) {
+    if (shopTags == null) {
       return false;
     }
     return shopTags.hasTag(player, tag);
@@ -395,7 +406,7 @@ public class QuickShopTagManager implements TagManager {
   public boolean removeTag(final UUID player, final String tag) {
 
     final Iterator<Long> iterator = tags.keySet().iterator();
-    while(iterator.hasNext()) {
+    while (iterator.hasNext()) {
       final Long shopId = iterator.next();
       removeTag(shopId, player, tag);
     }
@@ -406,27 +417,27 @@ public class QuickShopTagManager implements TagManager {
   public TaggingResult removeTag(final long shopId, final UUID player, final String tag) {
 
     final ShopTags shopTags = tags.get(shopId);
-    if(shopTags == null) {
+    if (shopTags == null) {
       return NOT_FOUND;
     }
 
-    if(!shopTags.hasTag(player, tag)) {
+    if (!shopTags.hasTag(player, tag)) {
       return NOT_FOUND;
     }
 
     shopTags.removeTag(player, tag);
-    //update our index service
+    // update our index service
     final PlayerTagIndex index = playerIndexes.get(player);
-    if(index != null) {
+    if (index != null) {
 
       index.removeTag(shopId, tag);
     }
 
-    //update our database
+    // update our database
     service.removeShopTag(player, shopId, tag);
 
-    //remove our shop object if empty to save memory
-    if(shopTags.isEmpty()) {
+    // remove our shop object if empty to save memory
+    if (shopTags.isEmpty()) {
       tags.remove(shopId);
     }
 

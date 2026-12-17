@@ -1,5 +1,7 @@
 package com.ghostchu.quickshop.addon.list.command;
 
+import static com.ghostchu.quickshop.util.Util.getPlayerList;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.command.CommandHandler;
 import com.ghostchu.quickshop.api.command.CommandParser;
@@ -7,15 +9,12 @@ import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.util.ChatSheetPrinter;
 import com.ghostchu.quickshop.util.MsgUtil;
-import org.bukkit.entity.Player;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
-
-import static com.ghostchu.quickshop.util.Util.getPlayerList;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class SubCommand_List implements CommandHandler<Player> {
 
@@ -29,16 +28,19 @@ public class SubCommand_List implements CommandHandler<Player> {
   }
 
   @Override
-  public void onCommand(final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     int page = 1;
-    if(parser.getArgs().isEmpty()) {
+    if (parser.getArgs().isEmpty()) {
       lookupSelf(sender, page);
       return;
     }
-    if(!CommonUtil.isInteger(parser.getArgs().getFirst())) {
-      if(parser.getArgs().size() >= 2) {
-        if(!CommonUtil.isInteger(parser.getArgs().get(1))) {
+    if (!CommonUtil.isInteger(parser.getArgs().getFirst())) {
+      if (parser.getArgs().size() >= 2) {
+        if (!CommonUtil.isInteger(parser.getArgs().get(1))) {
           quickshop.text().of(sender, "not-a-number", parser.getArgs().get(1)).send();
           return;
         }
@@ -52,14 +54,17 @@ public class SubCommand_List implements CommandHandler<Player> {
   }
 
   @Override
-  public @Nullable List<String> onTabComplete(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public @Nullable List<String> onTabComplete(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
-    if(parser.getArgs().size() == 1) {
-      if(quickshop.perm().hasPermission(sender, "quickshopaddon.list.other")) {
+    if (parser.getArgs().size() == 1) {
+      if (quickshop.perm().hasPermission(sender, "quickshopaddon.list.other")) {
         return getPlayerList(sender);
       }
     }
-    if(parser.getArgs().size() == 2) {
+    if (parser.getArgs().size() == 2) {
       return List.of("[<page>]");
     }
     return Collections.emptyList();
@@ -67,16 +72,17 @@ public class SubCommand_List implements CommandHandler<Player> {
 
   private void lookupSelf(final Player sender, final int page) {
 
-    if(!quickshop.perm().hasPermission(sender, "quickshopaddon.list.self")) {
+    if (!quickshop.perm().hasPermission(sender, "quickshopaddon.list.self")) {
       quickshop.text().of(sender, "no-permission").send();
       return;
     }
     lookup(sender, sender.getUniqueId(), page);
   }
 
-  private void lookupOther(@NotNull final Player sender, @NotNull final String userName, final int page) {
+  private void lookupOther(
+      @NotNull final Player sender, @NotNull final String userName, final int page) {
 
-    if(!quickshop.perm().hasPermission(sender, "quickshopaddon.list.other")) {
+    if (!quickshop.perm().hasPermission(sender, "quickshopaddon.list.other")) {
       quickshop.text().of(sender, "no-permission").send();
       return;
     }
@@ -84,10 +90,11 @@ public class SubCommand_List implements CommandHandler<Player> {
     lookup(sender, targetUser, page);
   }
 
-  private void lookup(@NotNull final Player sender, @NotNull final UUID lookupUser, final int page) {
+  private void lookup(
+      @NotNull final Player sender, @NotNull final UUID lookupUser, final int page) {
 
     String name = quickshop.getPlayerFinder().uuid2Name(lookupUser);
-    if(CommonUtil.isEmptyString(name)) {
+    if (CommonUtil.isEmptyString(name)) {
       name = "Unknown";
     }
     final List<Shop> shops = quickshop.getShopManager().getAllShops(lookupUser);
@@ -97,10 +104,19 @@ public class SubCommand_List implements CommandHandler<Player> {
     int counter = 0;
     int loopCounter = 0;
     printer.printHeader();
-    printer.printLine(quickshop.text().of(sender, "addon.list.table-prefix-pageable", name, page, (int)Math.ceil((double)shops.size() / pageSize)).forLocale());
-    for(final Shop shop : shops) {
+    printer.printLine(
+        quickshop
+            .text()
+            .of(
+                sender,
+                "addon.list.table-prefix-pageable",
+                name,
+                page,
+                (int) Math.ceil((double) shops.size() / pageSize))
+            .forLocale());
+    for (final Shop shop : shops) {
       counter++;
-      if(counter <= startPos) {
+      if (counter <= startPos) {
         continue;
       }
       /*String shopName = shop.getShopName();
@@ -124,11 +140,10 @@ public class SubCommand_List implements CommandHandler<Player> {
       printer.printLine(MsgUtil.buildShopHover(sender, shop, true, counter));
 
       loopCounter++;
-      if(loopCounter >= pageSize) {
+      if (loopCounter >= pageSize) {
         break;
       }
     }
     printer.printFooter();
-
   }
 }

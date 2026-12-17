@@ -3,7 +3,6 @@ package com.ghostchu.quickshop.util.logging.container;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.IShopType;
 import com.ghostchu.quickshop.api.shop.ShopInfoStorage;
-
 import java.util.Objects;
 
 public class ShopPurchaseLog {
@@ -18,7 +17,15 @@ public class ShopPurchaseLog {
   private double balance;
   private double tax;
 
-  public ShopPurchaseLog(final ShopInfoStorage shop, final IShopType type, final QUser trader, final String itemName, final String itemStack, final int amount, final double balance, final double tax) {
+  public ShopPurchaseLog(
+      final ShopInfoStorage shop,
+      final IShopType type,
+      final QUser trader,
+      final String itemName,
+      final String itemStack,
+      final int amount,
+      final double balance,
+      final double tax) {
 
     this.shop = shop;
     this.type = type;
@@ -113,28 +120,52 @@ public class ShopPurchaseLog {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopPurchaseLog)) return false;
-    final ShopPurchaseLog other = (ShopPurchaseLog)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopPurchaseLog)) return false;
+    final ShopPurchaseLog other = (ShopPurchaseLog) o;
     return this.getAmount() == other.getAmount()
-           && Double.compare(this.getBalance(), other.getBalance()) == 0
-           && Double.compare(this.getTax(), other.getTax()) == 0
-           && Objects.equals(this.getShop(), other.getShop())
-           && Objects.equals(this.getType(), other.getType())
-           && Objects.equals(this.getTrader(), other.getTrader())
-           && Objects.equals(this.getItemName(), other.getItemName())
-           && Objects.equals(this.getItemStack(), other.getItemStack());
+        && Double.compare(this.getBalance(), other.getBalance()) == 0
+        && Double.compare(this.getTax(), other.getTax()) == 0
+        && Objects.equals(this.getShop(), other.getShop())
+        && Objects.equals(this.getType(), other.getType())
+        && Objects.equals(this.getTrader(), other.getTrader())
+        && Objects.equals(this.getItemName(), other.getItemName())
+        && Objects.equals(this.getItemStack(), other.getItemStack());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.getAmount(), this.getBalance(), this.getTax(), this.getShop(), this.getType(), this.getTrader(), this.getItemName(), this.getItemStack());
+    return Objects.hash(
+        this.getAmount(),
+        this.getBalance(),
+        this.getTax(),
+        this.getShop(),
+        this.getType(),
+        this.getTrader(),
+        this.getItemName(),
+        this.getItemStack());
   }
 
   @Override
   public String toString() {
 
-    return "ShopPurchaseLog(shop=" + this.getShop() + ", type=" + this.getType() + ", trader=" + this.getTrader() + ", itemName=" + this.getItemName() + ", itemStack=" + this.getItemStack() + ", amount=" + this.getAmount() + ", balance=" + this.getBalance() + ", tax=" + this.getTax() + ")";
+    return "ShopPurchaseLog(shop="
+        + this.getShop()
+        + ", type="
+        + this.getType()
+        + ", trader="
+        + this.getTrader()
+        + ", itemName="
+        + this.getItemName()
+        + ", itemStack="
+        + this.getItemStack()
+        + ", amount="
+        + this.getAmount()
+        + ", balance="
+        + this.getBalance()
+        + ", tax="
+        + this.getTax()
+        + ")";
   }
 }

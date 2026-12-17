@@ -18,9 +18,8 @@ package com.ghostchu.quickshop.api.shop.trading;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.jetbrains.annotations.Nullable;
-
 import java.math.BigDecimal;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TradePreview
@@ -28,9 +27,12 @@ import java.math.BigDecimal;
  * @author creatorfromhell
  * @since 6.3.0.0
  */
-public record TradePreview(TradeType tradeType, int requestedAmount, int allowedAmount,
-                           BigDecimal unitPrice,
-                           BigDecimal totalPrice, boolean allowed,
-                           @Nullable TradeFailureReason limitingReason,
-                           @Nullable String debugMessage) {
-}
+public record TradePreview(
+    TradeType tradeType,
+    int requestedAmount,
+    int allowedAmount,
+    BigDecimal unitPrice,
+    BigDecimal totalPrice,
+    boolean allowed,
+    @Nullable TradeFailureReason limitingReason,
+    @Nullable String debugMessage) {}

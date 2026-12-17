@@ -14,26 +14,26 @@ public class QuickExecutor {
   private static ExecutorService COMMON_EXECUTOR = Executors.newCachedThreadPool();
   private static ExecutorService PRIMARY_PROFILE_IO_EXECUTOR = Executors.newWorkStealingPool(16);
   private static ExecutorService SECONDARY_PROFILE_IO_EXECUTOR = Executors.newWorkStealingPool(2);
-  private static final ExecutorService ERROR_REPORT_EXECUTOR = new ThreadPoolExecutor(
+  private static final ExecutorService ERROR_REPORT_EXECUTOR =
+      new ThreadPoolExecutor(
           1,
           1,
           60L,
           TimeUnit.SECONDS,
-          new LinkedBlockingQueue<>(100),r -> {
+          new LinkedBlockingQueue<>(100),
+          r -> {
             Thread t = new Thread(r, "QuickShop-ErrorReporter");
             t.setDaemon(true);
             return t;
-    }, new ThreadPoolExecutor.DiscardPolicy());
+          },
+          new ThreadPoolExecutor.DiscardPolicy());
 
   static {
     HIKARICP_EXECUTOR = provideHikariCPExecutor();
     SHOP_HISTORY_QUERY_EXECUTOR = provideShopHistoryQueryExecutor();
   }
 
-  private QuickExecutor() {
-
-
-  }
+  private QuickExecutor() {}
 
   public static ExecutorService provideShopHistoryQueryExecutor() {
 
@@ -42,7 +42,8 @@ public class QuickExecutor {
 
   public static ExecutorService provideHikariCPExecutor() {
 
-    return Executors.newThreadPerTaskExecutor(Thread.ofVirtual().name("QuickShop-Database-Worker-", 0).factory());
+    return Executors.newThreadPerTaskExecutor(
+        Thread.ofVirtual().name("QuickShop-Database-Worker-", 0).factory());
   }
 
   public static ExecutorService getErrorReportExecutor() {
@@ -94,7 +95,8 @@ public class QuickExecutor {
     return SECONDARY_PROFILE_IO_EXECUTOR;
   }
 
-  public static void setSecondaryProfileIoExecutor(final ExecutorService secondaryProfileIoExecutor) {
+  public static void setSecondaryProfileIoExecutor(
+      final ExecutorService secondaryProfileIoExecutor) {
 
     SECONDARY_PROFILE_IO_EXECUTOR = secondaryProfileIoExecutor;
   }

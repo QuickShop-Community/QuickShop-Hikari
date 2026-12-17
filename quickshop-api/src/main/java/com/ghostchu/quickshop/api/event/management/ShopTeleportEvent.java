@@ -35,14 +35,21 @@ public class ShopTeleportEvent extends ShopEvent {
   protected final Player player;
   protected Location teleportLocation;
 
-  public ShopTeleportEvent(final @NotNull Shop shop, final @NotNull Player player, final @NotNull Location teleportLocation) {
+  public ShopTeleportEvent(
+      final @NotNull Shop shop,
+      final @NotNull Player player,
+      final @NotNull Location teleportLocation) {
 
     super(shop);
     this.player = player;
     this.teleportLocation = teleportLocation;
   }
 
-  public ShopTeleportEvent(final Phase phase, final @NotNull Shop shop, final @NotNull Player player, final @NotNull Location teleportLocation) {
+  public ShopTeleportEvent(
+      final Phase phase,
+      final @NotNull Shop shop,
+      final @NotNull Player player,
+      final @NotNull Location teleportLocation) {
 
     super(phase, shop);
     this.player = player;
@@ -53,7 +60,6 @@ public class ShopTeleportEvent extends ShopEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override

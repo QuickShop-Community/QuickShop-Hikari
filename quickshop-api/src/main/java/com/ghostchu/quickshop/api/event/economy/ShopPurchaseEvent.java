@@ -9,19 +9,14 @@ import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Calling when purchaser purchased a shop
- */
+/** Calling when purchaser purchased a shop */
 public class ShopPurchaseEvent extends AbstractQSEvent implements QSCancellable {
 
-  @NotNull
-  private final Shop shop;
+  @NotNull private final Shop shop;
 
-  @NotNull
-  private final QUser purchaser;
+  @NotNull private final QUser purchaser;
 
-  @NotNull
-  private final InventoryWrapper purchaserInventory;
+  @NotNull private final InventoryWrapper purchaserInventory;
 
   private final int amount;
   private double total;
@@ -33,14 +28,19 @@ public class ShopPurchaseEvent extends AbstractQSEvent implements QSCancellable 
    * Builds a new shop purchase event Will called when purchase starting For recording purchase,
    * please listen to ShopSuccessPurchaseEvent.
    *
-   * @param shop               The shop bought from
-   * @param purchaser          The player buying, may offline if purchase by plugin
+   * @param shop The shop bought from
+   * @param purchaser The player buying, may offline if purchase by plugin
    * @param purchaserInventory The purchaseing target inventory, *MAY NOT A PLAYER INVENTORY IF
-   *                           PLUGIN PURCHASE THIS*
-   * @param amount             The amount they're buying
-   * @param total              The total balance in this purchase
+   *     PLUGIN PURCHASE THIS*
+   * @param amount The amount they're buying
+   * @param total The total balance in this purchase
    */
-  public ShopPurchaseEvent(@NotNull final Shop shop, @NotNull final QUser purchaser, @NotNull final InventoryWrapper purchaserInventory, final int amount, final double total) {
+  public ShopPurchaseEvent(
+      @NotNull final Shop shop,
+      @NotNull final QUser purchaser,
+      @NotNull final InventoryWrapper purchaserInventory,
+      final int amount,
+      final double total) {
 
     this.shop = shop;
     this.purchaser = purchaser;

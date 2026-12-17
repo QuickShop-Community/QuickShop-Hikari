@@ -29,22 +29,22 @@ import com.ghostchu.quickshop.api.shop.display.PacketHandler;
 import com.ghostchu.quickshop.shop.display.virtual.packet.PacketEventsHandler;
 import com.ghostchu.quickshop.shop.display.virtual.packet.ProtocolLibHandler;
 import com.ghostchu.quickshop.util.logger.Log;
-import org.bukkit.Bukkit;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.bukkit.Bukkit;
+import org.jetbrains.annotations.NotNull;
 
 public class VirtualDisplayItemManager implements DisplayManager<VirtualDisplayItem<?>> {
 
   private static VirtualDisplayItemManager instance;
   public final Map<Long, Integer> shopEntities = new ConcurrentHashMap<>();
   protected final Map<String, PacketHandler<?>> packetHandlers = new LinkedHashMap<>();
-  private final ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, VirtualDisplayItem<?>>> chunksMapping = new ConcurrentHashMap<>();
+  private final ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, VirtualDisplayItem<?>>>
+      chunksMapping = new ConcurrentHashMap<>();
   private final QuickShop plugin;
   private final AtomicInteger entityIdCounter;
   private PacketHandler<?> packetHandler;
@@ -55,28 +55,36 @@ public class VirtualDisplayItemManager implements DisplayManager<VirtualDisplayI
 
     instance = this;
 
-    //We handle our default packet handlers
+    // We handle our default packet handlers
     addHandler(new PacketEventsHandler());
     addHandler(new ProtocolLibHandler());
 
     setHandler();
 
-    if(this.packetHandler != null) {
+    if (this.packetHandler != null) {
       this.plugin = plugin;
 
       final PacketHandlerInitEvent initEvent = new PacketHandlerInitEvent(this.packetHandler);
-      if(initEvent.callCancellableEvent()) {
+      if (initEvent.callCancellableEvent()) {
 
-        Log.debug("Canceled the initialization of PacketHandler: " + this.packetHandler.identifier());
-        throw new IllegalStateException("No suitable packet handler found for virtual display item management. Please make sure either PacketEvents or ProtocolLib is installed.");
+        Log.debug(
+            "Canceled the initialization of PacketHandler: " + this.packetHandler.identifier());
+        throw new IllegalStateException(
+            "No suitable packet handler found for virtual display item management. Please make sure either PacketEvents or ProtocolLib is installed.");
       } else {
 
         this.packetHandler.initialize();
         // ProtocolLib is being phased out in favour of PacketEvents for virtual displays.
-        if("protocollib".equals(this.packetHandler.identifier())) {
+        if ("protocollib".equals(this.packetHandler.identifier())) {
 
-          plugin.logger().warn("ProtocolLib is currently used for virtual displays. QuickShop-Hikari will migrate virtual display support to PacketEvents; ProtocolLib support will be removed in a future release.");
-          plugin.logger().warn("Install PacketEvents and set shop.display-protocol to \"packetevents\" to prepare for the migration.");
+          plugin
+              .logger()
+              .warn(
+                  "ProtocolLib is currently used for virtual displays. QuickShop-Hikari will migrate virtual display support to PacketEvents; ProtocolLib support will be removed in a future release.");
+          plugin
+              .logger()
+              .warn(
+                  "Install PacketEvents and set shop.display-protocol to \"packetevents\" to prepare for the migration.");
         }
       }
       this.entityIdCounter = new AtomicInteger(Integer.MAX_VALUE);
@@ -84,7 +92,8 @@ public class VirtualDisplayItemManager implements DisplayManager<VirtualDisplayI
       load();
     } else {
 
-      throw new IllegalStateException("No suitable packet handler found for virtual display item management. Please make sure either PacketEvents or ProtocolLib is installed.");
+      throw new IllegalStateException(
+          "No suitable packet handler found for virtual display item management. Please make sure either PacketEvents or ProtocolLib is installed.");
     }
   }
 
@@ -96,57 +105,64 @@ public class VirtualDisplayItemManager implements DisplayManager<VirtualDisplayI
   /**
    * Retrieves a mapping between ShopChunk objects and their associated lists of display entities.
    *
-   * This method provides access to the internal data structure used by the display manager to store
-   * and organize displays according to their respective ShopChunk locations. The returned mapping
-   * allows efficient retrieval, addition, or removal of display entities based on chunk-specific
-   * contexts.
+   * <p>This method provides access to the internal data structure used by the display manager to
+   * store and organize displays according to their respective ShopChunk locations. The returned
+   * mapping allows efficient retrieval, addition, or removal of display entities based on
+   * chunk-specific contexts.
    *
    * @return A {@code ConcurrentHashMap} where the keys represent {@code ShopChunk} objects, and the
-   * values are lists of display entities of type {@code T} associated with the respective chunks.
+   *     values are lists of display entities of type {@code T} associated with the respective
+   *     chunks.
    */
   @Override
-  public ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, VirtualDisplayItem<?>>> chunksMapping() {
+  public ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, VirtualDisplayItem<?>>>
+      chunksMapping() {
 
     return chunksMapping;
   }
 
   public void setHandler() {
 
-    final String preferred = QuickShop.getInstance().getConfig().getString("shop.display-protocol", "protocollib").toLowerCase(Locale.ROOT);
+    final String preferred =
+        QuickShop.getInstance()
+            .getConfig()
+            .getString("shop.display-protocol", "protocollib")
+            .toLowerCase(Locale.ROOT);
 
-    //attempt to use the preferred packet handler.
+    // attempt to use the preferred packet handler.
     final PacketHandler<?> handler = packetHandlers.get(preferred);
-    if(handler != null && Bukkit.getPluginManager().getPlugin(handler.pluginName()) != null) {
+    if (handler != null && Bukkit.getPluginManager().getPlugin(handler.pluginName()) != null) {
 
       this.packetHandler = handler;
       return;
     }
 
-    for(final PacketHandler<?> packetHandler : packetHandlers.values()) {
+    for (final PacketHandler<?> packetHandler : packetHandlers.values()) {
 
-      if(Bukkit.getPluginManager().getPlugin(packetHandler.pluginName()) != null) {
+      if (Bukkit.getPluginManager().getPlugin(packetHandler.pluginName()) != null) {
 
         this.packetHandler = packetHandler;
       }
     }
   }
 
-
   @Override
   public void load() {
 
     Log.debug("Attempting to load packet factory...");
 
-    final Optional<PacketFactory<?>> factoryOptional = packetHandler.factory(plugin.platform().getMinecraftVersion());
-    if(factoryOptional.isEmpty()) {
+    final Optional<PacketFactory<?>> factoryOptional =
+        packetHandler.factory(plugin.platform().getMinecraftVersion());
+    if (factoryOptional.isEmpty()) {
 
-      throw new IllegalStateException("No PacketFactory found for platform version " + plugin.platform().getMinecraftVersion());
+      throw new IllegalStateException(
+          "No PacketFactory found for platform version " + plugin.platform().getMinecraftVersion());
     }
 
     this.packetFactory = factoryOptional.get();
     Log.debug("Attempting to register chunk packet listeners...");
 
-    if(packetFactory != null) {
+    if (packetFactory != null) {
 
       packetFactory.registerSendChunk();
       packetFactory.registerUnloadChunk();
@@ -157,7 +173,7 @@ public class VirtualDisplayItemManager implements DisplayManager<VirtualDisplayI
   public void unload() {
 
     Log.debug("Unregistering the packet listener...");
-    if(packetFactory != null) {
+    if (packetFactory != null) {
 
       packetFactory.unregisterSendChunk();
       packetFactory.unregisterUnloadChunk();
@@ -179,7 +195,7 @@ public class VirtualDisplayItemManager implements DisplayManager<VirtualDisplayI
   public void addHandler(final PacketHandler<?> packetHandler) {
 
     final PacketHandlerAddedEvent addedEvent = new PacketHandlerAddedEvent(packetHandler);
-    if(addedEvent.callCancellableEvent()) {
+    if (addedEvent.callCancellableEvent()) {
 
       Log.debug("Canceled the addition of PacketHandler: " + packetHandler.identifier());
 

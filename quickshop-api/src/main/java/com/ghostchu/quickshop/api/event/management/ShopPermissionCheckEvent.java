@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.management;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -19,9 +20,8 @@ package com.ghostchu.quickshop.api.event.management;
 
 import com.ghostchu.quickshop.api.event.Phase;
 import com.ghostchu.quickshop.api.shop.Shop;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.UUID;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * ShopPermissionEvent
@@ -36,9 +36,12 @@ public class ShopPermissionCheckEvent extends ShopEvent {
   private final String permissionNode;
   private boolean hasPermission;
 
-  public ShopPermissionCheckEvent(final @NotNull Shop shop, final @NotNull UUID playerUUID,
-                                  final @NotNull String pluginNamespace, final @NotNull String permissionNode,
-                                  final boolean hasPermission) {
+  public ShopPermissionCheckEvent(
+      final @NotNull Shop shop,
+      final @NotNull UUID playerUUID,
+      final @NotNull String pluginNamespace,
+      final @NotNull String permissionNode,
+      final boolean hasPermission) {
 
     super(Phase.MAIN, shop);
 
@@ -48,9 +51,13 @@ public class ShopPermissionCheckEvent extends ShopEvent {
     this.hasPermission = hasPermission;
   }
 
-  public ShopPermissionCheckEvent(final Phase phase, final @NotNull Shop shop, final UUID playerUUID,
-                                  final String pluginNamespace, final String permissionNode,
-                                  final boolean hasPermission) {
+  public ShopPermissionCheckEvent(
+      final Phase phase,
+      final @NotNull Shop shop,
+      final UUID playerUUID,
+      final String pluginNamespace,
+      final String permissionNode,
+      final boolean hasPermission) {
 
     super(phase, shop);
     this.playerUUID = playerUUID;
@@ -63,14 +70,18 @@ public class ShopPermissionCheckEvent extends ShopEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopPermissionCheckEvent clone(final Phase newPhase) {
 
-    return new ShopPermissionCheckEvent(newPhase, this.shop, this.playerUUID, this.pluginNamespace,
-                                        this.permissionNode, this.hasPermission);
+    return new ShopPermissionCheckEvent(
+        newPhase,
+        this.shop,
+        this.playerUUID,
+        this.pluginNamespace,
+        this.permissionNode,
+        this.hasPermission);
   }
 
   public UUID playerUUID() {

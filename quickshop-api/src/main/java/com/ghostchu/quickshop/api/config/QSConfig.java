@@ -24,9 +24,6 @@ import com.ghostchu.simplereloadlib.ReloadStatus;
 import com.ghostchu.simplereloadlib.Reloadable;
 import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.settings.Settings;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -35,6 +32,8 @@ import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * QSConfig
@@ -51,7 +50,11 @@ public class QSConfig implements Reloadable {
   protected YamlDocument yaml;
   protected Settings[] settings;
 
-  public QSConfig(final String fileName, final String defaults, final List<String> nodes, final Settings... settings) {
+  public QSConfig(
+      final String fileName,
+      final String defaults,
+      final List<String> nodes,
+      final Settings... settings) {
 
     this.defaults = defaults;
     this.fileName = fileName;
@@ -60,23 +63,27 @@ public class QSConfig implements Reloadable {
 
     this.settings = settings;
 
-    if(!file.exists()) {
-      QuickShopAPI.getPluginInstance().getLogger().warning("Configuration file doesn't exist, creating new one. File Name:" + fileName);
+    if (!file.exists()) {
+      QuickShopAPI.getPluginInstance()
+          .getLogger()
+          .warning("Configuration file doesn't exist, creating new one. File Name:" + fileName);
     }
   }
 
   public boolean load() {
 
-    try(final InputStream in = getResource(defaults)) {
+    try (final InputStream in = getResource(defaults)) {
 
-      if(in != null) {
+      if (in != null) {
         this.yaml = YamlDocument.create(file, in, settings);
 
         return true;
       }
-    } catch(final IOException ignore) {
+    } catch (final IOException ignore) {
 
-      QuickShopAPI.getPluginInstance().getLogger().warning("Error while creating config \"" + file.getName() + "\".");
+      QuickShopAPI.getPluginInstance()
+          .getLogger()
+          .warning("Error while creating config \"" + file.getName() + "\".");
       return false;
     }
     return false;
@@ -98,16 +105,18 @@ public class QSConfig implements Reloadable {
 
       yaml.save(file);
       return true;
-    } catch(final IOException ignore) {
+    } catch (final IOException ignore) {
 
-      QuickShopAPI.getPluginInstance().getLogger().warning("Error while saving config \"" + nodes.get(0) + "\".");
+      QuickShopAPI.getPluginInstance()
+          .getLogger()
+          .warning("Error while saving config \"" + nodes.get(0) + "\".");
       return false;
     }
   }
 
   public void setComment(final String route, final List<String> comments) {
 
-    if(yaml.contains(route)) {
+    if (yaml.contains(route)) {
       yaml.getBlock(route).setComments(comments);
     }
   }
@@ -121,7 +130,7 @@ public class QSConfig implements Reloadable {
 
     try {
       final URL url = this.getClass().getClassLoader().getResource(filename);
-      if(url == null) {
+      if (url == null) {
         return null;
       } else {
 
@@ -130,7 +139,7 @@ public class QSConfig implements Reloadable {
 
         return connection.getInputStream();
       }
-    } catch(final IOException ignore) {
+    } catch (final IOException ignore) {
       return null;
     }
   }
@@ -140,7 +149,9 @@ public class QSConfig implements Reloadable {
 
     load();
 
-    QuickShopAPI.getPluginInstance().getLogger().info("Configuration reloaded successfully. File Name:" + fileName);
+    QuickShopAPI.getPluginInstance()
+        .getLogger()
+        .info("Configuration reloaded successfully. File Name:" + fileName);
 
     return ReloadResult.builder().status(ReloadStatus.SUCCESS).build();
   }

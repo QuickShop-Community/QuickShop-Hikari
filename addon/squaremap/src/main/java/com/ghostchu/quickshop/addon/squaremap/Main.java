@@ -1,6 +1,10 @@
 package com.ghostchu.quickshop.addon.squaremap;
 
 import com.ghostchu.quickshop.QuickShop;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+import javax.imageio.ImageIO;
 import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
@@ -16,11 +20,6 @@ import xyz.jpenilla.squaremap.api.SimpleLayerProvider;
 import xyz.jpenilla.squaremap.api.Squaremap;
 import xyz.jpenilla.squaremap.api.SquaremapProvider;
 
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-
 public final class Main extends JavaPlugin implements Listener {
 
   public static final String SQUAREMAP_KEY = "quickshop-hikari";
@@ -33,7 +32,7 @@ public final class Main extends JavaPlugin implements Listener {
   private Squaremap squaremapApi = null;
   private Key shopIconKey = null;
 
-  //our configs
+  // our configs
   private boolean layerEnabled = false;
   private String layerName = "QuickShop-Hikari Shops";
   private int layerPriority = 99;
@@ -52,12 +51,12 @@ public final class Main extends JavaPlugin implements Listener {
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
 
     // Cancel all scheduled tasks
     QuickShop.folia().getScheduler().cancelAllTasks();
 
-    if(squaremapApi != null && layerProvider != null) {
+    if (squaremapApi != null && layerProvider != null) {
       unregisterAllWorlds();
     }
   }
@@ -77,7 +76,7 @@ public final class Main extends JavaPlugin implements Listener {
     this.markerTooltip = getConfig().getString("marker-tooltip");
     final int refreshPerSeconds = getConfig().getInt("refresh-per-seconds");
 
-    if(!this.layerEnabled) {
+    if (!this.layerEnabled) {
       getLogger().info("Squaremap layer is disabled in config. Not loading.");
       return;
     }
@@ -99,18 +98,19 @@ public final class Main extends JavaPlugin implements Listener {
       getServer().getPluginManager().registerEvents(shopEventListener, this);
 
       // Start marker update task
-      QuickShop.folia().getScheduler().runTimerAsync(
-          () -> {
-            if(layerProvider != null) {
-              layerProvider.updateMarkers();
-            }
-          },
-          TICKS_IN_SECOND,
-          refreshPerSeconds * TICKS_IN_SECOND
-      );
+      QuickShop.folia()
+          .getScheduler()
+          .runTimerAsync(
+              () -> {
+                if (layerProvider != null) {
+                  layerProvider.updateMarkers();
+                }
+              },
+              TICKS_IN_SECOND,
+              refreshPerSeconds * TICKS_IN_SECOND);
 
       getLogger().info("Successfully integrated with Squaremap!");
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       getLogger().severe("Failed to hook into Squaremap: " + e.getMessage());
       e.printStackTrace();
     }
@@ -118,7 +118,7 @@ public final class Main extends JavaPlugin implements Listener {
 
   @EventHandler
   public void onWorldLoad(@NotNull final WorldLoadEvent event) {
-    if(!this.layerEnabled || squaremapApi == null || layerProvider == null) {
+    if (!this.layerEnabled || squaremapApi == null || layerProvider == null) {
       return;
     }
 
@@ -127,7 +127,7 @@ public final class Main extends JavaPlugin implements Listener {
 
   @EventHandler
   public void onWorldUnload(@NotNull final WorldUnloadEvent event) {
-    if(!this.layerEnabled || squaremapApi == null || layerProvider == null) {
+    if (!this.layerEnabled || squaremapApi == null || layerProvider == null) {
       return;
     }
 
@@ -135,46 +135,50 @@ public final class Main extends JavaPlugin implements Listener {
   }
 
   private void registerAllWorlds() {
-    for(final World world : getServer().getWorlds()) {
+    for (final World world : getServer().getWorlds()) {
       registerWorld(world);
     }
   }
 
   private void registerWorld(@NotNull final World world) {
     try {
-      squaremapApi.getWorldIfEnabled(BukkitAdapter.worldIdentifier(world))
-          .ifPresent(mapWorld -> {
-            final Key key = Key.of(SQUAREMAP_KEY);
-            if(!mapWorld.layerRegistry().hasEntry(key)) {
-              final SimpleLayerProvider provider = layerProvider.createWorldProvider(world);
+      squaremapApi
+          .getWorldIfEnabled(BukkitAdapter.worldIdentifier(world))
+          .ifPresent(
+              mapWorld -> {
+                final Key key = Key.of(SQUAREMAP_KEY);
+                if (!mapWorld.layerRegistry().hasEntry(key)) {
+                  final SimpleLayerProvider provider = layerProvider.createWorldProvider(world);
 
-              mapWorld.layerRegistry().register(key, provider);
-              getLogger().info("Registered QuickShop layer for world: " + world.getName());
-            }
-          });
-    } catch(final Exception e) {
+                  mapWorld.layerRegistry().register(key, provider);
+                  getLogger().info("Registered QuickShop layer for world: " + world.getName());
+                }
+              });
+    } catch (final Exception e) {
       getLogger().warning("Failed to register world " + world.getName() + ": " + e.getMessage());
     }
   }
 
   private void unregisterWorld(@NotNull final World world) {
     try {
-      squaremapApi.getWorldIfEnabled(BukkitAdapter.worldIdentifier(world))
-          .ifPresent(mapWorld -> {
-            final Key key = Key.of(SQUAREMAP_KEY);
-            if(mapWorld.layerRegistry().hasEntry(key)) {
-              mapWorld.layerRegistry().unregister(key);
-              layerProvider.clearWorld(world);
-              getLogger().info("Unregistered QuickShop layer for world: " + world.getName());
-            }
-          });
-    } catch(final Exception e) {
+      squaremapApi
+          .getWorldIfEnabled(BukkitAdapter.worldIdentifier(world))
+          .ifPresent(
+              mapWorld -> {
+                final Key key = Key.of(SQUAREMAP_KEY);
+                if (mapWorld.layerRegistry().hasEntry(key)) {
+                  mapWorld.layerRegistry().unregister(key);
+                  layerProvider.clearWorld(world);
+                  getLogger().info("Unregistered QuickShop layer for world: " + world.getName());
+                }
+              });
+    } catch (final Exception e) {
       getLogger().warning("Failed to unregister world " + world.getName() + ": " + e.getMessage());
     }
   }
 
   private void unregisterAllWorlds() {
-    for(final World world : getServer().getWorlds()) {
+    for (final World world : getServer().getWorlds()) {
       unregisterWorld(world);
     }
   }
@@ -219,7 +223,7 @@ public final class Main extends JavaPlugin implements Listener {
     try {
       // Load icon from resources
       final InputStream iconStream = getResource("shop_icon.png");
-      if(iconStream == null) {
+      if (iconStream == null) {
         getLogger().severe("Could not load shop_icon.png from resources!");
         throw new RuntimeException("Custom shop icon not found in resources");
       }
@@ -227,23 +231,30 @@ public final class Main extends JavaPlugin implements Listener {
       final BufferedImage iconImage = ImageIO.read(iconStream);
       iconStream.close();
 
-      if(iconImage == null) {
+      if (iconImage == null) {
         getLogger().severe("Failed to read shop_icon.png - ImageIO.read() returned null!");
-        getLogger().severe("This usually means the image file is corrupted or not a valid PNG/image format.");
+        getLogger()
+            .severe(
+                "This usually means the image file is corrupted or not a valid PNG/image format.");
         throw new RuntimeException("Failed to parse custom shop icon - image data is invalid");
       }
 
-      getLogger().info("Loaded shop icon: " + iconImage.getWidth() + "x" + iconImage.getHeight() + " pixels");
+      getLogger()
+          .info(
+              "Loaded shop icon: "
+                  + iconImage.getWidth()
+                  + "x"
+                  + iconImage.getHeight()
+                  + " pixels");
 
       // Register the icon with squaremap
       shopIconKey = Key.of(SHOP_ICON_KEY);
       squaremapApi.iconRegistry().register(shopIconKey, iconImage);
 
       getLogger().info("Registered custom shop icon with squaremap");
-    } catch(final IOException e) {
+    } catch (final IOException e) {
       getLogger().severe("Failed to load custom icon: " + e.getMessage());
       throw new RuntimeException("Failed to load custom shop icon", e);
     }
   }
-
 }

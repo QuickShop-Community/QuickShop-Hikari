@@ -25,7 +25,6 @@ package com.ghostchu.quickshop.api.shop.trading;
  * @since 6.3.0.0
  */
 public enum TradeFailureReason {
-
   NO_PERMISSION,
   SELF_TRADE_DENIED,
   SHOP_INVALID,

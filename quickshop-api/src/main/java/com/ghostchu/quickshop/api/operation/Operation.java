@@ -1,8 +1,6 @@
 package com.ghostchu.quickshop.api.operation;
 
-/**
- * The transaction Operation
- */
+/** The transaction Operation */
 public interface Operation {
 
   /**
@@ -31,6 +29,5 @@ public interface Operation {
    *
    * @return true if successes
    */
-
   boolean rollback();
 }

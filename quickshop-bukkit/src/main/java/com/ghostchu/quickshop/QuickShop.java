@@ -125,6 +125,22 @@ import com.tcoded.folialib.FoliaLib;
 import com.vdurmont.semver4j.Semver;
 import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.block.implementation.Section;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Objects;
+import java.util.Queue;
+import java.util.Set;
+import java.util.StringJoiner;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.TimeUnit;
 import net.tnemc.item.AbstractItemStack;
 import net.tnemc.item.bukkit.platform.BukkitHelper;
 import net.tnemc.item.paper.PaperItemStack;
@@ -163,54 +179,35 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Objects;
-import java.util.Queue;
-import java.util.Set;
-import java.util.StringJoiner;
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.concurrent.TimeUnit;
-
 public class QuickShop implements QuickShopAPI, Reloadable {
 
-  public static final boolean ONE_TO_ONE_TRADES = Boolean.getBoolean("quickshop.experimental.one-to-one-trades");
+  public static final boolean ONE_TO_ONE_TRADES =
+      Boolean.getBoolean("quickshop.experimental.one-to-one-trades");
 
   private final Map<String, Hook> hooks = new HashMap<>();
 
   public static final Queue<UUID> inShop = new ConcurrentLinkedQueue<>();
 
-  public static final Cache<UUID, ShopUtil.PendingTransferTask> taskCache = CacheBuilder
-          .newBuilder()
-          .expireAfterWrite(60, TimeUnit.SECONDS)
-          .build();
+  public static final Cache<UUID, ShopUtil.PendingTransferTask> taskCache =
+      CacheBuilder.newBuilder().expireAfterWrite(60, TimeUnit.SECONDS).build();
 
-  /**
-   * If running environment test
-   */
+  /** If running environment test */
   private static final boolean TESTING = false;
-  /**
-   * The active instance of QuickShop You shouldn't use this if you really need it.
-   */
-  @ApiStatus.Internal
-  private static QuickShop instance;
+
+  /** The active instance of QuickShop You shouldn't use this if you really need it. */
+  @ApiStatus.Internal private static QuickShop instance;
+
   private MainConfig config;
-  /**
-   * The manager to check permissions.
-   */
+
+  /** The manager to check permissions. */
   private static PermissionManager permissionManager;
+
   private final ReloadManager reloadManager = new ReloadManager();
   private final InventoryWrapperRegistry inventoryWrapperRegistry = new InventoryWrapperRegistry();
-  private final InventoryWrapperManager inventoryWrapperManager = new BukkitInventoryWrapperManager();
-  private final ShopControlPanelManager shopControlPanelManager = new SimpleShopControlPanelManager(this);
+  private final InventoryWrapperManager inventoryWrapperManager =
+      new BukkitInventoryWrapperManager();
+  private final ShopControlPanelManager shopControlPanelManager =
+      new SimpleShopControlPanelManager(this);
   private final Map<String, String> addonRegisteredMapping = new HashMap<>();
   private final QuickShopBukkit javaPlugin;
   private final Logger logger;
@@ -237,64 +234,52 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private SimpleShopPermissionManager shopPermissionManager;
   private boolean priceChangeRequiresFee = false;
   private DatabaseDriverType databaseDriverType = null;
-  /**
-   * The BootError, if it not NULL, plugin will stop loading and show setted errors when use /qs
-   */
-  @Nullable
-  private BootError bootError;
-  /**
-   * Default database prefix, can overwrite by config
-   */
+
+  /** The BootError, if it not NULL, plugin will stop loading and show setted errors when use /qs */
+  @Nullable private BootError bootError;
+
+  /** Default database prefix, can overwrite by config */
   private String dbPrefix = "";
-  /**
-   * Whether we should use display items or not
-   */
+
+  /** Whether we should use display items or not */
   private boolean display = true;
+
   private boolean invalidProvider = false;
   private int displayItemCheckTicks;
-  @Nullable
-  private LogWatcher logWatcher;
+  @Nullable private LogWatcher logWatcher;
 
   private boolean onFolia = false;
 
-  /**
-   * The plugin PlaceHolderAPI(null if not present)
-   */
+  /** The plugin PlaceHolderAPI(null if not present) */
   private Plugin placeHolderAPI;
-  /**
-   * A util to call to check some actions permission
-   */
+
+  /** A util to call to check some actions permission */
   private PermissionChecker permissionChecker;
-  /**
-   * The error reporter to help devs report errors to Sentry.io
-   */
-  @Nullable
-  private RollbarErrorReporter sentryErrorReporter;
-  /**
-   * The server UniqueID, use to the ErrorReporter
-   */
+
+  /** The error reporter to help devs report errors to Sentry.io */
+  @Nullable private RollbarErrorReporter sentryErrorReporter;
+
+  /** The server UniqueID, use to the ErrorReporter */
   private UUID serverUniqueID;
+
   private boolean setupDBonEnableding = false;
-  /**
-   * Rewrited shoploader, more faster.
-   */
+
+  /** Rewrited shoploader, more faster. */
   private ShopLoader shopLoader;
+
   private DisplayAutoDespawnWatcher displayAutoDespawnWatcher;
   private OngoingFeeWatcher ongoingFeeWatcher;
   private SignUpdateWatcher signUpdateWatcher;
   private boolean allowStack;
   private EnvironmentChecker environmentChecker;
-  @Nullable
-  private UpdateWatcher updateWatcher;
+  @Nullable private UpdateWatcher updateWatcher;
   private BuildInfo buildInfo;
-  @Nullable
-  private String currency = null;
+  @Nullable private String currency = null;
   private CalendarWatcher calendarWatcher;
   private ShopPurger shopPurger;
   private int loggingLocation = 0;
   private volatile SQLManager sqlManager;
-  @Nullable
-  private QuickShopPAPI quickShopPAPI;
+  @Nullable private QuickShopPAPI quickShopPAPI;
   private ItemMarker itemMarker;
   private Map<String, String> translationMapping;
   private PlayerFinder playerFinder;
@@ -303,8 +288,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private SignHooker signHooker;
   private BungeeListener bungeeListener;
   private RankLimiter rankLimiter;
-  @Nullable
-  private DisplayManager<?> displayManager = null;
+  @Nullable private DisplayManager<?> displayManager = null;
   private PrivacyController privacyController;
   private MetricManager metricManager;
   private RegistryManager registry;
@@ -360,9 +344,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     return instance.menuHandler;
   }
 
-  /**
-   * Early than onEnable, make sure instance was loaded in first time.
-   */
+  /** Early than onEnable, make sure instance was loaded in first time. */
   public final void onLoad() {
 
     instance = this;
@@ -375,17 +357,18 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     initConfiguration();
     logger.info("QuickShop {} - Early boot step - Booting up", javaPlugin.getFork());
     getReloadManager().register(this);
-    //BEWARE THESE ONLY RUN ONCE
+    // BEWARE THESE ONLY RUN ONCE
     this.buildInfo = new BuildInfo(javaPlugin.getResource("BUILDINFO"));
     logger.info("Self testing...");
-    if(!runtimeCheck(EnvCheckEntry.Stage.ON_LOAD)) {
+    if (!runtimeCheck(EnvCheckEntry.Stage.ON_LOAD)) {
       return;
     }
     logger.info("Setting up privacy controller...");
     this.privacyController = new PrivacyController(this);
     logger.info("Setting up QuickShop registry....");
     this.registry = new SimpleRegistryManager();
-    this.registry.registerRegistry(BuiltInRegistry.ITEM_EXPRESSION.getName(), new SimpleItemExpressionRegistry(this));
+    this.registry.registerRegistry(
+        BuiltInRegistry.ITEM_EXPRESSION.getName(), new SimpleItemExpressionRegistry(this));
     logger.info("Setting up metrics manager...");
     this.metricManager = new MetricManager();
     this.metricManager.initPlatforms();
@@ -400,21 +383,26 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private void registerService() {
 
     logger.info("Registering Bukkit Service: {}", QuickShopProvider.class.getName());
-    Bukkit.getServicesManager().register(QuickShopProvider.class, new QuickShopProvider() {
-      @Override
-      @NotNull
-      public QuickShopAPI getApiInstance() {
+    Bukkit.getServicesManager()
+        .register(
+            QuickShopProvider.class,
+            new QuickShopProvider() {
+              @Override
+              @NotNull
+              public QuickShopAPI getApiInstance() {
 
-        return instance;
-      }
+                return instance;
+              }
 
-      @Override
-      @NotNull
-      public Plugin getInstance() {
+              @Override
+              @NotNull
+              public Plugin getInstance() {
 
-        return javaPlugin;
-      }
-    }, javaPlugin, ServicePriority.High);
+                return javaPlugin;
+              }
+            },
+            javaPlugin,
+            ServicePriority.High);
   }
 
   private boolean runtimeCheck(@NotNull final EnvCheckEntry.Stage stage) {
@@ -422,16 +410,22 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     environmentChecker = new EnvironmentChecker(this);
     final ResultReport resultReport = environmentChecker.run(stage);
     final StringJoiner joiner = new StringJoiner("\n", "", "");
-    if(resultReport.getFinalResult().ordinal() > CheckResult.WARNING.ordinal()) {
-      for(final Entry<EnvCheckEntry, ResultContainer> result : resultReport.getResults().entrySet()) {
-        if(result.getValue().getResult().ordinal() > CheckResult.WARNING.ordinal()) {
-          joiner.add(String.format("- [%s/%s] %s", result.getValue().getResult().getDisplay(), result.getKey().name(), result.getValue().getResultMessage()));
+    if (resultReport.getFinalResult().ordinal() > CheckResult.WARNING.ordinal()) {
+      for (final Entry<EnvCheckEntry, ResultContainer> result :
+          resultReport.getResults().entrySet()) {
+        if (result.getValue().getResult().ordinal() > CheckResult.WARNING.ordinal()) {
+          joiner.add(
+              String.format(
+                  "- [%s/%s] %s",
+                  result.getValue().getResult().getDisplay(),
+                  result.getKey().name(),
+                  result.getValue().getResultMessage()));
         }
       }
     }
     // Check If we need kill the server or disable plugin
 
-    switch(resultReport.getFinalResult()) {
+    switch (resultReport.getFinalResult()) {
       case DISABLE_PLUGIN -> {
         Bukkit.getPluginManager().disablePlugin(javaPlugin);
         return false;
@@ -439,12 +433,11 @@ public class QuickShop implements QuickShopAPI, Reloadable {
       case STOP_WORKING -> {
         setupBootError(new BootError(logger, joiner.toString()), true);
         final PluginCommand command = javaPlugin.getCommand("quickshop");
-        if(command != null) {
-          Util.mainThreadRun(()->command.setTabCompleter(javaPlugin)); //Disable tab completer
+        if (command != null) {
+          Util.mainThreadRun(() -> command.setTabCompleter(javaPlugin)); // Disable tab completer
         }
       }
-      default -> {
-      }
+      default -> {}
     }
     return true;
   }
@@ -455,14 +448,18 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     javaPlugin.getDataFolder().mkdirs();
 
     this.config = new MainConfig(this);
-    if(!this.config.load()) {
-      logger.error("Failed to load config.yml, The binary file of QuickShop may be corrupted. Please re-download from our website.");
+    if (!this.config.load()) {
+      logger.error(
+          "Failed to load config.yml, The binary file of QuickShop may be corrupted. Please re-download from our website.");
     }
 
     javaPlugin.reloadConfig();
 
     /* It will generate a new UUID above updateConfig */
-    this.serverUniqueID = UUID.fromString(Objects.requireNonNull(getConfig().getString("server-uuid", String.valueOf(UUID.randomUUID()))));
+    this.serverUniqueID =
+        UUID.fromString(
+            Objects.requireNonNull(
+                getConfig().getString("server-uuid", String.valueOf(UUID.randomUUID()))));
     updateConfig();
   }
 
@@ -472,8 +469,10 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     try {
       this.textManager = new SimpleTextManager(this);
       textManager.load();
-    } catch(final NoSuchMethodError | NoClassDefFoundError e) {
-      logger.error("Failed to initialize text manager, the QuickShop doesn't compatible with your Server version. Did you up-to-date?", e);
+    } catch (final NoSuchMethodError | NoClassDefFoundError e) {
+      logger.error(
+          "Failed to initialize text manager, the QuickShop doesn't compatible with your Server version. Did you up-to-date?",
+          e);
       Bukkit.getPluginManager().disablePlugin(javaPlugin);
       throw new IllegalStateException("Cannot initialize text manager");
     }
@@ -482,26 +481,24 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   /**
    * Mark plugins stop working
    *
-   * @param bootError           reason
+   * @param bootError reason
    * @param unregisterListeners should we disable all listeners?
    */
   public void setupBootError(final BootError bootError, final boolean unregisterListeners) {
 
     this.bootError = bootError;
-    if(unregisterListeners) {
+    if (unregisterListeners) {
       HandlerList.unregisterAll(javaPlugin);
     }
     folia.getScheduler().cancelAllTasks();
   }
 
-  /**
-   * Reloads QuickShops config
-   */
+  /** Reloads QuickShops config */
   public void reloadConfigSubModule() {
     // Load quick variables
     this.display = this.getConfig().getBoolean("shop.display-items");
     final int type = getConfig().getInt("shop.display-type");
-    if(type != 2 && type != 3 && type != 900) {
+    if (type != 2 && type != 3 && type != 900) {
 
       this.invalidProvider = true;
     }
@@ -512,25 +509,28 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     this.currency = this.getConfig().getString("currency");
     this.loggingLocation = this.getConfig().getInt("logging.location");
     this.translationMapping = new HashMap<>();
-    getConfig().getStringList("custom-translation-key").forEach(str->{
-      final String[] split = str.split("=", 0);
-      this.translationMapping.put(split[0], split[1]);
-    });
+    getConfig()
+        .getStringList("custom-translation-key")
+        .forEach(
+            str -> {
+              final String[] split = str.split("=", 0);
+              this.translationMapping.put(split[0], split[1]);
+            });
     this.translationMapping.putAll(this.addonRegisteredMapping);
-    if(this.platform != null) {
+    if (this.platform != null) {
       this.platform.updateTranslationMappingSection(this.translationMapping);
     }
 
-    if(CommonUtil.isEmptyString(this.currency)) {
+    if (CommonUtil.isEmptyString(this.currency)) {
       this.currency = null;
     }
-    if(this.getConfig().getBoolean("logging.enable")) {
+    if (this.getConfig().getBoolean("logging.enable")) {
       logWatcher = new LogWatcher(this, new File(javaPlugin.getDataFolder(), "qs.log"));
     } else {
       logWatcher = null;
     }
     // FoliaLib is initialized during onEnable, after the initial configuration load.
-    if(folia != null) {
+    if (folia != null) {
       Util.mainThreadRun(() -> new QSConfigurationReloadEvent(javaPlugin).callEvent());
     }
   }
@@ -546,9 +546,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     return this.config.getYaml();
   }
 
-  private void updateConfig() {
-
-  }
+  private void updateConfig() {}
 
   @NotNull
   public Logger logger() {
@@ -571,10 +569,12 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   @Override
   public GameVersion getGameVersion() {
 
-    if(gameVersion == null) {
+    if (gameVersion == null) {
 
-      //NMS version is irrelevant anymore
-      gameVersion = GameVersion.get(platform.getMinecraftVersion(), (fallback)->this.isFallbackVersion = fallback);
+      // NMS version is irrelevant anymore
+      gameVersion =
+          GameVersion.get(
+              platform.getMinecraftVersion(), (fallback) -> this.isFallbackVersion = fallback);
     }
     return this.gameVersion;
   }
@@ -590,12 +590,11 @@ public class QuickShop implements QuickShopAPI, Reloadable {
    * Retrieves the instance of the {@code SkullProvider}, which is responsible for providing methods
    * to asynchronously generate player skulls or skull profiles.
    *
-   * The {@code SkullProvider} interface offers functionality to retrieve player skulls (as
+   * <p>The {@code SkullProvider} interface offers functionality to retrieve player skulls (as
    * {@code ItemStack} objects) or skull profile information (via {@code SkullProfile}), using
    * identifiers such as UUID or player name.
    *
    * @return The {@code SkullProvider} instance for accessing skull-related utilities.
-   *
    * @since 6.3.0.0
    */
   @Override
@@ -628,7 +627,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
    * custom item tags used by the system.
    *
    * @return The TagManager instance that provides functionality for tag-related operations within
-   * the QuickShop system.
+   *     the QuickShop system.
    */
   @Override
   public TagManager tagManager() {
@@ -662,7 +661,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
    * Retrieves the instance of the DisplayManager responsible for managing display functionalities.
    *
    * @return The DisplayManager instance, which handles operations related to displays for various
-   * types of entities.
+   *     types of entities.
    */
   @Override
   @Nullable
@@ -703,29 +702,30 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   @Override
   public void logEvent(@NotNull final Object eventObject) {
 
-    if(this.getLogWatcher() == null) {
+    if (this.getLogWatcher() == null) {
       return;
     }
-    if(loggingLocation == 0) {
+    if (loggingLocation == 0) {
       this.getLogWatcher().log(JsonUtil.getGson().toJson(eventObject));
     } else {
-      getDatabaseHelper().insertHistoryRecord(eventObject)
-              .thenAccept(result->{
-              })
-              .exceptionally(throwable->{
+      getDatabaseHelper()
+          .insertHistoryRecord(eventObject)
+          .thenAccept(result -> {})
+          .exceptionally(
+              throwable -> {
                 Log.debug("Failed to log event: " + throwable.getMessage());
                 return null;
               });
     }
-
   }
 
   @Override
-  public void registerLocalizedTranslationKeyMapping(@NotNull final String translationKey, @NotNull final String key) {
+  public void registerLocalizedTranslationKeyMapping(
+      @NotNull final String translationKey, @NotNull final String key) {
 
     addonRegisteredMapping.put(translationKey, key);
     translationMapping.putAll(addonRegisteredMapping);
-    if(this.platform != null) {
+    if (this.platform != null) {
       this.platform.updateTranslationMappingSection(translationMapping);
     }
   }
@@ -753,24 +753,30 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
     this.folia = new FoliaLib(javaPlugin);
 
-    if(this.folia.isFolia()) {
+    if (this.folia.isFolia()) {
 
       this.onFolia = true;
       Bukkit.getPluginManager().registerEvents(new FoliaChatListener(javaPlugin), javaPlugin);
-      Bukkit.getPluginManager().registerEvents(new FoliaInventoryClickListener(javaPlugin), javaPlugin);
-      Bukkit.getPluginManager().registerEvents(new FoliaInventoryCloseListener(javaPlugin), javaPlugin);
+      Bukkit.getPluginManager()
+          .registerEvents(new FoliaInventoryClickListener(javaPlugin), javaPlugin);
+      Bukkit.getPluginManager()
+          .registerEvents(new FoliaInventoryCloseListener(javaPlugin), javaPlugin);
       this.menuHandler = new FoliaMenuHandler(javaPlugin, false);
-    } else if(this.folia.isPaper()) {
+    } else if (this.folia.isPaper()) {
 
       Bukkit.getPluginManager().registerEvents(new PaperChatListener(javaPlugin), javaPlugin);
-      Bukkit.getPluginManager().registerEvents(new PaperInventoryClickListener(javaPlugin), javaPlugin);
-      Bukkit.getPluginManager().registerEvents(new PaperInventoryCloseListener(javaPlugin), javaPlugin);
+      Bukkit.getPluginManager()
+          .registerEvents(new PaperInventoryClickListener(javaPlugin), javaPlugin);
+      Bukkit.getPluginManager()
+          .registerEvents(new PaperInventoryCloseListener(javaPlugin), javaPlugin);
       this.menuHandler = new PaperMenuHandler(javaPlugin, false);
     } else {
 
       Bukkit.getPluginManager().registerEvents(new BukkitChatListener(javaPlugin), javaPlugin);
-      Bukkit.getPluginManager().registerEvents(new BukkitInventoryClickListener(javaPlugin), javaPlugin);
-      Bukkit.getPluginManager().registerEvents(new BukkitInventoryCloseListener(javaPlugin), javaPlugin);
+      Bukkit.getPluginManager()
+          .registerEvents(new BukkitInventoryClickListener(javaPlugin), javaPlugin);
+      Bukkit.getPluginManager()
+          .registerEvents(new BukkitInventoryCloseListener(javaPlugin), javaPlugin);
       this.menuHandler = new BukkitMenuHandler(javaPlugin, false);
     }
 
@@ -788,12 +794,13 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     registerService();
     /* Check the running envs is support or not. */
     logger.info("Starting plugin self-test, please wait...");
-    try(final PerfMonitor ignored = new PerfMonitor("Self Test")) {
+    try (final PerfMonitor ignored = new PerfMonitor("Self Test")) {
       runtimeCheck(EnvCheckEntry.Stage.ON_ENABLE);
     }
     logger.info("Reading the configuration...");
     initConfiguration();
-    logger.info("Contributors: {}", CommonUtil.list2String(javaPlugin.getDescription().getAuthors()));
+    logger.info(
+        "Contributors: {}", CommonUtil.list2String(javaPlugin.getDescription().getAuthors()));
     logger.info("Original author: Netherfoam, Timtower, KaiNoMood, sandtechnology");
     logger.info("Let's start loading the plugin");
     loadErrorReporter();
@@ -802,7 +809,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     loadRegistry();
     this.shopItemBlackList = new SimpleShopItemBlackList(this);
     Util.initialize();
-    
+
     getGameVersion();
     if (this.isFallbackVersion) {
 
@@ -828,18 +835,19 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     }
     try {
       loadVirtualDisplayItem();
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       logger.warn("Failed to process virtual display item system", e);
     }
     loadSignHooker();
-    //Load the database
-    try(final PerfMonitor ignored = new PerfMonitor("Initialize database")) {
+    // Load the database
+    try (final PerfMonitor ignored = new PerfMonitor("Initialize database")) {
       initDatabase();
     }
-    Util.asyncThreadRun(()->{
-      logger.info("Start to caching usernames (async)...");
-      ((FastPlayerFinder)getPlayerFinder()).bakeCaches();
-    });
+    Util.asyncThreadRun(
+        () -> {
+          logger.info("Start to caching usernames (async)...");
+          ((FastPlayerFinder) getPlayerFinder()).bakeCaches();
+        });
     /* Initialize the tools */
     // Create the shop manager.
     permissionManager = new PermissionManager(this);
@@ -849,19 +857,21 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     logger.info("Registering commands...");
     this.permissionChecker = new PermissionChecker(this);
     loadCommandHandler();
-//        this.invWrapperUpdateManager = new InventoryWrapperUpdateManager(this);
-//        this.invWrapperUpdateManager.register();
+    //        this.invWrapperUpdateManager = new InventoryWrapperUpdateManager(this);
+    //        this.invWrapperUpdateManager.register();
 
     this.shopManager = new SimpleShopManager(this);
     // Limit
-    //this.registerLimitRanks();
+    // this.registerLimitRanks();
     this.rankLimiter = new SimpleRankLimiter(this);
     // Limit end
-    if(getConfig().getInt("shop.finding.distance") > 100 && getConfig().getBoolean("shop.finding.exclude-out-of-stock")) {
-      logger.error("Shop find distance is too high with chunk loading feature turned on! It may cause lag! Pick a number below 100!");
+    if (getConfig().getInt("shop.finding.distance") > 100
+        && getConfig().getBoolean("shop.finding.exclude-out-of-stock")) {
+      logger.error(
+          "Shop find distance is too high with chunk loading feature turned on! It may cause lag! Pick a number below 100!");
     }
     signUpdateWatcher = new SignUpdateWatcher();
-    //shopContainerWatcher = new ShopContainerWatcher();
+    // shopContainerWatcher = new ShopContainerWatcher();
     shopSaveWatcher = new ShopDataSaveWatcher(this);
     shopSaveWatcher.start(0, 20L * 60L * 5L);
     /* Load all shops. */
@@ -893,11 +903,11 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     registerCommunicationChannels();
     new QSConfigurationReloadEvent(javaPlugin).callEvent();
     load3rdParty();
-    try(final PerfMonitor ignored = new PerfMonitor("Self Test")) {
+    try (final PerfMonitor ignored = new PerfMonitor("Self Test")) {
       runtimeCheck(EnvCheckEntry.Stage.AFTER_ON_ENABLE);
     }
 
-    //initialize our hooks and things
+    // initialize our hooks and things
     logger.info("Initializing built-in hooks...");
     addHook(new WorldEditHook());
     addHook(new FWorldEditHook());
@@ -908,7 +918,8 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private void loadRegistry() {
 
     logger.info("Setting up ItemExpressionRegistry...");
-    final ItemExpressionRegistry itemExpressionRegistry = (ItemExpressionRegistry)this.registry.getRegistry(BuiltInRegistry.ITEM_EXPRESSION);
+    final ItemExpressionRegistry itemExpressionRegistry =
+        (ItemExpressionRegistry) this.registry.getRegistry(BuiltInRegistry.ITEM_EXPRESSION);
     itemExpressionRegistry.registerHandlerSafely(new SimpleMaterialExpressionHandler(this));
     itemExpressionRegistry.registerHandlerSafely(new SimpleEnchantmentExpressionHandler(this));
     itemExpressionRegistry.registerHandlerSafely(new SimpleItemReferenceExpressionHandler(this));
@@ -918,56 +929,66 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private void loadErrorReporter() {
 
     try {
-      if(!getConfig().getBoolean("auto-report-errors")) {
+      if (!getConfig().getBoolean("auto-report-errors")) {
         Log.debug("Error Reporter has been disabled by the configuration.");
       } else {
         sentryErrorReporter = new RollbarErrorReporter(this);
         Log.debug("Error Reporter has been initialized.");
       }
-    } catch(final Exception th) {
+    } catch (final Exception th) {
       logger.warn("Cannot load the Rollbar Error Reporter: {}", th.getMessage());
-      logger.warn("Because the error reporter doesn't work, report this error to the developer. Thank you!");
+      logger.warn(
+          "Because the error reporter doesn't work, report this error to the developer. Thank you!");
     }
   }
 
   private void loadItemMatcher() {
 
-    final ItemMatcher defItemMatcher = switch(getConfig().getInt("matcher.work-type")) {
-      case 0 -> new QuickShopItemMatcherImpl(this);
-      case 3 -> new ModernCustomMatcher(this);
-      case 1 -> new BukkitItemMatcherImpl(this);
-      default ->
-              throw new IllegalStateException("Unexpected value: " + getConfig().getInt("matcher.work-type"));
-    };
+    final ItemMatcher defItemMatcher =
+        switch (getConfig().getInt("matcher.work-type")) {
+          case 0 -> new QuickShopItemMatcherImpl(this);
+          case 3 -> new ModernCustomMatcher(this);
+          case 1 -> new BukkitItemMatcherImpl(this);
+          default ->
+              throw new IllegalStateException(
+                  "Unexpected value: " + getConfig().getInt("matcher.work-type"));
+        };
     this.itemMatcher = ServiceInjector.getInjectedService(ItemMatcher.class, defItemMatcher);
   }
 
   private void loadVirtualDisplayItem() {
 
-    if(!invalidProvider && this.display) {
-      //VirtualItem support
-      if(AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM) {
+    if (!invalidProvider && this.display) {
+      // VirtualItem support
+      if (AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM) {
         logger.info("Using Virtual Displays. Attempting to initialize packet factory...");
         try {
 
           final VirtualDisplayItemManager virtualManager = new VirtualDisplayItemManager(this);
           this.displayManager = virtualManager;
 
-          final Plugin packetPlugin = Bukkit.getPluginManager().getPlugin(virtualManager.packetHandler().pluginName());
-          logger.info("Using {} as the packet handler for virtual displays.", packetPlugin != null? packetPlugin.getName() : virtualManager.packetHandler().pluginName());
-        } catch(final Exception | NoClassDefFoundError e) {
+          final Plugin packetPlugin =
+              Bukkit.getPluginManager().getPlugin(virtualManager.packetHandler().pluginName());
+          logger.info(
+              "Using {} as the packet handler for virtual displays.",
+              packetPlugin != null
+                  ? packetPlugin.getName()
+                  : virtualManager.packetHandler().pluginName());
+        } catch (final Exception | NoClassDefFoundError e) {
 
-          //disable displays since we don't have packet support
+          // disable displays since we don't have packet support
           this.display = false;
           getConfig().set("shop.display-items", false);
           javaPlugin.saveConfig();
 
-          logger.warn("Failed to initialize Virtual Display packet factory. Please validate that you have an up-to-date ProtocolLib or PacketEvents installation.", e);
+          logger.warn(
+              "Failed to initialize Virtual Display packet factory. Please validate that you have an up-to-date ProtocolLib or PacketEvents installation.",
+              e);
           this.displayManager = null;
         }
       }
 
-      if(AbstractDisplayItem.getNowUsing() == DisplayType.DISPLAY_ENTITY) {
+      if (AbstractDisplayItem.getNowUsing() == DisplayType.DISPLAY_ENTITY) {
 
         this.displayManager = new DisplayEntityItemManager();
       }
@@ -976,7 +997,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
   private void loadSignHooker() {
 
-    if(getConfig().getBoolean("shop.per-player-shop-sign")) {
+    if (getConfig().getBoolean("shop.per-player-shop-sign")) {
 
       signHooker = new SignHooker(this);
       signHooker.register();
@@ -990,7 +1011,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private void initDatabase() {
 
     setupDBonEnableding = true;
-    if(!setupDatabase()) {
+    if (!setupDatabase()) {
       logger.error("Failed to setup database, please check the logs for more information!");
       Bukkit.getPluginManager().disablePlugin(javaPlugin);
       throw new IllegalStateException("Failed to setup database");
@@ -1000,22 +1021,24 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
   private void registerDisplayAutoDespawn() {
 
-    if(this.display && getConfig().getBoolean("shop.display-auto-despawn")) {
+    if (this.display && getConfig().getBoolean("shop.display-auto-despawn")) {
 
       final int checkTime = getConfig().getInt("shop.display-check-time");
-      if(this.displayAutoDespawnWatcher != null && this.displayAutoDespawnWatcher.getTaskPeriod() == checkTime) {
+      if (this.displayAutoDespawnWatcher != null
+          && this.displayAutoDespawnWatcher.getTaskPeriod() == checkTime) {
         // Don't restart the task if the check time hasn't changed.
         return;
       }
 
-      if(this.displayAutoDespawnWatcher == null) {
+      if (this.displayAutoDespawnWatcher == null) {
         this.displayAutoDespawnWatcher = new DisplayAutoDespawnWatcher(this);
       }
 
       this.displayAutoDespawnWatcher.start(20, checkTime);
-      logger.warn("Unrecommended use of display-auto-despawn. This feature may have a heavy impact on the server's performance!");
+      logger.warn(
+          "Unrecommended use of display-auto-despawn. This feature may have a heavy impact on the server's performance!");
     } else {
-      if(this.displayAutoDespawnWatcher != null) {
+      if (this.displayAutoDespawnWatcher != null) {
         this.displayAutoDespawnWatcher.unregister();
         this.displayAutoDespawnWatcher = null;
       }
@@ -1025,34 +1048,42 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private void loadCommandHandler() {
     /* PreInit for BootError feature */
     this.registerQuickShopCommands();
-
   }
 
   private void bakeShopsOwnerCache() {
 
-    if(config.getYaml().getBoolean("database.bake-uuids", false)) {
-      logger.info("Baking shops owner and moderators caches (This may take a while if you upgrade from old versions)...");
+    if (config.getYaml().getBoolean("database.bake-uuids", false)) {
+      logger.info(
+          "Baking shops owner and moderators caches (This may take a while if you upgrade from old versions)...");
       final Set<UUID> waitingForBake = new HashSet<>();
-      this.shopManager.getAllShops().forEach(shop->{
-        final UUID uuid = shop.getOwner().getUniqueIdIfRealPlayer().orElse(null);
-        if(uuid != null && !this.playerFinder.isCached(uuid)) {
-          waitingForBake.add(uuid);
-        }
-        shop.getPermissionAudiences().keySet().forEach(audience->{
-          if(!this.playerFinder.isCached(audience)) {
-            waitingForBake.add(audience);
-          }
-        });
-      });
-      for(final UUID uuid : waitingForBake) {
-        QuickExecutor.getSecondaryProfileIoExecutor().submit(()->{
-          final String name = playerFinder.uuid2Name(uuid);
-          if(name != null) {
-            playerFinder.cache(uuid, name);
-          }
-        });
+      this.shopManager
+          .getAllShops()
+          .forEach(
+              shop -> {
+                final UUID uuid = shop.getOwner().getUniqueIdIfRealPlayer().orElse(null);
+                if (uuid != null && !this.playerFinder.isCached(uuid)) {
+                  waitingForBake.add(uuid);
+                }
+                shop.getPermissionAudiences()
+                    .keySet()
+                    .forEach(
+                        audience -> {
+                          if (!this.playerFinder.isCached(audience)) {
+                            waitingForBake.add(audience);
+                          }
+                        });
+              });
+      for (final UUID uuid : waitingForBake) {
+        QuickExecutor.getSecondaryProfileIoExecutor()
+            .submit(
+                () -> {
+                  final String name = playerFinder.uuid2Name(uuid);
+                  if (name != null) {
+                    playerFinder.cache(uuid, name);
+                  }
+                });
       }
-      if(!waitingForBake.isEmpty()) {
+      if (!waitingForBake.isEmpty()) {
         javaPlugin.logger().info("Performing {} players username caching.", waitingForBake.size());
       }
     }
@@ -1071,7 +1102,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     new PlayerLockClickListener(this).register();
     new MetricListener(this).register();
     new InternalListener(this).register();
-    if(Util.checkIfBungee()) {
+    if (Util.checkIfBungee()) {
       this.bungeeListener = new BungeeListener(this);
       this.bungeeListener.register();
     }
@@ -1079,34 +1110,45 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
   private void registerDisplayItem() {
 
-    if(this.display && AbstractDisplayItem.getNowUsing() != DisplayType.VIRTUALITEM
-       && AbstractDisplayItem.getNowUsing() != DisplayType.DISPLAY_ENTITY) {
-      if(getDisplayItemCheckTicks() > 0) {
-        if(getConfig().getInt("shop.display-items-check-ticks") < 3000) {
-          logger.error("Shop.display-items-check-ticks is too low! It may cause HUGE lag! Pick a number > 3000");
+    if (this.display
+        && AbstractDisplayItem.getNowUsing() != DisplayType.VIRTUALITEM
+        && AbstractDisplayItem.getNowUsing() != DisplayType.DISPLAY_ENTITY) {
+      if (getDisplayItemCheckTicks() > 0) {
+        if (getConfig().getInt("shop.display-items-check-ticks") < 3000) {
+          logger.error(
+              "Shop.display-items-check-ticks is too low! It may cause HUGE lag! Pick a number > 3000");
         }
         logger.info("Registering DisplayCheck task....");
-        folia.getScheduler().runTimerAsync(()->{
-          for(final Shop<?, ?> shop : getShopManager().getLoadedShops()) {
-            //Shop may be deleted or unloaded when iterating
-            if(!shop.isLoaded()) {
-              continue;
-            }
-            folia.getScheduler().runAtLocationLater((Location)shop.bukkitLocation(), shop::checkDisplay, 1L);
-          }
-        }, 1L, getDisplayItemCheckTicks());
-      } else if(getDisplayItemCheckTicks() == 0) {
+        folia
+            .getScheduler()
+            .runTimerAsync(
+                () -> {
+                  for (final Shop<?, ?> shop : getShopManager().getLoadedShops()) {
+                    // Shop may be deleted or unloaded when iterating
+                    if (!shop.isLoaded()) {
+                      continue;
+                    }
+                    folia
+                        .getScheduler()
+                        .runAtLocationLater(
+                            (Location) shop.bukkitLocation(), shop::checkDisplay, 1L);
+                  }
+                },
+                1L,
+                getDisplayItemCheckTicks());
+      } else if (getDisplayItemCheckTicks() == 0) {
 
         logger.info("shop.display-items-check-ticks was set to 0. Display Check has been disabled");
       } else {
-        logger.error("shop.display-items-check-ticks has been set to an invalid value. Please use a value above 3000.");
+        logger.error(
+            "shop.display-items-check-ticks has been set to an invalid value. Please use a value above 3000.");
       }
-      if(this.displayProtectionListener == null) {
+      if (this.displayProtectionListener == null) {
         this.displayProtectionListener = new DisplayProtectionListener(this);
         this.displayProtectionListener.register();
       }
     } else {
-      if(this.displayProtectionListener != null) {
+      if (this.displayProtectionListener != null) {
         this.displayProtectionListener.unregister();
         this.displayProtectionListener = null;
       }
@@ -1116,13 +1158,13 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private void registerShopLock() {
 
     final boolean useShopLock = getConfig().getBoolean("shop.lock");
-    if(useShopLock) {
+    if (useShopLock) {
 
-      if(this.shopLockListener == null) {
+      if (this.shopLockListener == null) {
         this.shopLockListener = new LockListener(this);
         this.shopLockListener.register();
       }
-    } else if(this.shopLockListener != null) {
+    } else if (this.shopLockListener != null) {
       this.shopLockListener.unregister();
       this.shopLockListener = null;
     }
@@ -1131,7 +1173,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   private void registerUpdater() {
 
     final boolean updaterEnabled = this.getConfig().getBoolean("updater", true);
-    if(updaterEnabled && this.updateManager == null) {
+    if (updaterEnabled && this.updateManager == null) {
       this.updateManager = new UpdateManager(this);
       updateWatcher = new UpdateWatcher();
       updateWatcher.init();
@@ -1141,7 +1183,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
         this.updateManager = null;
       }
 
-      if(updateWatcher != null) {
+      if (updateWatcher != null) {
         updateWatcher.uninit();
         updateWatcher = null;
       }
@@ -1152,7 +1194,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
     calendarWatcher = new CalendarWatcher(this);
     signUpdateWatcher.start(1, 10);
-    if(logWatcher != null) {
+    if (logWatcher != null) {
       logWatcher.start(10, 10);
       logger.info("Log actions is enabled. Actions will be logged in the qs.log file!");
     }
@@ -1160,7 +1202,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     calendarWatcher = new CalendarWatcher(this);
     calendarWatcher.start();
     this.shopPurger = new ShopPurger(this);
-    if(getConfig().getBoolean("purge.at-server-startup")) {
+    if (getConfig().getBoolean("purge.at-server-startup")) {
       shopPurger.purge();
     }
   }
@@ -1170,15 +1212,13 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     Bukkit.getMessenger().registerOutgoingPluginChannel(javaPlugin, "BungeeCord");
   }
 
-  /**
-   * Load 3rdParty plugin support module.
-   */
+  /** Load 3rdParty plugin support module. */
   private void load3rdParty() {
 
     final boolean usePAPI = getConfig().getBoolean("plugin.PlaceHolderAPI.enable");
-    if(usePAPI) {
+    if (usePAPI) {
       this.placeHolderAPI = Bukkit.getPluginManager().getPlugin("PlaceholderAPI");
-      if(this.placeHolderAPI != null && placeHolderAPI.isEnabled()) {
+      if (this.placeHolderAPI != null && placeHolderAPI.isEnabled()) {
         this.quickShopPAPI = new QuickShopPAPI(this);
         this.quickShopPAPI.register();
         logger.info("Successfully loaded PlaceHolderAPI support!");
@@ -1197,11 +1237,11 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     final HikariConfig config = HikariUtil.createHikariConfig();
     try {
       final Section dbCfg = getConfig().getSection("database");
-      if(Objects.requireNonNull(dbCfg).getBoolean("mysql")) {
+      if (Objects.requireNonNull(dbCfg).getBoolean("mysql")) {
         databaseDriverType = DatabaseDriverType.MYSQL;
         // MySQL database - Required database be created first.
         dbPrefix = dbCfg.getString("prefix");
-        if(dbPrefix == null || "none".equals(dbPrefix)) {
+        if (dbPrefix == null || "none".equals(dbPrefix)) {
           dbPrefix = "";
         }
         final String user = dbCfg.getString("user");
@@ -1210,10 +1250,12 @@ public class QuickShop implements QuickShopAPI, Reloadable {
         final String port = dbCfg.getString("port");
         final String database = dbCfg.getString("database");
         final boolean useSSL = dbCfg.getBoolean("usessl");
-        config.setJdbcUrl("jdbc:mysql://" + host + ":" + port + "/" + database + "?useSSL=" + useSSL);
+        config.setJdbcUrl(
+            "jdbc:mysql://" + host + ":" + port + "/" + database + "?useSSL=" + useSSL);
         config.setUsername(user);
         config.setPassword(pass);
-        this.sqlManager = new SQLManagerImpl(new HikariDataSource(config), "QuickShop-Hikari-SQLManager");
+        this.sqlManager =
+            new SQLManagerImpl(new HikariDataSource(config), "QuickShop-Hikari-SQLManager");
       } else {
         // H2 database - Doing this handles file creation
         databaseDriverType = DatabaseDriverType.H2;
@@ -1223,20 +1265,24 @@ public class QuickShop implements QuickShopAPI, Reloadable {
         final String driverClassName = Driver.class.getName();
         Log.debug("Setting up H2 driver class name to: " + driverClassName);
         config.setDriverClassName(driverClassName);
-        config.setJdbcUrl("jdbc:h2:" + new File(javaPlugin.getDataFolder(), "shops").getCanonicalFile().getAbsolutePath() + ";MODE=MYSQL");
-        this.sqlManager = new SQLManagerImpl(new HikariDataSource(config), "QuickShop-Hikari-SQLManager");
+        config.setJdbcUrl(
+            "jdbc:h2:"
+                + new File(javaPlugin.getDataFolder(), "shops").getCanonicalFile().getAbsolutePath()
+                + ";MODE=MYSQL");
+        this.sqlManager =
+            new SQLManagerImpl(new HikariDataSource(config), "QuickShop-Hikari-SQLManager");
         this.sqlManager.executeSQL("SET MODE=MYSQL"); // Switch to MySQL mode
       }
-      //this.sqlManager.setDebugMode(Util.isDevMode());
+      // this.sqlManager.setDebugMode(Util.isDevMode());
       this.sqlManager.setExecutorPool(QuickExecutor.getHikaricpExecutor());
       // Make the database up to date
       this.databaseHelper = new SimpleDatabaseHelperV2(this, this.sqlManager, this.getDbPrefix());
       final DatabaseIOUtil ioUtil = new DatabaseIOUtil(databaseHelper);
       ioUtil.performBackup("startup");
       return true;
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       logger.error("Error when connecting to the database", e);
-      if(setupDBonEnableding) {
+      if (setupDBonEnableding) {
         bootError = BuiltInSolution.databaseError();
       }
       return false;
@@ -1247,23 +1293,27 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
     commandManager = new SimpleCommandManager(this);
     final List<String> customCommands = getConfig().getStringList("custom-commands");
-    final Command quickShopCommand = new QuickShopCommand("quickshop", commandManager, new ArrayList<>(new HashSet<>(customCommands)));
+    final Command quickShopCommand =
+        new QuickShopCommand(
+            "quickshop", commandManager, new ArrayList<>(new HashSet<>(customCommands)));
     try {
       platform.registerCommand("quickshop-hikari", quickShopCommand);
-    } catch(final Exception e) {
+    } catch (final Exception e) {
       logger.warn("Failed to register command aliases", e);
     }
-    Log.debug("QuickShop command registered with those aliases: " + CommonUtil.list2String(quickShopCommand.getAliases()));
+    Log.debug(
+        "QuickShop command registered with those aliases: "
+            + CommonUtil.list2String(quickShopCommand.getAliases()));
   }
 
   private void registerOngoingFee() {
 
-    if(getConfig().getBoolean("shop.ongoing-fee.enable")) {
+    if (getConfig().getBoolean("shop.ongoing-fee.enable")) {
       ongoingFeeWatcher = new OngoingFeeWatcher(this);
       ongoingFeeWatcher.start(1, getConfig().getInt("shop.ongoing-fee.ticks"));
       logger.info("Ongoing fee feature is enabled.");
     } else {
-      if(ongoingFeeWatcher != null) {
+      if (ongoingFeeWatcher != null) {
         ongoingFeeWatcher.stop();
         ongoingFeeWatcher = null;
       }
@@ -1273,98 +1323,108 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   public final void onDisable() {
 
     logger.info("QuickShop is finishing remaining work, this may need a while...");
-    if(calendarWatcher != null) {
+    if (calendarWatcher != null) {
       calendarWatcher.stop();
     }
-    if(sentryErrorReporter != null) {
+    if (sentryErrorReporter != null) {
       logger.info("Shutting down error reporter...");
       sentryErrorReporter.unregister();
     }
-    if(this.quickShopPAPI != null) {
+    if (this.quickShopPAPI != null) {
       logger.info("Unregistering PlaceHolderAPI hooks...");
-      if(this.quickShopPAPI.unregister()) {
+      if (this.quickShopPAPI.unregister()) {
         logger.info("Successfully unregistered PlaceholderAPI hook!");
       } else {
         logger.info("Unregistering not successful. Was it already unloaded?");
       }
     }
-    if(shopManager != null) {
+    if (shopManager != null) {
       logger.info("Unloading all loaded shops...");
-      shopManager.getLoadedShops().forEach(shop->shopManager.unloadShop(shop));
+      shopManager.getLoadedShops().forEach(shop -> shopManager.unloadShop(shop));
     }
-    if(this.bungeeListener != null) {
+    if (this.bungeeListener != null) {
       logger.info("Disabling the BungeeChat messenger listener.");
-      Bukkit.getOnlinePlayers().forEach(player->this.bungeeListener.notifyForCancel(player));
+      Bukkit.getOnlinePlayers().forEach(player -> this.bungeeListener.notifyForCancel(player));
       this.bungeeListener.unregister();
     }
-    if(shopSaveWatcher != null) {
+    if (shopSaveWatcher != null) {
       logger.info("Stopping shop auto save...");
       shopSaveWatcher.stop();
     }
-    if(shopManager != null) {
+    if (shopManager != null) {
       logger.info("Saving all in-memory changed shops...");
-      final List<@NotNull CompletableFuture> futures = shopManager.getAllShops().stream().filter(Shop::isDirty).map(Shop::update).toList();
+      final List<@NotNull CompletableFuture> futures =
+          shopManager.getAllShops().stream().filter(Shop::isDirty).map(Shop::update).toList();
 
       logger.info("Shops needed saved: " + futures.size());
-      final CompletableFuture<?>[] completableFutures = futures.toArray(new CompletableFuture<?>[0]);
+      final CompletableFuture<?>[] completableFutures =
+          futures.toArray(new CompletableFuture<?>[0]);
 
       try {
 
-        CompletableFuture.allOf(completableFutures)
-                .orTimeout(15, TimeUnit.SECONDS)
-                .join();
+        CompletableFuture.allOf(completableFutures).orTimeout(15, TimeUnit.SECONDS).join();
 
-      } catch(final CompletionException ex) {
+      } catch (final CompletionException ex) {
 
         logger.info("Timed out, running saving synchronously to determine shop with issue.", ex);
-        for(final Shop shop : shopManager.getAllShops()) {
+        for (final Shop shop : shopManager.getAllShops()) {
 
-          if(shop.isDirty()) {
+          if (shop.isDirty()) {
             try {
 
               shop.updateSync();
-            } catch(final RuntimeException re) {
+            } catch (final RuntimeException re) {
 
-              logger.warn("Issue occurred while saving a shop. This may cause data loss. Please check the logs for more information. ID: " + shop.getShopId() + " Location: " + shop.bukkitLocation(), re);
+              logger.warn(
+                  "Issue occurred while saving a shop. This may cause data loss. Please check the logs for more information. ID: "
+                      + shop.getShopId()
+                      + " Location: "
+                      + shop.bukkitLocation(),
+                  re);
             }
           }
         }
       }
     }
     /* Remove all display items, and any dupes we can find */
-    if(shopManager != null) {
+    if (shopManager != null) {
       logger.info("Cleaning up shop manager...");
       shopManager.clear();
     }
 
     try {
       for (final Player player : javaPlugin.getServer().getOnlinePlayers()) {
-        if (player.getOpenInventory().getTopInventory().getHolder(false) instanceof QuickShopPreviewGUIHolder) {
+        if (player.getOpenInventory().getTopInventory().getHolder(false)
+            instanceof QuickShopPreviewGUIHolder) {
           player.closeInventory();
         }
       }
-    } catch(final Exception e) {
-      javaPlugin.getSLF4JLogger().warn("An exception occurred while attempting to close open preview inventories for players", e);
+    } catch (final Exception e) {
+      javaPlugin
+          .getSLF4JLogger()
+          .warn(
+              "An exception occurred while attempting to close open preview inventories for players",
+              e);
     }
 
-    if(AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM && displayManager != null) {
+    if (AbstractDisplayItem.getNowUsing() == DisplayType.VIRTUALITEM && displayManager != null) {
       logger.info("Cleaning up display manager...");
       displayManager.unload();
     }
-    if(logWatcher != null) {
+    if (logWatcher != null) {
       logger.info("Stopping log watcher...");
       logWatcher.close();
     }
     logger.info("Shutting down scheduled timers...");
     folia.getScheduler().cancelAllTasks();
     /* Unload UpdateWatcher */
-    if(this.updateWatcher != null) {
+    if (this.updateWatcher != null) {
       logger.info("Shutting down update watcher...");
       this.updateWatcher.uninit();
     }
     logger.info("Shutting down 3rd-party integrations...");
     unload3rdParty();
-    if(this.getSqlManager() != null) {
+    if (this.getSqlManager() != null) {
       logger.info("Shutting down database connections...");
       EasySQL.shutdownManager(this.getSqlManager());
     }
@@ -1372,18 +1432,18 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
   private void unload3rdParty() {
 
-    if(this.placeHolderAPI != null && placeHolderAPI.isEnabled() && this.quickShopPAPI != null) {
+    if (this.placeHolderAPI != null && placeHolderAPI.isEnabled() && this.quickShopPAPI != null) {
 
       this.quickShopPAPI.unregister();
       logger.info("Unload PlaceHolderAPI module successfully!");
     }
-    if(this.signHooker != null) {
+    if (this.signHooker != null) {
 
       this.signHooker.unregister();
       logger.info("Unload SignHooker module successfully!");
     }
 
-    if(this.displayManager != null) {
+    if (this.displayManager != null) {
 
       this.displayManager.unload();
     }
@@ -1409,7 +1469,7 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   public ReloadResult reloadModule() throws Exception {
 
     registerDisplayAutoDespawn();
-    //registerOngoingFee();
+    // registerOngoingFee();
     registerUpdater();
     registerShopLock();
     registerDisplayItem();
@@ -1439,13 +1499,14 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     return stack;
   }
 
-  public AbstractItemStack<?> stack(final GuiConfig.IconConfig config, final String defaultMaterial, final int amount) {
+  public AbstractItemStack<?> stack(
+      final GuiConfig.IconConfig config, final String defaultMaterial, final int amount) {
 
-    final String material = (config == null)? defaultMaterial : config.getMaterial();
+    final String material = (config == null) ? defaultMaterial : config.getMaterial();
 
     PaperItemStack stack = new PaperItemStack().of(material, amount);
 
-    final String provider = (config == null)? "vanilla" : config.getProvider();
+    final String provider = (config == null) ? "vanilla" : config.getProvider();
     if (!provider.equalsIgnoreCase("vanilla")) {
 
       stack = stack.setItemProvider(provider);
@@ -1454,18 +1515,27 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     return stack;
   }
 
-  public AbstractItemStack<?> stackSwitch(final GuiConfig.IconConfig config, final boolean condition, final String trueMaterial, final String falseMaterial) {
+  public AbstractItemStack<?> stackSwitch(
+      final GuiConfig.IconConfig config,
+      final boolean condition,
+      final String trueMaterial,
+      final String falseMaterial) {
 
     return stackSwitch(config, config.getAmount(), condition, trueMaterial, falseMaterial);
   }
 
-  public AbstractItemStack<?> stackSwitch(final GuiConfig.IconConfig config, final int amount, final boolean condition, final String trueMaterial, final String falseMaterial) {
+  public AbstractItemStack<?> stackSwitch(
+      final GuiConfig.IconConfig config,
+      final int amount,
+      final boolean condition,
+      final String trueMaterial,
+      final String falseMaterial) {
 
-    final String material = (condition)? trueMaterial : falseMaterial;
+    final String material = (condition) ? trueMaterial : falseMaterial;
 
     PaperItemStack stack = new PaperItemStack().of(material, amount);
 
-    final String provider = (config == null)? "vanilla" : config.getProvider();
+    final String provider = (config == null) ? "vanilla" : config.getProvider();
     if (!provider.equalsIgnoreCase("vanilla")) {
 
       stack = stack.setItemProvider(provider);
@@ -1502,9 +1572,9 @@ public class QuickShop implements QuickShopAPI, Reloadable {
 
   public MenuPlayer createMenuPlayer(final OfflinePlayer player) {
 
-    if(this.folia.isFolia()) {
+    if (this.folia.isFolia()) {
       return new FoliaPlayer(player, this.javaPlugin);
-    } else if(this.folia.isPaper()) {
+    } else if (this.folia.isPaper()) {
       return new PaperPlayer(player, this.javaPlugin);
     } else {
       return new BukkitPlayer(player, this.javaPlugin);
@@ -1536,27 +1606,26 @@ public class QuickShop implements QuickShopAPI, Reloadable {
   public String getMainCommand() {
 
     final List<String> customCommands = getConfig().getStringList("custom-commands");
-    return customCommands.isEmpty()? "quickshop" : customCommands.getFirst();
+    return customCommands.isEmpty() ? "quickshop" : customCommands.getFirst();
   }
 
   public String getCommandPrefix(final String commandLabel) {
 
     final Section section = getConfig().getSection("custom-subcommands");
 
-    if(section == null) return commandLabel;
+    if (section == null) return commandLabel;
     final String prefix = section.getString(commandLabel);
 
-    if(prefix == null || prefix.isEmpty()) return commandLabel;
+    if (prefix == null || prefix.isEmpty()) return commandLabel;
     return prefix;
   }
 
   public enum DatabaseDriverType {
-    MYSQL, H2;
+    MYSQL,
+    H2;
   }
 
-  /**
-   * If running environment test
-   */
+  /** If running environment test */
   public static boolean isTESTING() {
 
     return QuickShop.TESTING;
@@ -1607,26 +1676,20 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     return this.databaseDriverType;
   }
 
-  /**
-   * The BootError, if it not NULL, plugin will stop loading and show setted errors when use /qs
-   */
+  /** The BootError, if it not NULL, plugin will stop loading and show setted errors when use /qs */
   @Nullable
   public BootError getBootError() {
 
     return this.bootError;
   }
 
-  /**
-   * The BootError, if it not NULL, plugin will stop loading and show setted errors when use /qs
-   */
+  /** The BootError, if it not NULL, plugin will stop loading and show setted errors when use /qs */
   public void setBootError(@Nullable final BootError bootError) {
 
     this.bootError = bootError;
   }
 
-  /**
-   * Default database prefix, can overwrite by config
-   */
+  /** Default database prefix, can overwrite by config */
   public String getDbPrefix() {
 
     return this.dbPrefix;
@@ -1643,42 +1706,32 @@ public class QuickShop implements QuickShopAPI, Reloadable {
     return this.logWatcher;
   }
 
-  /**
-   * The plugin PlaceHolderAPI(null if not present)
-   */
+  /** The plugin PlaceHolderAPI(null if not present) */
   public Plugin getPlaceHolderAPI() {
 
     return this.placeHolderAPI;
   }
 
-  /**
-   * A util to call to check some actions permission
-   */
+  /** A util to call to check some actions permission */
   public PermissionChecker getPermissionChecker() {
 
     return this.permissionChecker;
   }
 
-  /**
-   * The error reporter to help devs report errors to Sentry.io
-   */
+  /** The error reporter to help devs report errors to Sentry.io */
   @Nullable
   public RollbarErrorReporter getSentryErrorReporter() {
 
     return this.sentryErrorReporter;
   }
 
-  /**
-   * The server UniqueID, use to the ErrorReporter
-   */
+  /** The server UniqueID, use to the ErrorReporter */
   public UUID getServerUniqueID() {
 
     return this.serverUniqueID;
   }
 
-  /**
-   * Rewrited shoploader, more faster.
-   */
+  /** Rewrited shoploader, more faster. */
   public ShopLoader getShopLoader() {
 
     return this.shopLoader;

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -33,12 +34,18 @@ public class ShopTradeMenu extends QuickShopMenu {
   public ShopTradeMenu() {
 
     // Load rows from config or use default (6 rows for modern layout)
-    final GuiConfig.MenuConfig menuConfig = QuickShop.getInstance().getGuiConfig().getMenuConfig("trade");
-    this.rows = (menuConfig != null? menuConfig.getRows() : 6);
+    final GuiConfig.MenuConfig menuConfig =
+        QuickShop.getInstance().getGuiConfig().getMenuConfig("trade");
+    this.rows = (menuConfig != null ? menuConfig.getRows() : 6);
     this.name = "qs:trade";
     this.title = "Shop Trade";
 
-    setOpen((open)->open.getMenu().setTitle(QuickShopMenu.getTitle(open.getPlayer().identifier(), menuConfig, this.title, null)));
+    setOpen(
+        (open) ->
+            open.getMenu()
+                .setTitle(
+                    QuickShopMenu.getTitle(
+                        open.getPlayer().identifier(), menuConfig, this.title, null)));
 
     addPage(new MainPage());
   }

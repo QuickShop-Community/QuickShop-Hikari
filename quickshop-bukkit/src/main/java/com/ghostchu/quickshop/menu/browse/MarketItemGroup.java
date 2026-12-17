@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.browse;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
@@ -17,16 +18,12 @@ package com.ghostchu.quickshop.menu.browse;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.menu.browse.data.MarketItemData;
 import com.ghostchu.quickshop.menu.browse.data.MarketShopData;
-import com.ghostchu.quickshop.menu.browse.data.MarketShopDataFactory;
-import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * MarketItemGroup - Represents a group of shops selling/buying the same item with aggregated price
@@ -67,9 +64,9 @@ public class MarketItemGroup {
    */
   public void addShop(@NotNull final MarketShopData shop) {
     shops.add(shop);
-    if(shop.selling()) {
+    if (shop.selling()) {
       sellingShops.add(shop);
-    } else if(shop.buying()) {
+    } else if (shop.buying()) {
       buyingShops.add(shop);
     }
   }
@@ -80,22 +77,18 @@ public class MarketItemGroup {
    */
   public void calculateStatistics() {
     // Calculate selling shop statistics
-    if(!sellingShops.isEmpty()) {
-      final List<Double> sellingPrices = sellingShops.stream()
-              .map(MarketShopData::price)
-              .toList();
+    if (!sellingShops.isEmpty()) {
+      final List<Double> sellingPrices = sellingShops.stream().map(MarketShopData::price).toList();
 
       sellingMinPrice = CommonUtil.min(sellingPrices);
       sellingMaxPrice = CommonUtil.max(sellingPrices);
       sellingAvgPrice = CommonUtil.avg(sellingPrices);
       sellingMedianPrice = CommonUtil.med(sellingPrices);
-      sellingTotalStock = sellingShops.stream()
-              .mapToInt(shop->Math.max(0, shop.stock()))
-              .sum();
+      sellingTotalStock = sellingShops.stream().mapToInt(shop -> Math.max(0, shop.stock())).sum();
     }
 
     // Calculate buying shop statistics
-    if(!buyingShops.isEmpty()) {
+    if (!buyingShops.isEmpty()) {
 
       final List<Double> buyingPrices = buyingShops.stream().map(MarketShopData::price).toList();
 
@@ -103,27 +96,26 @@ public class MarketItemGroup {
       buyingMaxPrice = CommonUtil.max(buyingPrices);
       buyingAvgPrice = CommonUtil.avg(buyingPrices);
       buyingMedianPrice = CommonUtil.med(buyingPrices);
-      buyingTotalSpace = buyingShops.stream().mapToInt(shop->Math.max(0, shop.space())).sum();
+      buyingTotalSpace = buyingShops.stream().mapToInt(shop -> Math.max(0, shop.space())).sum();
     }
   }
 
   /**
    * Get a price indicator string based on where a price falls relative to the average
    *
-   * @param price     The price to check
+   * @param price The price to check
    * @param isSelling Whether this is for a selling shop
-   *
    * @return Color indicator: "low" (below avg), "avg" (around avg), "high" (above avg)
    */
   public String getPriceIndicator(final double price, final boolean isSelling) {
 
-    final double avg = isSelling? sellingAvgPrice : buyingAvgPrice;
-    if(avg == 0) return "avg";
+    final double avg = isSelling ? sellingAvgPrice : buyingAvgPrice;
+    if (avg == 0) return "avg";
 
     final double ratio = price / avg;
-    if(ratio < 0.9) {
+    if (ratio < 0.9) {
       return "low";
-    } else if(ratio > 1.1) {
+    } else if (ratio > 1.1) {
       return "high";
     }
     return "avg";

@@ -24,22 +24,22 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
   public void onShopCreation(final ShopCreateEvent event) {
 
-    if(!event.phase().cancellable() || event.shop().isEmpty()) {
+    if (!event.phase().cancellable() || event.shop().isEmpty()) {
 
       return;
     }
 
-    if(isSoulBoundItem(event.shop().get().getItem())) {
+    if (isSoulBoundItem(event.shop().get().getItem())) {
       event.setCancelled(true, getDisallowedMessage(event.user()));
     }
   }
 
   private boolean isSoulBoundItem(final ItemStack stack) {
 
-    if(stack == null) {
+    if (stack == null) {
       return false;
     }
-    if(stack.getItemMeta() == null) {
+    if (stack.getItemMeta() == null) {
       return false;
     }
     return EliteItemManager.getSoulboundPlayer(stack.getItemMeta()) != null;
@@ -47,18 +47,21 @@ public final class Main extends CompatibilityModule implements Listener {
 
   private Component getDisallowedMessage(final QUser sender) {
 
-    return QuickShop.getInstance().text().of(sender, "compatibility.elitemobs.soulbound-disallowed").forLocale();
+    return QuickShop.getInstance()
+        .text()
+        .of(sender, "compatibility.elitemobs.soulbound-disallowed")
+        .forLocale();
   }
 
   @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
   public void onShopItemChanging(final ShopItemEvent event) {
 
-    if(event.phase() != Phase.MAIN) {
+    if (event.phase() != Phase.MAIN) {
 
       return;
     }
 
-    if(isSoulBoundItem(event.old())) {
+    if (isSoulBoundItem(event.old())) {
 
       event.setCancelled(true, getDisallowedMessage(event.shop().getOwner()));
     }
@@ -67,7 +70,7 @@ public final class Main extends CompatibilityModule implements Listener {
   @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
   public void onShopPurchase(final ShopPurchaseEvent event) {
 
-    if(isSoulBoundItem(event.getShop().getItem())) {
+    if (isSoulBoundItem(event.getShop().getItem())) {
       event.setCancelled(true, getDisallowedMessage(event.getShop().getOwner()));
     }
   }

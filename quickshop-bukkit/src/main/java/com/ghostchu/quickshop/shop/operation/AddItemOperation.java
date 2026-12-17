@@ -23,16 +23,13 @@ import com.ghostchu.quickshop.api.operation.Operation;
 import com.ghostchu.quickshop.api.operation.result.ItemAddOperationResult;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
-import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
-/**
- * Operation to add items
- */
+/** Operation to add items */
 public class AddItemOperation implements Operation {
 
   private final ItemStack[] items;
@@ -42,21 +39,21 @@ public class AddItemOperation implements Operation {
   private boolean rollback;
   private ItemStack[] snapshot;
 
-
   /**
    * Constructor.
    *
-   * @param item   item to add
+   * @param item item to add
    * @param amount amount to add
-   * @param inv    The {@link InventoryWrapper} to add to
+   * @param inv The {@link InventoryWrapper} to add to
    */
-  public AddItemOperation(@NotNull final ItemStack item, final int amount, @NotNull final InventoryWrapper inv) {
+  public AddItemOperation(
+      @NotNull final ItemStack item, final int amount, @NotNull final InventoryWrapper inv) {
 
     final ItemStack clone = item.clone();
     clone.setAmount(amount);
-    this.items = new ItemStack[]{ clone };
+    this.items = new ItemStack[] {clone};
     this.inv = inv;
-    this.itemMaxStackSize = new int[]{ Util.getItemMaxStackSize(item.getType()) };
+    this.itemMaxStackSize = new int[] {Util.getItemMaxStackSize(item.getType())};
   }
 
   public AddItemOperation(@NotNull final ItemStack[] items, @NotNull final InventoryWrapper inv) {
@@ -89,18 +86,32 @@ public class AddItemOperation implements Operation {
       while (remaining > 0) {
         final int attemptedAmount = Math.min(remaining, itemMaxStackSize[i]);
 
-        Log.debug("Committing add item operation, item: " + itemString + ", attemptedAmount: " + attemptedAmount);
+        Log.debug(
+            "Committing add item operation, item: "
+                + itemString
+                + ", attemptedAmount: "
+                + attemptedAmount);
 
         final ItemStack stackToAdd = item.clone();
         stackToAdd.setAmount(attemptedAmount);
 
-        Log.debug("Committing add item operation, remaining: " + remaining + ", attemptedAmount: " + attemptedAmount + ", stackToAdd: " + stackToAdd);
+        Log.debug(
+            "Committing add item operation, remaining: "
+                + remaining
+                + ", attemptedAmount: "
+                + attemptedAmount
+                + ", stackToAdd: "
+                + stackToAdd);
 
         final Map<Integer, ItemStack> leftovers = inv.addItem(stackToAdd);
 
         Log.debug("Committing add item operation, leftovers: " + leftovers);
 
-        final int leftoverAmount = leftovers.values().stream().filter(Objects::nonNull).mapToInt(ItemStack::getAmount).sum();
+        final int leftoverAmount =
+            leftovers.values().stream()
+                .filter(Objects::nonNull)
+                .mapToInt(ItemStack::getAmount)
+                .sum();
 
         final int addedAmount = attemptedAmount - leftoverAmount;
 
@@ -108,7 +119,15 @@ public class AddItemOperation implements Operation {
 
         if (remaining == previousRemaining) {
 
-          Log.debug("Committing add item operation, remaining: " + remaining + ", previousRemaing: " + previousRemaining + ", attemptedAmount: " + attemptedAmount + ", addedAmount: " + addedAmount);
+          Log.debug(
+              "Committing add item operation, remaining: "
+                  + remaining
+                  + ", previousRemaing: "
+                  + previousRemaining
+                  + ", attemptedAmount: "
+                  + attemptedAmount
+                  + ", addedAmount: "
+                  + addedAmount);
 
           totalRemaining += remaining;
           return new ItemAddOperationResult(false, totalRemaining);
@@ -138,5 +157,4 @@ public class AddItemOperation implements Operation {
     rollback = true;
     return inv.restoreSnapshot(this.snapshot);
   }
-
 }

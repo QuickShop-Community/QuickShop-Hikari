@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.shop.interaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -17,11 +18,10 @@ package com.ghostchu.quickshop.api.shop.interaction;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Collection;
 import java.util.Optional;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * InteractionManager
@@ -42,7 +42,6 @@ public interface InteractionManager {
    * Retrieves a behavior by identifier.
    *
    * @param identifier the behavior identifier (case-insensitive).
-   *
    * @return an optional containing the behavior, or empty if not found.
    */
   Optional<InteractionBehavior> behavior(@NotNull String identifier);
@@ -51,7 +50,6 @@ public interface InteractionManager {
    * Retrieves the behavior mapped to the given interaction.
    *
    * @param interaction the interaction to resolve.
-   *
    * @return an optional containing the mapped behavior.
    */
   Optional<InteractionBehavior> behavior(@NotNull InteractionType interaction);
@@ -60,7 +58,6 @@ public interface InteractionManager {
    * Checks if a behavior is registered.
    *
    * @param identifier the identifier to check.
-   *
    * @return true if the behavior exists.
    */
   boolean hasBehavior(@NotNull String identifier);
@@ -83,7 +80,6 @@ public interface InteractionManager {
    * Retrieves an interaction by identifier.
    *
    * @param identifier the interaction identifier.
-   *
    * @return an optional containing the interaction if found.
    */
   Optional<InteractionType> interaction(@NotNull String identifier);
@@ -93,16 +89,15 @@ public interface InteractionManager {
    *
    * @param event the PlayerInteractEvent.
    * @param click the click context.
-   *
    * @return an optional containing a matching interaction.
    */
-  Optional<InteractionType> interaction(@NotNull PlayerInteractEvent event, @NotNull InteractionClick click);
+  Optional<InteractionType> interaction(
+      @NotNull PlayerInteractEvent event, @NotNull InteractionClick click);
 
   /**
    * Checks if an interaction is registered.
    *
    * @param identifier the interaction identifier.
-   *
    * @return true if the interaction exists.
    */
   boolean hasInteraction(@NotNull String identifier);

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.interaction.interactions;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -46,13 +47,14 @@ public class StandingRightClickSign implements InteractionType {
    * Checks if this type of interaction applies to the given PlayerInteractEvent.
    *
    * @param event The PlayerInteractEvent to check against.
-   *
    * @return True if this interaction type applies to the event, false otherwise.
    */
   @Override
-  public boolean applies(final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick click) {
+  public boolean applies(
+      final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick click) {
 
-    return click == InteractionClick.SIGN && event.getAction() == Action.RIGHT_CLICK_BLOCK
-           && !event.getPlayer().isSneaking();
+    return click == InteractionClick.SIGN
+        && event.getAction() == Action.RIGHT_CLICK_BLOCK
+        && !event.getPlayer().isSneaking();
   }
 }

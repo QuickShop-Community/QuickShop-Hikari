@@ -31,7 +31,8 @@ public interface TaxManager {
   /**
    * Retrieves a map of all registered tax providers, keyed by their unique identifiers.
    *
-   * @return a map where the keys are unique identifiers of tax providers and the values are the corresponding {@link TaxProvider} instances
+   * @return a map where the keys are unique identifiers of tax providers and the values are the
+   *     corresponding {@link TaxProvider} instances
    * @since 6.2.0.11
    */
   Map<String, TaxProvider> taxProviders();
@@ -51,6 +52,7 @@ public interface TaxManager {
    * @since 6.2.0.11
    */
   boolean showTax();
+
   /**
    * Determines whether unlimited shop transactions are subject to tax.
    *
@@ -60,9 +62,8 @@ public interface TaxManager {
   boolean taxUnlimited();
 
   /**
-   * Indicates to which entity or entities the tax applies.
-   * This could specify whether the tax is applicable to the player,
-   * the shop, or both.
+   * Indicates to which entity or entities the tax applies. This could specify whether the tax is
+   * applicable to the player, the shop, or both.
    *
    * @return a string representing the entity or entities the tax applies to
    * @since 6.2.0.11
@@ -81,7 +82,8 @@ public interface TaxManager {
    * Retrieves the {@link TaxProvider} associated with the given identifier.
    *
    * @param identifier the unique identifier of the tax provider
-   * @return the {@link TaxProvider} associated with the specified identifier, or null if no provider exists for the identifier
+   * @return the {@link TaxProvider} associated with the specified identifier, or null if no
+   *     provider exists for the identifier
    * @since 6.2.0.11
    */
   TaxProvider provider(String identifier);

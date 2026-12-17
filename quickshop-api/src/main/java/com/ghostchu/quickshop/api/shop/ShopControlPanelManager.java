@@ -1,31 +1,27 @@
 package com.ghostchu.quickshop.api.shop;
 
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.LinkedHashMap;
-import java.util.LinkedList;
-
-/**
- * Shop Control Manager and registry
- */
+/** Shop Control Manager and registry */
 public interface ShopControlPanelManager {
 
   /**
    * Open ShopControlPanels for the player about specified shop
    *
    * @param player the player to open
-   * @param shop   the shop to open
+   * @param shop the shop to open
    */
-
   void openControlPanel(@NotNull Player player, @NotNull Shop shop);
 
   /**
    * Retrieves a map of control components associated with the shop control panel manager.
    *
    * @return A map containing control components where the key is a string identifier and the value
-   * is a ControlComponent object.
+   *     is a ControlComponent object.
    */
   LinkedHashMap<String, ControlComponent> controlComponents();
 
@@ -47,9 +43,7 @@ public interface ShopControlPanelManager {
     controlComponents().put(component.identifier(), component);
   }
 
-  /**
-   * Initializes the Shop Control Panel Manager and registers necessary components.
-   */
+  /** Initializes the Shop Control Panel Manager and registers necessary components. */
   void initialize();
 
   /**
@@ -71,6 +65,5 @@ public interface ShopControlPanelManager {
    *
    * @param panel the panel to unregister
    */
-
   void unregister(@NotNull ShopControlPanel panel);
 }

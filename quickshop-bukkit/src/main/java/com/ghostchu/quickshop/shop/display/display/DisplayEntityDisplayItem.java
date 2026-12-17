@@ -18,6 +18,8 @@ package com.ghostchu.quickshop.shop.display.display;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import static com.ghostchu.quickshop.shop.display.display.DisplayEntityItemManager.DISPLAY_ITEM_KEY_INSTANCE;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.event.display.DisplayApplicableCheckEvent;
 import com.ghostchu.quickshop.api.event.display.ShopDisplayItemSpawnEvent;
@@ -29,6 +31,7 @@ import com.ghostchu.quickshop.util.EntityUtil;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.simplereloadlib.Reloadable;
+import java.util.concurrent.TimeUnit;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.data.BlockData;
@@ -42,10 +45,6 @@ import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
-
-import java.util.concurrent.TimeUnit;
-
-import static com.ghostchu.quickshop.shop.display.display.DisplayEntityItemManager.DISPLAY_ITEM_KEY_INSTANCE;
 
 /**
  * DisplayEntityDisplayItem
@@ -63,7 +62,7 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
 
   private boolean isSpawned = false;
 
-  //I don't think this needs to be protected.
+  // I don't think this needs to be protected.
   DisplayEntityDisplayItem(final Shop shop, final ShopChunk chunkLocation) {
 
     super(shop);
@@ -76,9 +75,11 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
 
     final QuickShop plugin = QuickShop.getInstance();
 
-    final Vector3f itemScaleVector = new Vector3f(plugin.getConfig().getFloat("shop.display-scale.x", 1.25f),
-                                                  plugin.getConfig().getFloat("shop.display-scale.y", 1.25f),
-                                                  plugin.getConfig().getFloat("shop.display-scale.z", 1.25f));
+    final Vector3f itemScaleVector =
+        new Vector3f(
+            plugin.getConfig().getFloat("shop.display-scale.x", 1.25f),
+            plugin.getConfig().getFloat("shop.display-scale.y", 1.25f),
+            plugin.getConfig().getFloat("shop.display-scale.z", 1.25f));
 
     final BlockData data = shop.getShopBlock().getBlockData();
 
@@ -87,19 +88,29 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
     if (data instanceof final Directional directional) {
       switch (directional.getFacing()) {
         case SOUTH -> yaw = 0f;
-        case WEST  -> yaw = 90f;
+        case WEST -> yaw = 90f;
         case NORTH -> yaw = 180f;
-        case EAST  -> yaw = 270f;
+        case EAST -> yaw = 270f;
       }
     }
     final float configDegrees = plugin.getConfig().getFloat("shop.display-rotation.degrees", 0.0f);
 
-    final AxisAngle4f rotation = new AxisAngle4f((float)Math.toRadians(configDegrees + yaw),
-                                                 plugin.getConfig().getFloat("shop.display-rotation.x", 0f),
-                                                 plugin.getConfig().getFloat("shop.display-rotation.y", 1f),
-                                                 plugin.getConfig().getFloat("shop.display-rotation.z", 0f));
+    final AxisAngle4f rotation =
+        new AxisAngle4f(
+            (float) Math.toRadians(configDegrees + yaw),
+            plugin.getConfig().getFloat("shop.display-rotation.x", 0f),
+            plugin.getConfig().getFloat("shop.display-rotation.y", 1f),
+            plugin.getConfig().getFloat("shop.display-rotation.z", 0f));
 
-    itemDisplay = EntityUtil.spawnDisplayItemFor(null, getDisplayLocation().clone().add(0, .15d, 0), shop.getItem(), itemScaleVector, rotation, Bukkit.getViewDistance() * 16, 0);
+    itemDisplay =
+        EntityUtil.spawnDisplayItemFor(
+            null,
+            getDisplayLocation().clone().add(0, .15d, 0),
+            shop.getItem(),
+            itemScaleVector,
+            rotation,
+            Bukkit.getViewDistance() * 16,
+            0);
 
     /*
     final Location base = getDisplayLocation().getBlock().getLocation();
@@ -133,19 +144,39 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
             0);*/
 
     if (plugin.getConfig().getBoolean("shop.display-hitbox", false)) {
-      interactionEntity = EntityUtil.spawnInteractionFor(null, getDisplayLocation().toCenterLocation().add(0.0, 0.4, 0.0), 0);
-      interactionEntity.getPersistentDataContainer().set(DISPLAY_ITEM_KEY_INSTANCE, PersistentDataType.STRING, Util.locationToPDCString(shop.bukkitLocation()));
+      interactionEntity =
+          EntityUtil.spawnInteractionFor(
+              null, getDisplayLocation().toCenterLocation().add(0.0, 0.4, 0.0), 0);
+      interactionEntity
+          .getPersistentDataContainer()
+          .set(
+              DISPLAY_ITEM_KEY_INSTANCE,
+              PersistentDataType.STRING,
+              Util.locationToPDCString(shop.bukkitLocation()));
     }
 
     final int blockDistance = plugin.getConfig().getInt("shop.text-display.range-blocks", 8);
 
-    final Vector3f textScaleVector = new Vector3f(plugin.getConfig().getFloat("shop.text-display.scale.x", 1.0f),
-                                                  plugin.getConfig().getFloat("shop.text-display.scale.y", 1.0f),
-                                                  plugin.getConfig().getFloat("shop.text-display.scale.z", 1.0f));
+    final Vector3f textScaleVector =
+        new Vector3f(
+            plugin.getConfig().getFloat("shop.text-display.scale.x", 1.0f),
+            plugin.getConfig().getFloat("shop.text-display.scale.y", 1.0f),
+            plugin.getConfig().getFloat("shop.text-display.scale.z", 1.0f));
 
-    final Location textLocation = getDisplayLocation().clone().add(0, plugin.getConfig().getDouble("shop.text-display.y-offset", 0.8), 0);
+    final Location textLocation =
+        getDisplayLocation()
+            .clone()
+            .add(0, plugin.getConfig().getDouble("shop.text-display.y-offset", 0.8), 0);
 
-    textDisplay = EntityUtil.spawnDisplayTextFor(null, textLocation, Util.getTextDisplay(shop, shop.getItem().clone()), textScaleVector, blockDistance, TextDisplay.TextAlignment.CENTER, 0);
+    textDisplay =
+        EntityUtil.spawnDisplayTextFor(
+            null,
+            textLocation,
+            Util.getTextDisplay(shop, shop.getItem().clone()),
+            textScaleVector,
+            blockDistance,
+            TextDisplay.TextAlignment.CENTER,
+            0);
   }
 
   /**
@@ -174,7 +205,6 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
    * Check target Entity is or not a QuickShop display Entity.
    *
    * @param entity Target entity
-   *
    * @return Is or not
    */
   @Override
@@ -183,21 +213,13 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
     return false;
   }
 
-  /**
-   * Fix the display moved issue.
-   */
+  /** Fix the display moved issue. */
   @Override
-  public void fixDisplayMoved() {
+  public void fixDisplayMoved() {}
 
-  }
-
-  /**
-   * Fix display need respawn issue.
-   */
+  /** Fix display need respawn issue. */
   @Override
-  public void fixDisplayNeedRegen() {
-
-  }
+  public void fixDisplayNeedRegen() {}
 
   /**
    * Get the display entity
@@ -226,13 +248,13 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
    * VirtualDisplayItem together as for as now.
    *
    * @param player Target player
-   *
    * @return Should display
    */
   @Override
   public boolean isApplicableForPlayer(final Player player) {
 
-    final DisplayApplicableCheckEvent event = new DisplayApplicableCheckEvent(shop, player.getUniqueId());
+    final DisplayApplicableCheckEvent event =
+        new DisplayApplicableCheckEvent(shop, player.getUniqueId());
 
     event.setApplicable(true);
     event.callEvent();
@@ -244,12 +266,13 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
    * Remove the display entity.
    *
    * @param dontTouchWorld When it is true, display impl should avoid touch the world to avoid
-   *                       unload-load loop
+   *     unload-load loop
    */
   @Override
   public void remove(final boolean dontTouchWorld) {
 
-    if(QuickShop.getInstance().getJavaPlugin() == null || !QuickShop.getInstance().getJavaPlugin().isEnabled()) {
+    if (QuickShop.getInstance().getJavaPlugin() == null
+        || !QuickShop.getInstance().getJavaPlugin().isEnabled()) {
       return;
     }
 
@@ -269,9 +292,10 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
     if (isSpawned()) {
       isSpawned = false;
 
-      if(QuickShop.getInstance().getDisplayManager() instanceof DisplayEntityItemManager) {
+      if (QuickShop.getInstance().getDisplayManager() instanceof DisplayEntityItemManager) {
 
-        ((DisplayEntityItemManager) QuickShop.getInstance().getDisplayManager()).remove(this.chunkLocation, locationHash, this);
+        ((DisplayEntityItemManager) QuickShop.getInstance().getDisplayManager())
+            .remove(this.chunkLocation, locationHash, this);
       }
     }
   }
@@ -306,9 +330,7 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
     return false;
   }
 
-  /**
-   * Respawn the displays, if it not exist, it will spawn new one.
-   */
+  /** Respawn the displays, if it not exist, it will spawn new one. */
   @Override
   public void respawn() {
 
@@ -323,31 +345,35 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
    * @param entity Target entity
    */
   @Override
-  public void safeGuard(@NotNull final Entity entity) {
+  public void safeGuard(@NotNull final Entity entity) {}
 
-  }
-
-  /**
-   * Spawn new Displays
-   */
+  /** Spawn new Displays */
   @Override
   public void spawn() {
 
     Util.ensureThread(false);
 
-    if(isSpawned || !shop.isLoaded()) {
+    if (isSpawned || !shop.isLoaded()) {
       return;
     }
 
-    if(new ShopDisplayItemSpawnEvent(shop, originalItemStack, DisplayType.DISPLAY_ENTITY).callCancellableEvent()) {
-      Log.debug("Canceled the displayItem spawning because a plugin setCancelled the spawning event, usually this is a QuickShop Add on");
+    if (new ShopDisplayItemSpawnEvent(shop, originalItemStack, DisplayType.DISPLAY_ENTITY)
+        .callCancellableEvent()) {
+      Log.debug(
+          "Canceled the displayItem spawning because a plugin setCancelled the spawning event, usually this is a QuickShop Add on");
       return;
     }
 
     initEntities();
-    QuickShop.folia().getScheduler().runAtLocationLater(getDisplayLocation(), task -> {
-      sendFakeItemToAll();
-    }, 1, TimeUnit.SECONDS);
+    QuickShop.folia()
+        .getScheduler()
+        .runAtLocationLater(
+            getDisplayLocation(),
+            task -> {
+              sendFakeItemToAll();
+            },
+            1,
+            TimeUnit.SECONDS);
 
     isSpawned = true;
   }
@@ -357,32 +383,34 @@ public class DisplayEntityDisplayItem extends AbstractDisplayItem implements Rel
     if (itemDisplay != null) {
       player.showEntity(QuickShop.getInstance().getJavaPlugin(), itemDisplay);
     }
-    //player.showEntity(QuickShop.getInstance().getJavaPlugin(), glass);
-    //player.showEntity(QuickShop.getInstance().getJavaPlugin(), log);
+    // player.showEntity(QuickShop.getInstance().getJavaPlugin(), glass);
+    // player.showEntity(QuickShop.getInstance().getJavaPlugin(), log);
 
-    if (interactionEntity != null && QuickShop.getInstance().getConfig().getBoolean("shop.display-hitbox", false)) {
+    if (interactionEntity != null
+        && QuickShop.getInstance().getConfig().getBoolean("shop.display-hitbox", false)) {
       player.showEntity(QuickShop.getInstance().getJavaPlugin(), interactionEntity);
     }
 
-    if(QuickShop.getInstance().getConfig().getBoolean("shop.text-display.enabled", false)) {
+    if (QuickShop.getInstance().getConfig().getBoolean("shop.text-display.enabled", false)) {
       player.showEntity(QuickShop.getInstance().getJavaPlugin(), textDisplay);
     }
   }
 
   public void sendFakeItemToAll() {
 
-    for(final Player player : Bukkit.getOnlinePlayers()) {
+    for (final Player player : Bukkit.getOnlinePlayers()) {
 
       if (itemDisplay != null) {
         player.showEntity(QuickShop.getInstance().getJavaPlugin(), itemDisplay);
       }
-      //player.showEntity(QuickShop.getInstance().getJavaPlugin(), glass);
-      //player.showEntity(QuickShop.getInstance().getJavaPlugin(), log);
-      if (interactionEntity != null && QuickShop.getInstance().getConfig().getBoolean("shop.display-hitbox", false)) {
+      // player.showEntity(QuickShop.getInstance().getJavaPlugin(), glass);
+      // player.showEntity(QuickShop.getInstance().getJavaPlugin(), log);
+      if (interactionEntity != null
+          && QuickShop.getInstance().getConfig().getBoolean("shop.display-hitbox", false)) {
         player.showEntity(QuickShop.getInstance().getJavaPlugin(), interactionEntity);
       }
 
-      if(QuickShop.getInstance().getConfig().getBoolean("shop.text-display.enabled", false)) {
+      if (QuickShop.getInstance().getConfig().getBoolean("shop.text-display.enabled", false)) {
         player.showEntity(QuickShop.getInstance().getJavaPlugin(), textDisplay);
       }
     }

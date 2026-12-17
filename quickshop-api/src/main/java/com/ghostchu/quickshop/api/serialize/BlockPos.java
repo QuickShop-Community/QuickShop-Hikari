@@ -31,11 +31,15 @@ public final class BlockPos {
 
     try {
       final String[] split = string.split(";");
-      if(split.length < 5) {
+      if (split.length < 5) {
         throw new IllegalArgumentException("Invalid input string for deserialization");
       }
-      return new BlockPos(Integer.parseInt(split[1]), Integer.parseInt(split[2]), Integer.parseInt(split[3]), split[4]);
-    } catch(NumberFormatException e) {
+      return new BlockPos(
+          Integer.parseInt(split[1]),
+          Integer.parseInt(split[2]),
+          Integer.parseInt(split[3]),
+          split[4]);
+    } catch (NumberFormatException e) {
       throw new IllegalArgumentException("Failed to parse integer during deserialization", e);
     }
   }
@@ -63,7 +67,19 @@ public final class BlockPos {
   @Override
   public String toString() {
 
-    return "BlockPos{" + "version=" + version + ", x=" + x + ", y=" + y + ", z=" + z + ", world='" + world + '\'' + '}';
+    return "BlockPos{"
+        + "version="
+        + version
+        + ", x="
+        + x
+        + ", y="
+        + y
+        + ", z="
+        + z
+        + ", world='"
+        + world
+        + '\''
+        + '}';
   }
 
   public String serialize() {
@@ -74,16 +90,16 @@ public final class BlockPos {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof BlockPos)) return false;
-    final BlockPos other = (BlockPos)o;
-    if(this.version != other.version) return false;
-    if(this.getX() != other.getX()) return false;
-    if(this.getY() != other.getY()) return false;
-    if(this.getZ() != other.getZ()) return false;
+    if (o == this) return true;
+    if (!(o instanceof BlockPos)) return false;
+    final BlockPos other = (BlockPos) o;
+    if (this.version != other.version) return false;
+    if (this.getX() != other.getX()) return false;
+    if (this.getY() != other.getY()) return false;
+    if (this.getZ() != other.getZ()) return false;
     final Object thisWorld = this.getWorld();
     final Object otherWorld = other.getWorld();
-    if(thisWorld == null? otherWorld != null : !thisWorld.equals(otherWorld)) return false;
+    if (thisWorld == null ? otherWorld != null : !thisWorld.equals(otherWorld)) return false;
     return true;
   }
 
@@ -97,7 +113,7 @@ public final class BlockPos {
     result = result * PRIME + this.getY();
     result = result * PRIME + this.getZ();
     final Object worldValue = this.getWorld();
-    result = result * PRIME + (worldValue == null? 43 : worldValue.hashCode());
+    result = result * PRIME + (worldValue == null ? 43 : worldValue.hashCode());
     return result;
   }
 }

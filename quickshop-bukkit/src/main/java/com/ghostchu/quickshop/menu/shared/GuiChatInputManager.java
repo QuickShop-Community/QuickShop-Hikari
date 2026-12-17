@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.shared;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -19,6 +20,10 @@ package com.ghostchu.quickshop.menu.shared;
 
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.util.logger.Log;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import net.tnemc.menu.core.compatibility.MenuPlayer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -30,11 +35,6 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
 
 /**
  * Manages chat input for GUI interactions. This properly cancels chat events so messages don't
@@ -56,13 +56,11 @@ public class GuiChatInputManager implements Listener {
     this.plugin = plugin;
   }
 
-  /**
-   * Gets or creates the singleton instance.
-   */
+  /** Gets or creates the singleton instance. */
   @NotNull
   public static GuiChatInputManager getInstance() {
 
-    if(instance == null) {
+    if (instance == null) {
       instance = new GuiChatInputManager(QuickShop.getInstance());
     }
     return instance;
@@ -72,71 +70,73 @@ public class GuiChatInputManager implements Listener {
    * Registers a chat input handler for a player with menu context for re-opening. The handler will
    * be called when the player sends a chat message.
    *
-   * @param player   The player to listen for
-   * @param handler  The handler function. Returns true if input is accepted (stop listening), false
-   *                 to keep waiting for more input.
-   * @param prompt   The prompt message to send to the player
+   * @param player The player to listen for
+   * @param handler The handler function. Returns true if input is accepted (stop listening), false
+   *     to keep waiting for more input.
+   * @param prompt The prompt message to send to the player
    * @param menuName The menu name to re-open after input (e.g., "qs:keeper")
    * @param menuPage The menu page to re-open
    */
-  public void requestInput(@NotNull final Player player,
-                           @NotNull final Function<String, Boolean> handler,
-                           @Nullable final String prompt,
-                           @Nullable final String menuName,
-                           final int menuPage) {
+  public void requestInput(
+      @NotNull final Player player,
+      @NotNull final Function<String, Boolean> handler,
+      @Nullable final String prompt,
+      @Nullable final String menuName,
+      final int menuPage) {
 
     ensureRegistered();
 
     pendingInputs.put(player.getUniqueId(), new ChatInputContext(handler, menuName, menuPage));
 
-    if(prompt != null && !prompt.isEmpty()) {
+    if (prompt != null && !prompt.isEmpty()) {
       player.sendMessage(prompt);
     }
 
-    Log.debug("GuiChatInputManager: Registered input handler for player " + player.getName() +
-              " (menu: " + menuName + ", page: " + menuPage + ")");
+    Log.debug(
+        "GuiChatInputManager: Registered input handler for player "
+            + player.getName()
+            + " (menu: "
+            + menuName
+            + ", page: "
+            + menuPage
+            + ")");
   }
 
   /**
    * Registers a chat input handler for a player without menu context. The menu will not be
    * re-opened after input.
    *
-   * @param player  The player to listen for
+   * @param player The player to listen for
    * @param handler The handler function. Returns true if input is accepted (stop listening), false
-   *                to keep waiting for more input.
-   * @param prompt  The prompt message to send to the player
+   *     to keep waiting for more input.
+   * @param prompt The prompt message to send to the player
    */
-  public void requestInput(@NotNull final Player player,
-                           @NotNull final Function<String, Boolean> handler,
-                           @Nullable final String prompt) {
+  public void requestInput(
+      @NotNull final Player player,
+      @NotNull final Function<String, Boolean> handler,
+      @Nullable final String prompt) {
 
     requestInput(player, handler, prompt, null, 1);
   }
 
-  /**
-   * Cancels any pending input request for a player and optionally re-opens the menu.
-   */
+  /** Cancels any pending input request for a player and optionally re-opens the menu. */
   public void cancelInput(@NotNull final UUID playerId, final boolean reopenMenu) {
 
     final ChatInputContext context = pendingInputs.remove(playerId);
     Log.debug("GuiChatInputManager: Cancelled input handler for player " + playerId);
 
-    if(reopenMenu && context != null && context.menuName() != null) {
+    if (reopenMenu && context != null && context.menuName() != null) {
       reopenMenu(playerId, context);
     }
   }
 
-  /**
-   * Cancels any pending input request for a player without re-opening menu.
-   */
+  /** Cancels any pending input request for a player without re-opening menu. */
   public void cancelInput(@NotNull final UUID playerId) {
 
     cancelInput(playerId, false);
   }
 
-  /**
-   * Checks if a player has a pending input request.
-   */
+  /** Checks if a player has a pending input request. */
   public boolean hasPendingInput(@NotNull final UUID playerId) {
 
     return pendingInputs.containsKey(playerId);
@@ -148,7 +148,7 @@ public class GuiChatInputManager implements Listener {
     final UUID playerId = event.getPlayer().getUniqueId();
     final ChatInputContext context = pendingInputs.get(playerId);
 
-    if(context == null) {
+    if (context == null) {
       return;
     }
 
@@ -160,52 +160,65 @@ public class GuiChatInputManager implements Listener {
     Log.debug("GuiChatInputManager: Received input from " + eventPlayer.getName() + ": " + message);
 
     // Process on the player's region thread for Folia compatibility
-    QuickShop.folia().getScheduler().runAtEntityLater(eventPlayer, ()->{
-      try {
-        final boolean accepted = context.handler().apply(message);
-        if(accepted) {
-          pendingInputs.remove(playerId);
-          Log.debug("GuiChatInputManager: Input accepted, removed handler for " + playerId);
+    QuickShop.folia()
+        .getScheduler()
+        .runAtEntityLater(
+            eventPlayer,
+            () -> {
+              try {
+                final boolean accepted = context.handler().apply(message);
+                if (accepted) {
+                  pendingInputs.remove(playerId);
+                  Log.debug("GuiChatInputManager: Input accepted, removed handler for " + playerId);
 
-          // Re-open the menu if configured
-          if(context.menuName() != null) {
-            reopenMenu(playerId, context);
-          }
-        }
-      } catch(final Exception e) {
-        plugin.logger().warn("Error processing GUI chat input for player " + playerId, e);
-        pendingInputs.remove(playerId);
+                  // Re-open the menu if configured
+                  if (context.menuName() != null) {
+                    reopenMenu(playerId, context);
+                  }
+                }
+              } catch (final Exception e) {
+                plugin.logger().warn("Error processing GUI chat input for player " + playerId, e);
+                pendingInputs.remove(playerId);
 
-        // Re-open menu even on error
-        if(context.menuName() != null) {
-          reopenMenu(playerId, context);
-        }
-      }
-    }, 1);
+                // Re-open menu even on error
+                if (context.menuName() != null) {
+                  reopenMenu(playerId, context);
+                }
+              }
+            },
+            1);
   }
 
-  /**
-   * Re-opens the menu for a player after chat input is processed.
-   */
+  /** Re-opens the menu for a player after chat input is processed. */
   private void reopenMenu(@NotNull final UUID playerId, @NotNull final ChatInputContext context) {
 
     final Player player = Bukkit.getPlayer(playerId);
-    if(player == null || !player.isOnline()) {
+    if (player == null || !player.isOnline()) {
       return;
     }
 
-    Log.debug("GuiChatInputManager: Re-opening menu " + context.menuName() +
-              " page " + context.menuPage() + " for player " + player.getName());
+    Log.debug(
+        "GuiChatInputManager: Re-opening menu "
+            + context.menuName()
+            + " page "
+            + context.menuPage()
+            + " for player "
+            + player.getName());
 
     // Small delay on player's region thread to ensure everything is cleaned up before re-opening
-    QuickShop.folia().getScheduler().runAtEntityLater(player, ()->{
-      final Player onlinePlayer = Bukkit.getPlayer(playerId);
-      if(onlinePlayer == null || !onlinePlayer.isOnline()) {
-        return;
-      }
-      final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(onlinePlayer);
-      menuPlayer.inventory().openMenu(menuPlayer, context.menuName(), context.menuPage());
-    }, 2);
+    QuickShop.folia()
+        .getScheduler()
+        .runAtEntityLater(
+            player,
+            () -> {
+              final Player onlinePlayer = Bukkit.getPlayer(playerId);
+              if (onlinePlayer == null || !onlinePlayer.isOnline()) {
+                return;
+              }
+              final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(onlinePlayer);
+              menuPlayer.inventory().openMenu(menuPlayer, context.menuName(), context.menuPage());
+            },
+            2);
   }
 
   @EventHandler
@@ -216,31 +229,24 @@ public class GuiChatInputManager implements Listener {
 
   private void ensureRegistered() {
 
-    if(!registered) {
+    if (!registered) {
       Bukkit.getPluginManager().registerEvents(this, plugin.getJavaPlugin());
       registered = true;
       Log.debug("GuiChatInputManager: Registered event listener");
     }
   }
 
-  /**
-   * Unregisters the listener (call on plugin disable).
-   */
+  /** Unregisters the listener (call on plugin disable). */
   public void shutdown() {
 
-    if(registered) {
+    if (registered) {
       HandlerList.unregisterAll(this);
       registered = false;
     }
     pendingInputs.clear();
   }
 
-  /**
-   * Record to hold the chat input context including handler and menu info.
-   */
+  /** Record to hold the chat input context including handler and menu info. */
   private record ChatInputContext(
-          Function<String, Boolean> handler,
-          @Nullable String menuName,
-          int menuPage
-  ) { }
+      Function<String, Boolean> handler, @Nullable String menuName, int menuPage) {}
 }

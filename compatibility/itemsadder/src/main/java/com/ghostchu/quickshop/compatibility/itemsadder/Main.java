@@ -16,14 +16,14 @@ public final class Main extends CompatibilityModule implements ItemExpressionHan
   @Override
   public void init() {
 
-    final Registry registry = QuickShop.getInstance().getRegistry().getRegistry(BuiltInRegistry.ITEM_EXPRESSION);
-    if(registry instanceof ItemExpressionRegistry itemExpressionRegistry) {
-      if(itemExpressionRegistry.registerHandlerSafely(this)) {
+    final Registry registry =
+        QuickShop.getInstance().getRegistry().getRegistry(BuiltInRegistry.ITEM_EXPRESSION);
+    if (registry instanceof ItemExpressionRegistry itemExpressionRegistry) {
+      if (itemExpressionRegistry.registerHandlerSafely(this)) {
         getLogger().info("Register ItemsAdder ItemExpressionHandler successfully!");
       }
     }
   }
-
 
   @Override
   public @NotNull Plugin getPlugin() {
@@ -41,7 +41,7 @@ public final class Main extends CompatibilityModule implements ItemExpressionHan
   public boolean match(final ItemStack stack, final String expression) {
 
     final CustomStack customStack = CustomStack.byItemStack(stack);
-    if(customStack == null) {
+    if (customStack == null) {
       return false;
     }
     return expression.equals(customStack.getId());

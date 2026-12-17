@@ -5,16 +5,12 @@ import com.ghostchu.quickshop.api.shop.Shop;
 import org.bukkit.block.Sign;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Calling when shop sign update, Can't cancel
- */
+/** Calling when shop sign update, Can't cancel */
 public class ShopSignUpdateEvent extends AbstractQSEvent {
 
-  @NotNull
-  private final Shop shop;
+  @NotNull private final Shop shop;
 
-  @NotNull
-  private final Sign sign;
+  @NotNull private final Sign sign;
 
   /**
    * Will call when shop sign was updated.

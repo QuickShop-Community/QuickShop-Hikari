@@ -3,7 +3,6 @@ package com.ghostchu.quickshop.util.logging.container;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.serialize.BlockPos;
 import com.ghostchu.quickshop.api.shop.ShopInfoStorage;
-
 import java.util.Objects;
 
 public class ShopCreationLog {
@@ -53,12 +52,12 @@ public class ShopCreationLog {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopCreationLog)) return false;
-    final ShopCreationLog other = (ShopCreationLog)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopCreationLog)) return false;
+    final ShopCreationLog other = (ShopCreationLog) o;
     return Objects.equals(this.getCreator(), other.getCreator())
-           && Objects.equals(this.getShop(), other.getShop())
-           && Objects.equals(this.getLocation(), other.getLocation());
+        && Objects.equals(this.getShop(), other.getShop())
+        && Objects.equals(this.getLocation(), other.getLocation());
   }
 
   @Override
@@ -70,6 +69,12 @@ public class ShopCreationLog {
   @Override
   public String toString() {
 
-    return "ShopCreationLog(creator=" + this.getCreator() + ", shop=" + this.getShop() + ", location=" + this.getLocation() + ")";
+    return "ShopCreationLog(creator="
+        + this.getCreator()
+        + ", shop="
+        + this.getShop()
+        + ", location="
+        + this.getLocation()
+        + ")";
   }
 }

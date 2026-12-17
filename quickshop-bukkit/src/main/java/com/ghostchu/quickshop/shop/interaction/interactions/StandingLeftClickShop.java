@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.interaction.interactions;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -47,14 +48,15 @@ public class StandingLeftClickShop implements InteractionType {
    * Checks if this type of interaction applies to the given PlayerInteractEvent.
    *
    * @param event The PlayerInteractEvent to check against.
-   *
    * @return True if this interaction type applies to the event, false otherwise.
    */
   @Override
-  public boolean applies(final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick click) {
+  public boolean applies(
+      final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick click) {
 
-    return click == InteractionClick.SHOPBLOCK && event.getAction() == Action.LEFT_CLICK_BLOCK
-           && !event.getPlayer().isSneaking()
-           && event.getPlayer().getInventory().getItemInMainHand().getType() != Material.GOLDEN_AXE;
+    return click == InteractionClick.SHOPBLOCK
+        && event.getAction() == Action.LEFT_CLICK_BLOCK
+        && !event.getPlayer().isSneaking()
+        && event.getPlayer().getInventory().getItemInMainHand().getType() != Material.GOLDEN_AXE;
   }
 }

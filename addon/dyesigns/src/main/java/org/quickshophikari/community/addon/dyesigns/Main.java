@@ -23,6 +23,7 @@ import com.ghostchu.quickshop.api.event.general.ShopSignUpdateEvent;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermissionGroup;
 import com.ghostchu.quickshop.util.Util;
+import java.util.function.BiConsumer;
 import org.bukkit.Bukkit;
 import org.bukkit.DyeColor;
 import org.bukkit.Material;
@@ -43,8 +44,6 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.function.BiConsumer;
 
 /**
  * @author creatorfromhell
@@ -71,7 +70,7 @@ public final class Main extends JavaPlugin implements Listener {
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
   }
 
   @Override
@@ -80,9 +79,17 @@ public final class Main extends JavaPlugin implements Listener {
     saveDefaultConfig();
     plugin = QuickShop.getInstance();
     getLogger().info("Registering the per shop permissions...");
-    plugin.getShopPermissionManager().registerPermission(BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "dye_sign");
-    plugin.getShopPermissionManager().registerPermission(BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "glow_sign");
-    plugin.getShopPermissionManager().registerPermission(BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "clear_sign");
+    plugin
+        .getShopPermissionManager()
+        .registerPermission(BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "dye_sign");
+    plugin
+        .getShopPermissionManager()
+        .registerPermission(
+            BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "glow_sign");
+    plugin
+        .getShopPermissionManager()
+        .registerPermission(
+            BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "clear_sign");
     getLogger().info("Registering the listeners...");
     Bukkit.getPluginManager().registerEvents(this, this);
   }
@@ -90,7 +97,10 @@ public final class Main extends JavaPlugin implements Listener {
   @EventHandler(priority = EventPriority.MONITOR)
   public void onSignChange(@NotNull final ShopSignUpdateEvent event) {
 
-    if (event.getSign().getPersistentDataContainer().has(CLEAR_NAMESPACE_KEY, PersistentDataType.STRING)) {
+    if (event
+        .getSign()
+        .getPersistentDataContainer()
+        .has(CLEAR_NAMESPACE_KEY, PersistentDataType.STRING)) {
       return;
     }
 
@@ -99,9 +109,17 @@ public final class Main extends JavaPlugin implements Listener {
       event.getSign().getSide(Side.FRONT).setColor(signColor);
     }
 
-    event.getSign().getSide(Side.FRONT).setGlowingText(event.getSign().getPersistentDataContainer().getOrDefault(GLOW_NAMESPACE_KEY,
-                                                                                                                 PersistentDataType.BOOLEAN,
-                                                                                                                 event.getSign().getSide(Side.FRONT).isGlowingText()));
+    event
+        .getSign()
+        .getSide(Side.FRONT)
+        .setGlowingText(
+            event
+                .getSign()
+                .getPersistentDataContainer()
+                .getOrDefault(
+                    GLOW_NAMESPACE_KEY,
+                    PersistentDataType.BOOLEAN,
+                    event.getSign().getSide(Side.FRONT).isGlowingText()));
   }
 
   @EventHandler(priority = EventPriority.MONITOR)
@@ -118,63 +136,68 @@ public final class Main extends JavaPlugin implements Listener {
       return;
     }
 
-    getShopSign(event.getClickedBlock(), (shop, sign)->{
-      if (sign == null) {
-        return;
-      }
+    getShopSign(
+        event.getClickedBlock(),
+        (shop, sign) -> {
+          if (sign == null) {
+            return;
+          }
 
-      final DyeColor dyeColor = getDyeColor(item.getType());
-      if (dyeColor != null) {
+          final DyeColor dyeColor = getDyeColor(item.getType());
+          if (dyeColor != null) {
 
-        if (!player.hasPermission("quickshopaddon.dyesigns.dye")) {
-          return;
-        }
+            if (!player.hasPermission("quickshopaddon.dyesigns.dye")) {
+              return;
+            }
 
-        if (!player.getUniqueId().equals(shop.getOwner().getUniqueId())
-            && !shop.playerAuthorize(player.getUniqueId(), this, "sign-dye")
-            && !player.hasPermission("quickshopaddon.dyesigns.dye.other")) {
-          return;
-        }
+            if (!player.getUniqueId().equals(shop.getOwner().getUniqueId())
+                && !shop.playerAuthorize(player.getUniqueId(), this, "sign-dye")
+                && !player.hasPermission("quickshopaddon.dyesigns.dye.other")) {
+              return;
+            }
 
-        sign.getSide(Side.FRONT).setColor(dyeColor);
-        sign.getPersistentDataContainer().set(DYE_NAMESPACE_KEY, PersistentDataType.STRING, dyeColor.name());
-        sign.getPersistentDataContainer().remove(CLEAR_NAMESPACE_KEY);
-      } else if(item.getType() == Material.GLOW_INK_SAC) {
+            sign.getSide(Side.FRONT).setColor(dyeColor);
+            sign.getPersistentDataContainer()
+                .set(DYE_NAMESPACE_KEY, PersistentDataType.STRING, dyeColor.name());
+            sign.getPersistentDataContainer().remove(CLEAR_NAMESPACE_KEY);
+          } else if (item.getType() == Material.GLOW_INK_SAC) {
 
-        if (!player.hasPermission("quickshopaddon.dyesigns.glow")) {
-          return;
-        }
+            if (!player.hasPermission("quickshopaddon.dyesigns.glow")) {
+              return;
+            }
 
-        if (!player.getUniqueId().equals(shop.getOwner().getUniqueId())
-            && !shop.playerAuthorize(player.getUniqueId(), this, "sign-glow")
-            && !player.hasPermission("quickshopaddon.dyesigns.glow.other")) {
-          return;
-        }
+            if (!player.getUniqueId().equals(shop.getOwner().getUniqueId())
+                && !shop.playerAuthorize(player.getUniqueId(), this, "sign-glow")
+                && !player.hasPermission("quickshopaddon.dyesigns.glow.other")) {
+              return;
+            }
 
-        final boolean glow = !sign.getSide(Side.FRONT).isGlowingText();
+            final boolean glow = !sign.getSide(Side.FRONT).isGlowingText();
 
-        sign.getSide(Side.FRONT).setGlowingText(glow);
-        sign.getPersistentDataContainer().set(GLOW_NAMESPACE_KEY, PersistentDataType.BOOLEAN, glow);
-        sign.getPersistentDataContainer().remove(CLEAR_NAMESPACE_KEY);
-      } else if(item.getType().name().contains("_SIGN")) {
+            sign.getSide(Side.FRONT).setGlowingText(glow);
+            sign.getPersistentDataContainer()
+                .set(GLOW_NAMESPACE_KEY, PersistentDataType.BOOLEAN, glow);
+            sign.getPersistentDataContainer().remove(CLEAR_NAMESPACE_KEY);
+          } else if (item.getType().name().contains("_SIGN")) {
 
-        if (!player.hasPermission("quickshopaddon.dyesigns.clear")) {
-          return;
-        }
+            if (!player.hasPermission("quickshopaddon.dyesigns.clear")) {
+              return;
+            }
 
-        if (!player.getUniqueId().equals(shop.getOwner().getUniqueId())
-            && !shop.playerAuthorize(player.getUniqueId(), this, "sign-clear")
-            && !player.hasPermission("quickshopaddon.dyesigns.clear.other")) {
-          return;
-        }
+            if (!player.getUniqueId().equals(shop.getOwner().getUniqueId())
+                && !shop.playerAuthorize(player.getUniqueId(), this, "sign-clear")
+                && !player.hasPermission("quickshopaddon.dyesigns.clear.other")) {
+              return;
+            }
 
-        sign.getSide(Side.FRONT).setGlowingText(false);
-        sign.getPersistentDataContainer().set(CLEAR_NAMESPACE_KEY, PersistentDataType.STRING, "nothingtoseehere");
-        sign.getPersistentDataContainer().remove(GLOW_NAMESPACE_KEY);
-        sign.getPersistentDataContainer().remove(DYE_NAMESPACE_KEY);
-      }
-      sign.update(true);
-    });
+            sign.getSide(Side.FRONT).setGlowingText(false);
+            sign.getPersistentDataContainer()
+                .set(CLEAR_NAMESPACE_KEY, PersistentDataType.STRING, "nothingtoseehere");
+            sign.getPersistentDataContainer().remove(GLOW_NAMESPACE_KEY);
+            sign.getPersistentDataContainer().remove(DYE_NAMESPACE_KEY);
+          }
+          sign.update(true);
+        });
   }
 
   public void getShopSign(final Block block, final BiConsumer<Shop, Sign> consumer) {
@@ -221,8 +244,9 @@ public final class Main extends JavaPlugin implements Listener {
       return null;
     }
     try {
-      return DyeColor.valueOf(sign.getPersistentDataContainer().get(DYE_NAMESPACE_KEY, PersistentDataType.STRING));
-    } catch(final Exception ignored) {
+      return DyeColor.valueOf(
+          sign.getPersistentDataContainer().get(DYE_NAMESPACE_KEY, PersistentDataType.STRING));
+    } catch (final Exception ignored) {
       return null;
     }
   }

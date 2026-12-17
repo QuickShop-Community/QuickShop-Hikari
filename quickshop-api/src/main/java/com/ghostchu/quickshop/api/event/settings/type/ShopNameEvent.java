@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -31,62 +32,60 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ShopNameEvent extends ShopSettingEvent<String> {
 
-  public ShopNameEvent(final @NotNull Phase phase, final Shop shop,
-                       final String old) {
+  public ShopNameEvent(final @NotNull Phase phase, final Shop shop, final String old) {
 
     super(phase, shop, old);
   }
 
-  public ShopNameEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                       final String old, final String updated) {
+  public ShopNameEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final String old,
+      final String updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopNameEvent PRE(final @NotNull Shop shop,
-                                  final String old) {
+  public static ShopNameEvent PRE(final @NotNull Shop shop, final String old) {
 
     return new ShopNameEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopNameEvent PRE(final @NotNull Shop shop,
-                                  final String old, final String updated) {
+  public static ShopNameEvent PRE(
+      final @NotNull Shop shop, final String old, final String updated) {
 
     return new ShopNameEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopNameEvent MAIN(final @NotNull Shop shop,
-                                   final String old) {
+  public static ShopNameEvent MAIN(final @NotNull Shop shop, final String old) {
 
     return new ShopNameEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopNameEvent MAIN(final @NotNull Shop shop,
-                                   final String old, final String updated) {
+  public static ShopNameEvent MAIN(
+      final @NotNull Shop shop, final String old, final String updated) {
 
     return new ShopNameEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopNameEvent POST(final @NotNull Shop shop,
-                                   final String old) {
+  public static ShopNameEvent POST(final @NotNull Shop shop, final String old) {
 
     return new ShopNameEvent(Phase.POST, shop, old);
   }
 
-  public static ShopNameEvent POST(final @NotNull Shop shop,
-                                   final String old, final String updated) {
+  public static ShopNameEvent POST(
+      final @NotNull Shop shop, final String old, final String updated) {
 
     return new ShopNameEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopNameEvent RETRIEVE(final @NotNull Shop shop,
-                                       final String old) {
+  public static ShopNameEvent RETRIEVE(final @NotNull Shop shop, final String old) {
 
     return new ShopNameEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopNameEvent RETRIEVE(final @NotNull Shop shop,
-                                       final String old, final String updated) {
+  public static ShopNameEvent RETRIEVE(
+      final @NotNull Shop shop, final String old, final String updated) {
 
     return new ShopNameEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -95,13 +94,12 @@ public class ShopNameEvent extends ShopSettingEvent<String> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopNameEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopNameEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -113,9 +111,8 @@ public class ShopNameEvent extends ShopSettingEvent<String> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override

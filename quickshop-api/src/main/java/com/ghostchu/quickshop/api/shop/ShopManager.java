@@ -7,6 +7,14 @@ import com.ghostchu.quickshop.api.shop.cache.ShopInventoryCountCache;
 import com.ghostchu.quickshop.api.shop.state.ShopState;
 import com.ghostchu.quickshop.api.shop.tax.TaxManager;
 import com.ghostchu.quickshop.api.shop.trading.TradeService;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -19,31 +27,21 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
 
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-
-/**
- * The manager that managing shops
- */
+/** The manager that managing shops */
 @SuppressWarnings("ALL")
 public interface ShopManager {
 
   /**
    * Provides an instance of {@code IShopLayoutProvider} responsible for managing shop layouts.
    *
-   * @return an implementation of {@code IShopLayoutProvider} that handles the shop layout configuration.
+   * @return an implementation of {@code IShopLayoutProvider} that handles the shop layout
+   *     configuration.
    */
   IShopLayoutProvider shopLayoutProvider();
 
   /**
-   * Retrieves an instance of the TaxManager class, responsible for handling tax-related computations
-   * and operations within the application.
+   * Retrieves an instance of the TaxManager class, responsible for handling tax-related
+   * computations and operations within the application.
    *
    * @return an instance of TaxManager that manages tax calculations and logic.
    */
@@ -52,8 +50,8 @@ public interface ShopManager {
   /**
    * Retrieves the TradeService associated with the EconomyManager.
    *
-   * @return A non-null instance of TradeService, which provides functionality for executing
-   *         and previewing trade operations such as buying from and selling to shops.
+   * @return A non-null instance of TradeService, which provides functionality for executing and
+   *     previewing trade operations such as buying from and selling to shops.
    */
   @NotNull
   TradeService tradeService();
@@ -76,11 +74,11 @@ public interface ShopManager {
   /**
    * Retrieves a map containing shop types.
    *
-   * @return a map where the key is an integer representing the shop type ID,
-   * and the value is an object implementing the IShopType interface,
-   * which provides details about a shop type.
+   * @return a map where the key is an integer representing the shop type ID, and the value is an
+   *     object implementing the IShopType interface, which provides details about a shop type.
    */
-  @NotNull Map<Integer, IShopType> shopTypes();
+  @NotNull
+  Map<Integer, IShopType> shopTypes();
 
   /**
    * Adds a shop type to the internal collection of shop types.
@@ -111,44 +109,54 @@ public interface ShopManager {
   }
 
   /**
-   * Retrieves the shop type associated with the specified ID.
-   * If no shop type is found, returns a default shop type.
+   * Retrieves the shop type associated with the specified ID. If no shop type is found, returns a
+   * default shop type.
    *
    * @param id the identifier for the desired shop type
    * @return the shop type associated with the given ID, or a default shop type if none exists
    */
-  @NotNull IShopType shopTypeOrDefault(final int id);
+  @NotNull
+  IShopType shopTypeOrDefault(final int id);
 
   /**
    * Retrieves an optional shop type based on the provided identifier.
    *
    * @param identifier the unique identifier of the shop type to search for
-   * @return an {@code Optional} containing the matching shop type if found, otherwise an empty {@code Optional}
+   * @return an {@code Optional} containing the matching shop type if found, otherwise an empty
+   *     {@code Optional}
    */
   default Optional<IShopType> shopType(final String identifier) {
-    return shopTypes().values().stream().filter(type -> type.identifier().equalsIgnoreCase(identifier)).findFirst();
+    return shopTypes().values().stream()
+        .filter(type -> type.identifier().equalsIgnoreCase(identifier))
+        .findFirst();
   }
 
   /**
-   * Retrieves the shop type associated with the given identifier, or returns a default
-   * shop type if no match is found.
+   * Retrieves the shop type associated with the given identifier, or returns a default shop type if
+   * no match is found.
    *
    * @param identifier the unique identifier for the shop type to retrieve
    * @return the corresponding IShopType if found, or a default IShopType if no match exists
    */
-  @NotNull IShopType shopTypeOrDefault(final String identifier);
+  @NotNull
+  IShopType shopTypeOrDefault(final String identifier);
 
   /**
-   * Retrieves a map of shop states where the keys are shop identifiers and the values are the corresponding shop states.
+   * Retrieves a map of shop states where the keys are shop identifiers and the values are the
+   * corresponding shop states.
    *
-   * @return a non-null map containing shop identifiers as keys and their corresponding {@link ShopState} objects as values.
+   * @return a non-null map containing shop identifiers as keys and their corresponding {@link
+   *     ShopState} objects as values.
    */
-  @NotNull Map<String, ShopState> shopStates();
+  @NotNull
+  Map<String, ShopState> shopStates();
 
   /**
-   * Adds a shop state to the collection by associating its identifier with the given ShopState instance.
+   * Adds a shop state to the collection by associating its identifier with the given ShopState
+   * instance.
    *
-   * @param type the ShopState object to be added, which contains the identifier and related state information
+   * @param type the ShopState object to be added, which contains the identifier and related state
+   *     information
    */
   default void addShopState(final ShopState type) {
     shopStates().put(type.identifier().toLowerCase(Locale.ROOT), type);
@@ -163,51 +171,51 @@ public interface ShopManager {
     shopStates().remove(identifier);
   }
 
-
   /**
    * Retrieves the shop state associated with the given identifier.
    *
    * @param identifier the unique identifier of the shop state to retrieve
-   * @return an {@code Optional} containing the {@code ShopState} if found, or an empty {@code Optional} if no match is found
+   * @return an {@code Optional} containing the {@code ShopState} if found, or an empty {@code
+   *     Optional} if no match is found
    */
   default Optional<ShopState> shopState(final String identifier) {
     return Optional.ofNullable(shopStates().get(identifier.toLowerCase(Locale.ROOT)));
   }
 
   /**
-   * Retrieves the ShopState associated with the specified identifier.
-   * If no ShopState is found for the identifier, a default ShopState is returned.
+   * Retrieves the ShopState associated with the specified identifier. If no ShopState is found for
+   * the identifier, a default ShopState is returned.
    *
    * @param identifier the unique identifier for the shop state to retrieve
    * @return the ShopState associated with the identifier, or a default ShopState if not found
    */
-  @NotNull ShopState shopStateOrDefault(final String identifier);
+  @NotNull
+  ShopState shopStateOrDefault(final String identifier);
 
   /**
    * Handle the player buying
    *
-   * @param buyer          The player buying
+   * @param buyer The player buying
    * @param buyerInventory The inventory of the player buying
-   * @param eco            The economy
-   * @param info           The info of the shop
-   * @param shop           The shop
-   * @param amount         The amount of the item/stack
-   *
+   * @param eco The economy
+   * @param info The info of the shop
+   * @param shop The shop
+   * @param amount The amount of the item/stack
    * @return If the transaction was successfull
    */
   boolean actionBuying(
-          @NotNull Player buyer,
-          @NotNull InventoryWrapper buyerInventory,
-          @NotNull EconomyProvider eco,
-          @NotNull Info info,
-          @NotNull Shop shop,
-          int amount);
+      @NotNull Player buyer,
+      @NotNull InventoryWrapper buyerInventory,
+      @NotNull EconomyProvider eco,
+      @NotNull Info info,
+      @NotNull Shop shop,
+      int amount);
 
   /**
    * Handle the player shop creating
    *
-   * @param p       The player
-   * @param info    The info of the shop
+   * @param p The player
+   * @param info The info of the shop
    * @param message The message of the shop
    */
   void actionCreate(@NotNull Player p, Info info, @NotNull String message);
@@ -215,22 +223,21 @@ public interface ShopManager {
   /**
    * Handle the player shop selling
    *
-   * @param seller          The player selling
+   * @param seller The player selling
    * @param sellerInventory The inventory of the player selling
-   * @param eco             The economy
-   * @param info            The info of the shop
-   * @param shop            The shop
-   * @param amount          The amount of the item/stack
-   *
+   * @param eco The economy
+   * @param info The info of the shop
+   * @param shop The shop
+   * @param amount The amount of the item/stack
    * @return If the transaction was successfull
    */
   boolean actionSelling(
-          @NotNull Player seller,
-          @NotNull InventoryWrapper sellerInventory,
-          @NotNull EconomyProvider eco,
-          @NotNull Info info,
-          @NotNull Shop shop,
-          int amount);
+      @NotNull Player seller,
+      @NotNull InventoryWrapper sellerInventory,
+      @NotNull EconomyProvider eco,
+      @NotNull Info info,
+      @NotNull Shop shop,
+      int amount);
 
   @Deprecated(since = "6.3.0.2")
   default void bakeShopRuntimeRandomUniqueIdCache(@NotNull Shop shop) {}
@@ -244,21 +251,20 @@ public interface ShopManager {
   /**
    * Create a shop use Shop and Info object.
    *
-   * @param shop               The shop object
-   * @param signBlock          The sign block
+   * @param shop The shop object
+   * @param signBlock The sign block
    * @param bypassProtectCheck Should bypass protection check
-   *
    * @throws IllegalStateException If the shop owner offline
    */
-  void createShop(@NotNull Shop shop, @Nullable Block signBlock, boolean bypassProtectCheck) throws IllegalStateException;
+  void createShop(@NotNull Shop shop, @Nullable Block signBlock, boolean bypassProtectCheck)
+      throws IllegalStateException;
 
   /**
    * Format the price use formatter
    *
-   * @param d        price
+   * @param d price
    * @param currency currency
-   * @param world    shop world
-   *
+   * @param world shop world
    * @return formated price
    */
   @NotNull
@@ -267,9 +273,8 @@ public interface ShopManager {
   /**
    * Format the price use formatter
    *
-   * @param d    price
+   * @param d price
    * @param shop The shop
-   *
    * @return formated price
    */
   @NotNull
@@ -298,7 +303,6 @@ public interface ShopManager {
    * <p>Make sure you have caching this, because this need a while to get player's all shops
    *
    * @param playerUUID The player's uuid.
-   *
    * @return The list have this player's all shops.
    */
   @NotNull
@@ -310,7 +314,6 @@ public interface ShopManager {
    * <p>Make sure you have caching this, because this need a while to get player's all shops
    *
    * @param playerUUID The player's uuid.
-   *
    * @return The list have this player's all shops.
    */
   @NotNull
@@ -336,7 +339,6 @@ public interface ShopManager {
    * Gets a shop in a specific location ATTENTION: This not include attached shops (double-chest)
    *
    * @param loc The location to get the shop from
-   *
    * @return The shop at that location
    */
   @Nullable
@@ -347,7 +349,6 @@ public interface ShopManager {
    * (double-chest)
    *
    * @param loc The location to get the shop from
-   *
    * @return The shop at that location but via cache
    */
   @Nullable
@@ -356,26 +357,24 @@ public interface ShopManager {
   /**
    * Gets a shop in a specific location ATTENTION: This not include attached shops (double-chest)
    *
-   * @param loc                  The location to get the shop from
+   * @param loc The location to get the shop from
    * @param skipShopableChecking whether to check is shopable
-   *
    * @return The shop at that location
    */
   @Nullable
   Shop getShop(@NotNull Location loc, boolean skipShopableChecking);
 
-
   @Nullable
   Shop getShopFromRuntimeRandomUniqueId(@NotNull UUID runtimeRandomUniqueId);
 
   @Nullable
-  Shop getShopFromRuntimeRandomUniqueId(@NotNull UUID runtimeRandomUniqueId, boolean includeInvalid);
+  Shop getShopFromRuntimeRandomUniqueId(
+      @NotNull UUID runtimeRandomUniqueId, boolean includeInvalid);
 
   /**
    * Gets a shop in a specific location Include the attached shop, e.g DoubleChest shop.
    *
    * @param loc The location to get the shop from
-   *
    * @return The shop at that location
    */
   @Nullable
@@ -386,12 +385,10 @@ public interface ShopManager {
    * cache
    *
    * @param loc The location to get the shop from
-   *
    * @return The shop at that location but via cache
    */
   @Nullable
   Shop getShopIncludeAttachedViaCache(@Nullable Location loc);
-
 
   /**
    * Returns a new shop iterator object, allowing iteration over shops easily, instead of sorting
@@ -414,7 +411,6 @@ public interface ShopManager {
    * Returns a map of Shops
    *
    * @param c The chunk to search. Referencing doesn't matter, only coordinates and world are used.
-   *
    * @return Shops
    */
   @NotNull
@@ -423,10 +419,9 @@ public interface ShopManager {
   /**
    * Gets the shop at the world and specific chunk.
    *
-   * @param world  The world to get the shop from
+   * @param world The world to get the shop from
    * @param chunkX The chunk x coordinate
    * @param chunkZ The chunk z coordinate
-   *
    * @return The shop at the world and specific chunk.
    */
   @NotNull
@@ -436,7 +431,6 @@ public interface ShopManager {
    * Gets the shop at the world and specific chunk.
    *
    * @param shopChunk The shop chunk
-   *
    * @return The shop at the world and specific chunk.
    */
   @NotNull
@@ -446,7 +440,6 @@ public interface ShopManager {
    * Returns a map of Chunk - Shop
    *
    * @param world The name of the world (case sensitive) to get the list of shops from
-   *
    * @return a map of Chunk - Shop
    */
   @NotNull
@@ -456,7 +449,6 @@ public interface ShopManager {
    * Get the all shops in the world.
    *
    * @param world The world you want get the shops.
-   *
    * @return The list have this world all shops
    */
   @NotNull
@@ -466,19 +458,16 @@ public interface ShopManager {
    * Get the all shops in the world.
    *
    * @param worldName The world you want get the shops.
-   *
    * @return The list have this world all shops
    */
   @NotNull
   List<Shop> getShopsInWorld(@NotNull String worldName);
 
-
   /**
    * Get the tax of the shop
    *
    * @param shop The shop
-   * @param p    The player
-   *
+   * @param p The player
    * @return The tax of the shop
    * @deprecated no longer apart of the enhanced tax system
    */
@@ -492,9 +481,8 @@ public interface ShopManager {
   /**
    * Checks if player reached the limit of shops
    *
-   * @param p       The player to check
+   * @param p The player to check
    * @param message Should a message be sent to the player if the limit is reached
-   *
    * @return True if they're reached the limit.
    */
   boolean isReachedLimit(@NotNull QUser p, boolean message);
@@ -504,7 +492,7 @@ public interface ShopManager {
    * effects a lots of feature, make sure load it after create it.
    *
    * @param world The world the shop is in
-   * @param shop  The shop to load
+   * @param shop The shop to load
    */
   void loadShop(@NotNull Shop shop);
 
@@ -513,7 +501,7 @@ public interface ShopManager {
    * effects a lots of feature, make sure load it after create it.
    *
    * @param world The world the shop is in
-   * @param shop  The shop to load
+   * @param shop The shop to load
    */
   void unloadShop(@NotNull Shop shop);
 
@@ -521,24 +509,20 @@ public interface ShopManager {
    * Load shop method for loading shop into mapping, so getShops method will can find it. It also
    * effects a lots of feature, make sure load it after create it.
    *
-   * @param world          The world the shop is in
-   * @param shop           The shop to load
+   * @param world The world the shop is in
+   * @param shop The shop to load
    * @param chunkUnloading If unloadShop called caused by chunk unloading, when this is true,
-   *                       QuickShop will try avoid any main-thread opreations to avoid
-   *                       load-unload-load loop
+   *     QuickShop will try avoid any main-thread opreations to avoid load-unload-load loop
    */
   void unloadShop(@NotNull Shop shop, boolean chunkUnloading);
 
-  /**
-   * Change the owner to unlimited shop owner. It defined in configuration.
-   */
+  /** Change the owner to unlimited shop owner. It defined in configuration. */
   void migrateOwnerToUnlimitedShopOwner(Shop shop);
 
   /**
    * Register shop to database.
    *
    * @param info The info object
-   *
    * @return True if the shop was register successfully.
    */
   CompletableFuture<?> registerShop(@NotNull Shop shop, boolean persist);
@@ -547,7 +531,6 @@ public interface ShopManager {
    * Unregister a shop from database.
    *
    * @param info The info object
-   *
    * @return True if the shop was unregister successfully.
    */
   CompletableFuture<?> unregisterShop(@NotNull Shop shop, boolean persist);
@@ -556,26 +539,28 @@ public interface ShopManager {
    * Send a purchaseSuccess message for a player.
    *
    * @param purchaser Target player
-   * @param shop      Target shop
-   * @param amount    Trading item amounts.
+   * @param shop Target shop
+   * @param amount Trading item amounts.
    */
   @ApiStatus.Experimental
-  void sendPurchaseSuccess(@NotNull QUser purchaser, @NotNull Shop shop, int amount, double total, double tax);
+  void sendPurchaseSuccess(
+      @NotNull QUser purchaser, @NotNull Shop shop, int amount, double total, double tax);
 
   /**
    * Send a sellSuccess message for a player.
    *
    * @param seller Target player
-   * @param shop   Target shop
+   * @param shop Target shop
    * @param amount Trading item amounts.
    */
   @ApiStatus.Experimental
-  void sendSellSuccess(@NotNull QUser seller, @NotNull Shop shop, int amount, double total, double tax);
+  void sendSellSuccess(
+      @NotNull QUser seller, @NotNull Shop shop, int amount, double total, double tax);
 
   /**
    * Send a shop infomation to a player.
    *
-   * @param p    Target player
+   * @param p Target player
    * @param shop The shop
    */
   @ApiStatus.Experimental
@@ -587,7 +572,6 @@ public interface ShopManager {
    * @param uuid The uuid of the player
    * @param info The info of the shop
    * @param shop The shop
-   *
    * @return If the shop is not valided for the player
    */
   boolean shopIsNotValid(@NotNull QUser uuid, @NotNull Info info, @NotNull Shop shop);
@@ -601,7 +585,8 @@ public interface ShopManager {
   ShopManager.InteractiveManager getInteractiveManager();
 
   @NotNull
-  BlockState makeShopSign(@NotNull Block container, @NotNull Block signBlock, @Nullable Material signMaterial);
+  BlockState makeShopSign(
+      @NotNull Block container, @NotNull Block signBlock, @Nullable Material signMaterial);
 
   @NotNull
   CompletableFuture<List<Shop>> queryTaggedShops(@NotNull UUID tagger, @NotNull String tag);
@@ -610,7 +595,8 @@ public interface ShopManager {
 
   CompletableFuture<Integer> clearTagFromShops(@NotNull UUID tagger, @NotNull String tag);
 
-  CompletableFuture<Integer> removeTag(@NotNull UUID tagger, @NotNull Shop shop, @NotNull String tag);
+  CompletableFuture<Integer> removeTag(
+      @NotNull UUID tagger, @NotNull Shop shop, @NotNull String tag);
 
   CompletableFuture<Integer> tagShop(@NotNull UUID tagger, @NotNull Shop shop, @NotNull String tag);
 
@@ -622,9 +608,7 @@ public interface ShopManager {
   @NotNull
   CompletableFuture<ShopInventoryCountCache> queryShopInventoryCacheInDatabase(@NotNull Shop shop);
 
-  /**
-   * An getActions() alternative.
-   */
+  /** An getActions() alternative. */
   public static interface InteractiveManager {
 
     public int size();

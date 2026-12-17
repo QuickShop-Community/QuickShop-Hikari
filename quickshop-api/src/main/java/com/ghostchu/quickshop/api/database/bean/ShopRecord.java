@@ -11,7 +11,11 @@ public class ShopRecord {
   private int cachedStock;
   private int cachedSpace;
 
-  public ShopRecord(final DataRecord dataRecord, final InfoRecord infoRecord, final int cachedStock, final int cachedSpace) {
+  public ShopRecord(
+      final DataRecord dataRecord,
+      final InfoRecord infoRecord,
+      final int cachedStock,
+      final int cachedSpace) {
 
     this.dataRecord = dataRecord;
     this.infoRecord = infoRecord;
@@ -62,24 +66,33 @@ public class ShopRecord {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopRecord)) return false;
-    final ShopRecord other = (ShopRecord)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopRecord)) return false;
+    final ShopRecord other = (ShopRecord) o;
     return this.getCachedStock() == other.getCachedStock()
-           && this.getCachedSpace() == other.getCachedSpace()
-           && Objects.equals(this.getDataRecord(), other.getDataRecord())
-           && Objects.equals(this.getInfoRecord(), other.getInfoRecord());
+        && this.getCachedSpace() == other.getCachedSpace()
+        && Objects.equals(this.getDataRecord(), other.getDataRecord())
+        && Objects.equals(this.getInfoRecord(), other.getInfoRecord());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.getCachedStock(), this.getCachedSpace(), this.getDataRecord(), this.getInfoRecord());
+    return Objects.hash(
+        this.getCachedStock(), this.getCachedSpace(), this.getDataRecord(), this.getInfoRecord());
   }
 
   @Override
   public String toString() {
 
-    return "ShopRecord(dataRecord=" + this.getDataRecord() + ", infoRecord=" + this.getInfoRecord() + ", cachedStock=" + this.getCachedStock() + ", cachedSpace=" + this.getCachedSpace() + ")";
+    return "ShopRecord(dataRecord="
+        + this.getDataRecord()
+        + ", infoRecord="
+        + this.getInfoRecord()
+        + ", cachedStock="
+        + this.getCachedStock()
+        + ", cachedSpace="
+        + this.getCachedSpace()
+        + ")";
   }
 }

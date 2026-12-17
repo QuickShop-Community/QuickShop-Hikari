@@ -6,7 +6,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
 
 public class DisplayItemPersistentDataType
-        implements PersistentDataType<String, ShopProtectionFlag> {
+    implements PersistentDataType<String, ShopProtectionFlag> {
 
   static final DisplayItemPersistentDataType INSTANCE = new DisplayItemPersistentDataType();
 
@@ -25,11 +25,12 @@ public class DisplayItemPersistentDataType
   @NotNull
   @Override
   public String toPrimitive(
-          @NotNull final ShopProtectionFlag complex, @NotNull final PersistentDataAdapterContext context) {
+      @NotNull final ShopProtectionFlag complex,
+      @NotNull final PersistentDataAdapterContext context) {
 
     try {
       return JsonUtil.getGson().toJson(complex);
-    } catch(final Exception th) {
+    } catch (final Exception th) {
       new RuntimeException("Cannot to toPrimitive the shop protection flag.").printStackTrace();
       return "";
     }
@@ -38,14 +39,13 @@ public class DisplayItemPersistentDataType
   @NotNull
   @Override
   public ShopProtectionFlag fromPrimitive(
-          @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
+      @NotNull final String primitive, @NotNull final PersistentDataAdapterContext context) {
 
     try {
       return JsonUtil.getGson().fromJson(primitive, ShopProtectionFlag.class);
-    } catch(final Exception th) {
+    } catch (final Exception th) {
       new RuntimeException("Cannot to fromPrimitive the shop protection flag.").printStackTrace();
       return new ShopProtectionFlag("", "Stone");
     }
   }
-
 }

@@ -38,10 +38,10 @@ public interface TaxProvider {
   String identifier();
 
   /**
-   * Calculates the applicable tax rates for a transaction based on the given shop
-   * and the user initiating the interaction.
+   * Calculates the applicable tax rates for a transaction based on the given shop and the user
+   * initiating the interaction.
    *
-   * @param shop   the shop where the transaction is taking place
+   * @param shop the shop where the transaction is taking place
    * @param player the user initiating the interaction with the shop
    * @return the tax rates applicable to the interactor and the owner of the shop
    * @since 6.2.0.11

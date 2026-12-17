@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.listener;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -48,29 +49,30 @@ public class PlayerLockClickListener extends AbstractProtectionListener {
 
     final Block b = e.getClickedBlock();
 
-    if(b == null) {
+    if (b == null) {
       return;
     }
 
-    if(!Util.canBeShop(b)) {
+    if (!Util.canBeShop(b)) {
       return;
     }
 
     final Player p = e.getPlayer();
 
-    if(e.getAction() != Action.RIGHT_CLICK_BLOCK) {
+    if (e.getAction() != Action.RIGHT_CLICK_BLOCK) {
       return; // Didn't right click it, we dont care.
     }
 
     final Shop shop = getShopPlayer(b.getLocation(), true);
     // Make sure they're not using the non-shop half of a double chest.
-    if(shop == null) {
+    if (shop == null) {
       return;
     }
 
-    if(plugin.getConfig().getBoolean("shop.lock") && !shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)) {
-      if(plugin.perm().hasPermission(p, "quickshop.other.open")) {
-        if(LockListener.lockCoolDown.getIfPresent(p.getUniqueId()) == null) {
+    if (plugin.getConfig().getBoolean("shop.lock")
+        && !shop.playerAuthorize(p.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)) {
+      if (plugin.perm().hasPermission(p, "quickshop.other.open")) {
+        if (LockListener.lockCoolDown.getIfPresent(p.getUniqueId()) == null) {
           plugin.text().of(p, "bypassing-lock").send();
           LockListener.lockCoolDown.put(p.getUniqueId(), LockListener.EMPTY_OBJECT);
         }

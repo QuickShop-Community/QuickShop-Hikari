@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.economy.benefit;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -19,11 +20,10 @@ package com.ghostchu.quickshop.api.economy.benefit;
 
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.common.util.JsonUtil;
-import org.jetbrains.annotations.NotNull;
-
 import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * BenefitManager
@@ -37,7 +37,7 @@ public interface BenefitProvider {
    * Returns a map of benefits associated with each user.
    *
    * @return A map where the key is a QUser object representing a user, and the value is a
-   * BigDecimal representing the benefit amount.
+   *     BigDecimal representing the benefit amount.
    */
   Map<QUser, BigDecimal> benefits();
 
@@ -55,7 +55,6 @@ public interface BenefitProvider {
    * Checks whether the specified user has a benefit associated with them.
    *
    * @param user The user to be checked for benefits. Must not be null.
-   *
    * @return true if the user has a benefit associated with them, false otherwise.
    */
   default boolean hasBenefit(final @NotNull QUser user) {
@@ -68,7 +67,6 @@ public interface BenefitProvider {
    * benefits.
    *
    * @param benefit The benefit amount to be checked for overflow. Must be a double value.
-   *
    * @return true if adding the benefit amount will cause an overflow, false otherwise.
    */
   boolean willOverflow(final BigDecimal benefit);
@@ -76,15 +74,14 @@ public interface BenefitProvider {
   /**
    * Adds a benefit percentage to the specified user.
    *
-   * @param user    the user to add the specified benefit percentage
+   * @param user the user to add the specified benefit percentage
    * @param percent the percentage of benefit to add
-   *
    * @return true if the benefit was successfully added, false otherwise
-   *
    * @throws BenefitOverflowException if adding the benefit causes an overflow
    * @throws BenefitsAlreadyException if benefits are already added for the user
    */
-  boolean add(final @NotNull QUser user, final BigDecimal percent) throws BenefitOverflowException, BenefitsAlreadyException;
+  boolean add(final @NotNull QUser user, final BigDecimal percent)
+      throws BenefitOverflowException, BenefitsAlreadyException;
 
   /**
    * Removes the specified user from this BenefitManager.
@@ -97,13 +94,13 @@ public interface BenefitProvider {
    * Serializes the benefits associated with each user into a JSON string.
    *
    * @return A JSON string representation of the benefits map, where the key is a serialized QUser
-   * object and the value is a Double representing the benefit amount.
+   *     object and the value is a Double representing the benefit amount.
    */
   @NotNull
   default String serialize() {
 
     final Map<String, BigDecimal> map = new LinkedHashMap<>();
-    for(final Map.Entry<QUser, BigDecimal> entry : this.benefits().entrySet()) {
+    for (final Map.Entry<QUser, BigDecimal> entry : this.benefits().entrySet()) {
 
       map.put(entry.getKey().serialize(), entry.getValue());
     }

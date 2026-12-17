@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -20,10 +21,9 @@ package com.ghostchu.quickshop.api.event.settings.type;
 import com.ghostchu.quickshop.api.event.Phase;
 import com.ghostchu.quickshop.api.event.settings.ShopSettingEvent;
 import com.ghostchu.quickshop.api.shop.Shop;
+import java.util.List;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
 
 /**
  * ShopSignLinesEvent represents an event that is tied to actions/retrieval of the shop's sign lines
@@ -35,62 +35,61 @@ import java.util.List;
  */
 public class ShopSignLinesEvent extends ShopSettingEvent<List<Component>> {
 
-  public ShopSignLinesEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                            final @NotNull List<Component> old) {
+  public ShopSignLinesEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final @NotNull List<Component> old) {
 
     super(phase, shop, old);
   }
 
-  public ShopSignLinesEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                            final @NotNull List<Component> old, final @NotNull List<Component> updated) {
+  public ShopSignLinesEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final @NotNull List<Component> old,
+      final @NotNull List<Component> updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopSignLinesEvent PRE(final @NotNull Shop shop,
-                                       final List<Component> old) {
+  public static ShopSignLinesEvent PRE(final @NotNull Shop shop, final List<Component> old) {
 
     return new ShopSignLinesEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopSignLinesEvent PRE(final @NotNull Shop shop,
-                                       final List<Component> old, final List<Component> updated) {
+  public static ShopSignLinesEvent PRE(
+      final @NotNull Shop shop, final List<Component> old, final List<Component> updated) {
 
     return new ShopSignLinesEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopSignLinesEvent MAIN(final @NotNull Shop shop,
-                                        final List<Component> old) {
+  public static ShopSignLinesEvent MAIN(final @NotNull Shop shop, final List<Component> old) {
 
     return new ShopSignLinesEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopSignLinesEvent MAIN(final @NotNull Shop shop,
-                                        final List<Component> old, final List<Component> updated) {
+  public static ShopSignLinesEvent MAIN(
+      final @NotNull Shop shop, final List<Component> old, final List<Component> updated) {
 
     return new ShopSignLinesEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopSignLinesEvent POST(final @NotNull Shop shop,
-                                        final List<Component> old) {
+  public static ShopSignLinesEvent POST(final @NotNull Shop shop, final List<Component> old) {
 
     return new ShopSignLinesEvent(Phase.POST, shop, old);
   }
 
-  public static ShopSignLinesEvent POST(final @NotNull Shop shop,
-                                        final List<Component> old, final List<Component> updated) {
+  public static ShopSignLinesEvent POST(
+      final @NotNull Shop shop, final List<Component> old, final List<Component> updated) {
 
     return new ShopSignLinesEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopSignLinesEvent RETRIEVE(final @NotNull Shop shop,
-                                            final List<Component> old) {
+  public static ShopSignLinesEvent RETRIEVE(final @NotNull Shop shop, final List<Component> old) {
 
     return new ShopSignLinesEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopSignLinesEvent RETRIEVE(final @NotNull Shop shop,
-                                            final List<Component> old, final List<Component> updated) {
+  public static ShopSignLinesEvent RETRIEVE(
+      final @NotNull Shop shop, final List<Component> old, final List<Component> updated) {
 
     return new ShopSignLinesEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -99,13 +98,12 @@ public class ShopSignLinesEvent extends ShopSettingEvent<List<Component>> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopSignLinesEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopSignLinesEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -117,13 +115,13 @@ public class ShopSignLinesEvent extends ShopSettingEvent<List<Component>> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override
-  public ShopSignLinesEvent clone(final Phase newPhase, final List<Component> old, final List<Component> updated) {
+  public ShopSignLinesEvent clone(
+      final Phase newPhase, final List<Component> old, final List<Component> updated) {
 
     return new ShopSignLinesEvent(newPhase, this.shop, old, updated);
   }

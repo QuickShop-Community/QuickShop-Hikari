@@ -3,26 +3,20 @@ package com.ghostchu.quickshop.api.event.general;
 import com.ghostchu.quickshop.api.event.AbstractQSEvent;
 import com.ghostchu.quickshop.api.event.QSCancellable;
 import com.ghostchu.quickshop.api.shop.Shop;
+import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.UUID;
-
-/**
- * Calling when purchaser prepared to purchase a shop (click the shop)
- */
+/** Calling when purchaser prepared to purchase a shop (click the shop) */
 public class ShopInfoPanelEvent extends AbstractQSEvent implements QSCancellable {
 
-  @NotNull
-  private final Shop shop;
+  @NotNull private final Shop shop;
 
-  @NotNull
-  private final UUID purchaser;
-  @Nullable
-  private final Player player;
+  @NotNull private final UUID purchaser;
+  @Nullable private final Player player;
 
   private boolean cancelled;
   private Component cancelReason;
@@ -30,7 +24,7 @@ public class ShopInfoPanelEvent extends AbstractQSEvent implements QSCancellable
   /**
    * Builds a new shop info panel event
    *
-   * @param shop      The shop bought from
+   * @param shop The shop bought from
    * @param purchaser The player purchasing, may offline if purchase by plugin
    */
   public ShopInfoPanelEvent(@NotNull final Shop shop, @NotNull final UUID purchaser) {

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type.benefit;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -33,62 +34,61 @@ import org.jetbrains.annotations.NotNull;
  */
 public class ShopBenefitEvent extends ShopSettingEvent<BenefitProvider> {
 
-  public ShopBenefitEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                          final @NotNull BenefitProvider old) {
+  public ShopBenefitEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final @NotNull BenefitProvider old) {
 
     super(phase, shop, old);
   }
 
-  public ShopBenefitEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                          final @NotNull BenefitProvider old, final @NotNull BenefitProvider updated) {
+  public ShopBenefitEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final @NotNull BenefitProvider old,
+      final @NotNull BenefitProvider updated) {
 
     super(phase, shop, old, updated);
   }
 
-  public static ShopBenefitEvent PRE(final @NotNull Shop shop,
-                                     final BenefitProvider old) {
+  public static ShopBenefitEvent PRE(final @NotNull Shop shop, final BenefitProvider old) {
 
     return new ShopBenefitEvent(Phase.PRE, shop, old);
   }
 
-  public static ShopBenefitEvent PRE(final @NotNull Shop shop,
-                                     final BenefitProvider old, final BenefitProvider updated) {
+  public static ShopBenefitEvent PRE(
+      final @NotNull Shop shop, final BenefitProvider old, final BenefitProvider updated) {
 
     return new ShopBenefitEvent(Phase.PRE, shop, old, updated);
   }
 
-  public static ShopBenefitEvent MAIN(final @NotNull Shop shop,
-                                      final BenefitProvider old) {
+  public static ShopBenefitEvent MAIN(final @NotNull Shop shop, final BenefitProvider old) {
 
     return new ShopBenefitEvent(Phase.MAIN, shop, old);
   }
 
-  public static ShopBenefitEvent MAIN(final @NotNull Shop shop,
-                                      final BenefitProvider old, final BenefitProvider updated) {
+  public static ShopBenefitEvent MAIN(
+      final @NotNull Shop shop, final BenefitProvider old, final BenefitProvider updated) {
 
     return new ShopBenefitEvent(Phase.MAIN, shop, old, updated);
   }
 
-  public static ShopBenefitEvent POST(final @NotNull Shop shop,
-                                      final BenefitProvider old) {
+  public static ShopBenefitEvent POST(final @NotNull Shop shop, final BenefitProvider old) {
 
     return new ShopBenefitEvent(Phase.POST, shop, old);
   }
 
-  public static ShopBenefitEvent POST(final @NotNull Shop shop,
-                                      final BenefitProvider old, final BenefitProvider updated) {
+  public static ShopBenefitEvent POST(
+      final @NotNull Shop shop, final BenefitProvider old, final BenefitProvider updated) {
 
     return new ShopBenefitEvent(Phase.POST, shop, old, updated);
   }
 
-  public static ShopBenefitEvent RETRIEVE(final @NotNull Shop shop,
-                                          final BenefitProvider old) {
+  public static ShopBenefitEvent RETRIEVE(final @NotNull Shop shop, final BenefitProvider old) {
 
     return new ShopBenefitEvent(Phase.RETRIEVE, shop, old);
   }
 
-  public static ShopBenefitEvent RETRIEVE(final @NotNull Shop shop,
-                                          final BenefitProvider old, final BenefitProvider updated) {
+  public static ShopBenefitEvent RETRIEVE(
+      final @NotNull Shop shop, final BenefitProvider old, final BenefitProvider updated) {
 
     return new ShopBenefitEvent(Phase.RETRIEVE, shop, old, updated);
   }
@@ -97,13 +97,12 @@ public class ShopBenefitEvent extends ShopSettingEvent<BenefitProvider> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopBenefitEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopBenefitEvent(newPhase, this.shop, this.old, this.updated);
     }
@@ -116,13 +115,13 @@ public class ShopBenefitEvent extends ShopSettingEvent<BenefitProvider> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override
-  public ShopBenefitEvent clone(final Phase newPhase, final BenefitProvider old, final BenefitProvider updated) {
+  public ShopBenefitEvent clone(
+      final Phase newPhase, final BenefitProvider old, final BenefitProvider updated) {
 
     return new ShopBenefitEvent(newPhase, this.shop, old, updated);
   }

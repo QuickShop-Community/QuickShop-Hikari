@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.compatibility.matcherplus.matchers.impl;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -35,13 +36,12 @@ public class BreweryXCheck implements ItemCheck {
    * Check if this check applies to the specified ItemStack
    *
    * @param stack the ItemStack to check
-   *
    * @return true if the check applies to the ItemStack, otherwise false
    */
   @Override
   public boolean applies(final @Nullable ItemStack stack) {
 
-    if(stack == null || stack.getItemMeta() == null) {
+    if (stack == null || stack.getItemMeta() == null) {
 
       return false;
     }
@@ -51,23 +51,21 @@ public class BreweryXCheck implements ItemCheck {
   /**
    * Checks if two ItemStack objects match each other.
    *
-   * @param stack   the first ItemStack to compare
+   * @param stack the first ItemStack to compare
    * @param compare the second ItemStack to compare
-   *
    * @return true if the two ItemStack objects match, false otherwise
    */
   @Override
   public boolean matches(final @Nullable ItemStack stack, final @Nullable ItemStack compare) {
 
-
     final Brew originalBrew = BreweryApi.getBrew(stack);
     final Brew testerBrew = BreweryApi.getBrew(compare);
 
-    if(originalBrew == null && testerBrew == null) {
+    if (originalBrew == null && testerBrew == null) {
       return false;
     }
 
-    if(originalBrew == null || testerBrew == null) {
+    if (originalBrew == null || testerBrew == null) {
       return false;
     }
 

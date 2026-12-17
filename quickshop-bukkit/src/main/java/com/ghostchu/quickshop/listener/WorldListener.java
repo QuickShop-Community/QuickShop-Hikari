@@ -5,6 +5,9 @@ import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.ShopChunk;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -12,10 +15,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.event.world.WorldUnloadEvent;
-
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class WorldListener extends AbstractQSListener {
 
@@ -39,19 +38,19 @@ public class WorldListener extends AbstractQSListener {
     final Map<ShopChunk, Map<Location, Shop>> inWorld = new ConcurrentHashMap<>(1);
     // Old world data
     final Map<ShopChunk, Map<Location, Shop>> oldInWorld =
-            plugin.getShopManager().getShops(world.getName());
+        plugin.getShopManager().getShops(world.getName());
     // Nothing in the old world, therefore we don't care. No locations to
     // update.
-    if(oldInWorld == null) {
+    if (oldInWorld == null) {
       return;
     }
 
-    for(final Entry<ShopChunk, Map<Location, Shop>> oldInChunk : oldInWorld.entrySet()) {
+    for (final Entry<ShopChunk, Map<Location, Shop>> oldInChunk : oldInWorld.entrySet()) {
       final Map<Location, Shop> inChunk = new ConcurrentHashMap<>(1);
       // Put the new chunk were the old chunk was
       inWorld.put(oldInChunk.getKey(), inChunk);
 
-      for(final Entry<Location, Shop> entry : oldInChunk.getValue().entrySet()) {
+      for (final Entry<Location, Shop> entry : oldInChunk.getValue().entrySet()) {
         final Shop shop = entry.getValue();
 
         shop.bukkitLocation().setWorld(world);
@@ -64,14 +63,14 @@ public class WorldListener extends AbstractQSListener {
     // This is a workaround, because I don't get parsed chunk events when a
     // world first loads....
     // So manually tell all of these shops they're loaded.
-    for(final Chunk chunk : world.getLoadedChunks()) {
+    for (final Chunk chunk : world.getLoadedChunks()) {
       final Map<Location, Shop> inChunk = plugin.getShopManager().getShops(chunk);
 
-      if(inChunk == null) {
+      if (inChunk == null) {
         continue;
       }
 
-      for(final Shop shop : inChunk.values()) {
+      for (final Shop shop : inChunk.values()) {
         plugin.getShopManager().loadShop(shop);
       }
     }
@@ -82,13 +81,13 @@ public class WorldListener extends AbstractQSListener {
     // This is a workaround, because I don't get parsed chunk events when a
     // world unloads, I think...
     // So manually tell all of these shops they're unloaded.
-    for(final Chunk chunk : e.getWorld().getLoadedChunks()) {
+    for (final Chunk chunk : e.getWorld().getLoadedChunks()) {
       final Map<Location, Shop> inChunk = plugin.getShopManager().getShops(chunk);
-      if(inChunk == null) {
+      if (inChunk == null) {
         continue;
       }
-      for(final Shop shop : inChunk.values()) {
-        if(shop.isLoaded()) { //Don't unload already unloaded shops.
+      for (final Shop shop : inChunk.values()) {
+        if (shop.isLoaded()) { // Don't unload already unloaded shops.
           plugin.getShopManager().unloadShop(shop, true);
         }
       }

@@ -2,7 +2,6 @@ package com.ghostchu.quickshop.util.logging.container;
 
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.ShopInfoStorage;
-
 import java.util.Objects;
 
 public class ShopRemoveLog {
@@ -52,12 +51,12 @@ public class ShopRemoveLog {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopRemoveLog)) return false;
-    final ShopRemoveLog other = (ShopRemoveLog)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopRemoveLog)) return false;
+    final ShopRemoveLog other = (ShopRemoveLog) o;
     return Objects.equals(this.getPlayer(), other.getPlayer())
-           && Objects.equals(this.getReason(), other.getReason())
-           && Objects.equals(this.getShop(), other.getShop());
+        && Objects.equals(this.getReason(), other.getReason())
+        && Objects.equals(this.getShop(), other.getShop());
   }
 
   @Override
@@ -69,6 +68,12 @@ public class ShopRemoveLog {
   @Override
   public String toString() {
 
-    return "ShopRemoveLog(player=" + this.getPlayer() + ", reason=" + this.getReason() + ", shop=" + this.getShop() + ")";
+    return "ShopRemoveLog(player="
+        + this.getPlayer()
+        + ", reason="
+        + this.getReason()
+        + ", shop="
+        + this.getShop()
+        + ")";
   }
 }

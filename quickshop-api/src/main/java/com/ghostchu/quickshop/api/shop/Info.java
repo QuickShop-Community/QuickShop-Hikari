@@ -6,9 +6,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Shop simple info, used for shop processing and shop creation.
- */
+/** Shop simple info, used for shop processing and shop creation. */
 public interface Info {
 
   /**
@@ -41,7 +39,6 @@ public interface Info {
    * Get shop is or not has changed.
    *
    * @param shop, The need checked with this shop.
-   *
    * @return hasChanged
    */
   boolean hasChanged(@NotNull Shop shop);
@@ -52,5 +49,4 @@ public interface Info {
    * @return Bypassed Protection Checks
    */
   boolean isBypassed();
-
 }

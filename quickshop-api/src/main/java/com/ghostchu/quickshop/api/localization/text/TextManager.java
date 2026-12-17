@@ -1,17 +1,14 @@
 package com.ghostchu.quickshop.api.localization.text;
 
 import com.ghostchu.quickshop.api.obj.QUser;
+import java.util.List;
+import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.UUID;
-
-/**
- * The TextManager that allow create user's locale specified message.
- */
+/** The TextManager that allow create user's locale specified message. */
 public interface TextManager {
 
   @NotNull
@@ -49,8 +46,8 @@ public interface TextManager {
   /**
    * Retrieves the default locale string
    *
-   * @return The string representation of the default locale.
-   *         This value is guaranteed to be non-null.
+   * @return The string representation of the default locale. This value is guaranteed to be
+   *     non-null.
    */
   @NotNull
   String getDefLocale();
@@ -59,8 +56,7 @@ public interface TextManager {
    * Gets specific locale status
    *
    * @param locale The locale
-   * @param regex  The regexes
-   *
+   * @param regex The regexes
    * @return The locale enabled status
    */
   boolean localeEnabled(@NotNull String locale, @NotNull List<String> regex);
@@ -70,7 +66,6 @@ public interface TextManager {
    *
    * @param path THe path
    * @param args The arguments
-   *
    * @return The text object
    */
   @NotNull
@@ -80,9 +75,8 @@ public interface TextManager {
    * Getting the translation with path with player's locale (if available)
    *
    * @param sender The sender
-   * @param path   The path
-   * @param args   The arguments
-   *
+   * @param path The path
+   * @param args The arguments
    * @return The text object
    */
   @NotNull
@@ -92,22 +86,19 @@ public interface TextManager {
    * Getting the translation with path with player's locale (if available)
    *
    * @param sender The player unique id
-   * @param path   The path
-   * @param args   The arguments
-   *
+   * @param path The path
+   * @param args The arguments
    * @return The text object
    */
   @NotNull
   Text of(@Nullable UUID sender, @NotNull String path, @Nullable Object... args);
 
-
   /**
    * Getting the translation with path with player's locale (if available)
    *
    * @param sender The player unique id
-   * @param path   The path
-   * @param args   The arguments
-   *
+   * @param path The path
+   * @param args The arguments
    * @return The text object
    */
   @NotNull
@@ -118,31 +109,28 @@ public interface TextManager {
    *
    * @param path The path
    * @param args The arguments
-   *
    * @return The text object
    */
   @NotNull
   TextList ofList(@NotNull String path, @Nullable Object... args);
 
   /**
-   * Getting the translation with path  with player's locale (if available)
+   * Getting the translation with path with player's locale (if available)
    *
    * @param sender The player unique id
-   * @param path   The path
-   * @param args   The arguments
-   *
+   * @param path The path
+   * @param args The arguments
    * @return The text object
    */
   @NotNull
   TextList ofList(@Nullable UUID sender, @NotNull String path, @Nullable Object... args);
 
   /**
-   * Getting the translation with path  with player's locale (if available)
+   * Getting the translation with path with player's locale (if available)
    *
    * @param sender The player unique id
-   * @param path   The path
-   * @param args   The arguments
-   *
+   * @param path The path
+   * @param args The arguments
    * @return The text object
    */
   @NotNull
@@ -152,9 +140,8 @@ public interface TextManager {
    * Getting the translation with path with player's locale (if available)
    *
    * @param sender The player
-   * @param path   The path
-   * @param args   The arguments
-   *
+   * @param path The path
+   * @param args The arguments
    * @return The text object
    */
   @NotNull
@@ -164,8 +151,8 @@ public interface TextManager {
    * Register the language phrase to QuickShop text manager in runtime.
    *
    * @param locale Target locale
-   * @param path   The language key path
-   * @param text   The language text
+   * @param path The language key path
+   * @param text The language text
    */
   void register(@NotNull String locale, @NotNull String path, @NotNull String text);
 }

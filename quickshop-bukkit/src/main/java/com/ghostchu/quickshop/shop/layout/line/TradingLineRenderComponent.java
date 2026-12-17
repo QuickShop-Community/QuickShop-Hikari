@@ -54,52 +54,79 @@ public class TradingLineRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
-    final String baseKey = snapshot.stackingShop() ? snapshot.stackTradingKey() : snapshot.tradingKey();
+    final String baseKey =
+        snapshot.stackingShop() ? snapshot.stackTradingKey() : snapshot.tradingKey();
     final String finalKey = snapshot.overrideShopTypeText() ? snapshot.shopStateKey() : baseKey;
 
     return switch (snapshot.remainingStock()) {
-      case -1 -> plugin.text()
+      case -1 ->
+          plugin
+              .text()
               .of(finalKey, plugin.text().of("signs.unlimited").forLocale(locale.getLocale()))
               .forLocale(locale.getLocale());
 
-      case 0 -> snapshot.overrideShopTypeText()
-                ? plugin.text().of(snapshot.shopStateKey()).forLocale(locale.getLocale())
-                : plugin.text().of(snapshot.outOfStockKey()).forLocale(locale.getLocale());
+      case 0 ->
+          snapshot.overrideShopTypeText()
+              ? plugin.text().of(snapshot.shopStateKey()).forLocale(locale.getLocale())
+              : plugin.text().of(snapshot.outOfStockKey()).forLocale(locale.getLocale());
 
-      default -> plugin.text()
+      default ->
+          plugin
+              .text()
               .of(finalKey, Component.text(snapshot.remainingStock()))
               .forLocale(locale.getLocale());
     };
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
-    final String tradingStringKey = (shop.isStackingShop()? shop.shopType().stackTradingTranslationKey() : shop.shopType().tradingTranslationKey());
-    final String finalTradingStringKey = (shop.shopState().overrideShopTypeText())? shop.shopState().translationKey() : tradingStringKey;
+    final String tradingStringKey =
+        (shop.isStackingShop()
+            ? shop.shopType().stackTradingTranslationKey()
+            : shop.shopType().tradingTranslationKey());
+    final String finalTradingStringKey =
+        (shop.shopState().overrideShopTypeText())
+            ? shop.shopState().translationKey()
+            : tradingStringKey;
     final String noRemainingStringKey = shop.shopType().outOfStockTranslationKey();
     final int shopRemaining = shop.shopType().remainingStock(shop);
 
-
-    final Component trading = switch(shopRemaining) {
-      //Unlimited
-      case -1 -> plugin.text().of(finalTradingStringKey, plugin.text().of("signs.unlimited").forLocale(locale.getLocale())).forLocale(locale.getLocale());
-      //No remaining
-      case 0 -> {
-        if(shop.shopState().overrideShopTypeText()) {
-          yield plugin.text().of(shop.shopState().translationKey()).forLocale(locale.getLocale());
-        }
-        yield plugin.text().of(noRemainingStringKey).forLocale(locale.getLocale());
-      }
-      //Has remaining
-      default -> plugin.text().of(finalTradingStringKey, Component.text(shopRemaining)).forLocale(locale.getLocale());
-    };
+    final Component trading =
+        switch (shopRemaining) {
+          // Unlimited
+          case -1 ->
+              plugin
+                  .text()
+                  .of(
+                      finalTradingStringKey,
+                      plugin.text().of("signs.unlimited").forLocale(locale.getLocale()))
+                  .forLocale(locale.getLocale());
+          // No remaining
+          case 0 -> {
+            if (shop.shopState().overrideShopTypeText()) {
+              yield plugin
+                  .text()
+                  .of(shop.shopState().translationKey())
+                  .forLocale(locale.getLocale());
+            }
+            yield plugin.text().of(noRemainingStringKey).forLocale(locale.getLocale());
+          }
+          // Has remaining
+          default ->
+              plugin
+                  .text()
+                  .of(finalTradingStringKey, Component.text(shopRemaining))
+                  .forLocale(locale.getLocale());
+        };
     return trading;
   }
 }

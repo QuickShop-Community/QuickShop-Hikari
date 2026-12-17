@@ -9,14 +9,13 @@ import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
+import java.math.BigDecimal;
+import java.util.UUID;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jetbrains.annotations.NotNull;
-
-import java.math.BigDecimal;
-import java.util.UUID;
 
 public class MainListener implements Listener {
 
@@ -34,31 +33,58 @@ public class MainListener implements Listener {
 
     final UUID purchaser = event.getPurchaser();
     final Shop shop = event.getShop();
-    final DiscountCode codeInstalled = main.getStatusManager().get(purchaser, main.getCodeManager());
-    if(codeInstalled == null) {
+    final DiscountCode codeInstalled =
+        main.getStatusManager().get(purchaser, main.getCodeManager());
+    if (codeInstalled == null) {
       Log.debug("Player doesn't have installed the discount code");
       return;
     }
-    if(!shop.isSelling()) {
+    if (!shop.isSelling()) {
       return;
     }
     final String code = codeInstalled.getCode();
-    Util.mainThreadRun(()->{
-      switch(codeInstalled.applicableShop(purchaser, shop)) {
-        case APPLICABLE ->
-                quickshop.text().of(purchaser, "addon.discount.discount-code-applicable", code).send();
-        case APPLICABLE_WITH_THRESHOLD ->
-                quickshop.text().of(purchaser, "addon.discount.discount-code-applicable", code, quickshop.getEconomyManager().provider().format(BigDecimal.valueOf(codeInstalled.getThreshold()), shop.bukkitLocation().getWorld().getName(), shop.getCurrency())).send();
-        case NOT_APPLICABLE ->
-                quickshop.text().of(purchaser, "addon.discount.discount-code-not-applicable", code).send();
-        case REACHED_THE_LIMIT ->
-                quickshop.text().of(purchaser, "addon.discount.discount-code-reach-the-limit", code).send();
-        case NO_PERMISSION ->
-                quickshop.text().of(purchaser, "addon.discount.discount-code-no-permission", code).send();
-        case EXPIRED ->
+    Util.mainThreadRun(
+        () -> {
+          switch (codeInstalled.applicableShop(purchaser, shop)) {
+            case APPLICABLE ->
+                quickshop
+                    .text()
+                    .of(purchaser, "addon.discount.discount-code-applicable", code)
+                    .send();
+            case APPLICABLE_WITH_THRESHOLD ->
+                quickshop
+                    .text()
+                    .of(
+                        purchaser,
+                        "addon.discount.discount-code-applicable",
+                        code,
+                        quickshop
+                            .getEconomyManager()
+                            .provider()
+                            .format(
+                                BigDecimal.valueOf(codeInstalled.getThreshold()),
+                                shop.bukkitLocation().getWorld().getName(),
+                                shop.getCurrency()))
+                    .send();
+            case NOT_APPLICABLE ->
+                quickshop
+                    .text()
+                    .of(purchaser, "addon.discount.discount-code-not-applicable", code)
+                    .send();
+            case REACHED_THE_LIMIT ->
+                quickshop
+                    .text()
+                    .of(purchaser, "addon.discount.discount-code-reach-the-limit", code)
+                    .send();
+            case NO_PERMISSION ->
+                quickshop
+                    .text()
+                    .of(purchaser, "addon.discount.discount-code-no-permission", code)
+                    .send();
+            case EXPIRED ->
                 quickshop.text().of(purchaser, "addon.discount.discount-code-expired", code).send();
-      }
-    });
+          }
+        });
   }
 
   @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
@@ -66,44 +92,89 @@ public class MainListener implements Listener {
 
     final QUser purchaserQUser = event.getPurchaser();
     final UUID purchaser = purchaserQUser.getUniqueIdIfRealPlayer().orElse(null);
-    if(purchaser == null) {
+    if (purchaser == null) {
       return;
     }
     final Shop shop = event.getShop();
-    final DiscountCode codeInstalled = main.getStatusManager().get(purchaser, main.getCodeManager());
-    if(codeInstalled == null) {
+    final DiscountCode codeInstalled =
+        main.getStatusManager().get(purchaser, main.getCodeManager());
+    if (codeInstalled == null) {
       Log.debug("Player doesn't have installed the discount code");
       return;
     }
-    if(!shop.isSelling()) {
+    if (!shop.isSelling()) {
       return;
     }
     final String code = codeInstalled.getCode();
-    switch(codeInstalled.applicableShop(purchaser, shop)) {
+    switch (codeInstalled.applicableShop(purchaser, shop)) {
       case APPLICABLE -> {
         final double beforeDiscount = event.getTotal();
         event.setTotal(codeInstalled.apply(purchaser, event.getTotal()));
         final double discounted = beforeDiscount - event.getTotal();
-        quickshop.text().of(purchaser, "addon.discount.discount-code-applied-in-purchase", code, quickshop.getEconomyManager().provider().format(BigDecimal.valueOf(discounted), shop.bukkitLocation().getWorld().getName(), shop.getCurrency())).send();
+        quickshop
+            .text()
+            .of(
+                purchaser,
+                "addon.discount.discount-code-applied-in-purchase",
+                code,
+                quickshop
+                    .getEconomyManager()
+                    .provider()
+                    .format(
+                        BigDecimal.valueOf(discounted),
+                        shop.bukkitLocation().getWorld().getName(),
+                        shop.getCurrency()))
+            .send();
       }
       case APPLICABLE_WITH_THRESHOLD -> {
-        if(event.getTotal() < codeInstalled.getThreshold()) {
-          quickshop.text().of(purchaser, "addon.discount.discount-code-under-threshold", quickshop.getEconomyManager().provider().format(BigDecimal.valueOf(codeInstalled.getThreshold()), shop.bukkitLocation().getWorld().getName(), shop.getCurrency())).send();
+        if (event.getTotal() < codeInstalled.getThreshold()) {
+          quickshop
+              .text()
+              .of(
+                  purchaser,
+                  "addon.discount.discount-code-under-threshold",
+                  quickshop
+                      .getEconomyManager()
+                      .provider()
+                      .format(
+                          BigDecimal.valueOf(codeInstalled.getThreshold()),
+                          shop.bukkitLocation().getWorld().getName(),
+                          shop.getCurrency()))
+              .send();
         } else {
           final double beforeDiscount = event.getTotal();
           event.setTotal(codeInstalled.apply(purchaser, event.getTotal()));
           final double discounted = beforeDiscount - event.getTotal();
-          quickshop.text().of(purchaser, "addon.discount.discount-code-applied-in-purchase", code, quickshop.getEconomyManager().provider().format(BigDecimal.valueOf(discounted), shop.bukkitLocation().getWorld().getName(), shop.getCurrency())).send();
+          quickshop
+              .text()
+              .of(
+                  purchaser,
+                  "addon.discount.discount-code-applied-in-purchase",
+                  code,
+                  quickshop
+                      .getEconomyManager()
+                      .provider()
+                      .format(
+                          BigDecimal.valueOf(discounted),
+                          shop.bukkitLocation().getWorld().getName(),
+                          shop.getCurrency()))
+              .send();
         }
       }
       case NOT_APPLICABLE ->
-              quickshop.text().of(purchaser, "addon.discount.discount-code-not-applicable", code).send();
+          quickshop
+              .text()
+              .of(purchaser, "addon.discount.discount-code-not-applicable", code)
+              .send();
       case REACHED_THE_LIMIT ->
-              quickshop.text().of(purchaser, "addon.discount.discount-code-reach-the-limit", code).send();
+          quickshop
+              .text()
+              .of(purchaser, "addon.discount.discount-code-reach-the-limit", code)
+              .send();
       case NO_PERMISSION ->
-              quickshop.text().of(purchaser, "addon.discount.discount-code-no-permission", code).send();
+          quickshop.text().of(purchaser, "addon.discount.discount-code-no-permission", code).send();
       case EXPIRED ->
-              quickshop.text().of(purchaser, "addon.discount.discount-code-expired", code).send();
+          quickshop.text().of(purchaser, "addon.discount.discount-code-expired", code).send();
     }
   }
 
@@ -112,5 +183,4 @@ public class MainListener implements Listener {
 
     main.getStatusManager().unset(event.getPlayer().getUniqueId());
   }
-
 }

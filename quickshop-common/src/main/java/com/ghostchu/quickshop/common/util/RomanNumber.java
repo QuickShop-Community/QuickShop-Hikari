@@ -4,7 +4,7 @@ import java.util.TreeMap;
 
 /**
  * @author "Ben-Hur Langoni Junior" on StackOverFlow page "<a
- * href="https://stackoverflow.com/a/19759564">https://stackoverflow.com/a/19759564</a>"
+ *     href="https://stackoverflow.com/a/19759564">https://stackoverflow.com/a/19759564</a>"
  */
 public class RomanNumber {
 
@@ -26,25 +26,22 @@ public class RomanNumber {
     MAP.put(1, "I");
   }
 
-  private RomanNumber() {
-
-  }
+  private RomanNumber() {}
 
   public static String toRoman(final Integer number) {
 
-    return toRoman(number == null? 1 : number);
+    return toRoman(number == null ? 1 : number);
   }
 
   public static String toRoman(final int number) {
 
     final Integer l = MAP.floorKey(number);
-    if(l == null) {
+    if (l == null) {
       return MAP.get(1);
     }
-    if(number == l) {
+    if (number == l) {
       return MAP.get(number);
     }
     return MAP.get(l) + toRoman(number - l);
   }
-
 }

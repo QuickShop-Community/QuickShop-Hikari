@@ -3,6 +3,9 @@ package com.ghostchu.quickshop.addon.squaremap;
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.menu.browse.MarketUtils;
+import java.util.Collection;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
@@ -17,24 +20,21 @@ import xyz.jpenilla.squaremap.api.marker.Icon;
 import xyz.jpenilla.squaremap.api.marker.Marker;
 import xyz.jpenilla.squaremap.api.marker.MarkerOptions;
 
-import java.util.Collection;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
 public class ShopLayerProvider {
 
   private final Map<String, SimpleLayerProvider> providers = new ConcurrentHashMap<>();
 
   @NotNull
   public SimpleLayerProvider createWorldProvider(@NotNull final World world) {
-    return providers.computeIfAbsent(world.getName(), ignored ->
-                                             SimpleLayerProvider.builder(Main.instance().layerName())
-                                                     .showControls(Main.instance().showControls())
-                                                     .defaultHidden(Main.instance().defaultHidden())
-                                                     .layerPriority(Main.instance().layerPriority())
-                                                     .zIndex(Main.instance().zIndex())
-                                                     .build()
-                                    );
+    return providers.computeIfAbsent(
+        world.getName(),
+        ignored ->
+            SimpleLayerProvider.builder(Main.instance().layerName())
+                .showControls(Main.instance().showControls())
+                .defaultHidden(Main.instance().defaultHidden())
+                .layerPriority(Main.instance().layerPriority())
+                .zIndex(Main.instance().zIndex())
+                .build());
   }
 
   @Nullable
@@ -47,28 +47,34 @@ public class ShopLayerProvider {
 
     final SimpleLayerProvider provider = providers.remove(world.getName());
 
-    if(provider != null) {
+    if (provider != null) {
       provider.clearMarkers();
     }
   }
 
   public void updateMarkers() {
-    QuickShop.folia().getScheduler().runLater(() -> {
-      for(final String worldName : providers.keySet()) {
-        final World world = Bukkit.getWorld(worldName);
+    QuickShop.folia()
+        .getScheduler()
+        .runLater(
+            () -> {
+              for (final String worldName : providers.keySet()) {
+                final World world = Bukkit.getWorld(worldName);
 
-        if(world == null) {
-          continue;
-        }
+                if (world == null) {
+                  continue;
+                }
 
-        final Collection<Shop> shops = QuickShop.getInstance().getShopManager().getShopsInWorld(world);
-        //final Collection<Shop> shops = new ShopQuery().filterBy(Filters.WORLD_UUID).execute();
+                final Collection<Shop> shops =
+                    QuickShop.getInstance().getShopManager().getShopsInWorld(world);
+                // final Collection<Shop> shops = new
+                // ShopQuery().filterBy(Filters.WORLD_UUID).execute();
 
-        for(final Shop shop : shops) {
-          updateShopMarker(shop);
-        }
-      }
-    }, 1L);
+                for (final Shop shop : shops) {
+                  updateShopMarker(shop);
+                }
+              }
+            },
+            1L);
   }
 
   public void updateShopMarker(@NotNull final Shop shop) {
@@ -76,13 +82,13 @@ public class ShopLayerProvider {
     final Location location = shop.bukkitLocation();
     final World world = location.getWorld();
 
-    if(world == null) {
+    if (world == null) {
       return;
     }
 
     final SimpleLayerProvider provider = getWorldProvider(world);
 
-    if(provider == null) {
+    if (provider == null) {
       return;
     }
 
@@ -96,13 +102,13 @@ public class ShopLayerProvider {
 
     final World world = shop.bukkitLocation().getWorld();
 
-    if(world == null) {
+    if (world == null) {
       return;
     }
 
     final SimpleLayerProvider provider = getWorldProvider(world);
 
-    if(provider != null) {
+    if (provider != null) {
 
       provider.removeMarker(markerKey(shop));
     }
@@ -111,7 +117,12 @@ public class ShopLayerProvider {
   @NotNull
   private Key markerKey(@NotNull final Shop shop) {
 
-    return Key.of(Main.SQUAREMAP_KEY + "_" + shop.bukkitLocation().getWorld().getName() + "_" + shop.getShopId());
+    return Key.of(
+        Main.SQUAREMAP_KEY
+            + "_"
+            + shop.bukkitLocation().getWorld().getName()
+            + "_"
+            + shop.getShopId());
   }
 
   @NotNull
@@ -145,17 +156,20 @@ public class ShopLayerProvider {
     final String y = String.valueOf(loc.getBlockY());
     final String z = String.valueOf(loc.getBlockZ());
 
-    final int stock = (shop.shopType().isBuying())? MarketUtils.getSpaceFromCache(shop) : MarketUtils.getStockFromCache(shop);
+    final int stock =
+        (shop.shopType().isBuying())
+            ? MarketUtils.getSpaceFromCache(shop)
+            : MarketUtils.getStockFromCache(shop);
 
     return text.replace("%owner%", plain(shop.ownerName()))
-            .replace("%item%", shop.getItem().getType().name())
-            .replace("%price%", String.valueOf(shop.getPrice()))
-            .replace("%stock%", stock == -1 ? "Unlimited" : String.valueOf(stock))
-            .replace("%type%", shop.shopType().identifier())
-            .replace("%location%", x + "," + y + "," + z)
-            .replace("%x%", x)
-            .replace("%y%", y)
-            .replace("%z%", z)
-            .replace("%world%", loc.getWorld().getName());
+        .replace("%item%", shop.getItem().getType().name())
+        .replace("%price%", String.valueOf(shop.getPrice()))
+        .replace("%stock%", stock == -1 ? "Unlimited" : String.valueOf(stock))
+        .replace("%type%", shop.shopType().identifier())
+        .replace("%location%", x + "," + y + "," + z)
+        .replace("%x%", x)
+        .replace("%y%", y)
+        .replace("%z%", z)
+        .replace("%world%", loc.getWorld().getName());
   }
 }

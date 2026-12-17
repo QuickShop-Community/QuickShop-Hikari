@@ -1,30 +1,5 @@
 package com.ghostchu.quickshop.compatibility.velocity;
 
-import com.google.common.io.ByteArrayDataInput;
-import com.google.common.io.ByteArrayDataOutput;
-import com.google.common.io.ByteStreams;
-import com.google.inject.Inject;
-import com.velocitypowered.api.event.PostOrder;
-import com.velocitypowered.api.event.Subscribe;
-import com.velocitypowered.api.event.connection.DisconnectEvent;
-import com.velocitypowered.api.event.connection.PluginMessageEvent;
-import com.velocitypowered.api.event.player.PlayerChatEvent;
-import com.velocitypowered.api.event.player.ServerPostConnectEvent;
-import com.velocitypowered.api.event.player.ServerPreConnectEvent;
-import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
-import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
-import com.velocitypowered.api.network.ProtocolVersion;
-import com.velocitypowered.api.proxy.Player;
-import com.velocitypowered.api.proxy.ProxyServer;
-import com.velocitypowered.api.proxy.ServerConnection;
-import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
-
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
-
 import static com.velocitypowered.api.network.ProtocolVersion.LEGACY;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_10;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_11;
@@ -61,14 +36,40 @@ import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_9_1;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_9_2;
 import static com.velocitypowered.api.network.ProtocolVersion.MINECRAFT_1_9_4;
 
+import com.google.common.io.ByteArrayDataInput;
+import com.google.common.io.ByteArrayDataOutput;
+import com.google.common.io.ByteStreams;
+import com.google.inject.Inject;
+import com.velocitypowered.api.event.PostOrder;
+import com.velocitypowered.api.event.Subscribe;
+import com.velocitypowered.api.event.connection.DisconnectEvent;
+import com.velocitypowered.api.event.connection.PluginMessageEvent;
+import com.velocitypowered.api.event.player.PlayerChatEvent;
+import com.velocitypowered.api.event.player.ServerPostConnectEvent;
+import com.velocitypowered.api.event.player.ServerPreConnectEvent;
+import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
+import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
+import com.velocitypowered.api.network.ProtocolVersion;
+import com.velocitypowered.api.proxy.Player;
+import com.velocitypowered.api.proxy.ProxyServer;
+import com.velocitypowered.api.proxy.ServerConnection;
+import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
 public final class Main {
 
-  private static final MinecraftChannelIdentifier QUICKSHOP_BUNGEE_CHANNEL = MinecraftChannelIdentifier.create("quickshop", "bungee");
+  private static final MinecraftChannelIdentifier QUICKSHOP_BUNGEE_CHANNEL =
+      MinecraftChannelIdentifier.create("quickshop", "bungee");
   private static final String SUB_CHANNEL_FORWARD = "forward";
   private static final String SUB_CHANNEL_COMMAND = "command";
   private static final String CHAT_COMMAND_REQUEST = "request";
   private static final String CHAT_COMMAND_CANCEL = "cancel";
-  private static final List<ProtocolVersion> NO_SIGN_VERSIONS = List.of(
+  private static final List<ProtocolVersion> NO_SIGN_VERSIONS =
+      List.of(
           LEGACY,
           MINECRAFT_1_7_2,
           MINECRAFT_1_7_6,
@@ -103,11 +104,9 @@ public final class Main {
           MINECRAFT_1_17_1,
           MINECRAFT_1_18,
           MINECRAFT_1_18_2,
-          MINECRAFT_1_19
-                                                                       );
+          MINECRAFT_1_19);
   private final Set<UUID> pendingForward = Collections.synchronizedSet(new HashSet<>());
-  @Inject
-  private ProxyServer proxy;
+  @Inject private ProxyServer proxy;
 
   @Subscribe
   public void onProxyInitialization(final ProxyInitializeEvent event) {
@@ -125,7 +124,7 @@ public final class Main {
   @Subscribe
   public void on(final PluginMessageEvent event) {
     // Is this our business?
-    if(!QUICKSHOP_BUNGEE_CHANNEL.equals(event.getIdentifier())) {
+    if (!QUICKSHOP_BUNGEE_CHANNEL.equals(event.getIdentifier())) {
       return;
     }
     // Let's not be a snitch
@@ -134,12 +133,12 @@ public final class Main {
     event.setResult(PluginMessageEvent.ForwardResult.handled());
     // Is the source correct?
     // we can only trust the server not the player
-    if(!(event.getSource() instanceof ServerConnection)) return;
+    if (!(event.getSource() instanceof ServerConnection)) return;
     // We can trust the source
     // server sent us the message
     final ByteArrayDataInput in = event.dataAsDataStream();
     final String subChannel = in.readUTF();
-    if(SUB_CHANNEL_COMMAND.equalsIgnoreCase(subChannel)) {
+    if (SUB_CHANNEL_COMMAND.equalsIgnoreCase(subChannel)) {
       final String command = in.readUTF();
       processCommand(command, in);
     }
@@ -148,7 +147,7 @@ public final class Main {
   private void processCommand(final String command, final ByteArrayDataInput in) {
 
     final UUID uuid = UUID.fromString(in.readUTF());
-    switch(command) {
+    switch (command) {
       case CHAT_COMMAND_REQUEST -> this.pendingForward.add(uuid);
       case CHAT_COMMAND_CANCEL -> this.pendingForward.remove(uuid);
     }
@@ -159,12 +158,13 @@ public final class Main {
 
     final Player player = event.getPlayer();
     final UUID uuid = player.getUniqueId();
-    if(pendingForward.contains(uuid)) {
+    if (pendingForward.contains(uuid)) {
       forwardMessage(player, event.getMessage());
 
-      // Workaround against kicking of players with valid signed key and client 1.19.1 or higher by velocity
+      // Workaround against kicking of players with valid signed key and client 1.19.1 or higher by
+      // velocity
       final ProtocolVersion protocol = player.getProtocolVersion();
-      if(player.getIdentifiedKey() == null || NO_SIGN_VERSIONS.contains(protocol)) {
+      if (player.getIdentifiedKey() == null || NO_SIGN_VERSIONS.contains(protocol)) {
         event.setResult(PlayerChatEvent.ChatResult.denied());
       }
     }
@@ -175,9 +175,9 @@ public final class Main {
     final ByteArrayDataOutput out = ByteStreams.newDataOutput();
     out.writeUTF(SUB_CHANNEL_FORWARD);
     out.writeUTF(message);
-    player.getCurrentServer().ifPresent(server->
-                                                server.sendPluginMessage(QUICKSHOP_BUNGEE_CHANNEL, out.toByteArray())
-                                       );
+    player
+        .getCurrentServer()
+        .ifPresent(server -> server.sendPluginMessage(QUICKSHOP_BUNGEE_CHANNEL, out.toByteArray()));
   }
 
   @Subscribe(order = PostOrder.FIRST)

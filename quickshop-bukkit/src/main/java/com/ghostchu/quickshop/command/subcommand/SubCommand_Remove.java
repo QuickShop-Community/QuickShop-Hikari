@@ -21,19 +21,28 @@ public class SubCommand_Remove implements CommandHandler<Player> {
   }
 
   @Override
-  public void onCommand(@NotNull final Player sender, @NotNull final String commandLabel, @NotNull final CommandParser parser) {
+  public void onCommand(
+      @NotNull final Player sender,
+      @NotNull final String commandLabel,
+      @NotNull final CommandParser parser) {
 
     final Shop shop = getLookingShop(sender);
-    if(shop == null) {
+    if (shop == null) {
       plugin.text().of(sender, "not-looking-at-shop").send();
       return;
     }
-    if(shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.DELETE)
-       || plugin.perm().hasPermission(sender, "quickshop.other.destroy")) {
-      Util.regionThread(shop.bukkitLocation(), () -> {
-        plugin.getShopManager().deleteShop(shop);
-        plugin.logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(sender), "/quickshop remove command", shop.saveToInfoStorage()));
-      });
+    if (shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.DELETE)
+        || plugin.perm().hasPermission(sender, "quickshop.other.destroy")) {
+      Util.regionThread(
+          shop.bukkitLocation(),
+          () -> {
+            plugin.getShopManager().deleteShop(shop);
+            plugin.logEvent(
+                new ShopRemoveLog(
+                    QUserImpl.createFullFilled(sender),
+                    "/quickshop remove command",
+                    shop.saveToInfoStorage()));
+          });
     } else {
       plugin.text().of(sender, "no-permission").send();
     }

@@ -36,6 +36,13 @@ import com.ghostchu.quickshop.shop.display.virtual.VirtualDisplayItem;
 import com.ghostchu.quickshop.shop.display.virtual.VirtualDisplayItemManager;
 import com.ghostchu.quickshop.shop.display.virtual.packet.ProtocolLibHandler;
 import com.ghostchu.quickshop.util.Util;
+import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
@@ -45,14 +52,6 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
-import java.lang.reflect.Type;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
 /**
  * PacketFactoryv1_21_10
  *
@@ -61,19 +60,18 @@ import java.util.UUID;
  */
 public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
 
-  private static final WrappedDataWatcher.Serializer serializer = WrappedDataWatcher.Registry.getItemStackSerializer(false);
+  private static final WrappedDataWatcher.Serializer serializer =
+      WrappedDataWatcher.Registry.getItemStackSerializer(false);
 
   private PacketAdapter chunkSendingPacketAdapter;
 
   private PacketAdapter chunkUnloadingPacketAdapter;
 
-
   /**
    * Creates a spawn packet for the specified ID and display location.
    *
-   * @param id              the ID of the packet to be created
+   * @param id the ID of the packet to be created
    * @param displayLocation the display location where the packet will be spawned
-   *
    * @return the spawn packet of type T
    */
   @Override
@@ -81,19 +79,19 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
 
     final UUID identifier = UUID.nameUUIDFromBytes(("SHOP:" + id).getBytes(StandardCharsets.UTF_8));
 
-    //First, create a new packet to spawn item
+    // First, create a new packet to spawn item
     final PacketContainer fakeItemPacket = new PacketContainer(PacketType.Play.Server.SPAWN_ENTITY);
 
-    //id and velocity
+    // id and velocity
     fakeItemPacket.getIntegers().write(0, id);
 
-    //UUID
+    // UUID
     fakeItemPacket.getUUIDs().write(0, identifier);
 
-    //Entity Type
+    // Entity Type
     fakeItemPacket.getEntityTypeModifier().write(0, EntityType.ITEM);
 
-    //Location
+    // Location
 
     fakeItemPacket.getDoubles().write(0, displayLocation.getX());
     fakeItemPacket.getDoubles().write(1, displayLocation.getY());
@@ -105,9 +103,8 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
   /**
    * Creates a metadata packet with the specified ID and ItemStack.
    *
-   * @param id        the ID of the metadata packet to be created
+   * @param id the ID of the metadata packet to be created
    * @param itemStack the ItemStack to include in the metadata packet
-   *
    * @return the metadata packet of type T
    */
   @Override
@@ -115,30 +112,41 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
 
     final List<WrappedDataValue> values = new ArrayList<>();
 
-    //gravity disabled
-    values.add(new WrappedDataValue(5, WrappedDataWatcher.Registry.get((Type)Boolean.class), true));
-    values.add(new WrappedDataValue(8, serializer, MinecraftReflection.getMinecraftItemStack(itemStack)));
+    // gravity disabled
+    values.add(
+        new WrappedDataValue(5, WrappedDataWatcher.Registry.get((Type) Boolean.class), true));
+    values.add(
+        new WrappedDataValue(8, serializer, MinecraftReflection.getMinecraftItemStack(itemStack)));
 
-    if(QuickShop.getInstance().getDisplayManager().useItemName()) {
+    if (QuickShop.getInstance().getDisplayManager().useItemName()) {
 
-      final String itemName = GsonComponentSerializer.gson().serialize(Util.getItemStackName(itemStack));
+      final String itemName =
+          GsonComponentSerializer.gson().serialize(Util.getItemStackName(itemStack));
 
-      values.add(new WrappedDataValue(2, WrappedDataWatcher.Registry.getChatComponentSerializer(true), Optional.of(WrappedChatComponent.fromJson(itemName).getHandle())));
-      values.add(new WrappedDataValue(3, WrappedDataWatcher.Registry.get((Type)Boolean.class), true));
+      values.add(
+          new WrappedDataValue(
+              2,
+              WrappedDataWatcher.Registry.getChatComponentSerializer(true),
+              Optional.of(WrappedChatComponent.fromJson(itemName).getHandle())));
+      values.add(
+          new WrappedDataValue(3, WrappedDataWatcher.Registry.get((Type) Boolean.class), true));
     }
 
-    //Next, create a new packet to update item data (default is empty)
-    final PacketContainer fakeItemMetaPacket = ProtocolLibHandler.instance().internal().createPacket(PacketType.Play.Server.ENTITY_METADATA);
-    //Entity ID
+    // Next, create a new packet to update item data (default is empty)
+    final PacketContainer fakeItemMetaPacket =
+        ProtocolLibHandler.instance()
+            .internal()
+            .createPacket(PacketType.Play.Server.ENTITY_METADATA);
+    // Entity ID
     fakeItemMetaPacket.getIntegers().write(0, id);
     fakeItemMetaPacket.getDataValueCollectionModifier().write(0, values);
 
-    //Add it
-    //For 1.19.2+, we need to use DataValue instead of WatchableObject
-    //Check for new version protocolLib
+    // Add it
+    // For 1.19.2+, we need to use DataValue instead of WatchableObject
+    // Check for new version protocolLib
     try {
       Class.forName("com.comphenix.protocol.wrappers.WrappedDataValue");
-    } catch(final ClassNotFoundException e) {
+    } catch (final ClassNotFoundException e) {
       throw new RuntimeException("Unable to initialize packet, ProtocolLib update needed", e);
     }
     return fakeItemMetaPacket;
@@ -147,16 +155,16 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
   /**
    * Creates a text display spawn packet for the specified entity ID and location.
    *
-   * @param id       the unique identifier for the entity associated with the text display spawn
-   *                 packet
+   * @param id the unique identifier for the entity associated with the text display spawn packet
    * @param location the location where the text display will be spawned, cannot be null
-   *
    * @return the text display spawn packet of type T
    */
   @Override
-  public PacketContainer createTextDisplaySpawnPacket(final int id, @NotNull final Location location) {
+  public PacketContainer createTextDisplaySpawnPacket(
+      final int id, @NotNull final Location location) {
 
-    final UUID identifier = UUID.nameUUIDFromBytes(("SHOP_TEXT:" + id).getBytes(StandardCharsets.UTF_8));
+    final UUID identifier =
+        UUID.nameUUIDFromBytes(("SHOP_TEXT:" + id).getBytes(StandardCharsets.UTF_8));
 
     final PacketContainer packet = new PacketContainer(PacketType.Play.Server.SPAWN_ENTITY);
 
@@ -173,33 +181,61 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
   /**
    * Creates a name visibility packet for the given entity ID, item stack, and visibility state.
    *
-   * @param id        the ID of the entity associated with the packet
+   * @param id the ID of the entity associated with the packet
    * @param itemStack the ItemStack to include in the packet, cannot be null
-   *
    * @return the name visibility packet of type T
    */
   @Override
-  public PacketContainer createTextDisplayVisiblePacket(final int id, @NotNull final Shop shop, @NotNull final ItemStack itemStack) {
+  public PacketContainer createTextDisplayVisiblePacket(
+      final int id, @NotNull final Shop shop, @NotNull final ItemStack itemStack) {
 
     final PacketContainer packet = new PacketContainer(PacketType.Play.Server.ENTITY_METADATA);
     packet.getIntegers().write(0, id);
 
-    final int blockDistance = QuickShop.getInstance().getConfig().getInt("shop.text-display.range-blocks", 8);
-    final Vector3f scaleVector = new Vector3f(QuickShop.getInstance().getConfig().getFloat("shop.text-display.scale.x", 1.0F), QuickShop.getInstance().getConfig().getFloat("shop.text-display.scale.y", 1.0F), QuickShop.getInstance().getConfig().getFloat("shop.text-display.scale.z", 1.0F));
-    final WrappedChatComponent component = WrappedChatComponent.fromJson(GsonComponentSerializer.gson().serialize(Util.getTextDisplay(shop, itemStack)));
+    final int blockDistance =
+        QuickShop.getInstance().getConfig().getInt("shop.text-display.range-blocks", 8);
+    final Vector3f scaleVector =
+        new Vector3f(
+            QuickShop.getInstance().getConfig().getFloat("shop.text-display.scale.x", 1.0F),
+            QuickShop.getInstance().getConfig().getFloat("shop.text-display.scale.y", 1.0F),
+            QuickShop.getInstance().getConfig().getFloat("shop.text-display.scale.z", 1.0F));
+    final WrappedChatComponent component =
+        WrappedChatComponent.fromJson(
+            GsonComponentSerializer.gson().serialize(Util.getTextDisplay(shop, itemStack)));
 
     final List<WrappedDataValue> data = new ArrayList<>();
-    //data.add(new WrappedDataValue(12, WrappedDataWatcher.Registry.get(Vector3f.class), scaleVector));
-    data.add(new WrappedDataValue(15, WrappedDataWatcher.Registry.get((Type)Byte.class), (byte)3));
-    data.add(new WrappedDataValue(17, WrappedDataWatcher.Registry.get((Type)Float.class), blockDistance * 0.0125f));
-    data.add(new WrappedDataValue(23, WrappedDataWatcher.Registry.getChatComponentSerializer(), component.getHandle()));
-    data.add(new WrappedDataValue(24, WrappedDataWatcher.Registry.get((Type)Integer.class),
-                                  QuickShop.getInstance().getConfig().getInt("shop.text-display.line-width", 200)));
-    data.add(new WrappedDataValue(25, WrappedDataWatcher.Registry.get((Type)Integer.class),
-                                  QuickShop.getInstance().getConfig().getInt("shop.text-display.background-color", 1073741824)));
-    data.add(new WrappedDataValue(26, WrappedDataWatcher.Registry.get((Type)Byte.class),
-                                  QuickShop.getInstance().getConfig().getByte("shop.text-display.text-opacity", (byte)-1)));
-    data.add(new WrappedDataValue(27, WrappedDataWatcher.Registry.get((Type)Byte.class), Util.createTextDisplayFlags()));
+    // data.add(new WrappedDataValue(12, WrappedDataWatcher.Registry.get(Vector3f.class),
+    // scaleVector));
+    data.add(
+        new WrappedDataValue(15, WrappedDataWatcher.Registry.get((Type) Byte.class), (byte) 3));
+    data.add(
+        new WrappedDataValue(
+            17, WrappedDataWatcher.Registry.get((Type) Float.class), blockDistance * 0.0125f));
+    data.add(
+        new WrappedDataValue(
+            23, WrappedDataWatcher.Registry.getChatComponentSerializer(), component.getHandle()));
+    data.add(
+        new WrappedDataValue(
+            24,
+            WrappedDataWatcher.Registry.get((Type) Integer.class),
+            QuickShop.getInstance().getConfig().getInt("shop.text-display.line-width", 200)));
+    data.add(
+        new WrappedDataValue(
+            25,
+            WrappedDataWatcher.Registry.get((Type) Integer.class),
+            QuickShop.getInstance()
+                .getConfig()
+                .getInt("shop.text-display.background-color", 1073741824)));
+    data.add(
+        new WrappedDataValue(
+            26,
+            WrappedDataWatcher.Registry.get((Type) Byte.class),
+            QuickShop.getInstance()
+                .getConfig()
+                .getByte("shop.text-display.text-opacity", (byte) -1)));
+    data.add(
+        new WrappedDataValue(
+            27, WrappedDataWatcher.Registry.get((Type) Byte.class), Util.createTextDisplayFlags()));
 
     packet.getDataValueCollectionModifier().write(0, data);
 
@@ -210,7 +246,6 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
    * Creates a velocity packet with the specified ID.
    *
    * @param id the ID of the velocity packet to be created
-   *
    * @return the velocity packet of type T
    */
   @Override
@@ -223,17 +258,19 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
    * Creates a destroy packet for the given ID.
    *
    * @param id the ID of the packet to be destroyed
-   *
    * @return the destroy packet of type T
    */
   @Override
   public PacketContainer createDestroyPacket(final int id) {
-    //Also make a DestroyPacket to remove it
-    final PacketContainer fakeItemDestroyPacket = ProtocolLibHandler.instance().internal().createPacket(PacketType.Play.Server.ENTITY_DESTROY);
+    // Also make a DestroyPacket to remove it
+    final PacketContainer fakeItemDestroyPacket =
+        ProtocolLibHandler.instance()
+            .internal()
+            .createPacket(PacketType.Play.Server.ENTITY_DESTROY);
 
     try {
       fakeItemDestroyPacket.getIntLists().write(0, Collections.singletonList(id));
-    } catch(final NoSuchMethodError e) {
+    } catch (final NoSuchMethodError e) {
       throw new IllegalStateException("Unable to initialize packet, ProtocolLib update needed", e);
     }
     return fakeItemDestroyPacket;
@@ -244,7 +281,6 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
    *
    * @param player the player to receive the packet, cannot be null
    * @param packet the packet of type T to be sent, cannot be null
-   *
    * @return true if the packet was successfully sent, false otherwise
    */
   @Override
@@ -254,107 +290,119 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
     return true;
   }
 
-  /**
-   * Registers the method to listen to the packet sending chunk data.
-   */
+  /** Registers the method to listen to the packet sending chunk data. */
   @Override
   public void registerSendChunk() {
 
-    this.chunkSendingPacketAdapter = new PacketAdapter(QuickShop.getInstance().getJavaPlugin(), ListenerPriority.HIGH, PacketType.Play.Server.MAP_CHUNK) {
+    this.chunkSendingPacketAdapter =
+        new PacketAdapter(
+            QuickShop.getInstance().getJavaPlugin(),
+            ListenerPriority.HIGH,
+            PacketType.Play.Server.MAP_CHUNK) {
 
-      @Override
-      public void onPacketSending(@NotNull final PacketEvent event) {
+          @Override
+          public void onPacketSending(@NotNull final PacketEvent event) {
 
-        final Player player = event.getPlayer();
-        if(player == null || !player.isOnline()) {
-          return;
-        }
-        if(player.getClass().getName().contains("TemporaryPlayer")) {
-          return;
-        }
-
-        final ChunkCoordIntPair pair = new ChunkCoordIntPair(event.getPacket().getIntegers().read(0), event.getPacket().getIntegers().read(1));
-
-        final int x = pair.getChunkX();
-        final int z = pair.getChunkZ();
-
-        VirtualDisplayItemManager.instance().chunksMapping().computeIfPresent(new SimpleShopChunk(player.getWorld().getName(), x, z), (chunkLoc, targetList)->{
-          for(final VirtualDisplayItem<?> target : targetList.values()) {
-            if(!target.isSpawned()) {
-              continue;
+            final Player player = event.getPlayer();
+            if (player == null || !player.isOnline()) {
+              return;
             }
-            if(target.isApplicableForPlayer(player)) { // TODO: Refactor with better way
-              target.getPacketSenders().add(player.getUniqueId());
-              target.sendDestroyPacket(player);
-              target.sendFakeItem(player);
+            if (player.getClass().getName().contains("TemporaryPlayer")) {
+              return;
             }
+
+            final ChunkCoordIntPair pair =
+                new ChunkCoordIntPair(
+                    event.getPacket().getIntegers().read(0),
+                    event.getPacket().getIntegers().read(1));
+
+            final int x = pair.getChunkX();
+            final int z = pair.getChunkZ();
+
+            VirtualDisplayItemManager.instance()
+                .chunksMapping()
+                .computeIfPresent(
+                    new SimpleShopChunk(player.getWorld().getName(), x, z),
+                    (chunkLoc, targetList) -> {
+                      for (final VirtualDisplayItem<?> target : targetList.values()) {
+                        if (!target.isSpawned()) {
+                          continue;
+                        }
+                        if (target.isApplicableForPlayer(
+                            player)) { // TODO: Refactor with better way
+                          target.getPacketSenders().add(player.getUniqueId());
+                          target.sendDestroyPacket(player);
+                          target.sendFakeItem(player);
+                        }
+                      }
+                      return targetList;
+                    });
           }
-          return targetList;
-        });
-      }
-    };
+        };
 
     ProtocolLibHandler.instance().internal().addPacketListener(chunkSendingPacketAdapter);
   }
 
-  /**
-   * Unregisters the method to listen to the packet sending chunk data.
-   */
+  /** Unregisters the method to listen to the packet sending chunk data. */
   @Override
   public void unregisterSendChunk() {
 
-    if(chunkSendingPacketAdapter != null) {
+    if (chunkSendingPacketAdapter != null) {
 
       ProtocolLibHandler.instance().internal().removePacketListener(chunkSendingPacketAdapter);
     }
   }
 
-  /**
-   * Registers the method to listen to the packet sending the unloading of a chunk.
-   */
+  /** Registers the method to listen to the packet sending the unloading of a chunk. */
   @Override
   public void registerUnloadChunk() {
 
-    this.chunkUnloadingPacketAdapter = new PacketAdapter(QuickShop.getInstance().getJavaPlugin(), ListenerPriority.HIGH, PacketType.Play.Server.UNLOAD_CHUNK) {
-      @Override
-      public void onPacketSending(@NotNull final PacketEvent event) {
+    this.chunkUnloadingPacketAdapter =
+        new PacketAdapter(
+            QuickShop.getInstance().getJavaPlugin(),
+            ListenerPriority.HIGH,
+            PacketType.Play.Server.UNLOAD_CHUNK) {
+          @Override
+          public void onPacketSending(@NotNull final PacketEvent event) {
 
-        final Player player = event.getPlayer();
-        if(player == null || !player.isOnline()) {
-          return;
-        }
-        if(player.getClass().getName().contains("TemporaryPlayer")) {
-          return;
-        }
-        final ChunkCoordIntPair pair = event.getPacket().getChunkCoordIntPairs().read(0);
-        final int x = pair.getChunkX();
-        final int z = pair.getChunkZ();
-
-        VirtualDisplayItemManager.instance().chunksMapping().computeIfPresent(new SimpleShopChunk(player.getWorld().getName(), x, z), (chunkLoc, targetList)->{
-          for(final VirtualDisplayItem<?> target : targetList.values()) {
-
-            if(!target.isSpawned()) {
-
-              continue;
+            final Player player = event.getPlayer();
+            if (player == null || !player.isOnline()) {
+              return;
             }
-            target.sendDestroyPacket(player);
-            target.getPacketSenders().remove(player.getUniqueId());
+            if (player.getClass().getName().contains("TemporaryPlayer")) {
+              return;
+            }
+            final ChunkCoordIntPair pair = event.getPacket().getChunkCoordIntPairs().read(0);
+            final int x = pair.getChunkX();
+            final int z = pair.getChunkZ();
+
+            VirtualDisplayItemManager.instance()
+                .chunksMapping()
+                .computeIfPresent(
+                    new SimpleShopChunk(player.getWorld().getName(), x, z),
+                    (chunkLoc, targetList) -> {
+                      for (final VirtualDisplayItem<?> target : targetList.values()) {
+
+                        if (!target.isSpawned()) {
+
+                          continue;
+                        }
+                        target.sendDestroyPacket(player);
+                        target.getPacketSenders().remove(player.getUniqueId());
+                      }
+                      return targetList;
+                    });
           }
-          return targetList;
-        });
-      }
-    };
+        };
 
     ProtocolLibHandler.instance().internal().addPacketListener(chunkUnloadingPacketAdapter);
   }
 
-  /**
-   * Unregisters the method to listen to the packet sending the unloading of a chunk.
-   */
+  /** Unregisters the method to listen to the packet sending the unloading of a chunk. */
   @Override
   public void unregisterUnloadChunk() {
 
-    if(chunkUnloadingPacketAdapter != null) {
+    if (chunkUnloadingPacketAdapter != null) {
 
       ProtocolLibHandler.instance().internal().removePacketListener(chunkUnloadingPacketAdapter);
     }
@@ -364,6 +412,7 @@ public class PacketFactoryv1_21_10 implements PacketFactory<PacketContainer> {
 
     return this.chunkSendingPacketAdapter;
   }
+
   public PacketAdapter getChunkUnloadingPacketAdapter() {
 
     return this.chunkUnloadingPacketAdapter;

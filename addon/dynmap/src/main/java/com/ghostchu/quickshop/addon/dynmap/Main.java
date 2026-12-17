@@ -49,7 +49,7 @@ public final class Main extends JavaPlugin implements Listener {
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
   }
 
   @Override
@@ -57,14 +57,14 @@ public final class Main extends JavaPlugin implements Listener {
 
     saveDefaultConfig();
     plugin = QuickShop.getInstance();
-    this.dynmapAPI = (DynmapCommonAPI)Bukkit.getPluginManager().getPlugin("dynmap");
+    this.dynmapAPI = (DynmapCommonAPI) Bukkit.getPluginManager().getPlugin("dynmap");
 
-    if(dynmapAPI == null) {
+    if (dynmapAPI == null) {
       return;
     }
 
     this.markerAPI = this.dynmapAPI.getMarkerAPI();
-    if(markerAPI == null) {
+    if (markerAPI == null) {
       return;
     }
 
@@ -93,7 +93,7 @@ public final class Main extends JavaPlugin implements Listener {
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopCreateEvent event) {
 
-    if(event.isPhase(Phase.POST)) {
+    if (event.isPhase(Phase.POST)) {
 
       updateShopMarker(event.shop().get());
     }
@@ -102,68 +102,68 @@ public final class Main extends JavaPlugin implements Listener {
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopDeleteEvent event) {
 
-    if(event.isPhase(Phase.POST)) {
+    if (event.isPhase(Phase.POST)) {
 
-      Util.mainThreadRun(()->updateShopMarker(event.shop().get()));
+      Util.mainThreadRun(() -> updateShopMarker(event.shop().get()));
     }
   }
 
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopPriceEvent event) {
 
-    if(!event.isPhase(Phase.POST)) {
+    if (!event.isPhase(Phase.POST)) {
       return;
     }
 
-    Util.mainThreadRun(()->updateShopMarker(event.shop()));
+    Util.mainThreadRun(() -> updateShopMarker(event.shop()));
   }
 
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopItemEvent event) {
 
-    if(event.phase() != Phase.POST) {
+    if (event.phase() != Phase.POST) {
       return;
     }
 
-    Util.mainThreadRun(()->updateShopMarker(event.shop()));
+    Util.mainThreadRun(() -> updateShopMarker(event.shop()));
   }
 
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopOwnerEvent event) {
 
-    if(!event.isPhase(Phase.POST)) {
+    if (!event.isPhase(Phase.POST)) {
       return;
     }
 
-    Util.mainThreadRun(()->updateShopMarker(event.shop()));
+    Util.mainThreadRun(() -> updateShopMarker(event.shop()));
   }
 
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopSuccessPurchaseEvent event) {
 
-    Util.mainThreadRun(()->updateShopMarker(event.getShop()));
+    Util.mainThreadRun(() -> updateShopMarker(event.getShop()));
   }
 
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopTypeEnhancedEvent event) {
 
-    if(event.phase() != Phase.POST) {
+    if (event.phase() != Phase.POST) {
 
       return;
     }
 
-    Util.mainThreadRun(()->updateShopMarker(event.shop()));
+    Util.mainThreadRun(() -> updateShopMarker(event.shop()));
   }
 
   @EventHandler(ignoreCancelled = true)
   public void onEvent(final ShopNameEvent event) {
 
-    if(event.phase() != Phase.POST) {
+    if (event.phase() != Phase.POST) {
 
       return;
     }
 
-    Util.mainThreadRun(()->updateShopMarker(event.shop()));
+    Util.mainThreadRun(() -> updateShopMarker(event.shop()));
   }
 
   @NotNull
@@ -180,10 +180,13 @@ public final class Main extends JavaPlugin implements Listener {
 
   public MarkerSet getMarkerSet() {
 
-    final String id = PackageUtil.parsePackageProperly("marker-id").asString("quickshop-hikari-shops");
+    final String id =
+        PackageUtil.parsePackageProperly("marker-id").asString("quickshop-hikari-shops");
     MarkerSet markerSet = markerAPI.getMarkerSet(id);
-    if(markerSet == null) {
-      markerSet = markerAPI.createMarkerSet(id, plain(text().of("addon.dynmap.markerset-title").forLocale()), null, false);
+    if (markerSet == null) {
+      markerSet =
+          markerAPI.createMarkerSet(
+              id, plain(text().of("addon.dynmap.markerset-title").forLocale()), null, false);
     }
     markerSet.setHideByDefault(getConfig().getBoolean("display-by-default", true));
     return markerSet;
@@ -191,14 +194,15 @@ public final class Main extends JavaPlugin implements Listener {
 
   public MarkerIcon getShopMarkerIcon() {
 
-    return markerAPI.getMarkerIcon(PackageUtil.parsePackageProperly("marker-icon").asString("chest"));
+    return markerAPI.getMarkerIcon(
+        PackageUtil.parsePackageProperly("marker-icon").asString("chest"));
   }
 
   public void updateAllMarkers() {
 
     final MarkerSet markerSet = getMarkerSet();
     markerSet.getMarkers().forEach(GenericMarker::deleteMarker);
-    for(final Shop shop : plugin.getShopManager().getAllShops()) {
+    for (final Shop shop : plugin.getShopManager().getAllShops()) {
       updateShopMarker(shop);
     }
   }
@@ -207,50 +211,66 @@ public final class Main extends JavaPlugin implements Listener {
 
     final MarkerSet markerSet = getMarkerSet();
     String shopName = shop.getShopName();
-    final String posStr = String.format("%s %s, %s, %s", shop.bukkitLocation().getWorld().getName(), shop.bukkitLocation().getBlockX(), shop.bukkitLocation().getBlockY(), shop.bukkitLocation().getBlockZ());
-    if(shopName == null) {
+    final String posStr =
+        String.format(
+            "%s %s, %s, %s",
+            shop.bukkitLocation().getWorld().getName(),
+            shop.bukkitLocation().getBlockX(),
+            shop.bukkitLocation().getBlockY(),
+            shop.bukkitLocation().getBlockZ());
+    if (shopName == null) {
       shopName = posStr;
     }
     Marker marker = markerSet.findMarker("quickshop-hikari-shop-" + shop.getShopId());
 
-
     final String type = plain(text().of(shop.shopType().translationKey()).forLocale());
 
-    final String markerName = plain(text().of("addon.dynmap.marker-name",
-                                              shopName,
-                                              plain(shop.ownerName()),
-                                              plain(Util.getItemStackName(shop.getItem())),
-                                              plugin.getShopManager().format(shop.getPrice(), shop),
-                                              shop.getShopStackingAmount(),
-                                              type,
-                                              shop.isUnlimited(),
-                                              posStr
-                                             ).forLocale());
-    if(marker == null) {
-      marker = markerSet.createMarker("quickshop-hikari-shop-" + shop.getShopId()
-              , markerName
-              , shop.bukkitLocation().getWorld().getName(),
-                                      shop.bukkitLocation().getX(),
-                                      shop.bukkitLocation().getY(),
-                                      shop.bukkitLocation().getZ(),
-                                      getShopMarkerIcon(), false);
+    final String markerName =
+        plain(
+            text()
+                .of(
+                    "addon.dynmap.marker-name",
+                    shopName,
+                    plain(shop.ownerName()),
+                    plain(Util.getItemStackName(shop.getItem())),
+                    plugin.getShopManager().format(shop.getPrice(), shop),
+                    shop.getShopStackingAmount(),
+                    type,
+                    shop.isUnlimited(),
+                    posStr)
+                .forLocale());
+    if (marker == null) {
+      marker =
+          markerSet.createMarker(
+              "quickshop-hikari-shop-" + shop.getShopId(),
+              markerName,
+              shop.bukkitLocation().getWorld().getName(),
+              shop.bukkitLocation().getX(),
+              shop.bukkitLocation().getY(),
+              shop.bukkitLocation().getZ(),
+              getShopMarkerIcon(),
+              false);
     } else {
-      marker.setLocation(shop.bukkitLocation().getWorld().getName(),
-                         shop.bukkitLocation().getX(),
-                         shop.bukkitLocation().getY(),
-                         shop.bukkitLocation().getZ());
+      marker.setLocation(
+          shop.bukkitLocation().getWorld().getName(),
+          shop.bukkitLocation().getX(),
+          shop.bukkitLocation().getY(),
+          shop.bukkitLocation().getZ());
     }
-    final String desc = plain(text().of("addon.dynmap.marker-description",
-                                        shopName,
-                                        plain(shop.ownerName()),
-                                        plain(Util.getItemStackName(shop.getItem())),
-                                        plugin.getShopManager().format(shop.getPrice(), shop),
-                                        shop.getShopStackingAmount(),
-                                        plain(text().of(shop.shopType().translationKey()).forLocale()),
-                                        shop.isUnlimited(),
-                                        posStr
-                                       ).forLocale());
+    final String desc =
+        plain(
+            text()
+                .of(
+                    "addon.dynmap.marker-description",
+                    shopName,
+                    plain(shop.ownerName()),
+                    plain(Util.getItemStackName(shop.getItem())),
+                    plugin.getShopManager().format(shop.getPrice(), shop),
+                    shop.getShopStackingAmount(),
+                    plain(text().of(shop.shopType().translationKey()).forLocale()),
+                    shop.isUnlimited(),
+                    posStr)
+                .forLocale());
     marker.setDescription(desc.replace("\n", "<br/>"));
   }
-
 }

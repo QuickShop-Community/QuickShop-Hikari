@@ -27,9 +27,8 @@ import com.ghostchu.quickshop.api.shop.query.filters.StateFilter;
 import com.ghostchu.quickshop.api.shop.query.filters.TypeFilter;
 import com.ghostchu.quickshop.api.shop.query.filters.WorldUUIDFilter;
 import com.ghostchu.quickshop.api.shop.state.ShopState;
-import org.bukkit.Material;
-
 import java.util.UUID;
+import org.bukkit.Material;
 
 /**
  * Filters

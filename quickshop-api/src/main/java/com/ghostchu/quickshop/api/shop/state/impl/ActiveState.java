@@ -28,9 +28,7 @@ import com.ghostchu.quickshop.api.shop.state.ShopState;
  */
 public class ActiveState implements ShopState {
 
-  /**
-   * Stable string id, e.g. "active", "frozen", "disabled".
-   */
+  /** Stable string id, e.g. "active", "frozen", "disabled". */
   @Override
   public String identifier() {
 

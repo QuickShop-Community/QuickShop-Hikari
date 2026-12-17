@@ -5,8 +5,6 @@ import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.PlayerFinder;
 import com.ghostchu.quickshop.common.util.QuickExecutor;
 import com.ghostchu.quickshop.obj.QUserImpl;
-import org.jetbrains.annotations.NotNull;
-
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Date;
@@ -14,6 +12,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import org.jetbrains.annotations.NotNull;
 
 public class SimpleDataRecord implements DataRecord {
 
@@ -36,11 +35,24 @@ public class SimpleDataRecord implements DataRecord {
 
   private final String benefit;
 
-  public SimpleDataRecord(final QUser owner, final String item, final String encoded, final String name,
-                          final int type, final String state, final String currency, final double price, final boolean unlimited,
-                          final boolean hologram, final QUser taxAccount, final String permissions,
-                          final String extra, final String inventoryWrapper, final String inventorySymbolLink,
-                          final Date createTime, final String benefit) {
+  public SimpleDataRecord(
+      final QUser owner,
+      final String item,
+      final String encoded,
+      final String name,
+      final int type,
+      final String state,
+      final String currency,
+      final double price,
+      final boolean unlimited,
+      final boolean hologram,
+      final QUser taxAccount,
+      final String permissions,
+      final String extra,
+      final String inventoryWrapper,
+      final String inventorySymbolLink,
+      final Date createTime,
+      final String benefit) {
 
     this.owner = owner;
     this.item = item;
@@ -63,11 +75,13 @@ public class SimpleDataRecord implements DataRecord {
 
   public SimpleDataRecord(final PlayerFinder finder, final ResultSet set) throws SQLException {
 
-    this.owner = QUserImpl.deserialize(finder, set.getString("owner"), QuickExecutor.getSecondaryProfileIoExecutor());
+    this.owner =
+        QUserImpl.deserialize(
+            finder, set.getString("owner"), QuickExecutor.getSecondaryProfileIoExecutor());
     this.item = set.getString("item");
 
     final String encodedRead = set.getString("encoded");
-    if(encodedRead == null) {
+    if (encodedRead == null) {
       this.encoded = "";
     } else {
       this.encoded = encodedRead;
@@ -81,7 +95,11 @@ public class SimpleDataRecord implements DataRecord {
     this.unlimited = set.getBoolean("unlimited");
     this.hologram = set.getBoolean("hologram");
     final String taxAccountString = set.getString("tax_account");
-    this.taxAccount = taxAccountString == null? null : QUserImpl.deserialize(finder, taxAccountString, QuickExecutor.getSecondaryProfileIoExecutor());
+    this.taxAccount =
+        taxAccountString == null
+            ? null
+            : QUserImpl.deserialize(
+                finder, taxAccountString, QuickExecutor.getSecondaryProfileIoExecutor());
     this.permissions = set.getString("permissions");
     this.extra = set.getString("extra");
     this.inventorySymbolLink = set.getString("inv_symbol_link");
@@ -112,7 +130,7 @@ public class SimpleDataRecord implements DataRecord {
     map.put("price", price);
     map.put("unlimited", unlimited);
     map.put("hologram", hologram);
-    if(taxAccount != null) {
+    if (taxAccount != null) {
       map.put("tax_account", taxAccount.serialize());
     } else {
       map.put("tax_account", null);
@@ -240,37 +258,88 @@ public class SimpleDataRecord implements DataRecord {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof SimpleDataRecord)) return false;
-    final SimpleDataRecord other = (SimpleDataRecord)o;
+    if (o == this) return true;
+    if (!(o instanceof SimpleDataRecord)) return false;
+    final SimpleDataRecord other = (SimpleDataRecord) o;
     return this.getType() == other.getType()
-           && Double.compare(this.getPrice(), other.getPrice()) == 0
-           && this.isUnlimited() == other.isUnlimited()
-           && this.isHologram() == other.isHologram()
-           && Objects.equals(this.getOwner(), other.getOwner())
-           && Objects.equals(this.getItem(), other.getItem())
-           && Objects.equals(this.getEncoded(), other.getEncoded())
-           && Objects.equals(this.getName(), other.getName())
-           && Objects.equals(this.getState(), other.getState())
-           && Objects.equals(this.getCurrency(), other.getCurrency())
-           && Objects.equals(this.getTaxAccount(), other.getTaxAccount())
-           && Objects.equals(this.getPermissions(), other.getPermissions())
-           && Objects.equals(this.getExtra(), other.getExtra())
-           && Objects.equals(this.getInventoryWrapper(), other.getInventoryWrapper())
-           && Objects.equals(this.getInventorySymbolLink(), other.getInventorySymbolLink())
-           && Objects.equals(this.getCreateTime(), other.getCreateTime())
-           && Objects.equals(this.getBenefit(), other.getBenefit());
+        && Double.compare(this.getPrice(), other.getPrice()) == 0
+        && this.isUnlimited() == other.isUnlimited()
+        && this.isHologram() == other.isHologram()
+        && Objects.equals(this.getOwner(), other.getOwner())
+        && Objects.equals(this.getItem(), other.getItem())
+        && Objects.equals(this.getEncoded(), other.getEncoded())
+        && Objects.equals(this.getName(), other.getName())
+        && Objects.equals(this.getState(), other.getState())
+        && Objects.equals(this.getCurrency(), other.getCurrency())
+        && Objects.equals(this.getTaxAccount(), other.getTaxAccount())
+        && Objects.equals(this.getPermissions(), other.getPermissions())
+        && Objects.equals(this.getExtra(), other.getExtra())
+        && Objects.equals(this.getInventoryWrapper(), other.getInventoryWrapper())
+        && Objects.equals(this.getInventorySymbolLink(), other.getInventorySymbolLink())
+        && Objects.equals(this.getCreateTime(), other.getCreateTime())
+        && Objects.equals(this.getBenefit(), other.getBenefit());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.getType(), this.getPrice(), this.isUnlimited(), this.isHologram(), this.getOwner(), this.getItem(), this.getEncoded(), this.getName(), this.getState(), this.getCurrency(), this.getTaxAccount(), this.getPermissions(), this.getExtra(), this.getInventoryWrapper(), this.getInventorySymbolLink(), this.getCreateTime(), this.getBenefit());
+    return Objects.hash(
+        this.getType(),
+        this.getPrice(),
+        this.isUnlimited(),
+        this.isHologram(),
+        this.getOwner(),
+        this.getItem(),
+        this.getEncoded(),
+        this.getName(),
+        this.getState(),
+        this.getCurrency(),
+        this.getTaxAccount(),
+        this.getPermissions(),
+        this.getExtra(),
+        this.getInventoryWrapper(),
+        this.getInventorySymbolLink(),
+        this.getCreateTime(),
+        this.getBenefit());
   }
 
   @Override
   public String toString() {
 
-    return "SimpleDataRecord(owner=" + this.getOwner() + ", item=" + this.getItem() + ", encoded=" + this.getEncoded() + ", name=" + this.getName() + ", type=" + this.getType() + ", state=" + this.getState() + ", currency=" + this.getCurrency() + ", price=" + this.getPrice() + ", unlimited=" + this.isUnlimited() + ", hologram=" + this.isHologram() + ", taxAccount=" + this.getTaxAccount() + ", permissions=" + this.getPermissions() + ", extra=" + this.getExtra() + ", inventoryWrapper=" + this.getInventoryWrapper() + ", inventorySymbolLink=" + this.getInventorySymbolLink() + ", createTime=" + this.getCreateTime() + ", benefit=" + this.getBenefit() + ")";
+    return "SimpleDataRecord(owner="
+        + this.getOwner()
+        + ", item="
+        + this.getItem()
+        + ", encoded="
+        + this.getEncoded()
+        + ", name="
+        + this.getName()
+        + ", type="
+        + this.getType()
+        + ", state="
+        + this.getState()
+        + ", currency="
+        + this.getCurrency()
+        + ", price="
+        + this.getPrice()
+        + ", unlimited="
+        + this.isUnlimited()
+        + ", hologram="
+        + this.isHologram()
+        + ", taxAccount="
+        + this.getTaxAccount()
+        + ", permissions="
+        + this.getPermissions()
+        + ", extra="
+        + this.getExtra()
+        + ", inventoryWrapper="
+        + this.getInventoryWrapper()
+        + ", inventorySymbolLink="
+        + this.getInventorySymbolLink()
+        + ", createTime="
+        + this.getCreateTime()
+        + ", benefit="
+        + this.getBenefit()
+        + ")";
   }
 }

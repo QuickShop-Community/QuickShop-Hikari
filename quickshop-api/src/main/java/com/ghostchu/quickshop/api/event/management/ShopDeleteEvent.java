@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.management;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -48,7 +49,6 @@ public class ShopDeleteEvent extends ShopEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override

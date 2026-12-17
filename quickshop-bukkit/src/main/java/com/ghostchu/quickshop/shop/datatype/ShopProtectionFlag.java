@@ -1,8 +1,7 @@
 package com.ghostchu.quickshop.shop.datatype;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Objects;
+import org.jetbrains.annotations.NotNull;
 
 public class ShopProtectionFlag {
 
@@ -10,7 +9,8 @@ public class ShopProtectionFlag {
   private final String itemStackString;
   private final String shopLocation;
 
-  public ShopProtectionFlag(@NotNull final String shopLocation, @NotNull final String itemStackString) {
+  public ShopProtectionFlag(
+      @NotNull final String shopLocation, @NotNull final String itemStackString) {
 
     this.shopLocation = shopLocation;
     this.itemStackString = itemStackString;
@@ -39,11 +39,11 @@ public class ShopProtectionFlag {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopProtectionFlag)) return false;
-    final ShopProtectionFlag other = (ShopProtectionFlag)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopProtectionFlag)) return false;
+    final ShopProtectionFlag other = (ShopProtectionFlag) o;
     return Objects.equals(this.getItemStackString(), other.getItemStackString())
-           && Objects.equals(this.getShopLocation(), other.getShopLocation());
+        && Objects.equals(this.getShopLocation(), other.getShopLocation());
   }
 
   @Override
@@ -55,6 +55,10 @@ public class ShopProtectionFlag {
   @Override
   public String toString() {
 
-    return "ShopProtectionFlag(itemStackString=" + this.getItemStackString() + ", shopLocation=" + this.getShopLocation() + ")";
+    return "ShopProtectionFlag(itemStackString="
+        + this.getItemStackString()
+        + ", shopLocation="
+        + this.getShopLocation()
+        + ")";
   }
 }

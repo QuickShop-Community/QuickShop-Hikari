@@ -25,7 +25,6 @@ import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.simplereloadlib.ReloadResult;
 import com.ghostchu.simplereloadlib.ReloadStatus;
 import com.ghostchu.simplereloadlib.Reloadable;
-
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -54,11 +53,17 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
 
   public void init() {
 
-
-    this.defaultProvider = QuickShop.getInstance().getConfig().getString("shop-tax.type", "basic").toLowerCase(Locale.ROOT);
+    this.defaultProvider =
+        QuickShop.getInstance()
+            .getConfig()
+            .getString("shop-tax.type", "basic")
+            .toLowerCase(Locale.ROOT);
     this.taxAccount = QuickShop.getInstance().getConfig().getString("shop-tax.account", "tax");
     this.showTax = QuickShop.getInstance().getConfig().getBoolean("shop-tax.show", true);
-    this.taxUnlimited = !QuickShop.getInstance().getConfig().getBoolean("shop-tax.disable-for-unlimited-shop", false);
+    this.taxUnlimited =
+        !QuickShop.getInstance()
+            .getConfig()
+            .getBoolean("shop-tax.disable-for-unlimited-shop", false);
     this.appliesTo = QuickShop.getInstance().getConfig().getString("shop-tax.apply-to", "shop");
 
     provider(new BasicProvider(appliesTo));
@@ -69,8 +74,7 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Retrieves a map of all registered tax providers, keyed by their unique identifiers.
    *
    * @return a map where the keys are unique identifiers of tax providers and the values are the
-   * corresponding {@link TaxProvider} instances
-   *
+   *     corresponding {@link TaxProvider} instances
    * @since 6.2.0.11
    */
   @Override
@@ -83,7 +87,6 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Retrieves the identifier of the tax account associated with the tax system.
    *
    * @return a string representing the identifier of the tax account
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -96,7 +99,6 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Determines whether tax-related information should be displayed.
    *
    * @return true if tax information should be displayed, false otherwise
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -109,7 +111,6 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Determines whether unlimited shop transactions are subject to tax.
    *
    * @return true if unlimited transactions are taxed, false otherwise
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -123,7 +124,6 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * applicable to the player, the shop, or both.
    *
    * @return a string representing the entity or entities the tax applies to
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -136,7 +136,6 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Registers a new tax provider for handling tax-related calculations.
    *
    * @param provider the {@link TaxProvider} instance to be registered
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -148,10 +147,8 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Retrieves the {@link TaxProvider} associated with the given identifier.
    *
    * @param identifier the unique identifier of the tax provider
-   *
    * @return the {@link TaxProvider} associated with the specified identifier, or null if no
-   * provider exists for the identifier
-   *
+   *     provider exists for the identifier
    * @since 6.2.0.11
    */
   @Override
@@ -164,7 +161,6 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Retrieves the default {@link TaxProvider}.
    *
    * @return the default {@link TaxProvider}, or null if no default provider is set
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -182,9 +178,8 @@ public class QuickShopTaxManager implements TaxManager, Reloadable {
    * Callback for reloading
    *
    * @return Reloading success
-   *
    * @throws Exception Throws error if module failed to process reloading (this will turn
-   *                   ReloadStatus to ReloadStatus.EXCEPTION)
+   *     ReloadStatus to ReloadStatus.EXCEPTION)
    */
   @Override
   public ReloadResult reloadModule() throws Exception {

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -42,15 +43,29 @@ public class ShopHistoryMenu extends Menu {
   public ShopHistoryMenu() {
 
     // Load rows from GUI config
-    final GuiConfig.MenuConfig menuConfig = QuickShop.getInstance().getGuiConfig().getMenuConfig("history");
-    this.rows = (menuConfig != null? menuConfig.getRows() : 6);
+    final GuiConfig.MenuConfig menuConfig =
+        QuickShop.getInstance().getGuiConfig().getMenuConfig("history");
+    this.rows = (menuConfig != null ? menuConfig.getRows() : 6);
     this.name = "qs:history";
     this.title = "Shop History";
 
-    setOpen((open)->open.getMenu().setTitle(QuickShopMenu.getTitle(open.getPlayer().identifier(), menuConfig, this.title, null)));
+    setOpen(
+        (open) ->
+            open.getMenu()
+                .setTitle(
+                    QuickShopMenu.getTitle(
+                        open.getPlayer().identifier(), menuConfig, this.title, null)));
 
     final Page main = new Page(1);
-    final MainPage mainPageOpen = new MainPage(this.name, this.name, 1, 1, SHOPS_PAGE, this.rows, "history.shop.log-icon-description-with-store-name");
+    final MainPage mainPageOpen =
+        new MainPage(
+            this.name,
+            this.name,
+            1,
+            1,
+            SHOPS_PAGE,
+            this.rows,
+            "history.shop.log-icon-description-with-store-name");
     main.setOpen(mainPageOpen::handle);
     addPage(main);
   }

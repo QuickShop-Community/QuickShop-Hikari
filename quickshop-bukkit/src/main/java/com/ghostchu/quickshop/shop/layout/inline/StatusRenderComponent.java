@@ -30,13 +30,15 @@ public class StatusRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     return QuickShop.getInstance().text().of(snapshot.shopStateKey()).forLocale();
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, final @NotNull ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, final @NotNull ItemStack item, final ProxiedLocale locale) {
 
     return QuickShop.getInstance().text().of(shop.shopState().translationKey()).forLocale();
   }

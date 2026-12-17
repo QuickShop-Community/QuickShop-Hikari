@@ -3,9 +3,6 @@ package com.ghostchu.quickshop.util.performance;
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.tcoded.folialib.wrapper.task.WrappedTask;
-import org.bukkit.plugin.Plugin;
-import org.jetbrains.annotations.NotNull;
-
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.Collection;
@@ -13,6 +10,8 @@ import java.util.LinkedList;
 import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
 
 public class BatchBukkitExecutor<T> {
 
@@ -21,9 +20,7 @@ public class BatchBukkitExecutor<T> {
   private boolean started = false;
   private Instant startTime = Instant.MIN;
 
-  public BatchBukkitExecutor() {
-
-  }
+  public BatchBukkitExecutor() {}
 
   public BatchBukkitExecutor(final int maxTickMsUsage) {
 
@@ -37,7 +34,7 @@ public class BatchBukkitExecutor<T> {
 
   public void addTask(@NotNull final T task) {
 
-    if(started) {
+    if (started) {
       throw new IllegalStateException("This batch task has been started");
     }
     this.tasks.add(task);
@@ -46,7 +43,7 @@ public class BatchBukkitExecutor<T> {
   @SafeVarargs
   public final void addTasks(@NotNull final T... tasks) {
 
-    if(started) {
+    if (started) {
       throw new IllegalStateException("This batch task has been started");
     }
     this.tasks.addAll(Arrays.asList(tasks));
@@ -54,7 +51,7 @@ public class BatchBukkitExecutor<T> {
 
   public void addTasks(@NotNull final Collection<T> tasks) {
 
-    if(started) {
+    if (started) {
       throw new IllegalStateException("This batch task has been started");
     }
     this.tasks.addAll(tasks);
@@ -62,7 +59,7 @@ public class BatchBukkitExecutor<T> {
 
   public CompletableFuture<Void> startHandle(final Plugin plugin, final Consumer<T> consumer) {
 
-    if(started) {
+    if (started) {
       throw new IllegalStateException("This batch task has been handled");
     }
     started = true;
@@ -80,25 +77,27 @@ public class BatchBukkitExecutor<T> {
     private final CompletableFuture<Void> callback;
     private WrappedTask task;
 
-    public BatchBukkitTask(final Queue<T> tasks, final Consumer<T> consumer, final int maxTickMsUsage,
-                           final CompletableFuture<Void> callback) {
+    public BatchBukkitTask(
+        final Queue<T> tasks,
+        final Consumer<T> consumer,
+        final int maxTickMsUsage,
+        final CompletableFuture<Void> callback) {
 
       this.tasks = tasks;
       this.consumer = consumer;
       this.maxTickMsUsage = maxTickMsUsage;
       this.callback = callback;
-
     }
 
     @Override
     public void run() {
 
-      if(!tasks.isEmpty()) {
+      if (!tasks.isEmpty()) {
         final long startAt = System.currentTimeMillis();
         do {
           consumer.accept(tasks.poll());
-        } while(System.currentTimeMillis() - startAt < maxTickMsUsage && !tasks.isEmpty());
-        if(tasks.isEmpty()) {
+        } while (System.currentTimeMillis() - startAt < maxTickMsUsage && !tasks.isEmpty());
+        if (tasks.isEmpty()) {
           stop();
         }
         return;
@@ -114,14 +113,13 @@ public class BatchBukkitExecutor<T> {
     public void stop() {
 
       try {
-        if(task != null && !task.isCancelled()) {
+        if (task != null && !task.isCancelled()) {
           task.cancel();
           callback.complete(null);
         }
-      } catch(final IllegalStateException ex) {
+      } catch (final IllegalStateException ex) {
         Log.debug("Task already cancelled " + ex.getMessage());
       }
     }
   }
-
 }

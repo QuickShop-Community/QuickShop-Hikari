@@ -13,14 +13,12 @@ public class ReflectFactory {
 
   private static String nmsVersion;
 
-  private ReflectFactory() {
-
-  }
+  private ReflectFactory() {}
 
   @NotNull
   public static String getNMSVersion() {
 
-    if(nmsVersion == null) {
+    if (nmsVersion == null) {
       final String name = Bukkit.getServer().getClass().getPackage().getName();
       nmsVersion = name.substring(name.lastIndexOf('.') + 1);
     }

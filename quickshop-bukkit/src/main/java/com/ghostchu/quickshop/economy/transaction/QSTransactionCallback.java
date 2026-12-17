@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.economy.transaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -19,9 +20,8 @@ package com.ghostchu.quickshop.economy.transaction;
 
 import com.ghostchu.quickshop.api.economy.transaction.TransactionCallback;
 import com.ghostchu.quickshop.util.logger.Log;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.logging.Level;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * QSTransactionCallback
@@ -35,7 +35,6 @@ public interface QSTransactionCallback extends TransactionCallback {
    * Calling while Transaction commit
    *
    * @param economyTransaction Transaction
-   *
    * @return Does commit event has been cancelled
    */
   default boolean onCommit(@NotNull final QSEconomyTransaction economyTransaction) {
@@ -51,7 +50,12 @@ public interface QSTransactionCallback extends TransactionCallback {
    */
   default void onFailed(@NotNull final QSEconomyTransaction economyTransaction) {
 
-    Log.transaction(Level.WARNING, "Transaction failed: " + economyTransaction.lastError() + ", transaction: " + economyTransaction);
+    Log.transaction(
+        Level.WARNING,
+        "Transaction failed: "
+            + economyTransaction.lastError()
+            + ", transaction: "
+            + economyTransaction);
   }
 
   /**
@@ -72,6 +76,11 @@ public interface QSTransactionCallback extends TransactionCallback {
    */
   default void onTaxFailed(@NotNull final QSEconomyTransaction economyTransaction) {
 
-    Log.transaction(Level.WARNING, "Tax Transaction failed: " + economyTransaction.lastError() + ", transaction: " + economyTransaction);
+    Log.transaction(
+        Level.WARNING,
+        "Tax Transaction failed: "
+            + economyTransaction.lastError()
+            + ", transaction: "
+            + economyTransaction);
   }
 }

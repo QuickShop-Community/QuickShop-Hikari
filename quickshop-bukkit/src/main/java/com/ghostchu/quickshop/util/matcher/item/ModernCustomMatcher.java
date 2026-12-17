@@ -28,13 +28,6 @@ import dev.dejvokep.boostedyaml.block.implementation.Section;
 import io.papermc.paper.datacomponent.DataComponentType;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
-import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -42,20 +35,24 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * ModernCustomMatcher
  *
- * Config-driven ItemStack matcher using Paper's Data Component API.
+ * <p>Config-driven ItemStack matcher using Paper's Data Component API.
  *
- * Whitelist-based:
- * - Only enabled keys under matcher.components.* are compared.
- * - Keys can be either:
- *   1) A direct DataComponentTypeKeys field (e.g. DAMAGE, LORE, ENCHANTMENTS)
- *   2) A group key that expands into multiple component keys (e.g. BOOKS, SHULKER_BOX)
+ * <p>Whitelist-based: - Only enabled keys under matcher.components.* are compared. - Keys can be
+ * either: 1) A direct DataComponentTypeKeys field (e.g. DAMAGE, LORE, ENCHANTMENTS) 2) A group key
+ * that expands into multiple component keys (e.g. BOOKS, SHULKER_BOX)
  *
- * ViaVersion compatibility:
- * - CUSTOM_DATA is NEVER compared (ViaVersion writes VV|Protocol tags into minecraft:custom_data).
+ * <p>ViaVersion compatibility: - CUSTOM_DATA is NEVER compared (ViaVersion writes VV|Protocol tags
+ * into minecraft:custom_data).
  *
  * @author creatorfromhell
  * @since 6.3.0.0
@@ -64,19 +61,15 @@ public class ModernCustomMatcher implements ItemMatcher, Reloadable {
 
   private final QuickShop plugin;
 
-  /**
-   * If true, stack amount is ignored.
-   */
+  /** If true, stack amount is ignored. */
   private boolean ignoreCount;
 
-  /**
-   * If true, ItemStack#getType must match.
-   */
+  /** If true, ItemStack#getType must match. */
   private boolean checkMaterial;
 
   /**
-   * Cached list of valued component types that must match (whitelist).
-   * Built on init/reload from config.
+   * Cached list of valued component types that must match (whitelist). Built on init/reload from
+   * config.
    */
   private volatile List<DataComponentType.Valued<?>> compareTypes = List.of();
 
@@ -117,49 +110,51 @@ public class ModernCustomMatcher implements ItemMatcher, Reloadable {
   @Override
   public boolean matches(@Nullable final ItemStack original, @Nullable final ItemStack tester) {
 
-    //System.out.println("ModernCustomMatcher.matches");
+    // System.out.println("ModernCustomMatcher.matches");
 
-    if(original == null && tester == null) {
+    if (original == null && tester == null) {
       return true;
     }
 
-    if(original == null || tester == null) {
+    if (original == null || tester == null) {
       return false;
     }
 
-    if(original.isSimilar(tester)) {
+    if (original.isSimilar(tester)) {
       return true;
     }
 
-    final ShopItemMatchEvent shopItemMatchEvent = new ShopItemMatchEvent(original.clone(), tester.clone());
+    final ShopItemMatchEvent shopItemMatchEvent =
+        new ShopItemMatchEvent(original.clone(), tester.clone());
     shopItemMatchEvent.callEvent();
 
-    if(shopItemMatchEvent.matches()) {
+    if (shopItemMatchEvent.matches()) {
       return true;
     }
 
-    //System.out.println("ModernCustomMatcher.matches: checking material");
+    // System.out.println("ModernCustomMatcher.matches: checking material");
 
     // Fast-fail: material mismatch (recommended)
-    if(checkMaterial && original.getType() != tester.getType()) {
+    if (checkMaterial && original.getType() != tester.getType()) {
       return false;
     }
 
-    //System.out.println("ModernCustomMatcher.matches: checking amount");
+    // System.out.println("ModernCustomMatcher.matches: checking amount");
     // Optional: amount mismatch
-    if(!ignoreCount && original.getAmount() != tester.getAmount()) {
+    if (!ignoreCount && original.getAmount() != tester.getAmount()) {
       return false;
     }
 
     // Whitelist compare: only configured component types
-    for(final DataComponentType.Valued<?> type : compareTypes) {
+    for (final DataComponentType.Valued<?> type : compareTypes) {
 
-      //System.out.println("ModernCustomMatcher.matches: checking type: " + type.key().asString());
+      // System.out.println("ModernCustomMatcher.matches: checking type: " + type.key().asString());
       final Object a = original.getData(type);
       final Object b = tester.getData(type);
 
-      if(!Objects.equals(a, b)) {
-        //System.out.println("ModernCustomMatcher.matches: type mismatch: " + type.key().asString());
+      if (!Objects.equals(a, b)) {
+        // System.out.println("ModernCustomMatcher.matches: type mismatch: " +
+        // type.key().asString());
         return false;
       }
     }
@@ -170,140 +165,116 @@ public class ModernCustomMatcher implements ItemMatcher, Reloadable {
   /**
    * Loads and resolves the whitelist valued component types from config.
    *
-   * Config:
-   * matcher.components:
-   *   DAMAGE: true
-   *   LORE: true
-   *   BOOKS: true
-   *   SHULKER_BOX: false
+   * <p>Config: matcher.components: DAMAGE: true LORE: true BOOKS: true SHULKER_BOX: false
    */
   private List<DataComponentType.Valued<?>> loadCompareTypes() {
 
-    final var registry = RegistryAccess.registryAccess().getRegistry(RegistryKey.DATA_COMPONENT_TYPE);
+    final var registry =
+        RegistryAccess.registryAccess().getRegistry(RegistryKey.DATA_COMPONENT_TYPE);
 
     final LinkedHashSet<DataComponentType.Valued<?>> out = new LinkedHashSet<>();
 
     final Section section = plugin.getConfig().getSection("matcher.components");
-    if(section == null) {
+    if (section == null) {
       return List.of();
     }
 
-    for(final String rawKey : section.getRoutesAsStrings(false)) {
+    for (final String rawKey : section.getRoutesAsStrings(false)) {
 
-      //System.out.println("ModernCustomMatcher.loadCompareTypes: checking key: " + rawKey);
+      // System.out.println("ModernCustomMatcher.loadCompareTypes: checking key: " + rawKey);
 
-      if(!section.getBoolean(rawKey, false)) {
-        //System.out.println("ModernCustomMatcher.loadCompareTypes: key disabled: " + rawKey);
+      if (!section.getBoolean(rawKey, false)) {
+        // System.out.println("ModernCustomMatcher.loadCompareTypes: key disabled: " + rawKey);
         continue;
       }
 
       final String key = rawKey.toLowerCase(Locale.ROOT);
 
-      //Try to convert the naming directly to the DataComponentType key
+      // Try to convert the naming directly to the DataComponentType key
       final DataComponentType.Valued<?> valued = resolveTypeKeyFromDataComponentTypeKeys(key);
-      if(valued != null) {
+      if (valued != null) {
 
-        //System.out.println("ModernCustomMatcher.loadCompareTypes: adding type: " + key);
+        // System.out.println("ModernCustomMatcher.loadCompareTypes: adding type: " + key);
         out.add(valued);
         continue;
       }
-      //System.out.println("ModernCustomMatcher.loadCompareTypes: key not found: " + key);
+      // System.out.println("ModernCustomMatcher.loadCompareTypes: key not found: " + key);
 
-      //might be a grouped type, which includes multiples.
+      // might be a grouped type, which includes multiples.
       expandGroup(out, registry, key);
     }
 
     return new ArrayList<>(out);
   }
 
-  private void expandGroup(final Set<DataComponentType.Valued<?>> out,
-                           final Registry<DataComponentType> registry,
-                           final String groupName) {
+  private void expandGroup(
+      final Set<DataComponentType.Valued<?>> out,
+      final Registry<DataComponentType> registry,
+      final String groupName) {
 
-    switch(groupName) {
+    switch (groupName) {
 
       // Book content (editable + written)
-      case "books" -> add(out, registry,
-                          "WRITABLE_BOOK_CONTENT",
-                          "WRITTEN_BOOK_CONTENT"
-                         );
+      case "books" -> add(out, registry, "WRITABLE_BOOK_CONTENT", "WRITTEN_BOOK_CONTENT");
 
       // Banner patterns
-      case "banner" -> add(out, registry,
-                           "BANNER_PATTERNS"
-                          );
+      case "banner" -> add(out, registry, "BANNER_PATTERNS");
 
       // Skull owner profile/texture
-      case "skull" -> add(out, registry,
-                          "PROFILE"
-                         );
+      case "skull" -> add(out, registry, "PROFILE");
 
       // Firework rocket + star
-      case "firework" -> add(out, registry,
-                             "FIREWORKS",
-                             "FIREWORK_EXPLOSION"
-                            );
+      case "firework" -> add(out, registry, "FIREWORKS", "FIREWORK_EXPLOSION");
 
       // Map metadata
-      case "map" -> add(out, registry,
-                        "MAP_ID",
-                        "MAP_DECORATIONS",
-                        "MAP_POST_PROCESSING"
-                       );
+      case "map" -> add(out, registry, "MAP_ID", "MAP_DECORATIONS", "MAP_POST_PROCESSING");
 
       // Leather armor dyed color
-      case "leather_armor" -> add(out, registry,
-                                  "DYED_COLOR"
-                                 );
+      case "leather_armor" -> add(out, registry, "DYED_COLOR");
 
       // Fish bucket entity data, and various fish variants
-      case "fish_bucket" -> add(out, registry,
-                                "BUCKET_ENTITY_DATA",
-                                "AXOLOTL/VARIANT",
-                                "SALMON/SIZE",
-                                "TROPICAL_FISH/PATTERN",
-                                "TROPICAL_FISH/BASE_COLOR",
-                                "TROPICAL_FISH/BASE_COLOR"
-                               );
+      case "fish_bucket" ->
+          add(
+              out,
+              registry,
+              "BUCKET_ENTITY_DATA",
+              "AXOLOTL/VARIANT",
+              "SALMON/SIZE",
+              "TROPICAL_FISH/PATTERN",
+              "TROPICAL_FISH/BASE_COLOR",
+              "TROPICAL_FISH/BASE_COLOR");
 
       // Suspicious stew effects
-      case "suspicious_stew" -> add(out, registry,
-                                    "SUSPICIOUS_STEW_EFFECTS"
-                                   );
+      case "suspicious_stew" -> add(out, registry, "SUSPICIOUS_STEW_EFFECTS");
 
       // Shulker container contents (+ loot table marker if present)
-      case "shulker_box" -> add(out, registry,
-                                "CONTAINER",
-                                "CONTAINER_LOOT"
-                               );
+      case "shulker_box" -> add(out, registry, "CONTAINER", "CONTAINER_LOOT");
 
       // Bundle contents
-      case "bundle" -> add(out, registry,
-                           "BUNDLE_CONTENTS"
-                          );
+      case "bundle" -> add(out, registry, "BUNDLE_CONTENTS");
 
-      default -> {
-      }
+      default -> {}
     }
   }
 
-  private void add(final Set<DataComponentType.Valued<?>> out,
-                   final Registry<DataComponentType> registry,
-                   final String... keyNames) {
+  private void add(
+      final Set<DataComponentType.Valued<?>> out,
+      final Registry<DataComponentType> registry,
+      final String... keyNames) {
 
-    for(final String rawKey : keyNames) {
+    for (final String rawKey : keyNames) {
 
       final String key = rawKey.toLowerCase(Locale.ROOT);
 
       final DataComponentType.Valued<?> valued = resolveTypeKeyFromDataComponentTypeKeys(key);
-      if(valued == null) {
+      if (valued == null) {
 
         plugin.logger().warn("[ModernCustomMatcher] Unknown DataComponentTypeKeys field: " + key);
         continue;
       }
 
-      if(valued != null) {
-        //System.out.println("ModernCustomMatcher.loadCompareTypes: adding type: " + key);
+      if (valued != null) {
+        // System.out.println("ModernCustomMatcher.loadCompareTypes: adding type: " + key);
         out.add(valued);
       }
     }
@@ -312,18 +283,24 @@ public class ModernCustomMatcher implements ItemMatcher, Reloadable {
   /**
    * Reflectively resolves a DataComponentTypeKeys.<FIELD> to a DataComponentType.Valued.
    *
-   * This avoids hard depending on every constant at compile-time and lets config drive selection.
+   * <p>This avoids hard depending on every constant at compile-time and lets config drive
+   * selection.
    */
   @SuppressWarnings("unchecked")
-  private static @Nullable DataComponentType.Valued resolveTypeKeyFromDataComponentTypeKeys(final String name) {
+  private static @Nullable DataComponentType.Valued resolveTypeKeyFromDataComponentTypeKeys(
+      final String name) {
 
     try {
-      //System.out.println("ModernCustomMatcher.resolveTypeKeyFromDataComponentTypeKeys: " + name);
-      final DataComponentType.Valued dataType = (DataComponentType.Valued)Registry.DATA_COMPONENT_TYPE.get(NamespacedKey.minecraft(name.toLowerCase(Locale.ROOT)));
+      // System.out.println("ModernCustomMatcher.resolveTypeKeyFromDataComponentTypeKeys: " + name);
+      final DataComponentType.Valued dataType =
+          (DataComponentType.Valued)
+              Registry.DATA_COMPONENT_TYPE.get(
+                  NamespacedKey.minecraft(name.toLowerCase(Locale.ROOT)));
 
       return dataType;
-    } catch(final ClassCastException ex) {
-      //System.out.println("ModernCustomMatcher.resolveTypeKeyFromDataComponentTypeKeys: " + name + " is not a valued type!");
+    } catch (final ClassCastException ex) {
+      // System.out.println("ModernCustomMatcher.resolveTypeKeyFromDataComponentTypeKeys: " + name +
+      // " is not a valued type!");
       return null;
     }
   }

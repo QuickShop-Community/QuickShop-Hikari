@@ -9,14 +9,13 @@ import com.ghostchu.simplereloadlib.Reloadable;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheStats;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.function.BiFunction;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class PAPICache implements Reloadable {
 
@@ -34,18 +33,23 @@ public class PAPICache implements Reloadable {
 
     this.plugin = QuickShop.getInstance();
     this.expiredTime = plugin.getConfig().getLong("plugin.PlaceHolderAPI.cache", 900000L);
-    this.performCaches = CacheBuilder.newBuilder()
+    this.performCaches =
+        CacheBuilder.newBuilder()
             .expireAfterWrite(expiredTime, java.util.concurrent.TimeUnit.MILLISECONDS)
             .recordStats()
             .build();
   }
 
   @NotNull
-  public Optional<String> getCached(@NotNull final UUID player, @NotNull final String args, @NotNull final BiFunction<UUID, String, String> loader) {
+  public Optional<String> getCached(
+      @NotNull final UUID player,
+      @NotNull final String args,
+      @NotNull final BiFunction<UUID, String, String> loader) {
 
-    try(PerfMonitor ignored = new PerfMonitor("PlaceHolder API Handling")) {
-      return performCaches.get(compileUniqueKey(player, args), ()->Optional.ofNullable(loader.apply(player, args)));
-    } catch(final ExecutionException ex) {
+    try (PerfMonitor ignored = new PerfMonitor("PlaceHolder API Handling")) {
+      return performCaches.get(
+          compileUniqueKey(player, args), () -> Optional.ofNullable(loader.apply(player, args)));
+    } catch (final ExecutionException ex) {
       plugin.logger().warn("Failed to get cache for " + player + " " + args, ex);
       return Optional.empty();
     }
@@ -60,37 +64,43 @@ public class PAPICache implements Reloadable {
   private long getShopsInWorld(@NotNull final String world, final boolean loadedOnly) {
 
     return plugin.getShopManager().getShopsInWorld(world).stream()
-            .filter(shop->!loadedOnly || shop.isLoaded())
-            .count();
+        .filter(shop -> !loadedOnly || shop.isLoaded())
+        .count();
   }
 
   private long getLoadedPlayerShops(@NotNull final UUID uuid) {
 
-    return plugin.getShopManager().getLoadedShops().stream().filter(shop->{
-      final UUID souid = shop.getOwner().getUniqueId();
-      if(souid == null) {
-        return false;
-      }
-      return souid.equals(uuid);
-    }).count();
+    return plugin.getShopManager().getLoadedShops().stream()
+        .filter(
+            shop -> {
+              final UUID souid = shop.getOwner().getUniqueId();
+              if (souid == null) {
+                return false;
+              }
+              return souid.equals(uuid);
+            })
+        .count();
   }
 
   private long getLoadedPlayerShops(@NotNull final String name) {
 
-    return plugin.getShopManager().getLoadedShops().stream().filter(shop->{
-      final String sousrname = shop.getOwner().getUsername();
-      if(sousrname == null) {
-        return false;
-      }
-      return name.equals(sousrname);
-    }).count();
+    return plugin.getShopManager().getLoadedShops().stream()
+        .filter(
+            shop -> {
+              final String sousrname = shop.getOwner().getUsername();
+              if (sousrname == null) {
+                return false;
+              }
+              return name.equals(sousrname);
+            })
+        .count();
   }
 
   private long getPlayerShopsInventoryUnavailable(@NotNull final UUID uuid) {
 
     return plugin.getShopManager().getAllShops(uuid).stream()
-            .filter(Shop::inventoryAvailable)
-            .count();
+        .filter(Shop::inventoryAvailable)
+        .count();
   }
 
   public long getExpiredTime() {
@@ -107,9 +117,10 @@ public class PAPICache implements Reloadable {
   @Nullable
   public String readCache(@NotNull final UUID player, @NotNull final String queryString) {
 
-    final Optional<String> cache = performCaches.getIfPresent(compileUniqueKey(player, queryString));
+    final Optional<String> cache =
+        performCaches.getIfPresent(compileUniqueKey(player, queryString));
     //noinspection OptionalAssignedToNull
-    if(cache == null || cache.isEmpty()) {
+    if (cache == null || cache.isEmpty()) {
       return null;
     }
     return cache.orElse(null);
@@ -122,7 +133,10 @@ public class PAPICache implements Reloadable {
     return Reloadable.super.reloadModule();
   }
 
-  public void writeCache(@NotNull final UUID player, @NotNull final String queryString, @NotNull final String queryValue) {
+  public void writeCache(
+      @NotNull final UUID player,
+      @NotNull final String queryString,
+      @NotNull final String queryValue) {
 
     performCaches.put(compileUniqueKey(player, queryString), Optional.of(queryValue));
   }
@@ -161,11 +175,11 @@ public class PAPICache implements Reloadable {
     @Override
     public boolean equals(final Object o) {
 
-      if(o == this) return true;
-      if(!(o instanceof PAPICache.CompiledUniqueKey)) return false;
-      final PAPICache.CompiledUniqueKey other = (PAPICache.CompiledUniqueKey)o;
+      if (o == this) return true;
+      if (!(o instanceof PAPICache.CompiledUniqueKey)) return false;
+      final PAPICache.CompiledUniqueKey other = (PAPICache.CompiledUniqueKey) o;
       return Objects.equals(this.getPlayer(), other.getPlayer())
-             && Objects.equals(this.getQueryString(), other.getQueryString());
+          && Objects.equals(this.getQueryString(), other.getQueryString());
     }
 
     @Override
@@ -177,8 +191,11 @@ public class PAPICache implements Reloadable {
     @Override
     public String toString() {
 
-      return "PAPICache.CompiledUniqueKey(player=" + this.getPlayer() + ", queryString=" + this.getQueryString() + ")";
+      return "PAPICache.CompiledUniqueKey(player="
+          + this.getPlayer()
+          + ", queryString="
+          + this.getQueryString()
+          + ")";
     }
   }
-
 }

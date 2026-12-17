@@ -6,37 +6,32 @@ import org.bukkit.Location;
 import org.bukkit.event.Event;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Calling when player do some actions about shop
- */
+/** Calling when player do some actions about shop */
 public class ShopProtectionCheckEvent extends AbstractQSEvent {
 
-  @NotNull
-  private final QUser player;
+  @NotNull private final QUser player;
 
-  @NotNull
-  private final Location loc;
+  @NotNull private final Location loc;
 
   @NotNull
   private final Event event; // Don't use getter, we have important notice need told dev in javadoc.
 
-  @NotNull
-  private final ProtectionCheckStatus status;
+  @NotNull private final ProtectionCheckStatus status;
 
   /**
    * Will call when checking protection by other plugin, This event was used to compatible with
    * QuickShop protection checking Which will fire a FAKE BlockBreakEvent
    *
    * @param location Target location will execute protect check.
-   * @param status   The checking status
-   * @param event    The event will call to check the permissions.
-   * @param player   The player in was mentions in this event
+   * @param status The checking status
+   * @param event The event will call to check the permissions.
+   * @param player The player in was mentions in this event
    */
   public ShopProtectionCheckEvent(
-          @NotNull final Location location,
-          @NotNull final QUser player,
-          @NotNull final ProtectionCheckStatus status,
-          @NotNull final Event event) {
+      @NotNull final Location location,
+      @NotNull final QUser player,
+      @NotNull final ProtectionCheckStatus status,
+      @NotNull final Event event) {
 
     this.loc = location;
     this.player = player;

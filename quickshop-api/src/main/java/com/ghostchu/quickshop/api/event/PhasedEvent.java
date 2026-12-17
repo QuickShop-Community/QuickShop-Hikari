@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -32,7 +33,7 @@ public abstract class PhasedEvent extends AbstractQSEvent implements QSCancellab
 
   protected final Phase phase;
 
-  //Cancellable variables.
+  // Cancellable variables.
   protected Component cancelReason = null;
   protected boolean cancelled = false;
   protected boolean canCancel = true;
@@ -65,7 +66,6 @@ public abstract class PhasedEvent extends AbstractQSEvent implements QSCancellab
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   public abstract PhasedEvent clone(final Phase newPhase);
@@ -79,7 +79,6 @@ public abstract class PhasedEvent extends AbstractQSEvent implements QSCancellab
    * Checks if the given phase is equal to the current phase of this PhasedEvent.
    *
    * @param phase The phase to compare with the current phase
-   *
    * @return true if the given phase is equal to the current phase, false otherwise
    */
   public boolean isPhase(final Phase phase) {
@@ -94,11 +93,14 @@ public abstract class PhasedEvent extends AbstractQSEvent implements QSCancellab
   }
 
   @Override
-  public void setCancelled(final boolean cancel, @Nullable final Component reason) throws IllegalStateException {
+  public void setCancelled(final boolean cancel, @Nullable final Component reason)
+      throws IllegalStateException {
 
-    if(!phase().cancellable()) {
+    if (!phase().cancellable()) {
 
-      throw new IllegalStateException("Attempted to cancel a PhasedEvent that has a Phase, which isn't cancellable. " + phase.name());
+      throw new IllegalStateException(
+          "Attempted to cancel a PhasedEvent that has a Phase, which isn't cancellable. "
+              + phase.name());
     }
 
     this.cancelled = cancel;
@@ -110,5 +112,4 @@ public abstract class PhasedEvent extends AbstractQSEvent implements QSCancellab
 
     return this.cancelled && phase.cancellable() && canCancel;
   }
-
 }

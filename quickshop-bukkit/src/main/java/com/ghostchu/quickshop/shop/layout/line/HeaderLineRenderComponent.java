@@ -54,20 +54,28 @@ public class HeaderLineRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
-    final String key = snapshot.inventoryAvailable()
-                       ? "signs.header-available"
-                       : "signs.header-unavailable";
+    final String key =
+        snapshot.inventoryAvailable() ? "signs.header-available" : "signs.header-unavailable";
 
-    return QuickShop.getInstance().text().of(key, snapshot.ownerName()).forLocale(locale.getLocale());
+    return QuickShop.getInstance()
+        .text()
+        .of(key, snapshot.ownerName())
+        .forLocale(locale.getLocale());
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
 
-    final String headerKey = shop.inventoryAvailable()? "signs.header-available" : "signs.header-unavailable";
+    final String headerKey =
+        shop.inventoryAvailable() ? "signs.header-available" : "signs.header-unavailable";
 
-    return QuickShop.getInstance().text().of(headerKey, shop.ownerName(false, locale)).forLocale(locale.getLocale());
+    return QuickShop.getInstance()
+        .text()
+        .of(headerKey, shop.ownerName(false, locale))
+        .forLocale(locale.getLocale());
   }
 }

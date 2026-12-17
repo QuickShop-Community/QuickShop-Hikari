@@ -42,6 +42,12 @@ import com.ghostchu.quickshop.shop.layout.line.LevelLineRenderComponent;
 import com.ghostchu.quickshop.shop.layout.line.PriceLineRenderComponent;
 import com.ghostchu.quickshop.shop.layout.line.TradingLineRenderComponent;
 import com.ghostchu.quickshop.util.Util;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.enchantments.Enchantment;
@@ -49,13 +55,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * SimpleShopLayoutProvider
@@ -68,9 +67,7 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
   protected final List<ItemComponent> itemComponents = new ArrayList<>();
   protected final List<RenderComponent> renderComponents = new ArrayList<>();
 
-  private final String[] defaultLayout = new String[] {
-          "header", "trading", "item", "price"
-  };
+  private final String[] defaultLayout = new String[] {"header", "trading", "item", "price"};
 
   private final QuickShop plugin;
 
@@ -83,20 +80,19 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
 
   private void init() {
 
+    // render components
 
-    //render components
-
-    //full line components
+    // full line components
     renderComponents.add(new HeaderLineRenderComponent());
     renderComponents.add(new ItemLineRenderComponent());
     renderComponents.add(new LevelLineRenderComponent());
     renderComponents.add(new PriceLineRenderComponent());
     renderComponents.add(new TradingLineRenderComponent());
 
-    //conditional
+    // conditional
     renderComponents.add(new AmountAutoRenderComponent());
 
-    //inline components
+    // inline components
     renderComponents.add(new AmountRenderComponent());
     renderComponents.add(new ItemNameRenderComponent());
     renderComponents.add(new LevelRenderComponent());
@@ -124,7 +120,6 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
    * Generates a layout template for the specified shop.
    *
    * @param shop the shop instance for which the layout template is to be generated
-   *
    * @return a LinkedList of Strings representing the layout template of the shop
    */
   @Override
@@ -132,13 +127,16 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
 
     final LinkedList<String> template = new LinkedList<>();
 
-    final String identifier = (shop.shopState().overrideShopTypeText())? shop.shopState().identifier() : shop.shopType().identifier();
-
+    final String identifier =
+        (shop.shopState().overrideShopTypeText())
+            ? shop.shopState().identifier()
+            : shop.shopType().identifier();
 
     final String baseNode = "shop.layout." + identifier.toUpperCase(Locale.ROOT) + ".line";
-    for(int i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
 
-      template.add(QuickShop.getInstance().getConfig().getString(baseNode + (i + 1), defaultLayout[i]));
+      template.add(
+          QuickShop.getInstance().getConfig().getString(baseNode + (i + 1), defaultLayout[i]));
     }
     return template;
   }
@@ -147,39 +145,42 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
    * Creates a snapshot of a shop sign that encapsulates the visual and structural data required to
    * render the sign, based on the specified shop and locale.
    *
-   * @param shop   the shop instance for which the sign snapshot is to be created
+   * @param shop the shop instance for which the sign snapshot is to be created
    * @param locale the locale to be used for formatting and rendering the snapshot
-   *
    * @return a CompletableFuture that completes with a SignRenderSnapshot, representing the state of
-   * the shop sign
+   *     the shop sign
    */
   @Override
-  public CompletableFuture<SignRenderSnapshot> createSignSnapshot(@NotNull final Shop shop, final @NotNull ProxiedLocale locale) {
+  public CompletableFuture<SignRenderSnapshot> createSignSnapshot(
+      @NotNull final Shop shop, final @NotNull ProxiedLocale locale) {
 
     final ItemStack item = shop.getItem().clone();
 
     final Component levels = renderLevels(shop, locale);
     final CompletableFuture<Boolean> inventoryAvailableFuture = shop.inventoryAvailableAsync();
-    final CompletableFuture<Integer> remainingStockFuture = shop.shopType().remainingStockAsync(shop);
+    final CompletableFuture<Integer> remainingStockFuture =
+        shop.shopType().remainingStockAsync(shop);
 
-    return inventoryAvailableFuture.thenCombine(remainingStockFuture,(inventoryAvailable, remainingStock) -> new SignRenderSnapshot(
-                                                  inventoryAvailable,
-                                                  shop.ownerName(false, locale),
-                                                  shop.isStackingShop(),
-                                                  shop.shopType().translationKey(),
-                                                  shop.shopType().tradingTranslationKey(),
-                                                  shop.shopType().stackTradingTranslationKey(),
-                                                  shop.shopType().outOfStockTranslationKey(),
-                                                  remainingStock,
-                                                  shop.shopState().overrideShopTypeText(),
-                                                  shop.shopState().translationKey(),
-                                                  Util.getItemStackName(item, locale.getLocale()),
-                                                  plugin.platform().getTranslation(item),
-                                                  item.getAmount(),
-                                                  plugin.getShopManager().format(shop.getPrice(), shop),
-                                                  levels,
-                                                  layoutTemplate(shop))
-                                         );
+    return inventoryAvailableFuture.thenCombine(
+        remainingStockFuture,
+        (inventoryAvailable, remainingStock) ->
+            new SignRenderSnapshot(
+                inventoryAvailable,
+                shop.ownerName(false, locale),
+                shop.isStackingShop(),
+                shop.shopType().translationKey(),
+                shop.shopType().tradingTranslationKey(),
+                shop.shopType().stackTradingTranslationKey(),
+                shop.shopType().outOfStockTranslationKey(),
+                remainingStock,
+                shop.shopState().overrideShopTypeText(),
+                shop.shopState().translationKey(),
+                Util.getItemStackName(item, locale.getLocale()),
+                plugin.platform().getTranslation(item),
+                item.getAmount(),
+                plugin.getShopManager().format(shop.getPrice(), shop),
+                levels,
+                layoutTemplate(shop)));
   }
 
   /**
@@ -187,20 +188,18 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
    * locale.
    *
    * @param snapshot the snapshot representing the current state of the shop sign's header to be
-   *                 rendered
-   * @param locale   the locale to be used for rendering the header component
-   *
+   *     rendered
+   * @param locale the locale to be used for rendering the header component
    * @return a component representing the rendered header section of the shop sign snapshot
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   @Override
-  public Component renderHeaderSnapshot(final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderHeaderSnapshot(
+      final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
-    final String key = snapshot.inventoryAvailable()
-                       ? "signs.header-available"
-                       : "signs.header-unavailable";
+    final String key =
+        snapshot.inventoryAvailable() ? "signs.header-available" : "signs.header-unavailable";
 
     return plugin.text().of(key, snapshot.ownerName()).forLocale(locale.getLocale());
   }
@@ -210,30 +209,35 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
    * locale.
    *
    * @param snapshot the snapshot representing the current state of the shop sign's trading section
-   *                 to be rendered
-   * @param locale   the locale to be used for rendering the trading component
-   *
+   *     to be rendered
+   * @param locale the locale to be used for rendering the trading component
    * @return a component representing the rendered trading section of the shop sign snapshot
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   @Override
-  public Component renderTradingSnapshot(final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderTradingSnapshot(
+      final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
-    final String baseKey = snapshot.stackingShop() ? snapshot.stackTradingKey() : snapshot.tradingKey();
+    final String baseKey =
+        snapshot.stackingShop() ? snapshot.stackTradingKey() : snapshot.tradingKey();
     final String finalKey = snapshot.overrideShopTypeText() ? snapshot.shopStateKey() : baseKey;
 
     return switch (snapshot.remainingStock()) {
-      case -1 -> plugin.text()
+      case -1 ->
+          plugin
+              .text()
               .of(finalKey, plugin.text().of("signs.unlimited").forLocale(locale.getLocale()))
               .forLocale(locale.getLocale());
 
-      case 0 -> snapshot.overrideShopTypeText()
-                ? plugin.text().of(snapshot.shopStateKey()).forLocale(locale.getLocale())
-                : plugin.text().of(snapshot.outOfStockKey()).forLocale(locale.getLocale());
+      case 0 ->
+          snapshot.overrideShopTypeText()
+              ? plugin.text().of(snapshot.shopStateKey()).forLocale(locale.getLocale())
+              : plugin.text().of(snapshot.outOfStockKey()).forLocale(locale.getLocale());
 
-      default -> plugin.text()
+      default ->
+          plugin
+              .text()
               .of(finalKey, Component.text(snapshot.remainingStock()))
               .forLocale(locale.getLocale());
     };
@@ -244,34 +248,40 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
    * locale.
    *
    * @param snapshot the snapshot representing the current state of the shop sign to be rendered
-   * @param locale   the locale to be used for rendering the price component
-   *
+   * @param locale the locale to be used for rendering the price component
    * @return a component representing the rendered price section of the shop sign snapshot
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   @Override
-  public Component renderPriceSnapshot(final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
-    
+  public Component renderPriceSnapshot(
+      final SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+
     if (snapshot.stackingShop()) {
-      return plugin.text()
-              .of("signs.stack-price", snapshot.formattedPrice(), snapshot.itemAmount(), snapshot.itemName())
-              .forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of(
+              "signs.stack-price",
+              snapshot.formattedPrice(),
+              snapshot.itemAmount(),
+              snapshot.itemName())
+          .forLocale(locale.getLocale());
     }
 
     return plugin.text().of("signs.price", snapshot.formattedPrice()).forLocale(locale.getLocale());
   }
 
   /**
-   * Renders the layout of the specified shop into a list of components based on the provided locale.
+   * Renders the layout of the specified shop into a list of components based on the provided
+   * locale.
    *
    * @param shop the shop instance for which the components are to be rendered
    * @param locale the locale to be used for rendering the components
    * @return a LinkedList of components representing the visual layout of the shop
    */
   @Override
-  public LinkedList<Component> render(@NotNull final Shop shop, @NotNull final ProxiedLocale locale) {
+  public LinkedList<Component> render(
+      @NotNull final Shop shop, @NotNull final ProxiedLocale locale) {
 
     final LinkedList<String> template = layoutTemplate(shop);
 
@@ -280,7 +290,7 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
     final ItemStack shopItem = shop.getItem();
     for (int i = 0; i < 4; i++) {
 
-      if(template.size() <= i || template.get(i).isBlank()) {
+      if (template.size() <= i || template.get(i).isBlank()) {
         renderedLines.add(Component.empty());
         continue;
       }
@@ -297,7 +307,6 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
         renderedLines.add(component.render(shop, shopItem, locale));
         isFullLine = true;
         break;
-
       }
 
       if (isFullLine) {
@@ -311,14 +320,18 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
           continue;
         }
 
-        if (component instanceof final ConditionalRenderComponent conditionalComponent && conditionalComponent.isFullLine(shop)) {
+        if (component instanceof final ConditionalRenderComponent conditionalComponent
+            && conditionalComponent.isFullLine(shop)) {
           lineComponent = conditionalComponent.render(shop, shopItem, locale);
           break;
         }
 
-        lineComponent = lineComponent.replaceText(builder -> builder
-                .matchLiteral(component.placeholder())
-                .replacement(component.render(shop, shopItem, locale)));
+        lineComponent =
+            lineComponent.replaceText(
+                builder ->
+                    builder
+                        .matchLiteral(component.placeholder())
+                        .replacement(component.render(shop, shopItem, locale)));
       }
       renderedLines.add(lineComponent);
     }
@@ -328,18 +341,17 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
   /**
    * Renders the header section of the specified shop into a component.
    *
-   * @param shop   the shop instance for which the header component is to be rendered
+   * @param shop the shop instance for which the header component is to be rendered
    * @param locale the locale to be used for rendering the header component
-   *
    * @return a component representing the visual header of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   @Override
   public Component renderHeader(final @NotNull Shop shop, final @NotNull ProxiedLocale locale) {
 
-    final String headerKey = shop.inventoryAvailable()? "signs.header-available" : "signs.header-unavailable";
+    final String headerKey =
+        shop.inventoryAvailable() ? "signs.header-available" : "signs.header-unavailable";
 
     return plugin.text().of(headerKey, shop.ownerName(false, locale)).forLocale(locale.getLocale());
   }
@@ -347,55 +359,72 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
   /**
    * Renders the trading section of the specified shop into a component.
    *
-   * @param shop   the shop instance for which the trading component is to be rendered
+   * @param shop the shop instance for which the trading component is to be rendered
    * @param locale the locale to be used for rendering the trading component
-   *
    * @return a component representing the visual trading section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   @Override
   public Component renderTrading(final @NotNull Shop shop, final @NotNull ProxiedLocale locale) {
 
-    final String tradingStringKey = (shop.isStackingShop()? shop.shopType().stackTradingTranslationKey() : shop.shopType().tradingTranslationKey());
+    final String tradingStringKey =
+        (shop.isStackingShop()
+            ? shop.shopType().stackTradingTranslationKey()
+            : shop.shopType().tradingTranslationKey());
     final String noRemainingStringKey = shop.shopType().outOfStockTranslationKey();
     final int shopRemaining = shop.shopType().remainingStock(shop);
 
-    final String finalTradingStringKey = (shop.shopState().overrideShopTypeText())? shop.shopState().translationKey() : tradingStringKey;
+    final String finalTradingStringKey =
+        (shop.shopState().overrideShopTypeText())
+            ? shop.shopState().translationKey()
+            : tradingStringKey;
 
-    final Component trading = switch(shopRemaining) {
-      //Unlimited
-      case -1 -> plugin.text().of(finalTradingStringKey, plugin.text().of("signs.unlimited").forLocale(locale.getLocale())).forLocale(locale.getLocale());
-      //No remaining
-      case 0 -> {
-        if(shop.shopState().overrideShopTypeText()) {
-          yield plugin.text().of(shop.shopState().translationKey()).forLocale(locale.getLocale());
-        }
-        yield plugin.text().of(noRemainingStringKey).forLocale(locale.getLocale());
-      }
-      //Has remaining
-      default -> plugin.text().of(finalTradingStringKey, Component.text(shopRemaining)).forLocale(locale.getLocale());
-    };
+    final Component trading =
+        switch (shopRemaining) {
+          // Unlimited
+          case -1 ->
+              plugin
+                  .text()
+                  .of(
+                      finalTradingStringKey,
+                      plugin.text().of("signs.unlimited").forLocale(locale.getLocale()))
+                  .forLocale(locale.getLocale());
+          // No remaining
+          case 0 -> {
+            if (shop.shopState().overrideShopTypeText()) {
+              yield plugin
+                  .text()
+                  .of(shop.shopState().translationKey())
+                  .forLocale(locale.getLocale());
+            }
+            yield plugin.text().of(noRemainingStringKey).forLocale(locale.getLocale());
+          }
+          // Has remaining
+          default ->
+              plugin
+                  .text()
+                  .of(finalTradingStringKey, Component.text(shopRemaining))
+                  .forLocale(locale.getLocale());
+        };
     return trading;
   }
 
   /**
    * Renders an item section of the specified shop into a component based on the provided locale.
    *
-   * @param shop   the shop instance for which the item component is to be rendered
+   * @param shop the shop instance for which the item component is to be rendered
    * @param locale the locale to be used for rendering the item component
-   *
    * @return a component representing the visual item section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   @Override
   public Component renderItem(final @NotNull Shop shop, final @NotNull ProxiedLocale locale) {
 
-    if(plugin.getConfig().getBoolean("shop.force-use-item-original-name")
-       || !shop.getItem().hasItemMeta() || !shop.getItem().getItemMeta().hasDisplayName()) {
+    if (plugin.getConfig().getBoolean("shop.force-use-item-original-name")
+        || !shop.getItem().hasItemMeta()
+        || !shop.getItem().getItemMeta().hasDisplayName()) {
 
       final Component left = plugin.text().of("signs.item-left").forLocale(locale.getLocale());
       final Component right = plugin.text().of("signs.item-right").forLocale(locale.getLocale());
@@ -404,45 +433,52 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
       return left.append(itemName).append(right);
     }
 
-    return plugin.text().of("signs.item-left").forLocale(locale.getLocale())
-            .append(Util.getItemStackName(shop.getItem(), locale.getLocale())
-                            .append(plugin.text().of("signs.item-right").forLocale(locale.getLocale())));
+    return plugin
+        .text()
+        .of("signs.item-left")
+        .forLocale(locale.getLocale())
+        .append(
+            Util.getItemStackName(shop.getItem(), locale.getLocale())
+                .append(plugin.text().of("signs.item-right").forLocale(locale.getLocale())));
   }
 
   /**
    * Renders the price section of the specified shop into a component based on the provided locale.
    *
-   * @param shop   the shop instance for which the price component is to be rendered
+   * @param shop the shop instance for which the price component is to be rendered
    * @param locale the locale to be used for rendering the price component
-   *
    * @return a component representing the visual price section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
   @Override
   public Component renderPrice(final @NotNull Shop shop, final @NotNull ProxiedLocale locale) {
 
-    if(shop.isStackingShop()) {
+    if (shop.isStackingShop()) {
 
-      return plugin.text().of("signs.stack-price",
-                               plugin.getShopManager().format(shop.getPrice(), shop),
-                               shop.getItem().getAmount(),
-                               Util.getItemStackName(shop.getItem())).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of(
+              "signs.stack-price",
+              plugin.getShopManager().format(shop.getPrice(), shop),
+              shop.getItem().getAmount(),
+              Util.getItemStackName(shop.getItem()))
+          .forLocale(locale.getLocale());
     }
 
-    return plugin.text().of("signs.price", plugin.getShopManager().format(shop.getPrice(), shop)).forLocale(locale.getLocale());
+    return plugin
+        .text()
+        .of("signs.price", plugin.getShopManager().format(shop.getPrice(), shop))
+        .forLocale(locale.getLocale());
   }
 
   /**
    * Renders the enchantment level for books, or the duration for potions into a component based on
    * the provided locale.
    *
-   * @param shop   the shop instance for which the level component is to be rendered
+   * @param shop the shop instance for which the level component is to be rendered
    * @param locale the locale to be used for rendering the level component
-   *
    * @return a component representing the visual level section of the shop
-   *
    * @deprecated Individual render methods replaced my the render component system.
    */
   @Deprecated(forRemoval = true, since = "6.3.0.0")
@@ -451,21 +487,30 @@ public class SimpleShopLayoutProvider implements IShopLayoutProvider {
 
     final ItemStack clone = shop.getItem().clone();
     final PotionEffect effect = Util.getFirstPotionEffect(clone);
-    if(effect != null) {
+    if (effect != null) {
 
-      return plugin.text().of("signs.item-duration", Util.formatDuration(effect, clone)).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of("signs.item-duration", Util.formatDuration(effect, clone))
+          .forLocale(locale.getLocale());
     }
 
     final Map.Entry<Enchantment, Integer> enchantment = Util.getFirstEnchantment(clone);
-    if(enchantment != null) {
+    if (enchantment != null) {
 
-      return plugin.text().of("signs.item-level", enchantment.getValue()).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of("signs.item-level", enchantment.getValue())
+          .forLocale(locale.getLocale());
     }
 
-    //TODO: Parser API? Tying rendering to specific parts, or adding custom rendering logic
-    if(clone.getItemMeta() instanceof final FireworkMeta fireworkMeta) {
+    // TODO: Parser API? Tying rendering to specific parts, or adding custom rendering logic
+    if (clone.getItemMeta() instanceof final FireworkMeta fireworkMeta) {
 
-      return plugin.text().of("signs.item-duration", fireworkMeta.getPower()).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of("signs.item-duration", fireworkMeta.getPower())
+          .forLocale(locale.getLocale());
     }
 
     return Component.empty();

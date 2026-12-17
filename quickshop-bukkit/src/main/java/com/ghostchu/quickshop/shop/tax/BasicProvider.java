@@ -46,7 +46,6 @@ public class BasicProvider implements TaxProvider {
    * Retrieves the unique identifier of this tax provider.
    *
    * @return a string representing the unique identifier of the tax provider
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -59,45 +58,59 @@ public class BasicProvider implements TaxProvider {
    * Calculates the applicable tax rates for a transaction based on the given shop and the user
    * initiating the interaction.
    *
-   * @param shop   the shop where the transaction is taking place
+   * @param shop the shop where the transaction is taking place
    * @param player the user initiating the interaction with the shop
-   *
    * @return the tax rates applicable to the interactor and the owner of the shop
-   *
    * @since 6.2.0.11
    */
   @Override
   public TaxRates calculateTax(final Shop shop, final QUser player) {
 
-    final double interactorRate = (appliesTo.equalsIgnoreCase("player")
-                                   || appliesTo.equalsIgnoreCase("payee") && shop.isBuying()
-                                   || appliesTo.equalsIgnoreCase("both"))? normalizeRate(shop, player) : 0.0;
-    final double ownerRate = (appliesTo.equalsIgnoreCase("shop")
-                              || appliesTo.equalsIgnoreCase("payee") && shop.isSelling()
-                              || appliesTo.equalsIgnoreCase("both"))? normalizeRate(shop, shop.getOwner()) : 0.0;
+    final double interactorRate =
+        (appliesTo.equalsIgnoreCase("player")
+                || appliesTo.equalsIgnoreCase("payee") && shop.isBuying()
+                || appliesTo.equalsIgnoreCase("both"))
+            ? normalizeRate(shop, player)
+            : 0.0;
+    final double ownerRate =
+        (appliesTo.equalsIgnoreCase("shop")
+                || appliesTo.equalsIgnoreCase("payee") && shop.isSelling()
+                || appliesTo.equalsIgnoreCase("both"))
+            ? normalizeRate(shop, shop.getOwner())
+            : 0.0;
 
     return new TaxRates(interactorRate, ownerRate);
   }
 
   private double normalizeRate(final Shop shop, final QUser user) {
 
-    if(QuickShop.getInstance().perm().hasPermission(user, "quickshop.tax")) {
+    if (QuickShop.getInstance().perm().hasPermission(user, "quickshop.tax")) {
       Log.debug("Disable the Tax for player " + user + " cause they have permission quickshop.tax");
       return 0.0;
     }
 
-    if(shop.isUnlimited() && QuickShop.getInstance().getConfig().getBoolean("shop-tax.disable-for-unlimited-shop", false)) {
+    if (shop.isUnlimited()
+        && QuickShop.getInstance()
+            .getConfig()
+            .getBoolean("shop-tax.disable-for-unlimited-shop", false)) {
       return 0.0;
     }
 
-    if(shop.isUnlimited() && QuickShop.getInstance().perm().hasPermission(user, "quickshop.tax.bypassunlimited")) {
-      Log.debug("Disable the Tax for player " + user + " cause they have permission quickshop.tax.bypassunlimited and shop is unlimited.");
+    if (shop.isUnlimited()
+        && QuickShop.getInstance().perm().hasPermission(user, "quickshop.tax.bypassunlimited")) {
+      Log.debug(
+          "Disable the Tax for player "
+              + user
+              + " cause they have permission quickshop.tax.bypassunlimited and shop is unlimited.");
       return 0.0;
     }
 
-    if(rate >= 1.0 || rate < 0.0) {
+    if (rate >= 1.0 || rate < 0.0) {
 
-      Log.debug("Disable tax due to is invalid, it should be in >=0.0 and <1.0 (current value is " + rate + ")");
+      Log.debug(
+          "Disable tax due to is invalid, it should be in >=0.0 and <1.0 (current value is "
+              + rate
+              + ")");
       return 0.0;
     }
     return rate;

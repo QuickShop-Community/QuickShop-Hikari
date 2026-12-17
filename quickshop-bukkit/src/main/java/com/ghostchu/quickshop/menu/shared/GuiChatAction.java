@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.shared;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -17,6 +18,8 @@ package com.ghostchu.quickshop.menu.shared;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import java.util.Optional;
+import java.util.function.Function;
 import net.tnemc.menu.core.handlers.MenuClickHandler;
 import net.tnemc.menu.core.icon.action.ActionType;
 import net.tnemc.menu.core.icon.action.IconAction;
@@ -25,9 +28,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * A custom icon action that properly handles chat input by using QuickShop's GuiChatInputManager,
@@ -48,11 +48,11 @@ public class GuiChatAction extends IconAction {
    * menu after input.
    *
    * @param handler The handler function. Returns true if input is accepted (stop listening), false
-   *                to keep waiting for more input.
-   * @param prompt  The prompt message to send to the player (supports legacy color codes)
+   *     to keep waiting for more input.
+   * @param prompt The prompt message to send to the player (supports legacy color codes)
    */
-  public GuiChatAction(@NotNull final Function<String, Boolean> handler,
-                       @Nullable final String prompt) {
+  public GuiChatAction(
+      @NotNull final Function<String, Boolean> handler, @Nullable final String prompt) {
 
     this(handler, prompt, true, ActionType.ANY);
   }
@@ -61,13 +61,14 @@ public class GuiChatAction extends IconAction {
    * Creates a new GuiChatAction with specified action type. Will attempt to re-open the current
    * menu after input.
    *
-   * @param handler    The handler function
-   * @param prompt     The prompt message
+   * @param handler The handler function
+   * @param prompt The prompt message
    * @param actionType The action type that triggers this action
    */
-  public GuiChatAction(@NotNull final Function<String, Boolean> handler,
-                       @Nullable final String prompt,
-                       @NotNull final ActionType actionType) {
+  public GuiChatAction(
+      @NotNull final Function<String, Boolean> handler,
+      @Nullable final String prompt,
+      @NotNull final ActionType actionType) {
 
     this(handler, prompt, true, actionType);
   }
@@ -75,15 +76,16 @@ public class GuiChatAction extends IconAction {
   /**
    * Creates a new GuiChatAction with control over menu re-opening.
    *
-   * @param handler    The handler function
-   * @param prompt     The prompt message
+   * @param handler The handler function
+   * @param prompt The prompt message
    * @param reopenMenu Whether to re-open the menu after input is accepted
    * @param actionType The action type that triggers this action
    */
-  public GuiChatAction(@NotNull final Function<String, Boolean> handler,
-                       @Nullable final String prompt,
-                       final boolean reopenMenu,
-                       @NotNull final ActionType actionType) {
+  public GuiChatAction(
+      @NotNull final Function<String, Boolean> handler,
+      @Nullable final String prompt,
+      final boolean reopenMenu,
+      @NotNull final ActionType actionType) {
 
     super(actionType);
     this.handler = handler;
@@ -94,13 +96,14 @@ public class GuiChatAction extends IconAction {
   /**
    * Creates a new GuiChatAction with control over menu re-opening (default ANY action type).
    *
-   * @param handler    The handler function
-   * @param prompt     The prompt message
+   * @param handler The handler function
+   * @param prompt The prompt message
    * @param reopenMenu Whether to re-open the menu after input is accepted
    */
-  public GuiChatAction(@NotNull final Function<String, Boolean> handler,
-                       @Nullable final String prompt,
-                       final boolean reopenMenu) {
+  public GuiChatAction(
+      @NotNull final Function<String, Boolean> handler,
+      @Nullable final String prompt,
+      final boolean reopenMenu) {
 
     this(handler, prompt, reopenMenu, ActionType.ANY);
   }
@@ -109,7 +112,7 @@ public class GuiChatAction extends IconAction {
   public boolean onClick(final MenuClickHandler clickHandler) {
 
     final Player bukkitPlayer = Bukkit.getPlayer(clickHandler.player().identifier());
-    if(bukkitPlayer == null) {
+    if (bukkitPlayer == null) {
       return false;
     }
 
@@ -117,9 +120,9 @@ public class GuiChatAction extends IconAction {
     String currentMenu = null;
     int currentPage = 1;
 
-    if(reopenMenu) {
+    if (reopenMenu) {
       final Optional<MenuViewer> viewer = clickHandler.player().viewer();
-      if(viewer.isPresent()) {
+      if (viewer.isPresent()) {
         currentMenu = viewer.get().menu();
         currentPage = viewer.get().page();
       }
@@ -130,13 +133,8 @@ public class GuiChatAction extends IconAction {
     // and cancels the event before TNMS's listener can see it. Setting AWAITING_CHAT without
     // setting a chatHandler would cause NPE in TNMS's chat listener.
     // Pass menu context for re-opening after input
-    GuiChatInputManager.getInstance().requestInput(
-            bukkitPlayer,
-            handler,
-            prompt,
-            currentMenu,
-            currentPage
-                                                  );
+    GuiChatInputManager.getInstance()
+        .requestInput(bukkitPlayer, handler, prompt, currentMenu, currentPage);
 
     // Close the inventory so player can type in chat
     clickHandler.player().inventory().close();

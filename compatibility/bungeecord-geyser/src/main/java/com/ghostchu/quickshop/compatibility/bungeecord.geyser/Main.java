@@ -2,6 +2,10 @@ package com.ghostchu.quickshop.compatibility.bungeecord.geyser;
 
 import com.google.common.io.ByteArrayDataOutput;
 import com.google.common.io.ByteStreams;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 import net.md_5.bungee.api.event.PluginMessageEvent;
 import net.md_5.bungee.api.event.ServerConnectedEvent;
 import net.md_5.bungee.api.plugin.Listener;
@@ -9,11 +13,6 @@ import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.event.EventHandler;
 import org.geysermc.floodgate.api.FloodgateApi;
 import org.geysermc.geyser.api.GeyserApi;
-
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
 
 public final class Main extends Plugin implements Listener {
 
@@ -43,7 +42,7 @@ public final class Main extends Plugin implements Listener {
   @EventHandler
   public void on(final PluginMessageEvent event) {
     // Is this our business?
-    if(!BUNGEE_CHANNEL.equalsIgnoreCase(event.getTag())) {
+    if (!BUNGEE_CHANNEL.equalsIgnoreCase(event.getTag())) {
       return;
     }
     // Let's not be a snitch
@@ -58,13 +57,13 @@ public final class Main extends Plugin implements Listener {
     final UUID uuid = event.getPlayer().getUniqueId();
     boolean isGeyserPlayer = false;
     boolean isFloodgatePlayer = false;
-    if(isGeyserInstalled) {
+    if (isGeyserInstalled) {
 
       isGeyserPlayer = GeyserApi.api().isBedrockPlayer(uuid);
     }
-    if(isFloodgateInstalled) {
+    if (isFloodgateInstalled) {
       isFloodgatePlayer = FloodgateApi.getInstance().isFloodgatePlayer(uuid);
-      if(!isFloodgatePlayer) {
+      if (!isFloodgatePlayer) {
         isFloodgatePlayer = FloodgateApi.getInstance().isFloodgateId(uuid);
       }
     }
@@ -73,16 +72,22 @@ public final class Main extends Plugin implements Listener {
     out.writeUTF(uuid.toString());
     int playerType = 0; // 0=Java
     String playerTypeDbgString = "Java Edition";
-    if(isGeyserPlayer) {
+    if (isGeyserPlayer) {
       playerType++; // 1=Geyser
       playerTypeDbgString = "Geyser (Bedrock)";
     }
-    if(isFloodgatePlayer) {
+    if (isFloodgatePlayer) {
       playerType++; // 2=Floodgate, FG based on Geyser so increase the number
       playerTypeDbgString = "Floodgate (Bedrock)";
     }
     out.writeShort(playerType);
-    getLogger().info("Player " + event.getPlayer().getName() + " client: " + playerTypeDbgString + ", forwarding to backend server.");
+    getLogger()
+        .info(
+            "Player "
+                + event.getPlayer().getName()
+                + " client: "
+                + playerTypeDbgString
+                + ", forwarding to backend server.");
     event.getServer().getInfo().sendData(BUNGEE_CHANNEL, out.toByteArray());
   }
 }

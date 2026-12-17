@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.browse.data;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
@@ -20,38 +21,49 @@ package com.ghostchu.quickshop.menu.browse.data;
 /**
  * Immutable data snapshot describing a market shop entry for browsing or display.
  *
- * Captures the shop identifier, traded item, physical location, owner display name,
- * pricing information, shop capabilities, stock or space state, type identifiers,
- * and translation keys used to render the shop state in user interfaces.
+ * <p>Captures the shop identifier, traded item, physical location, owner display name, pricing
+ * information, shop capabilities, stock or space state, type identifiers, and translation keys used
+ * to render the shop state in user interfaces.
  *
  * @author creatorfromhell
  * @since 6.3.0.5
  */
-public record MarketShopData(long shopId, MarketItemData item, MarketLocationData location,
-                             String ownerDisplay, double price, String formattedPrice,
-                             boolean selling, boolean buying, boolean unlimited,
-                             int stock, int space, int stackingAmount, String shopTypeIdentifier,
-                             String tradingTranslationKey, String outOfStockTranslationKey,
-                             String stateTranslationKey, boolean overrideShopTypeText) {
+public record MarketShopData(
+    long shopId,
+    MarketItemData item,
+    MarketLocationData location,
+    String ownerDisplay,
+    double price,
+    String formattedPrice,
+    boolean selling,
+    boolean buying,
+    boolean unlimited,
+    int stock,
+    int space,
+    int stackingAmount,
+    String shopTypeIdentifier,
+    String tradingTranslationKey,
+    String outOfStockTranslationKey,
+    String stateTranslationKey,
+    boolean overrideShopTypeText) {
 
   public boolean stacking() {
 
     return stackingAmount > 1;
   }
 
-
   public boolean hasAvailability() {
 
-    return unlimited || ((selling)? stock : space) > 0;
+    return unlimited || ((selling) ? stock : space) > 0;
   }
 
   public int remaining() {
 
-    return (unlimited)? -1 : ((selling)? stock : space);
+    return (unlimited) ? -1 : ((selling) ? stock : space);
   }
 
   public String effectiveTradingKey() {
 
-    return (overrideShopTypeText)? stateTranslationKey : tradingTranslationKey;
+    return (overrideShopTypeText) ? stateTranslationKey : tradingTranslationKey;
   }
 }

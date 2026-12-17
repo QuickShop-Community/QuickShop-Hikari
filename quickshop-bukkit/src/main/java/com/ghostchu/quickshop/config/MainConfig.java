@@ -24,7 +24,6 @@ import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.dvs.versioning.BasicVersioning;
 import dev.dejvokep.boostedyaml.settings.loader.LoaderSettings;
 import dev.dejvokep.boostedyaml.settings.updater.UpdaterSettings;
-
 import java.util.Collections;
 
 /**
@@ -39,13 +38,17 @@ public class MainConfig extends QSConfig {
 
   public MainConfig(final QuickShop plugin) {
 
-    super("config.yml", "config.yml", Collections.emptyList(),
-          LoaderSettings.builder().setAutoUpdate(true).build(),
-          UpdaterSettings.builder().setAutoSave(true)
-                  .setVersioning(new BasicVersioning("config-version"))
-                  .addIgnoredStringRoute("limits.ranks")
-                  .addIgnoredStringRoute("shop-tax.progressive.brackets")
-                  .build());
+    super(
+        "config.yml",
+        "config.yml",
+        Collections.emptyList(),
+        LoaderSettings.builder().setAutoUpdate(true).build(),
+        UpdaterSettings.builder()
+            .setAutoSave(true)
+            .setVersioning(new BasicVersioning("config-version"))
+            .addIgnoredStringRoute("limits.ranks")
+            .addIgnoredStringRoute("shop-tax.progressive.brackets")
+            .build());
 
     instance = this;
     plugin.getReloadManager().register(this);

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.economy.transaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -33,9 +34,6 @@ import com.ghostchu.quickshop.common.util.JsonUtil;
 import com.ghostchu.quickshop.economy.QSBenefitProvider;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.quickshop.util.performance.PerfMonitor;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -43,6 +41,8 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * QSEconomyTransaction
@@ -54,8 +54,7 @@ public class QSEconomyTransaction implements EconomyTransaction {
 
   private final Deque<Operation> processingStack = new LinkedList<>();
 
-  @JsonUtil.Hidden
-  private final EconomyProvider provider;
+  @JsonUtil.Hidden private final EconomyProvider provider;
 
   private BenefitProvider benefitProvider;
 
@@ -76,10 +75,16 @@ public class QSEconomyTransaction implements EconomyTransaction {
 
   private String lastError = "No transaction error logged";
 
-  public QSEconomyTransaction(final BenefitProvider benefitManager, @NotNull final String world,
-                                      @Nullable final String currency, @NotNull final BigDecimal amount,
-                                      @NotNull final BigDecimal toTax, @NotNull final BigDecimal fromTax,
-                                      @Nullable final QUser from, @Nullable final QUser to, @Nullable final QUser taxer) {
+  public QSEconomyTransaction(
+      final BenefitProvider benefitManager,
+      @NotNull final String world,
+      @Nullable final String currency,
+      @NotNull final BigDecimal amount,
+      @NotNull final BigDecimal toTax,
+      @NotNull final BigDecimal fromTax,
+      @Nullable final QUser from,
+      @Nullable final QUser to,
+      @Nullable final QUser taxer) {
 
     this.benefitProvider = benefitManager;
     this.world = world;
@@ -89,17 +94,18 @@ public class QSEconomyTransaction implements EconomyTransaction {
     this.to = to;
     this.taxer = taxer;
 
-    //Calc total money and apply tax
-    if(toTax.compareTo(BigDecimal.ZERO) != 0) {
-      this.amountAfterTax = CalculateUtil.multiply(CalculateUtil.subtract(BigDecimal.ONE, toTax), amount);
+    // Calc total money and apply tax
+    if (toTax.compareTo(BigDecimal.ZERO) != 0) {
+      this.amountAfterTax =
+          CalculateUtil.multiply(CalculateUtil.subtract(BigDecimal.ONE, toTax), amount);
     } else {
       this.amountAfterTax = amount;
     }
 
-    this.toTax = CalculateUtil.subtract(amount, amountAfterTax); //Calc total tax
+    this.toTax = CalculateUtil.subtract(amount, amountAfterTax); // Calc total tax
 
-    //calculate from tax and from amount
-    if(fromTax.compareTo(BigDecimal.ZERO) != 0) {
+    // calculate from tax and from amount
+    if (fromTax.compareTo(BigDecimal.ZERO) != 0) {
       this.fromAmount = amount.add(CalculateUtil.multiply(amount, fromTax));
     } else {
       this.fromAmount = amount;
@@ -107,17 +113,17 @@ public class QSEconomyTransaction implements EconomyTransaction {
 
     this.fromTax = CalculateUtil.subtract(fromAmount, amount);
 
-    //The total tax is the sum of both tax AMOUNTS, not the tax rates (toTax/fromTax parameters)
+    // The total tax is the sum of both tax AMOUNTS, not the tax rates (toTax/fromTax parameters)
     this.totalTax = this.toTax.add(this.fromTax);
 
-    if(from == null && to == null) {
+    if (from == null && to == null) {
       lastError = "From and To cannot be null in same time.";
       throw new IllegalArgumentException("From and To cannot be null in same time.");
     }
 
     this.provider = QuickShop.getInstance().getEconomyManager().provider();
 
-    if(this.benefitProvider == null) {
+    if (this.benefitProvider == null) {
       this.benefitProvider = QSBenefitProvider.EMPTY;
     }
 
@@ -133,7 +139,7 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * Retrieves the currency associated with this transaction.
    *
    * @return a String value representing the currency of the transaction, or null if no currency is
-   * set
+   *     set
    */
   @Override
   public @Nullable String currency() {
@@ -200,7 +206,7 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * Retrieves the QUser object representing the user associated with this transaction.
    *
    * @return the QUser object representing the user associated with this transaction, or null if no
-   * user is set
+   *     user is set
    */
   @Override
   public @Nullable QUser from() {
@@ -223,7 +229,7 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * Retrieves the QUser object representing the user associated with this transaction.
    *
    * @return the QUser object representing the user associated with this transaction, or null if no
-   * user is set
+   *     user is set
    */
   @Override
   public @Nullable QUser to() {
@@ -270,7 +276,6 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * tax rules or system configuration.
    *
    * @return a BigDecimal representing the calculated tax amount for the transaction
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -283,7 +288,6 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * Sets the tax amount for the current transaction related to the specified user or entity.
    *
    * @param tax the tax amount to be set for the transaction, represented as a BigDecimal
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -295,8 +299,7 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * Retrieves the tax amount associated with the originator of the transaction.
    *
    * @return the tax amount originating from the source of the transaction, represented as a
-   * BigDecimal
-   *
+   *     BigDecimal
    * @since 6.2.0.11
    */
   @Override
@@ -309,7 +312,6 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * Sets the tax amount for the current transaction originating from a specific source.
    *
    * @param tax the tax amount to be set, represented as a BigDecimal
-   *
    * @since 6.2.0.11
    */
   @Override
@@ -351,14 +353,13 @@ public class QSEconomyTransaction implements EconomyTransaction {
   @Override
   public boolean commit() {
 
-    try(final PerfMonitor ignored = new PerfMonitor("Economy Transaction - Commit")) {
+    try (final PerfMonitor ignored = new PerfMonitor("Economy Transaction - Commit")) {
 
-      return this.commit(new QSTransactionCallback() {
-        @Override
-        public void onSuccess(@NotNull final QSEconomyTransaction economyTransaction) {
-
-        }
-      });
+      return this.commit(
+          new QSTransactionCallback() {
+            @Override
+            public void onSuccess(@NotNull final QSEconomyTransaction economyTransaction) {}
+          });
     }
   }
 
@@ -370,10 +371,19 @@ public class QSEconomyTransaction implements EconomyTransaction {
   @Override
   public boolean safeCommit() {
 
-    Log.transaction("Transaction begin: FailSafe Commit --> " + from + " => " + to + "; Amount: " + amount + ", EconomyCore: " + provider.name());
+    Log.transaction(
+        "Transaction begin: FailSafe Commit --> "
+            + from
+            + " => "
+            + to
+            + "; Amount: "
+            + amount
+            + ", EconomyCore: "
+            + provider.name());
     final boolean result = commit();
-    if(!result) {
-      Log.transaction(Level.WARNING, "Fail-safe commit failed, starting rollback: " + provider.lastError());
+    if (!result) {
+      Log.transaction(
+          Level.WARNING, "Fail-safe commit failed, starting rollback: " + provider.lastError());
       rollback(true);
     }
     return result;
@@ -384,7 +394,6 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * records the transaction result into the transaction log table.
    *
    * @param callback the callback to be executed during the commit process
-   *
    * @return true if the commit operation is successful, false otherwise
    */
   @Override
@@ -399,39 +408,70 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * Executes all operations of this transaction and finalize it.
    *
    * @param callback the callback to be executed during the commit process
-   *
    * @return true if the commit operation is successful, false otherwise
    */
   private boolean processCommit(@NotNull final TransactionCallback callback) {
 
-    Log.transaction("Transaction begin: Regular Commit --> " + from + " => " + to + "; Amount: " + amount + " FromAmount: " + fromAmount + " Total(after tax): " + amountAfterTax + " From Tax: " + fromTax + " To Tax: " + toTax + ", EconomyCore: " + provider.name());
+    Log.transaction(
+        "Transaction begin: Regular Commit --> "
+            + from
+            + " => "
+            + to
+            + "; Amount: "
+            + amount
+            + " FromAmount: "
+            + fromAmount
+            + " Total(after tax): "
+            + amountAfterTax
+            + " From Tax: "
+            + fromTax
+            + " To Tax: "
+            + toTax
+            + ", EconomyCore: "
+            + provider.name());
 
-    if(!callback.onCommit(this)) {
+    if (!callback.onCommit(this)) {
 
       this.lastError = "Plugin cancelled this transaction.";
       return false;
     }
 
-    if(!completable()) {
+    if (!completable()) {
 
       this.lastError = "From has insufficient funds.";
       callback.onFailed(this);
       return false;
     }
 
-    if(from != null && !this.executeOperation(new EconomyWithdrawOperation(from, fromAmount, world, currency))) {
+    if (from != null
+        && !this.executeOperation(
+            new EconomyWithdrawOperation(from, fromAmount, world, currency))) {
 
-      this.lastError = "Failed to withdraw " + fromAmount.toPlainString() + " from account " + from + "LastError: " + provider.lastError();
+      this.lastError =
+          "Failed to withdraw "
+              + fromAmount.toPlainString()
+              + " from account "
+              + from
+              + "LastError: "
+              + provider.lastError();
       return false;
     }
 
-    //if there's no benefits
-    if(benefitProvider.none()) {
+    // if there's no benefits
+    if (benefitProvider.none()) {
 
       this.ownerPayment = amountAfterTax;
-      if(to != null && !this.executeOperation(new EconomyDepositOperation(to, amountAfterTax, world, currency))) {
+      if (to != null
+          && !this.executeOperation(
+              new EconomyDepositOperation(to, amountAfterTax, world, currency))) {
 
-        this.lastError = "Failed to deposit " + amountAfterTax.toPlainString() + " to account " + to + "LastError: " + provider.lastError();
+        this.lastError =
+            "Failed to deposit "
+                + amountAfterTax.toPlainString()
+                + " to account "
+                + to
+                + "LastError: "
+                + provider.lastError();
         callback.onFailed(this);
         return false;
       }
@@ -441,31 +481,55 @@ public class QSEconomyTransaction implements EconomyTransaction {
       return true;
     }
 
-    //Benefits exist for this transaction
+    // Benefits exist for this transaction
     final BigDecimal fullAmount = BigDecimal.ONE;
     BigDecimal payout = BigDecimal.ZERO;
 
     Log.transaction("Benefit processing per-player...");
-    for(final Map.Entry<QUser, BigDecimal> entry : benefitProvider.benefits().entrySet()) {
+    for (final Map.Entry<QUser, BigDecimal> entry : benefitProvider.benefits().entrySet()) {
 
-      Log.transaction("Processing benefit for " + entry.getKey() + ", value: " + entry.getValue().toPlainString());
-      if(!this.executeOperation(new EconomyDepositOperation(entry.getKey(), amountAfterTax.multiply(entry.getValue()), world, currency))) {
+      Log.transaction(
+          "Processing benefit for "
+              + entry.getKey()
+              + ", value: "
+              + entry.getValue().toPlainString());
+      if (!this.executeOperation(
+          new EconomyDepositOperation(
+              entry.getKey(), amountAfterTax.multiply(entry.getValue()), world, currency))) {
 
-        this.lastError = "Failed to deposit " + amountAfterTax.toPlainString() + " to account " + entry.getKey() + "LastError: " + provider.lastError();
+        this.lastError =
+            "Failed to deposit "
+                + amountAfterTax.toPlainString()
+                + " to account "
+                + entry.getKey()
+                + "LastError: "
+                + provider.lastError();
         callback.onFailed(this);
         return false;
       }
 
-      Log.transaction("Benefit for " + entry.getKey() + ", value: " + entry.getValue().toPlainString() + ". Payout = " + payout.toPlainString());
+      Log.transaction(
+          "Benefit for "
+              + entry.getKey()
+              + ", value: "
+              + entry.getValue().toPlainString()
+              + ". Payout = "
+              + payout.toPlainString());
       payout = payout.add(entry.getValue());
     }
 
-
     this.ownerPayment = CalculateUtil.multiply(amountAfterTax, fullAmount.subtract(payout));
     Log.transaction("Benefit for owner remaining: " + ownerPayment.toPlainString());
-    if(ownerPayment.compareTo(BigDecimal.ZERO) > 0 && !this.executeOperation(new EconomyDepositOperation(to, ownerPayment, world, currency))) {
+    if (ownerPayment.compareTo(BigDecimal.ZERO) > 0
+        && !this.executeOperation(new EconomyDepositOperation(to, ownerPayment, world, currency))) {
 
-      this.lastError = "Failed to deposit " + ownerPayment.toPlainString() + " to account " + to + "LastError: " + provider.lastError();
+      this.lastError =
+          "Failed to deposit "
+              + ownerPayment.toPlainString()
+              + " to account "
+              + to
+              + "LastError: "
+              + provider.lastError();
       callback.onFailed(this);
       return false;
     }
@@ -477,42 +541,53 @@ public class QSEconomyTransaction implements EconomyTransaction {
 
   /**
    * Inserts an audit record of this transaction into the log_transaction table.
-   * <p>
-   * Both successful and failed transactions are recorded; the error column keeps the failure reason
-   * and stays NULL when the transaction succeeded. This is a fire-and-forget operation, a failure of
-   * it will never affect the transaction result itself.
+   *
+   * <p>Both successful and failed transactions are recorded; the error column keeps the failure
+   * reason and stays NULL when the transaction succeeded. This is a fire-and-forget operation, a
+   * failure of it will never affect the transaction result itself.
    *
    * @param success whether this transaction has been committed successfully
    */
   private void recordTransactionRecord(final boolean success) {
 
     try {
-      QuickShop.getInstance().getDatabaseHelper().insertTransactionRecord(
-              from == null? null : from.getUniqueId(),
-              to == null? null : to.getUniqueId(),
+      QuickShop.getInstance()
+          .getDatabaseHelper()
+          .insertTransactionRecord(
+              from == null ? null : from.getUniqueId(),
+              to == null ? null : to.getUniqueId(),
               amount.doubleValue(),
               currency,
               totalTax.doubleValue(),
-              taxer == null? null : taxer.getUniqueId(),
-              success? null : lastError);
-    } catch(final Throwable throwable) {
-      Log.transaction(Level.WARNING, "Failed to insert the transaction record, transaction: " + this + ", error: " + throwable.getMessage());
+              taxer == null ? null : taxer.getUniqueId(),
+              success ? null : lastError);
+    } catch (final Throwable throwable) {
+      Log.transaction(
+          Level.WARNING,
+          "Failed to insert the transaction record, transaction: "
+              + this
+              + ", error: "
+              + throwable.getMessage());
     }
   }
 
   private void checkTax(@NotNull final TransactionCallback callback) {
 
-    if(totalTax.compareTo(BigDecimal.ZERO) <= 0) {
+    if (totalTax.compareTo(BigDecimal.ZERO) <= 0) {
       return;
     }
 
-    if(taxer == null) {
+    if (taxer == null) {
       return;
     }
 
-    if(!this.executeOperation(new EconomyDepositOperation(taxer, totalTax, world, currency))) {
+    if (!this.executeOperation(new EconomyDepositOperation(taxer, totalTax, world, currency))) {
 
-      this.lastError = "Failed to deposit tax to tax account: " + totalTax.toPlainString() + ". LastError: " + provider.lastError();
+      this.lastError =
+          "Failed to deposit tax to tax account: "
+              + totalTax.toPlainString()
+              + ". LastError: "
+              + provider.lastError();
       callback.onTaxFailed(this);
     }
   }
@@ -522,45 +597,56 @@ public class QSEconomyTransaction implements EconomyTransaction {
    * if one operation fails.
    *
    * @param continueOnFail a boolean flag indicating whether to continue rolling back if an
-   *                       operation fails
-   *
+   *     operation fails
    * @return a List of Operation objects representing the rollback status of each operation
    */
   @Override
   public List<Operation> rollback(final boolean continueOnFail) {
 
-    try(final PerfMonitor ignored = new PerfMonitor("Economy Transaction - Rollback")) {
+    try (final PerfMonitor ignored = new PerfMonitor("Economy Transaction - Rollback")) {
 
       final List<Operation> operations = new ArrayList<>();
-      while(!processingStack.isEmpty()) {
+      while (!processingStack.isEmpty()) {
 
         final Operation operation = processingStack.pop();
-        if(!operation.isCommitted()) {
+        if (!operation.isCommitted()) {
           continue;
         }
 
-        if(operation.isRollback()) {
+        if (operation.isRollback()) {
           continue;
         }
 
         try {
 
           final boolean result = operation.rollback();
-          if(!result && !continueOnFail) {
+          if (!result && !continueOnFail) {
             break;
           }
 
           operations.add(operation);
-        } catch(final Exception ignore) {
+        } catch (final Exception ignore) {
 
-          if(!continueOnFail) {
+          if (!continueOnFail) {
 
-            QuickShop.getInstance().logger().warn("Failed to rollback transaction: {}; Operation: {}; Transaction: {}", provider.lastError(), operation, this);
+            QuickShop.getInstance()
+                .logger()
+                .warn(
+                    "Failed to rollback transaction: {}; Operation: {}; Transaction: {}",
+                    provider.lastError(),
+                    operation,
+                    this);
             break;
           }
 
           operations.add(operation);
-          QuickShop.getInstance().logger().warn("Failed to rollback transaction: {}; Operation: {}; Transaction: {}; Skipping...", provider.lastError(), operation, this);
+          QuickShop.getInstance()
+              .logger()
+              .warn(
+                  "Failed to rollback transaction: {}; Operation: {}; Transaction: {}; Skipping...",
+                  provider.lastError(),
+                  operation,
+                  this);
         }
       }
       return operations;
@@ -569,30 +655,38 @@ public class QSEconomyTransaction implements EconomyTransaction {
 
   private boolean executeOperation(@NotNull final Operation operation) {
 
-    if(operation.isCommitted()) {
+    if (operation.isCommitted()) {
 
       throw new IllegalStateException("Operation already committed");
     }
 
-    if(operation.isRollback()) {
+    if (operation.isRollback()) {
 
-      throw new IllegalStateException("Operation already rolled back, you must create another new operation.");
+      throw new IllegalStateException(
+          "Operation already rolled back, you must create another new operation.");
     }
 
     try {
       final OperationResult<?> result = operation.commit();
 
-      if(!result.success()) {
+      if (!result.success()) {
 
         return false;
       }
 
       processingStack.push(operation);
       return true;
-    } catch(final Exception ignore) {
+    } catch (final Exception ignore) {
 
-      QuickShop.getInstance().logger().warn("Failed to execute operation: {}; Operation: {}; Transaction: {}", provider.lastError(), operation, this);
-      this.lastError = "Failed to execute operation: " + provider.lastError() + "; Operation: " + operation;
+      QuickShop.getInstance()
+          .logger()
+          .warn(
+              "Failed to execute operation: {}; Operation: {}; Transaction: {}",
+              provider.lastError(),
+              operation,
+              this);
+      this.lastError =
+          "Failed to execute operation: " + provider.lastError() + "; Operation: " + operation;
       return false;
     }
   }

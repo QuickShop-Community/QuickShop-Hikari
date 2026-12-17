@@ -1,5 +1,7 @@
 package com.ghostchu.quickshop.shop;
 
+import static com.ghostchu.quickshop.QuickShop.ONE_TO_ONE_TRADES;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.event.inventory.InventoryTransactionEvent;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapper;
@@ -13,17 +15,14 @@ import com.ghostchu.quickshop.shop.operation.RemoveItemOperation;
 import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.ghostchu.quickshop.util.performance.PerfMonitor;
-import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.logging.Level;
-
-import static com.ghostchu.quickshop.QuickShop.ONE_TO_ONE_TRADES;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class SimpleInventoryTransaction implements InventoryTransaction {
 
@@ -36,9 +35,13 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
   private int amount;
   private String lastError;
 
-  public SimpleInventoryTransaction(@Nullable final InventoryWrapper from, @Nullable final InventoryWrapper to, @NotNull final ItemStack item, final int amount) {
+  public SimpleInventoryTransaction(
+      @Nullable final InventoryWrapper from,
+      @Nullable final InventoryWrapper to,
+      @NotNull final ItemStack item,
+      final int amount) {
 
-    if(from == null && to == null) {
+    if (from == null && to == null) {
       throw new IllegalArgumentException("Both from and to are null");
     }
     this.from = from;
@@ -57,9 +60,8 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
   @Override
   public boolean commit() {
 
-    try(final PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Commit")) {
-      return this.commit(new SimpleTransactionCallback() {
-      });
+    try (final PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Commit")) {
+      return this.commit(new SimpleTransactionCallback() {});
     }
   }
 
@@ -67,48 +69,55 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
    * Commit the transaction with callback
    *
    * @param callback The result callback
-   *
    * @return The transaction success.
    */
   @Override
   public boolean commit(@NotNull final TransactionCallback callback) {
 
-    Log.transaction("Transaction begin: Regular Commit --> " + from + " => " + to + "; Amount: " + amount + " Item: " + itemSerializeString);
-    if(!callback.onCommit(this)) {
+    Log.transaction(
+        "Transaction begin: Regular Commit --> "
+            + from
+            + " => "
+            + to
+            + "; Amount: "
+            + amount
+            + " Item: "
+            + itemSerializeString);
+    if (!callback.onCommit(this)) {
       this.lastError = "Plugin cancelled this transaction.";
       return false;
     }
 
     OperationResult<?> removeResult = null;
-    if(from != null) {
+    if (from != null) {
 
       removeResult = this.executeOperation(new RemoveItemOperation(item, amount, from));
-      if(!removeResult.success()) {
+      if (!removeResult.success()) {
 
-        this.lastError = "Failed to remove " + amount + "x " + itemSerializeString + " from " + from;
+        this.lastError =
+            "Failed to remove " + amount + "x " + itemSerializeString + " from " + from;
         callback.onFailed(this);
         return false;
       }
     }
 
-    if(to == null) {
+    if (to == null) {
 
       callback.onSuccess(this);
       return true;
     }
 
-    //TODO: How to make this anti-abusable? Disable it for custom matcher? We can't really guarantee trades for that
-    final AddItemOperation addOperation = (ONE_TO_ONE_TRADES
-                                           && removeResult != null
-                                           && removeResult.result() instanceof final ItemRemoveResult removed)?
-                                          new AddItemOperation(removed.removed().values().toArray(ItemStack[]::new), to) :
-                                          new AddItemOperation(item, amount, to);
-
+    // TODO: How to make this anti-abusable? Disable it for custom matcher? We can't really
+    // guarantee trades for that
+    final AddItemOperation addOperation =
+        (ONE_TO_ONE_TRADES
+                && removeResult != null
+                && removeResult.result() instanceof final ItemRemoveResult removed)
+            ? new AddItemOperation(removed.removed().values().toArray(ItemStack[]::new), to)
+            : new AddItemOperation(item, amount, to);
 
     final OperationResult<?> addResult = this.executeOperation(addOperation);
-
-
-    if(!addResult.success()) {
+    if (!addResult.success()) {
 
       this.lastError = "Failed to add " + amount + "x " + itemSerializeString + " to " + to;
       callback.onFailed(this);
@@ -184,9 +193,17 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
   @Override
   public boolean failSafeCommit() {
 
-    Log.transaction("Transaction begin: FailSafe Commit --> " + from + " => " + to + "; Amount: " + amount + " Item: " + itemSerializeString);
+    Log.transaction(
+        "Transaction begin: FailSafe Commit --> "
+            + from
+            + " => "
+            + to
+            + "; Amount: "
+            + amount
+            + " Item: "
+            + itemSerializeString);
     final boolean result = commit();
-    if(!result) {
+    if (!result) {
       Log.transaction(Level.WARNING, "Fail-safe commit failed, starting rollback: " + lastError);
       rollback(true);
     }
@@ -210,24 +227,23 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
    * Rolling back the transaction
    *
    * @param continueWhenFailed Continue when some parts of the rollback fails.
-   *
    * @return A list contains all steps executed. If "continueWhenFailed" is false, it only contains
-   * all success steps before hit the error. Else all.
+   *     all success steps before hit the error. Else all.
    */
   @SuppressWarnings("UnusedReturnValue")
   @NotNull
   @Override
   public List<Operation> rollback(final boolean continueWhenFailed) {
 
-    try(final PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Rollback")) {
+    try (final PerfMonitor ignored = new PerfMonitor("Inventory Transaction - Rollback")) {
       final List<Operation> operations = new ArrayList<>();
-      while(!processingStack.isEmpty()) {
+      while (!processingStack.isEmpty()) {
         final Operation operation = processingStack.pop();
         try {
           final boolean result = operation.rollback();
-          if(!result) {
+          if (!result) {
             Log.transaction(Level.WARNING, "Rollback failed: " + operation);
-            if(continueWhenFailed) {
+            if (continueWhenFailed) {
               operations.add(operation);
               continue;
             } else {
@@ -237,12 +253,22 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
             Log.transaction("Rollback successes: " + operation);
           }
           operations.add(operation);
-        } catch(final Exception exception) {
-          if(continueWhenFailed) {
+        } catch (final Exception exception) {
+          if (continueWhenFailed) {
             operations.add(operation);
-            plugin.logger().warn("Failed to rollback transaction: Operation: {}; Transaction: {}; Skipping...", operation, this);
+            plugin
+                .logger()
+                .warn(
+                    "Failed to rollback transaction: Operation: {}; Transaction: {}; Skipping...",
+                    operation,
+                    this);
           } else {
-            plugin.logger().warn("Failed to rollback transaction: Operation: {}; Transaction: {}", operation, this);
+            plugin
+                .logger()
+                .warn(
+                    "Failed to rollback transaction: Operation: {}; Transaction: {}",
+                    operation,
+                    this);
             break;
           }
         }
@@ -254,9 +280,10 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
   private OperationResult<?> executeOperation(@NotNull final Operation operation) {
 
     try {
-      processingStack.push(operation); // Item is special, economy fail won't do anything but item does.
+      processingStack.push(
+          operation); // Item is special, economy fail won't do anything but item does.
       return operation.commit();
-    } catch(final Exception exception) {
+    } catch (final Exception exception) {
       plugin.logger().warn("Failed to execute operation: " + operation, exception);
       this.lastError = "Failed to execute operation: " + operation;
       return new GenericOperationResult(false);
@@ -269,7 +296,6 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
      * Calling while Transaction commit
      *
      * @param transaction Transaction
-     *
      * @return Does commit event has been cancelled
      */
     default boolean onCommit(@NotNull final SimpleInventoryTransaction transaction) {
@@ -283,19 +309,14 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
      *
      * @param transaction Transaction
      */
-    default void onFailed(@NotNull final SimpleInventoryTransaction transaction) {
-
-    }
+    default void onFailed(@NotNull final SimpleInventoryTransaction transaction) {}
 
     /**
      * Calling while Transaction commit successfully
      *
      * @param transaction Transaction
      */
-    default void onSuccess(@NotNull final SimpleInventoryTransaction transaction) {
-
-    }
-
+    default void onSuccess(@NotNull final SimpleInventoryTransaction transaction) {}
   }
 
   public static class SimpleInventoryTransactionBuilder {
@@ -305,25 +326,26 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
     private ItemStack item;
     private int amount;
 
-    SimpleInventoryTransactionBuilder() {
+    SimpleInventoryTransactionBuilder() {}
 
-  }
-
-    public SimpleInventoryTransaction.SimpleInventoryTransactionBuilder from(@Nullable final InventoryWrapper from) {
+    public SimpleInventoryTransaction.SimpleInventoryTransactionBuilder from(
+        @Nullable final InventoryWrapper from) {
 
       this.from = from;
       return this;
     }
 
-    public SimpleInventoryTransaction.SimpleInventoryTransactionBuilder to(@Nullable final InventoryWrapper to) {
+    public SimpleInventoryTransaction.SimpleInventoryTransactionBuilder to(
+        @Nullable final InventoryWrapper to) {
 
       this.to = to;
       return this;
     }
 
-    public SimpleInventoryTransaction.SimpleInventoryTransactionBuilder item(@NotNull final ItemStack item) {
+    public SimpleInventoryTransaction.SimpleInventoryTransactionBuilder item(
+        @NotNull final ItemStack item) {
 
-      if(item == null) {
+      if (item == null) {
         throw new NullPointerException("item is marked non-null but is null");
       }
       this.item = item;
@@ -344,7 +366,15 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
     @Override
     public String toString() {
 
-      return "SimpleInventoryTransaction.SimpleInventoryTransactionBuilder(from=" + this.from + ", to=" + this.to + ", item=" + this.item + ", amount=" + this.amount + ")";
+      return "SimpleInventoryTransaction.SimpleInventoryTransactionBuilder(from="
+          + this.from
+          + ", to="
+          + this.to
+          + ", item="
+          + this.item
+          + ", amount="
+          + this.amount
+          + ")";
     }
   }
 

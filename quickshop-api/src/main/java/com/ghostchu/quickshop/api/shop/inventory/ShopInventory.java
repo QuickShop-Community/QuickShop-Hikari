@@ -20,11 +20,10 @@ package com.ghostchu.quickshop.api.shop.inventory;
 
 import com.ghostchu.quickshop.api.inventory.InventoryWrapper;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapperManager;
+import java.util.concurrent.CompletableFuture;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.concurrent.CompletableFuture;
 
 /**
  * ShopInventory
@@ -38,7 +37,7 @@ public interface ShopInventory {
    * Add x ItemStack to the shop inventory
    *
    * @param paramItemStack The ItemStack you want add
-   * @param paramInt       How many you want add
+   * @param paramInt How many you want add
    */
   void add(@NotNull ItemStack paramItemStack, int paramInt);
 
@@ -46,7 +45,7 @@ public interface ShopInventory {
    * Remove x ItemStack from the shop inventory
    *
    * @param paramItemStack Want removed ItemStack
-   * @param paramInt       Want remove how many
+   * @param paramInt Want remove how many
    */
   void remove(@NotNull ItemStack paramItemStack, int paramInt);
 
@@ -59,8 +58,7 @@ public interface ShopInventory {
   InventoryWrapper getInventory();
 
   /**
-   * Gets the InventoryWrapper provider name (the plugin name who register it), usually is
-   * QuickShop
+   * Gets the InventoryWrapper provider name (the plugin name who register it), usually is QuickShop
    *
    * @return InventoryWrapper
    */
@@ -84,8 +82,8 @@ public interface ShopInventory {
   /**
    * Asynchronously retrieves the number of items currently in stock in the shop.
    *
-   * @return A CompletableFuture representing the remaining stock count. The future completes
-   *         with the value of the stock count once the information becomes available.
+   * @return A CompletableFuture representing the remaining stock count. The future completes with
+   *     the value of the stock count once the information becomes available.
    */
   CompletableFuture<Integer> getRemainingStockAsync();
 
@@ -99,11 +97,11 @@ public interface ShopInventory {
   boolean inventoryAvailable();
 
   /**
-   * Asynchronously determines whether the shop's inventory is available,
-   * indicating that it is neither out of space nor out of stock.
+   * Asynchronously determines whether the shop's inventory is available, indicating that it is
+   * neither out of space nor out of stock.
    *
-   * @return A CompletionStage that completes with a Boolean value indicating
-   *         whether the inventory is available (true) or not (false).
+   * @return A CompletionStage that completes with a Boolean value indicating whether the inventory
+   *     is available (true) or not (false).
    */
   CompletableFuture<Boolean> inventoryAvailableAsync();
 
@@ -111,7 +109,6 @@ public interface ShopInventory {
    * Check the target ItemStack is matches with this shop's item.
    *
    * @param paramItemStack Target ItemStack.
-   *
    * @return Matches
    */
   boolean matches(@NotNull ItemStack paramItemStack);

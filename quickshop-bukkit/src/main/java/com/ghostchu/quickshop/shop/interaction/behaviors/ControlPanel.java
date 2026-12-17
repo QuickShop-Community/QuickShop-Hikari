@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.interaction.behaviors;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -54,49 +55,68 @@ public class ControlPanel implements InteractionBehavior {
   /**
    * Used to handle interactions that a player has with a shop.
    *
-   * @param shop        The shop involved in the interaction, not null.
-   * @param player      The player involved in the interaction, not null.
-   * @param event       The PlayerInteractEvent that triggered the interaction, not null.
-   * @param clickType   The type of click that triggered the interaction, not null.
+   * @param shop The shop involved in the interaction, not null.
+   * @param player The player involved in the interaction, not null.
+   * @param event The PlayerInteractEvent that triggered the interaction, not null.
+   * @param clickType The type of click that triggered the interaction, not null.
    * @param interaction The type of interaction that occurred, can be null.
    */
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, @Nullable final Shop shop, final @NotNull Player player, final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      @Nullable final Shop shop,
+      final @NotNull Player player,
+      final @NotNull PlayerInteractEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
 
-    if(shop == null) return;
+    if (shop == null) return;
 
-    //send control panel
+    // send control panel
     handle(plugin, shop, player);
 
-    //cancel event stuff
+    // cancel event stuff
     event.setCancelled(true);
     event.setUseInteractedBlock(Event.Result.DENY);
     event.setUseItemInHand(Event.Result.DENY);
   }
 
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull PlayerInteractEntityEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
-    if(shop == null) return;
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull PlayerInteractEntityEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
+    if (shop == null) return;
 
-    //send control panel
+    // send control panel
     handle(plugin, shop, player);
 
-    //cancel event stuff
+    // cancel event stuff
     event.setCancelled(true);
   }
 
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull EntityDamageByEntityEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
-    if(shop == null) return;
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull EntityDamageByEntityEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
+    if (shop == null) return;
 
-    //send control panel
+    // send control panel
     handle(plugin, shop, player);
 
-    //cancel event stuff
+    // cancel event stuff
     event.setCancelled(true);
   }
 
-  private void handle(final @NotNull QuickShopAPI plugin, @NotNull final Shop shop, final @NotNull Player player) {
+  private void handle(
+      final @NotNull QuickShopAPI plugin, @NotNull final Shop shop, final @NotNull Player player) {
     MsgUtil.sendControlPanelInfo(player, shop);
     Util.playClickSound(player);
     shop.onClick(player);

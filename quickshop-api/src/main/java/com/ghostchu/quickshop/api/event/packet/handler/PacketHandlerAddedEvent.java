@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.packet.handler;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar

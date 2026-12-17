@@ -1,8 +1,7 @@
 package com.ghostchu.quickshop.api;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.function.Consumer;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Utilities to help QuickShop quickly check server supported features
@@ -10,32 +9,29 @@ import java.util.function.Consumer;
  * @author Ghost_chu and sandtechnology
  */
 public enum GameVersion {
-  v1_20_R1(new String[]{ "1.20", "1.20.1" }, true, true, true, true, false),
-  v1_20_R2(new String[]{ "1.20.2", "1.20.3" }, true, true, true, true, false),
-  v1_20_R3(new String[]{ "1.20.4", "1.20.5" }, true, true, true, true, true),
-  v1_20_R4(new String[]{ "1.20.6" }, true, true, true, true, true),
-  v1_21_R1(new String[]{ "1.21", "1.21.1" }, true, false, true, true, true),
-  v1_21_R2(new String[]{ "1.21.2", "1.21.3" }, true, false, true, true, true),
-  v1_21_R3(new String[]{ "1.21.4" }, true, false, true, true, true),
-  v1_21_R4(new String[]{ "1.21.5" }, true, false, true, true, true),
-  v1_21_R5(new String[]{ "1.21.6" }, true, false, true, true, true),
-  v1_21_R6(new String[]{ "1.21.7", "1.21.8", "1.21.9" }, true, false, true, true, true),
-  v1_21_R9(new String[]{ "1.21.10" }, true, false, true, true, true),
-  v1_21_R10(new String[]{ "1.21.11" }, true, false, true, true, true),
-  v26_1(new String[]{ "26.1", "26.1.1", "26.1.2" }, true, false, true, true, true),
-  v26_2(new String[]{ "26.2" }, true, false, true, true, true),
-  v26_3(new String[]{ "26.3" }, true, false, true, true, true),
-  v26_4(new String[]{ "26.4" }, true, false, true, true, true),
+  v1_20_R1(new String[] {"1.20", "1.20.1"}, true, true, true, true, false),
+  v1_20_R2(new String[] {"1.20.2", "1.20.3"}, true, true, true, true, false),
+  v1_20_R3(new String[] {"1.20.4", "1.20.5"}, true, true, true, true, true),
+  v1_20_R4(new String[] {"1.20.6"}, true, true, true, true, true),
+  v1_21_R1(new String[] {"1.21", "1.21.1"}, true, false, true, true, true),
+  v1_21_R2(new String[] {"1.21.2", "1.21.3"}, true, false, true, true, true),
+  v1_21_R3(new String[] {"1.21.4"}, true, false, true, true, true),
+  v1_21_R4(new String[] {"1.21.5"}, true, false, true, true, true),
+  v1_21_R5(new String[] {"1.21.6"}, true, false, true, true, true),
+  v1_21_R6(new String[] {"1.21.7", "1.21.8", "1.21.9"}, true, false, true, true, true),
+  v1_21_R9(new String[] {"1.21.10"}, true, false, true, true, true),
+  v1_21_R10(new String[] {"1.21.11"}, true, false, true, true, true),
+  v26_1(new String[] {"26.1", "26.1.1", "26.1.2"}, true, false, true, true, true),
+  v26_2(new String[] {"26.2"}, true, false, true, true, true),
+  v26_3(new String[] {"26.3"}, true, false, true, true, true),
+  v26_4(new String[] {"26.4"}, true, false, true, true, true),
   UNKNOWN(new String[0], true, false, false, true, true);
   private final String[] mcVersion;
-  /**
-   * CoreSupports - Check does QuickShop most features supports this server version
-   */
+
+  /** CoreSupports - Check does QuickShop most features supports this server version */
   private final boolean coreSupports;
 
-  /**
-   * EndOfLife - It will disable update checker or some else checks
-   */
+  /** EndOfLife - It will disable update checker or some else checks */
   private final boolean endOfLife;
 
   /**
@@ -43,14 +39,18 @@ public enum GameVersion {
    */
   private final boolean virtualDisplaySupports;
 
-  /**
-   * NewNmsName - Use 1.17+ nms class name mapping
-   */
+  /** NewNmsName - Use 1.17+ nms class name mapping */
   private final boolean newNmsName;
 
   private final boolean newPotionAPI;
 
-  GameVersion(final String[] mcVersion, final boolean coreSupports, final boolean endOfLife, final boolean virtualDisplaySupports, final boolean newNmsName, final boolean newPotionAPI) {
+  GameVersion(
+      final String[] mcVersion,
+      final boolean coreSupports,
+      final boolean endOfLife,
+      final boolean virtualDisplaySupports,
+      final boolean newNmsName,
+      final boolean newPotionAPI) {
 
     this.mcVersion = mcVersion;
     this.coreSupports = coreSupports;
@@ -60,12 +60,10 @@ public enum GameVersion {
     this.newPotionAPI = newPotionAPI;
   }
 
-
   /**
    * Matches the version that QuickShop supports or not
    *
    * @param nmsVersion The Minecraft NMS version
-   *
    * @return The object contains supports details for GameVersion
    */
   @NotNull
@@ -74,7 +72,8 @@ public enum GameVersion {
     return get(nmsVersion, null);
   }
 
-  public static GameVersion get(@NotNull final String nmsVersion, final Consumer<Boolean> fallback) {
+  public static GameVersion get(
+      @NotNull final String nmsVersion, final Consumer<Boolean> fallback) {
 
     for (final GameVersion version : GameVersion.values()) {
       if (version.name().equals(nmsVersion.trim())) {
@@ -106,17 +105,13 @@ public enum GameVersion {
     return this.mcVersion;
   }
 
-  /**
-   * CoreSupports - Check does QuickShop most features supports this server version
-   */
+  /** CoreSupports - Check does QuickShop most features supports this server version */
   public boolean isCoreSupports() {
 
     return this.coreSupports;
   }
 
-  /**
-   * EndOfLife - It will disable update checker or some else checks
-   */
+  /** EndOfLife - It will disable update checker or some else checks */
   public boolean isEndOfLife() {
 
     return this.endOfLife;
@@ -130,9 +125,7 @@ public enum GameVersion {
     return this.virtualDisplaySupports;
   }
 
-  /**
-   * NewNmsName - Use 1.17+ nms class name mapping
-   */
+  /** NewNmsName - Use 1.17+ nms class name mapping */
   public boolean isNewNmsName() {
 
     return this.newNmsName;

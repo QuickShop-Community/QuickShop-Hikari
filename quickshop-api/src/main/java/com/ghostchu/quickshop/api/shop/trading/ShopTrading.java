@@ -62,25 +62,31 @@ public interface ShopTrading {
   /**
    * Execute buy action for player with x items.
    *
-   * @param buyer          The player buying
+   * @param buyer The player buying
    * @param buyerInventory The buyer inventory ( may not a player inventory )
-   * @param loc2Drop       The location to drops items if player inventory are full
-   * @param amount       How many to buy?
-   *
+   * @param loc2Drop The location to drops items if player inventory are full
+   * @param amount How many to buy?
    * @throws Exception Possible exception thrown if anything wrong.
    */
-  TradeResult buy(@NotNull QUser buyer, @NotNull InventoryWrapper buyerInventory, @NotNull Location loc2Drop, int amount);
+  TradeResult buy(
+      @NotNull QUser buyer,
+      @NotNull InventoryWrapper buyerInventory,
+      @NotNull Location loc2Drop,
+      int amount);
 
   /**
    * Execute sell action for player with x items.
    *
-   * @param seller          Seller
+   * @param seller Seller
    * @param sellerInventory Seller's inventory ( may not a player inventory )
-   * @param loc2Drop        The location to be drop if buyer inventory full ( if player enter a
-   *                        number that < 0, it will turn to buying item)
-   * @param amount        How many to sell?
-   *
+   * @param loc2Drop The location to be drop if buyer inventory full ( if player enter a number that
+   *     < 0, it will turn to buying item)
+   * @param amount How many to sell?
    * @throws Exception Possible exception thrown if anything wrong.
    */
-  TradeResult sell(@NotNull QUser seller, @NotNull InventoryWrapper sellerInventory, @NotNull Location loc2Drop, int amount);
+  TradeResult sell(
+      @NotNull QUser seller,
+      @NotNull InventoryWrapper sellerInventory,
+      @NotNull Location loc2Drop,
+      int amount);
 }

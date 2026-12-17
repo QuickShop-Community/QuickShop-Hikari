@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu.browse;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -17,13 +18,21 @@ package com.ghostchu.quickshop.menu.browse;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import static com.ghostchu.quickshop.menu.ShopBrowseMenu.SHOPS_DATA;
+import static com.ghostchu.quickshop.menu.shared.QuickShopPage.get;
+import static com.ghostchu.quickshop.menu.shared.QuickShopPage.getConfigDisplay;
+import static com.ghostchu.quickshop.menu.shared.QuickShopPage.getConfigLore;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.config.GuiConfig;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.tnemc.item.AbstractItemStack;
-import net.tnemc.item.bukkit.BukkitItemStack;
 import net.tnemc.item.providers.SkullProfile;
 import net.tnemc.menu.core.PlayerInstancePage;
 import net.tnemc.menu.core.builder.IconBuilder;
@@ -35,16 +44,6 @@ import net.tnemc.menu.core.viewer.MenuViewer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
-import static com.ghostchu.quickshop.menu.ShopBrowseMenu.SHOPS_DATA;
-import static com.ghostchu.quickshop.menu.shared.QuickShopPage.get;
-import static com.ghostchu.quickshop.menu.shared.QuickShopPage.getConfigDisplay;
-import static com.ghostchu.quickshop.menu.shared.QuickShopPage.getConfigLore;
 
 /**
  * MainPage
@@ -63,9 +62,15 @@ public class MainPage {
   protected final String iconLore;
   protected final IconAction[] actions;
 
-  public MainPage(final String returnMenu, final String menuName,
-                  final int menuPage, final int returnPage, final String staffPageID,
-                  final int menuRows, final String iconLore, final IconAction... actions) {
+  public MainPage(
+      final String returnMenu,
+      final String menuName,
+      final int menuPage,
+      final int returnPage,
+      final String staffPageID,
+      final int menuRows,
+      final String iconLore,
+      final IconAction... actions) {
 
     this.returnMenu = returnMenu;
     this.menuName = menuName;
@@ -75,115 +80,168 @@ public class MainPage {
     this.iconLore = iconLore;
     this.actions = actions;
 
-    //we need a controller row and then at least one row for items.
-    this.menuRows = (menuRows <= 1)? 3 : menuRows;
+    // we need a controller row and then at least one row for items.
+    this.menuRows = (menuRows <= 1) ? 3 : menuRows;
   }
 
   public void handle(final PageOpenCallback callback) {
 
     final Optional<MenuViewer> viewer = callback.getPlayer().viewer();
-    if(viewer.isPresent() && callback.getPage() instanceof final PlayerInstancePage playerPage) {
+    if (viewer.isPresent() && callback.getPage() instanceof final PlayerInstancePage playerPage) {
 
       final Optional<Object> shopsData = viewer.get().findData(SHOPS_DATA);
       final UUID id = viewer.get().uuid();
       final Player player = Bukkit.getPlayer(id);
-      if(shopsData.isPresent() && player != null) {
+      if (shopsData.isPresent() && player != null) {
 
         playerPage.getIcons(id).clear();
         playerPage.setLockEmptySlots(true);
 
         // Load GUI configuration
-        final GuiConfig.MenuConfig menuConfig = QuickShop.getInstance().getGuiConfig().getMenuConfig("browse");
-        final GuiConfig.IconConfig borderConfig = (menuConfig != null)? menuConfig.getIcon("border") : null;
-        final GuiConfig.IconConfig prevPageConfig = (menuConfig != null)? menuConfig.getIcon("previous-page") : null;
-        final GuiConfig.IconConfig nextPageConfig = (menuConfig != null)? menuConfig.getIcon("next-page") : null;
-        final GuiConfig.IconConfig pageInfoConfig = (menuConfig != null)? menuConfig.getIcon("page-info") : null;
-        final GuiConfig.IconConfig shopItemConfig = (menuConfig != null)? menuConfig.getIcon("shop-item") : null;
+        final GuiConfig.MenuConfig menuConfig =
+            QuickShop.getInstance().getGuiConfig().getMenuConfig("browse");
+        final GuiConfig.IconConfig borderConfig =
+            (menuConfig != null) ? menuConfig.getIcon("border") : null;
+        final GuiConfig.IconConfig prevPageConfig =
+            (menuConfig != null) ? menuConfig.getIcon("previous-page") : null;
+        final GuiConfig.IconConfig nextPageConfig =
+            (menuConfig != null) ? menuConfig.getIcon("next-page") : null;
+        final GuiConfig.IconConfig pageInfoConfig =
+            (menuConfig != null) ? menuConfig.getIcon("page-info") : null;
+        final GuiConfig.IconConfig shopItemConfig =
+            (menuConfig != null) ? menuConfig.getIcon("shop-item") : null;
 
-        final int listStartSlot = (menuConfig != null? menuConfig.getSection().getInt("list-start-slot", 9) : 9);
+        final int listStartSlot =
+            (menuConfig != null ? menuConfig.getSection().getInt("list-start-slot", 9) : 9);
 
         final int offset = 9;
-        final int page = (Integer)viewer.get().dataOrDefault(staffPageID, 1);
+        final int page = (Integer) viewer.get().dataOrDefault(staffPageID, 1);
         final int items = (menuRows - 2) * offset;
         final int start = ((page - 1) * offset);
 
-        final List<Shop> shops = (ArrayList<Shop>)shopsData.get();
+        final List<Shop> shops = (ArrayList<Shop>) shopsData.get();
 
-        final int maxPages = (shops.size() / items) + (((shops.size() % items) > 0)? 1 : 0);
+        final int maxPages = (shops.size() / items) + (((shops.size() % items) > 0) ? 1 : 0);
 
-        final int prev = (page <= 1)? maxPages : page - 1;
-        final int next = (page >= maxPages)? 1 : page + 1;
+        final int prev = (page <= 1) ? maxPages : page - 1;
+        final int next = (page >= maxPages) ? 1 : page + 1;
 
         // Set up borders from config
-        final String borderMaterial = (borderConfig != null)? borderConfig.getMaterial() : "GRAY_STAINED_GLASS_PANE";
-        final IconBuilder borderBuilder = new IconBuilder(QuickShop.getInstance().stack(borderMaterial, 1));
-        final List<Integer> borderRows = (borderConfig != null)? borderConfig.getRows() : List.of(1, 6);
-        for(final int row : borderRows) {
+        final String borderMaterial =
+            (borderConfig != null) ? borderConfig.getMaterial() : "GRAY_STAINED_GLASS_PANE";
+        final IconBuilder borderBuilder =
+            new IconBuilder(QuickShop.getInstance().stack(borderMaterial, 1));
+        final List<Integer> borderRows =
+            (borderConfig != null) ? borderConfig.getRows() : List.of(1, 6);
+        for (final int row : borderRows) {
           playerPage.setRow(id, row, borderBuilder);
         }
 
         // Pagination icons from config
-        final String prevPageMaterial = (prevPageConfig != null)? prevPageConfig.getMaterial() : "ARROW";
-        final int prevPageSlot = (prevPageConfig != null? prevPageConfig.getSlot() : 3);
-        final String nextPageMaterial = (nextPageConfig != null)? nextPageConfig.getMaterial() : "ARROW";
-        final int nextPageSlot = (nextPageConfig != null? nextPageConfig.getSlot() : 5);
-        final String pageInfoMaterial = (pageInfoConfig != null)? pageInfoConfig.getMaterial() : "BOOK";
-        final int pageInfoSlot = (pageInfoConfig != null? pageInfoConfig.getSlot() : 4);
+        final String prevPageMaterial =
+            (prevPageConfig != null) ? prevPageConfig.getMaterial() : "ARROW";
+        final int prevPageSlot = (prevPageConfig != null ? prevPageConfig.getSlot() : 3);
+        final String nextPageMaterial =
+            (nextPageConfig != null) ? nextPageConfig.getMaterial() : "ARROW";
+        final int nextPageSlot = (nextPageConfig != null ? nextPageConfig.getSlot() : 5);
+        final String pageInfoMaterial =
+            (pageInfoConfig != null) ? pageInfoConfig.getMaterial() : "BOOK";
+        final int pageInfoSlot = (pageInfoConfig != null ? pageInfoConfig.getSlot() : 4);
 
-        if(maxPages > 1) {
+        if (maxPages > 1) {
 
-          playerPage.addIcon(id, new IconBuilder(QuickShop.getInstance().stack(prevPageMaterial, 1)
-                                                         .customName(getConfigDisplay(id, prevPageConfig, "<white><< Previous Page</white>"))
-                                                         .lore(getConfigLore(id, prevPageConfig, page)))
-                  .withActions(new DataAction(staffPageID, prev), new SwitchPageAction(menuName, menuPage))
+          playerPage.addIcon(
+              id,
+              new IconBuilder(
+                      QuickShop.getInstance()
+                          .stack(prevPageMaterial, 1)
+                          .customName(
+                              getConfigDisplay(
+                                  id, prevPageConfig, "<white><< Previous Page</white>"))
+                          .lore(getConfigLore(id, prevPageConfig, page)))
+                  .withActions(
+                      new DataAction(staffPageID, prev), new SwitchPageAction(menuName, menuPage))
                   .withSlot(prevPageSlot)
                   .build());
 
-          playerPage.addIcon(id, new IconBuilder(QuickShop.getInstance().stack(nextPageMaterial, 1)
-                                                         .customName(getConfigDisplay(id, nextPageConfig, "<white>Next Page >></white>"))
-                                                         .lore(getConfigLore(id, nextPageConfig, page)))
-                  .withActions(new DataAction(staffPageID, next), new SwitchPageAction(menuName, menuPage))
+          playerPage.addIcon(
+              id,
+              new IconBuilder(
+                      QuickShop.getInstance()
+                          .stack(nextPageMaterial, 1)
+                          .customName(
+                              getConfigDisplay(id, nextPageConfig, "<white>Next Page >></white>"))
+                          .lore(getConfigLore(id, nextPageConfig, page)))
+                  .withActions(
+                      new DataAction(staffPageID, next), new SwitchPageAction(menuName, menuPage))
                   .withSlot(nextPageSlot)
                   .build());
         }
 
-        playerPage.addIcon(id, new IconBuilder(QuickShop.getInstance().stack(pageInfoMaterial, 1)
-                                                       .customName(getConfigDisplay(id, pageInfoConfig, "<yellow>Page {0}</yellow>", page)))
+        playerPage.addIcon(
+            id,
+            new IconBuilder(
+                    QuickShop.getInstance()
+                        .stack(pageInfoMaterial, 1)
+                        .customName(
+                            getConfigDisplay(
+                                id, pageInfoConfig, "<yellow>Page {0}</yellow>", page)))
                 .withSlot(pageInfoSlot)
                 .build());
 
         int i = 0;
-        for(final Shop<?, ?> shop : shops) {
+        for (final Shop<?, ?> shop : shops) {
 
-          //System.out.println("Menu add: id: " + shop.getShopId() + " slot: " + offset + (i - start) + "i: " + i);
+          // System.out.println("Menu add: id: " + shop.getShopId() + " slot: " + offset + (i -
+          // start) + "i: " + i);
 
-          if(i < start) {
+          if (i < start) {
 
             i++;
 
             continue;
           }
 
-          if(i >= (start + items)) break;
+          if (i >= (start + items)) break;
 
-          final String world = (shop.bukkitLocation().getWorld() != null)? shop.bukkitLocation().getWorld().getName() : "World";
-          final String location = world + " " + shop.bukkitLocation().getBlockX() + ", " + shop.bukkitLocation().getBlockY() + ", " + shop.bukkitLocation().getBlockZ();
+          final String world =
+              (shop.bukkitLocation().getWorld() != null)
+                  ? shop.bukkitLocation().getWorld().getName()
+                  : "World";
+          final String location =
+              world
+                  + " "
+                  + shop.bukkitLocation().getBlockX()
+                  + ", "
+                  + shop.bukkitLocation().getBlockY()
+                  + ", "
+                  + shop.bukkitLocation().getBlockZ();
           final QUser owner = shop.getOwner();
           SkullProfile ownerProfile = null;
-          if(owner.isRealPlayer() && owner.getUniqueId() != null) {
+          if (owner.isRealPlayer() && owner.getUniqueId() != null) {
 
             ownerProfile = new SkullProfile();
             ownerProfile.uuid(owner.getUniqueId());
           }
 
-          final String priceFormatted = shop.format(shop.bukkitLocation().getWorld().getName(), shop.getCurrency());
+          final String priceFormatted =
+              shop.format(shop.bukkitLocation().getWorld().getName(), shop.getCurrency());
 
-          final AbstractItemStack<ItemStack> stack = QuickShop.getInstance().stack(shop.getItem(), shop.getShopStackingAmount())
-                  .lore(getConfigLore(id, shopItemConfig, shop.getOwner().getDisplay(), location,
-                                      shop.shopType().identifier(), priceFormatted,
-                                      MarketUtils.getStockFromCache(shop)));
+          final AbstractItemStack<ItemStack> stack =
+              QuickShop.getInstance()
+                  .stack(shop.getItem(), shop.getShopStackingAmount())
+                  .lore(
+                      getConfigLore(
+                          id,
+                          shopItemConfig,
+                          shop.getOwner().getDisplay(),
+                          location,
+                          shop.shopType().identifier(),
+                          priceFormatted,
+                          MarketUtils.getStockFromCache(shop)));
 
-          playerPage.addIcon(id, new IconBuilder(stack).withSlot(listStartSlot + (i - start)).build());
+          playerPage.addIcon(
+              id, new IconBuilder(stack).withSlot(listStartSlot + (i - start)).build());
 
           i++;
         }

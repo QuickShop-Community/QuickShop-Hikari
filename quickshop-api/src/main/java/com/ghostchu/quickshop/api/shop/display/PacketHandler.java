@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.shop.display;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -24,7 +25,6 @@ import java.util.Optional;
  * An interface representing a PacketHandler that processes packets.
  *
  * @param <T> Is the instance to the packet library's internal API for creating/sending packets.
- *
  * @author creatorfromhell
  * @since 6.2.0.9
  */
@@ -51,21 +51,18 @@ public interface PacketHandler<T> {
    */
   String pluginName();
 
-  /**
-   * Initializes the object or resource.
-   */
+  /** Initializes the object or resource. */
   void initialize();
 
   /**
    * Retrieves an Optional instance of PacketFactory based on the provided version.
    *
    * @param version The version of the PacketFactory to retrieve.
-   *
    * @return An Optional instance of PacketFactory if available for the given version.
    */
   default Optional<PacketFactory<?>> factory(final String version) {
 
-    if(!factories().containsKey(version)) {
+    if (!factories().containsKey(version)) {
       return Optional.ofNullable(factories().get("1.21.11"));
     }
 
@@ -75,14 +72,14 @@ public interface PacketHandler<T> {
   T internal();
 
   /**
-   * Filters enchantments on an item stack based on packet handler requirements.
-   * Implementations can override this to remove unsupported enchantments or apply transformations.
+   * Filters enchantments on an item stack based on packet handler requirements. Implementations can
+   * override this to remove unsupported enchantments or apply transformations.
    *
    * @param itemStack The item stack to filter.
-   *
    * @return The filtered item stack with compatible enchantments only.
    */
-  default org.bukkit.inventory.ItemStack filterEnchantments(final org.bukkit.inventory.ItemStack itemStack) {
+  default org.bukkit.inventory.ItemStack filterEnchantments(
+      final org.bukkit.inventory.ItemStack itemStack) {
 
     return itemStack;
   }

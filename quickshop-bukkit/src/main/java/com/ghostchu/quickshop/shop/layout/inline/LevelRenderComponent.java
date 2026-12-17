@@ -24,14 +24,13 @@ import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.SignRenderSnapshot;
 import com.ghostchu.quickshop.api.shop.layout.RenderComponent;
 import com.ghostchu.quickshop.util.Util;
+import java.util.Map;
 import net.kyori.adventure.text.Component;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Map;
 
 /**
  * LevelRenderComponent
@@ -60,32 +59,43 @@ public class LevelRenderComponent implements RenderComponent {
   }
 
   @Override
-  public Component renderSnapshot(final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
+  public Component renderSnapshot(
+      final @NotNull SignRenderSnapshot snapshot, final ProxiedLocale locale) {
 
     return snapshot.levelLine();
   }
 
   @Override
-  public Component render(final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
+  public Component render(
+      final @NotNull Shop shop, @NotNull final ItemStack item, final ProxiedLocale locale) {
 
     final QuickShop plugin = QuickShop.getInstance();
 
     final PotionEffect effect = Util.getFirstPotionEffect(item);
-    if(effect != null) {
+    if (effect != null) {
 
-      return plugin.text().of("signs.item-duration", Util.formatDuration(effect, item)).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of("signs.item-duration", Util.formatDuration(effect, item))
+          .forLocale(locale.getLocale());
     }
 
     final Map.Entry<Enchantment, Integer> enchantment = Util.getFirstEnchantment(item);
-    if(enchantment != null) {
+    if (enchantment != null) {
 
-      return plugin.text().of("signs.item-level", enchantment.getValue()).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of("signs.item-level", enchantment.getValue())
+          .forLocale(locale.getLocale());
     }
 
-    //TODO: Parser API? Tying rendering to specific parts, or adding custom rendering logic
-    if(item.getItemMeta() instanceof final FireworkMeta fireworkMeta) {
+    // TODO: Parser API? Tying rendering to specific parts, or adding custom rendering logic
+    if (item.getItemMeta() instanceof final FireworkMeta fireworkMeta) {
 
-      return plugin.text().of("signs.item-duration", fireworkMeta.getPower()).forLocale(locale.getLocale());
+      return plugin
+          .text()
+          .of("signs.item-duration", fireworkMeta.getPower())
+          .forLocale(locale.getLocale());
     }
 
     return Component.empty();

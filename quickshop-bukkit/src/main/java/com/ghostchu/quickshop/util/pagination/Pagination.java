@@ -39,27 +39,30 @@ public final class Pagination<I> {
 
     this.totalPages = (options.entries().size() + options.maxPerPage() - 1) / options.maxPerPage();
 
-    if(options.currentPage() < 1) {
+    if (options.currentPage() < 1) {
       this.page = 1;
-    } else if(options.currentPage() > totalPages) {
+    } else if (options.currentPage() > totalPages) {
       this.page = totalPages;
-    } else  {
+    } else {
       this.page = options.currentPage();
     }
   }
 
-  public void print(final @Nullable CommandSender sender, final @Nullable Object[] headerArgs, final @Nullable Object[] footerArgs) {
+  public void print(
+      final @Nullable CommandSender sender,
+      final @Nullable Object[] headerArgs,
+      final @Nullable Object[] footerArgs) {
 
-    if(sender == null) return;
+    if (sender == null) return;
 
-    if(headerArgs != null) {
+    if (headerArgs != null) {
 
       printHeader(sender, headerArgs);
     }
 
     printEntries(sender);
 
-    if(footerArgs != null) {
+    if (footerArgs != null) {
       printFooter(sender, footerArgs);
     }
   }
@@ -76,11 +79,11 @@ public final class Pagination<I> {
 
   public void printEntries(final @Nullable CommandSender sender) {
 
-    if(sender == null) return;
+    if (sender == null) return;
 
     final int start = (page - 1) * options.maxPerPage();
     final int end = Math.min(start + options.maxPerPage(), options.entries().size());
-    for(int i = start; i < end; i++) {
+    for (int i = start; i < end; i++) {
 
       options.entryConsumer().accept(i + 1, options.entries().get(i));
     }
@@ -102,7 +105,7 @@ public final class Pagination<I> {
   }
 
   public int previousPage() {
-    if(page <= 1) {
+    if (page <= 1) {
 
       return totalPages;
     }
@@ -110,7 +113,7 @@ public final class Pagination<I> {
   }
 
   public int nextPage() {
-    if(page >= totalPages) {
+    if (page >= totalPages) {
 
       return 1;
     }

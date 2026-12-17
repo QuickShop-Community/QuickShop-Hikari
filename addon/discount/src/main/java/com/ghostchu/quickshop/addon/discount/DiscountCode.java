@@ -8,17 +8,16 @@ import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CalculateUtil;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.common.util.JsonUtil;
-import net.kyori.adventure.text.Component;
-import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import net.kyori.adventure.text.Component;
+import org.bukkit.command.CommandSender;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class DiscountCode {
 
@@ -33,7 +32,16 @@ public class DiscountCode {
 
   private long expiredTime;
 
-  public DiscountCode(@NotNull final UUID owner, @NotNull final String code, @NotNull final CodeType codeType, @NotNull final DiscountRate rate, final int maxUsage, @NotNull final Map<UUID, Integer> usages, @NotNull final Set<Long> shopScope, final double threshold, final long expiredTime) {
+  public DiscountCode(
+      @NotNull final UUID owner,
+      @NotNull final String code,
+      @NotNull final CodeType codeType,
+      @NotNull final DiscountRate rate,
+      final int maxUsage,
+      @NotNull final Map<UUID, Integer> usages,
+      @NotNull final Set<Long> shopScope,
+      final double threshold,
+      final long expiredTime) {
 
     this.owner = owner;
     this.code = code;
@@ -46,7 +54,14 @@ public class DiscountCode {
     this.expiredTime = expiredTime;
   }
 
-  public DiscountCode(@NotNull final UUID owner, @NotNull final String code, @NotNull final CodeType codeType, @NotNull final DiscountRate rate, final int maxUsage, final double threshold, final long expiredTime) {
+  public DiscountCode(
+      @NotNull final UUID owner,
+      @NotNull final String code,
+      @NotNull final CodeType codeType,
+      @NotNull final DiscountRate rate,
+      final int maxUsage,
+      final double threshold,
+      final long expiredTime) {
 
     this.owner = owner;
     this.code = code;
@@ -64,22 +79,22 @@ public class DiscountCode {
 
     final DiscountRate discountRate;
     try {
-      if(str.endsWith("%")) {
+      if (str.endsWith("%")) {
         double v = Double.parseDouble(CommonUtil.subBeforeLast(str, "%"));
         v = v / 100d;
-        if(v <= 0d || v >= 1d) {
+        if (v <= 0d || v >= 1d) {
           return null;
         }
         discountRate = new PercentageDiscountRate(v);
       } else {
         final double v = Double.parseDouble(str);
-        if(v <= 0d) {
+        if (v <= 0d) {
           return null;
         }
         discountRate = new FixedDiscountRate(v);
       }
       return discountRate;
-    } catch(final NumberFormatException e) {
+    } catch (final NumberFormatException e) {
       return null;
     }
   }
@@ -88,24 +103,25 @@ public class DiscountCode {
   public static DiscountCode fromString(@NotNull final String string) {
 
     final DiscountCodeData data = JsonUtil.getGson().fromJson(string, DiscountCodeData.class);
-    if(data == null) {
+    if (data == null) {
       return null;
     }
     final DiscountRate rate;
-    if(data.getRateType() == RateType.PERCENTAGE) {
+    if (data.getRateType() == RateType.PERCENTAGE) {
       rate = JsonUtil.getGson().fromJson(data.getRate(), PercentageDiscountRate.class);
     } else {
       rate = JsonUtil.getGson().fromJson(data.getRate(), FixedDiscountRate.class);
     }
-    return new DiscountCode(data.getOwner(),
-                            data.getCode(),
-                            data.getCodeType(),
-                            rate,
-                            data.getMaxUsage(),
-                            data.getUsages(),
-                            data.getShopScope(),
-                            data.getThreshold(),
-                            data.getExpire());
+    return new DiscountCode(
+        data.getOwner(),
+        data.getCode(),
+        data.getCodeType(),
+        rate,
+        data.getMaxUsage(),
+        data.getUsages(),
+        data.getShopScope(),
+        data.getThreshold(),
+        data.getExpire());
   }
 
   @NotNull
@@ -153,8 +169,9 @@ public class DiscountCode {
 
   public boolean addShopToScope(@NotNull final Shop shop) {
 
-    if(codeType != CodeType.SPECIFIC_SHOPS) {
-      throw new IllegalStateException("Cannot add shop to code scope, because this code is not a specific shop code.");
+    if (codeType != CodeType.SPECIFIC_SHOPS) {
+      throw new IllegalStateException(
+          "Cannot add shop to code scope, because this code is not a specific shop code.");
     }
     return this.shopScope.add(shop.getShopId());
   }
@@ -177,16 +194,16 @@ public class DiscountCode {
 
   public double apply(@NotNull final UUID player, final double total) {
 
-    if(isExpired()) {
+    if (isExpired()) {
       return total;
     }
-    if(total < threshold) {
+    if (total < threshold) {
       return total;
     }
-    if(getRemainsUsage(player) - 1 < 0) {
+    if (getRemainsUsage(player) - 1 < 0) {
       return total;
     }
-    if(usages.containsKey(player)) {
+    if (usages.containsKey(player)) {
       final int usage = usages.get(player);
       usages.put(player, usage + 1);
     } else {
@@ -197,7 +214,7 @@ public class DiscountCode {
 
   public boolean isExpired() {
 
-    if(expiredTime == -1) {
+    if (expiredTime == -1) {
       return false;
     }
     return System.currentTimeMillis() > expiredTime;
@@ -205,10 +222,10 @@ public class DiscountCode {
 
   public int getRemainsUsage(final UUID user) {
 
-    if(maxUsage == -1) {
+    if (maxUsage == -1) {
       return Integer.MAX_VALUE;
     }
-    if(!usages.containsKey(user)) {
+    if (!usages.containsKey(user)) {
       return maxUsage;
     }
     return Math.max(maxUsage - usages.get(user), 0);
@@ -233,40 +250,41 @@ public class DiscountCode {
   @NotNull
   public ApplicableType applicableShop(@NotNull final UUID uuid, @NotNull final Shop shop) {
     // permission test
-    if(!shop.playerAuthorize(uuid, Main.instance, "discount_code_use")) {
+    if (!shop.playerAuthorize(uuid, Main.instance, "discount_code_use")) {
       return ApplicableType.NO_PERMISSION;
     }
-    if(isExpired()) {
+    if (isExpired()) {
       return ApplicableType.EXPIRED;
     }
     int usage = 0;
-    if(usages.containsKey(uuid)) {
+    if (usages.containsKey(uuid)) {
       usage = usages.get(uuid);
     }
-    if(usage + 1 > maxUsage) {
+    if (usage + 1 > maxUsage) {
       return ApplicableType.REACHED_THE_LIMIT;
     }
-    final ApplicableType type = switch(codeType) {
-      case SPECIFIC_SHOPS -> {
-        if(shopScope.contains(shop.getShopId())) {
-          yield ApplicableType.APPLICABLE;
-        } else {
-          yield ApplicableType.NOT_APPLICABLE;
-        }
-      }
-      case PLAYER_ALL_SHOPS -> {
-        if(owner.equals(shop.getOwner().getUniqueId())) {
-          yield ApplicableType.APPLICABLE;
-        } else {
-          yield ApplicableType.NOT_APPLICABLE;
-        }
-      }
-      case SERVER_ALL_SHOPS -> ApplicableType.APPLICABLE;
-    };
-    if(type != ApplicableType.APPLICABLE) {
+    final ApplicableType type =
+        switch (codeType) {
+          case SPECIFIC_SHOPS -> {
+            if (shopScope.contains(shop.getShopId())) {
+              yield ApplicableType.APPLICABLE;
+            } else {
+              yield ApplicableType.NOT_APPLICABLE;
+            }
+          }
+          case PLAYER_ALL_SHOPS -> {
+            if (owner.equals(shop.getOwner().getUniqueId())) {
+              yield ApplicableType.APPLICABLE;
+            } else {
+              yield ApplicableType.NOT_APPLICABLE;
+            }
+          }
+          case SERVER_ALL_SHOPS -> ApplicableType.APPLICABLE;
+        };
+    if (type != ApplicableType.APPLICABLE) {
       return type;
     }
-    if(this.threshold != -1) {
+    if (this.threshold != -1) {
       return ApplicableType.APPLICABLE_WITH_THRESHOLD;
     }
     return ApplicableType.APPLICABLE;
@@ -275,18 +293,18 @@ public class DiscountCode {
   @NotNull
   public String saveToString() {
 
-    final DiscountCodeData data = new DiscountCodeData(
+    final DiscountCodeData data =
+        new DiscountCodeData(
             owner,
             code,
             codeType,
-            rate instanceof PercentageDiscountRate? RateType.PERCENTAGE : RateType.FIXED,
+            rate instanceof PercentageDiscountRate ? RateType.PERCENTAGE : RateType.FIXED,
             JsonUtil.getGson().toJson(rate),
             expiredTime,
             threshold,
             maxUsage,
             usages,
-            shopScope
-    );
+            shopScope);
     return JsonUtil.getGson().toJson(data);
   }
 
@@ -299,29 +317,46 @@ public class DiscountCode {
   @Override
   public boolean equals(final Object o) {
 
-    if(this == o) {
+    if (this == o) {
       return true;
     }
-    if(!(o instanceof final DiscountCode that)) {
+    if (!(o instanceof final DiscountCode that)) {
       return false;
     }
-    return maxUsage == that.maxUsage && Double.compare(that.threshold, threshold) == 0 && expiredTime == that.expiredTime && code.equals(that.code) && owner.equals(that.owner) && shopScope.equals(that.shopScope) && codeType == that.codeType && rate.equals(that.rate);
+    return maxUsage == that.maxUsage
+        && Double.compare(that.threshold, threshold) == 0
+        && expiredTime == that.expiredTime
+        && code.equals(that.code)
+        && owner.equals(that.owner)
+        && shopScope.equals(that.shopScope)
+        && codeType == that.codeType
+        && rate.equals(that.rate);
   }
 
   @Override
   public String toString() {
 
-    return "DiscountCode{" +
-           "code='" + code + '\'' +
-           ", owner=" + owner +
-           ", usages=" + usages +
-           ", shopScope=" + shopScope +
-           ", codeType=" + codeType +
-           ", rate=" + rate +
-           ", maxUsage=" + maxUsage +
-           ", threshold=" + threshold +
-           ", expiredTime=" + expiredTime +
-           '}';
+    return "DiscountCode{"
+        + "code='"
+        + code
+        + '\''
+        + ", owner="
+        + owner
+        + ", usages="
+        + usages
+        + ", shopScope="
+        + shopScope
+        + ", codeType="
+        + codeType
+        + ", rate="
+        + rate
+        + ", maxUsage="
+        + maxUsage
+        + ", threshold="
+        + threshold
+        + ", expiredTime="
+        + expiredTime
+        + '}';
   }
 
   public interface DiscountRate {
@@ -330,7 +365,6 @@ public class DiscountCode {
      * Apply the discount to the price
      *
      * @param price price
-     *
      * @return discounted price
      */
     double apply(double price);
@@ -355,9 +389,12 @@ public class DiscountCode {
     }
 
     @Override
-    public @NotNull Component format(@NotNull final CommandSender sender, @NotNull final TextManager textManager) {
+    public @NotNull Component format(
+        @NotNull final CommandSender sender, @NotNull final TextManager textManager) {
 
-      return textManager.of(sender, "addon.discount.fixed-off", String.format("%.2f", rate)).forLocale();
+      return textManager
+          .of(sender, "addon.discount.fixed-off", String.format("%.2f", rate))
+          .forLocale();
     }
   }
 
@@ -367,10 +404,10 @@ public class DiscountCode {
 
     public PercentageDiscountRate(final double percent) {
 
-      if(percent > 1.0d) {
+      if (percent > 1.0d) {
         throw new IllegalArgumentException("The percent must be less than 1.0");
       }
-      if(percent < 0.0d) {
+      if (percent < 0.0d) {
         throw new IllegalArgumentException("The percent must be bigger then 0.0");
       }
       this.percent = percent;
@@ -383,9 +420,12 @@ public class DiscountCode {
     }
 
     @Override
-    public @NotNull Component format(@NotNull final CommandSender sender, @NotNull final TextManager textManager) {
+    public @NotNull Component format(
+        @NotNull final CommandSender sender, @NotNull final TextManager textManager) {
 
-      return textManager.of(sender, "addon.discount.percentage-off", CalculateUtil.multiply(percent, 100)).forLocale();
+      return textManager
+          .of(sender, "addon.discount.percentage-off", CalculateUtil.multiply(percent, 100))
+          .forLocale();
     }
   }
 }

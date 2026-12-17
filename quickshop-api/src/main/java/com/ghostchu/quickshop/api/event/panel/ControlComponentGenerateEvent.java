@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.panel;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -38,8 +39,11 @@ public class ControlComponentGenerateEvent extends PhasedEvent {
   protected ControlComponent old;
   protected ControlComponent updated;
 
-  public ControlComponentGenerateEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                                       final QUser user, final ControlComponent old) {
+  public ControlComponentGenerateEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final QUser user,
+      final ControlComponent old) {
 
     super(phase);
     this.shop = shop;
@@ -48,8 +52,12 @@ public class ControlComponentGenerateEvent extends PhasedEvent {
     this.updated = old;
   }
 
-  public ControlComponentGenerateEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                                       final QUser user, final ControlComponent old, final ControlComponent updated) {
+  public ControlComponentGenerateEvent(
+      final @NotNull Phase phase,
+      final @NotNull Shop shop,
+      final QUser user,
+      final ControlComponent old,
+      final ControlComponent updated) {
 
     super(phase);
     this.shop = shop;
@@ -62,7 +70,6 @@ public class ControlComponentGenerateEvent extends PhasedEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
@@ -76,13 +83,13 @@ public class ControlComponentGenerateEvent extends PhasedEvent {
    * updated value.
    *
    * @param newPhase The new phase for the cloned ControlComponentGenerateEvent
-   * @param old      The old value for the cloned ControlComponentGenerateEvent
-   * @param updated  The updated value for the cloned ControlComponentGenerateEvent
-   *
+   * @param old The old value for the cloned ControlComponentGenerateEvent
+   * @param updated The updated value for the cloned ControlComponentGenerateEvent
    * @return A new instance of ControlComponentGenerateEvent with the specified newPhase, old, and
-   * updated values
+   *     updated values
    */
-  public ControlComponentGenerateEvent clone(final Phase newPhase, final ControlComponent old, final ControlComponent updated) {
+  public ControlComponentGenerateEvent clone(
+      final Phase newPhase, final ControlComponent old, final ControlComponent updated) {
 
     return new ControlComponentGenerateEvent(newPhase, shop, user, old, updated);
   }
@@ -111,11 +118,11 @@ public class ControlComponentGenerateEvent extends PhasedEvent {
    * Checks if the ControlComponent can be updated based on the current phase.
    *
    * @return the updated ControlComponent if the phase allows updates, otherwise returns the old
-   * ControlComponent
+   *     ControlComponent
    */
   public ControlComponent updated() {
 
-    if(!phase.allowUpdate()) {
+    if (!phase.allowUpdate()) {
 
       return old;
     }
@@ -130,7 +137,7 @@ public class ControlComponentGenerateEvent extends PhasedEvent {
    */
   public void updated(final ControlComponent updated) {
 
-    if(!phase.allowUpdate()) {
+    if (!phase.allowUpdate()) {
 
       return;
     }

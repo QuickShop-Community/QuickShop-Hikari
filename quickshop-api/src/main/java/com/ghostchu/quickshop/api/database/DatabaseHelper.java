@@ -6,19 +6,16 @@ import com.ghostchu.quickshop.api.database.bean.ShopRecord;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.cache.ShopInventoryCountCache;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import org.apache.commons.lang3.tuple.Triple;
 import org.bukkit.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.sql.SQLException;
-import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-
-/**
- * Processing and handle most things about database ;)
- */
+/** Processing and handle most things about database ;) */
 public interface DatabaseHelper {
 
   /**
@@ -48,9 +45,7 @@ public interface DatabaseHelper {
    * Create a shop record in database
    *
    * @param dataId The data Id that shop id point to
-   *
    * @return The shop id
-   *
    * @throws SQLException something going wrong
    */
   CompletableFuture<Long> createShop(long dataId);
@@ -58,9 +53,8 @@ public interface DatabaseHelper {
   /**
    * Creates a shop mapping that mapping a location to specific shop record id
    *
-   * @param shopId   The shop record id
+   * @param shopId The shop record id
    * @param location The shop location
-   *
    * @throws SQLException something going wrong
    */
   CompletableFuture<@NotNull Void> createShopMap(long shopId, @NotNull Location location);
@@ -69,9 +63,7 @@ public interface DatabaseHelper {
    * Query and getting the data record by data Id
    *
    * @param dataId The data Id
-   *
    * @return The data record, null for not exists
-   *
    * @throws SQLException something going wrong
    */
   @NotNull
@@ -98,7 +90,6 @@ public interface DatabaseHelper {
    */
   CompletableFuture<@Nullable String> getPlayerName(@NotNull UUID uuid);
 
-
   /**
    * Async gets the player last use username from database
    *
@@ -117,7 +108,14 @@ public interface DatabaseHelper {
   @NotNull
   CompletableFuture<@NotNull Integer> insertMetricRecord(@NotNull ShopMetricRecord recordEntry);
 
-  void insertTransactionRecord(@Nullable UUID from, @Nullable UUID to, double amount, @Nullable String currency, double taxAmount, @Nullable UUID taxAccount, @Nullable String error);
+  void insertTransactionRecord(
+      @Nullable UUID from,
+      @Nullable UUID to,
+      double amount,
+      @Nullable String currency,
+      double taxAmount,
+      @Nullable UUID taxAccount,
+      @Nullable String error);
 
   @NotNull
   List<ShopRecord> listShops(boolean deleteIfCorrupt);
@@ -138,23 +136,26 @@ public interface DatabaseHelper {
   @NotNull
   List<String> listTags(@NotNull UUID tagger, @NotNull Long shopId);
 
-  CompletableFuture<@Nullable Integer> tagShop(@NotNull UUID tagger, @NotNull Long shopId, @NotNull String tag);
+  CompletableFuture<@Nullable Integer> tagShop(
+      @NotNull UUID tagger, @NotNull Long shopId, @NotNull String tag);
 
   CompletableFuture<@Nullable Integer> removeAllShopTags(@NotNull Long shopId);
 
   CompletableFuture<@Nullable Integer> removeAllTagsBy(@NotNull UUID tagger);
 
-  CompletableFuture<@Nullable Integer> removeShopTag(@NotNull UUID tagger, @NotNull Long shopId, @NotNull String tag);
+  CompletableFuture<@Nullable Integer> removeShopTag(
+      @NotNull UUID tagger, @NotNull Long shopId, @NotNull String tag);
 
-  CompletableFuture<@Nullable Integer> removeAllShopTagsBy(@NotNull UUID tagger, @NotNull Long shopId);
+  CompletableFuture<@Nullable Integer> removeAllShopTagsBy(
+      @NotNull UUID tagger, @NotNull Long shopId);
 
-  CompletableFuture<@Nullable Integer> removeTagFromShops(@NotNull UUID tagger, @NotNull String tag);
+  CompletableFuture<@Nullable Integer> removeTagFromShops(
+      @NotNull UUID tagger, @NotNull String tag);
 
   /**
    * Locate a shop record from database by shop record id
    *
    * @param shopId The shop record id
-   *
    * @return The shop record
    */
   @NotNull
@@ -164,10 +165,9 @@ public interface DatabaseHelper {
    * Locate a shop record from database by location
    *
    * @param world The shop world
-   * @param x     The shop X
-   * @param y     The shop Y
-   * @param z     The shop Z
-   *
+   * @param x The shop X
+   * @param y The shop Y
+   * @param z The shop Z
    * @return The shop record id
    */
   CompletableFuture<Long> locateShopId(@NotNull String world, int x, int y, int z);
@@ -188,14 +188,13 @@ public interface DatabaseHelper {
   @NotNull
   CompletableFuture<@NotNull Integer> removeShop(long shopId);
 
-
   /**
    * Remove a shop data mapping record from database
    *
    * @param world Shop world
-   * @param x     Shop X
-   * @param y     Shop Y
-   * @param z     Shop Z
+   * @param x Shop X
+   * @param y Shop Y
+   * @param z Shop Z
    */
   @NotNull
   CompletableFuture<@NotNull Integer> removeShopMap(@NotNull String world, int x, int y, int z);
@@ -203,18 +202,18 @@ public interface DatabaseHelper {
   /**
    * Create a transaction message record and save into database
    *
-   * @param player  Target player
+   * @param player Target player
    * @param message The message content
-   * @param time    System time
+   * @param time System time
    */
   @NotNull
-  CompletableFuture<@NotNull Integer> saveOfflineTransactionMessage(@NotNull UUID player, @NotNull String message, long time);
+  CompletableFuture<@NotNull Integer> saveOfflineTransactionMessage(
+      @NotNull UUID player, @NotNull String message, long time);
 
   /**
    * Select all messages that saved in the database
    *
    * @return Query result set
-   *
    * @throws SQLException Any errors related to SQL Errors
    */
   @NotNull
@@ -232,32 +231,33 @@ public interface DatabaseHelper {
    * Select specific table content
    *
    * @return Query result set
-   *
    * @throws SQLException Any errors related to SQL Errors
    */
   @NotNull
   SQLQuery selectTable(@NotNull String table) throws SQLException;
 
-  CompletableFuture<Integer> updatePlayerProfile(@NotNull UUID uuid, @Nullable String locale, @NotNull String username);
+  CompletableFuture<Integer> updatePlayerProfile(
+      @NotNull UUID uuid, @Nullable String locale, @NotNull String username);
 
   /**
    * Update player profiles in batch
    *
    * @param uuidLocaleUsername left=uuid, middle=locale, right=username
-   *
    * @return Future
    */
-  CompletableFuture<Integer> updatePlayerProfileInBatch(List<Triple<UUID, String, String>> uuidLocaleUsername);
+  CompletableFuture<Integer> updatePlayerProfileInBatch(
+      List<Triple<UUID, String, String>> uuidLocaleUsername);
 
   /**
    * Update inventory data to external cache table
    *
    * @param shopId The shop record id
-   * @param space  The inventory space
-   * @param stock  The inventory stock
+   * @param space The inventory space
+   * @param stock The inventory stock
    */
   @NotNull
-  CompletableFuture<@NotNull Integer> updateExternalInventoryProfileCache(long shopId, int space, int stock);
+  CompletableFuture<@NotNull Integer> updateExternalInventoryProfileCache(
+      long shopId, int space, int stock);
 
   /**
    * Update the shop profile to database

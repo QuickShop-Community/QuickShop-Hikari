@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings.type.benefit;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -21,9 +22,8 @@ import com.ghostchu.quickshop.api.event.Phase;
 import com.ghostchu.quickshop.api.event.settings.ShopSettingEvent;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.Shop;
-import org.jetbrains.annotations.NotNull;
-
 import java.math.BigDecimal;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * ShopBenefitRemoveEvent represents an event triggered when a benefit is removed from a shop.
@@ -36,64 +36,85 @@ public class ShopBenefitRemoveEvent extends ShopSettingEvent<BigDecimal> {
 
   private final QUser user;
 
-  public ShopBenefitRemoveEvent(@NotNull final Phase phase, @NotNull final Shop shop, @NotNull final QUser user, @NotNull final BigDecimal benefit) {
+  public ShopBenefitRemoveEvent(
+      @NotNull final Phase phase,
+      @NotNull final Shop shop,
+      @NotNull final QUser user,
+      @NotNull final BigDecimal benefit) {
 
     super(phase, shop, benefit);
 
     this.user = user;
   }
 
-  public ShopBenefitRemoveEvent(@NotNull final Phase phase, @NotNull final Shop shop, @NotNull final QUser user, @NotNull final BigDecimal benefit, @NotNull final BigDecimal updated) {
+  public ShopBenefitRemoveEvent(
+      @NotNull final Phase phase,
+      @NotNull final Shop shop,
+      @NotNull final QUser user,
+      @NotNull final BigDecimal benefit,
+      @NotNull final BigDecimal updated) {
 
     super(phase, shop, benefit, updated);
 
     this.user = user;
   }
 
-  public static ShopBenefitRemoveEvent PRE(final @NotNull Shop shop, final @NotNull QUser user,
-                                           final BigDecimal old) {
+  public static ShopBenefitRemoveEvent PRE(
+      final @NotNull Shop shop, final @NotNull QUser user, final BigDecimal old) {
 
     return new ShopBenefitRemoveEvent(Phase.PRE, shop, user, old);
   }
 
-  public static ShopBenefitRemoveEvent PRE(final @NotNull Shop shop, final @NotNull QUser user,
-                                           final BigDecimal old, final BigDecimal updated) {
+  public static ShopBenefitRemoveEvent PRE(
+      final @NotNull Shop shop,
+      final @NotNull QUser user,
+      final BigDecimal old,
+      final BigDecimal updated) {
 
     return new ShopBenefitRemoveEvent(Phase.PRE, shop, user, updated);
   }
 
-  public static ShopBenefitRemoveEvent MAIN(final @NotNull Shop shop, final @NotNull QUser user,
-                                            final BigDecimal old) {
+  public static ShopBenefitRemoveEvent MAIN(
+      final @NotNull Shop shop, final @NotNull QUser user, final BigDecimal old) {
 
     return new ShopBenefitRemoveEvent(Phase.MAIN, shop, user, old);
   }
 
-  public static ShopBenefitRemoveEvent MAIN(final @NotNull Shop shop, final @NotNull QUser user,
-                                            final BigDecimal old, final BigDecimal updated) {
+  public static ShopBenefitRemoveEvent MAIN(
+      final @NotNull Shop shop,
+      final @NotNull QUser user,
+      final BigDecimal old,
+      final BigDecimal updated) {
 
     return new ShopBenefitRemoveEvent(Phase.MAIN, shop, user, updated);
   }
 
-  public static ShopBenefitRemoveEvent POST(final @NotNull Shop shop, final @NotNull QUser user,
-                                            final BigDecimal old) {
+  public static ShopBenefitRemoveEvent POST(
+      final @NotNull Shop shop, final @NotNull QUser user, final BigDecimal old) {
 
     return new ShopBenefitRemoveEvent(Phase.POST, shop, user, old);
   }
 
-  public static ShopBenefitRemoveEvent POST(final @NotNull Shop shop, final @NotNull QUser user,
-                                            final BigDecimal old, final BigDecimal updated) {
+  public static ShopBenefitRemoveEvent POST(
+      final @NotNull Shop shop,
+      final @NotNull QUser user,
+      final BigDecimal old,
+      final BigDecimal updated) {
 
     return new ShopBenefitRemoveEvent(Phase.POST, shop, user, updated);
   }
 
-  public static ShopBenefitRemoveEvent RETRIEVE(final @NotNull Shop shop, final @NotNull QUser user,
-                                                final BigDecimal old) {
+  public static ShopBenefitRemoveEvent RETRIEVE(
+      final @NotNull Shop shop, final @NotNull QUser user, final BigDecimal old) {
 
     return new ShopBenefitRemoveEvent(Phase.RETRIEVE, shop, user, old);
   }
 
-  public static ShopBenefitRemoveEvent RETRIEVE(final @NotNull Shop shop, final @NotNull QUser user,
-                                                final BigDecimal old, final BigDecimal updated) {
+  public static ShopBenefitRemoveEvent RETRIEVE(
+      final @NotNull Shop shop,
+      final @NotNull QUser user,
+      final BigDecimal old,
+      final BigDecimal updated) {
 
     return new ShopBenefitRemoveEvent(Phase.RETRIEVE, shop, user, updated);
   }
@@ -107,13 +128,12 @@ public class ShopBenefitRemoveEvent extends ShopSettingEvent<BigDecimal> {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
   public ShopBenefitRemoveEvent clone(final Phase newPhase) {
 
-    if(this.updated != null) {
+    if (this.updated != null) {
 
       return new ShopBenefitRemoveEvent(newPhase, this.shop, this.user, this.old, this.updated);
     }
@@ -126,13 +146,13 @@ public class ShopBenefitRemoveEvent extends ShopSettingEvent<BigDecimal> {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   @Override
-  public ShopBenefitRemoveEvent clone(final Phase newPhase, final BigDecimal old, final BigDecimal updated) {
+  public ShopBenefitRemoveEvent clone(
+      final Phase newPhase, final BigDecimal old, final BigDecimal updated) {
 
     return new ShopBenefitRemoveEvent(newPhase, this.shop, this.user, old);
   }

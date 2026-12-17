@@ -19,7 +19,6 @@ package com.ghostchu.quickshop.api.shop;
  */
 
 import com.ghostchu.quickshop.api.database.ShopOperationEnum;
-
 import java.util.concurrent.CompletableFuture;
 
 /**
@@ -52,8 +51,7 @@ public interface IShopType {
   String translationKey();
 
   /**
-   * Retrieves the translation key associated with the trading functionality
-   * in the shop.
+   * Retrieves the translation key associated with the trading functionality in the shop.
    *
    * @return a String representing the translation key for trading.
    */

@@ -3,10 +3,6 @@ package com.ghostchu.quickshop.watcher;
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.tcoded.folialib.wrapper.task.WrappedTask;
-import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream;
-import org.apache.commons.compress.compressors.gzip.GzipParameters;
-import org.jetbrains.annotations.NotNull;
-
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -23,11 +19,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.Iterator;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream;
+import org.apache.commons.compress.compressors.gzip.GzipParameters;
+import org.jetbrains.annotations.NotNull;
 
 public class LogWatcher implements AutoCloseable, Runnable {
 
-  private static final DateTimeFormatter DATETIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS").withZone(ZoneId.systemDefault());
-  private static final DateTimeFormatter LOG_FILE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.systemDefault());
+  private static final DateTimeFormatter DATETIME_FORMATTER =
+      DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS").withZone(ZoneId.systemDefault());
+  private static final DateTimeFormatter LOG_FILE_FORMATTER =
+      DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneId.systemDefault());
   private final Queue<String> logs = new ConcurrentLinkedQueue<>();
 
   private WrappedTask task = null;
@@ -38,29 +39,34 @@ public class LogWatcher implements AutoCloseable, Runnable {
 
     try {
       boolean deleteFailed = false;
-      if(!log.exists()) {
+      if (!log.exists()) {
         //noinspection ResultOfMethodCallIgnored
         log.getParentFile().mkdirs();
         //noinspection ResultOfMethodCallIgnored
         log.createNewFile();
       } else {
-        if((log.length() / 1024f / 1024f) > plugin.getConfig().getDouble("logging.file-size")) {
+        if ((log.length() / 1024f / 1024f) > plugin.getConfig().getDouble("logging.file-size")) {
           final Path logPath = plugin.getDataFolder().toPath().resolve("logs");
           Files.createDirectories(logPath);
-          //Find a available name
+          // Find a available name
           Path targetPath;
           int i = 1;
           do {
-            targetPath = logPath.resolve(ZonedDateTime.now().format(LOG_FILE_FORMATTER) + "-" + i + ".log.gz");
+            targetPath =
+                logPath.resolve(
+                    ZonedDateTime.now().format(LOG_FILE_FORMATTER) + "-" + i + ".log.gz");
             i++;
-          } while(Files.exists(targetPath));
+          } while (Files.exists(targetPath));
           Files.createFile(targetPath);
           final GzipParameters gzipParameters = new GzipParameters();
           gzipParameters.setFilename(log.getName());
-          try(final GzipCompressorOutputStream archiveOutputStream = new GzipCompressorOutputStream(new BufferedOutputStream(new FileOutputStream(targetPath.toFile())), gzipParameters)) {
+          try (final GzipCompressorOutputStream archiveOutputStream =
+              new GzipCompressorOutputStream(
+                  new BufferedOutputStream(new FileOutputStream(targetPath.toFile())),
+                  gzipParameters)) {
             Files.copy(log.toPath(), archiveOutputStream);
             archiveOutputStream.finish();
-            if(log.delete()) {
+            if (log.delete()) {
               //noinspection ResultOfMethodCallIgnored
               log.createNewFile();
             } else {
@@ -70,17 +76,17 @@ public class LogWatcher implements AutoCloseable, Runnable {
         }
       }
       final FileWriter logFileWriter;
-      if(deleteFailed) {
-        //If could not delete, just override it
+      if (deleteFailed) {
+        // If could not delete, just override it
         logFileWriter = new FileWriter(log, false);
       } else {
-        //Otherwise append
+        // Otherwise append
         logFileWriter = new FileWriter(log, true);
       }
       printWriter = new PrintWriter(logFileWriter);
-    } catch(final FileNotFoundException e) {
+    } catch (final FileNotFoundException e) {
       plugin.logger().error("Log file was not found!", e);
-    } catch(final IOException e) {
+    } catch (final IOException e) {
       plugin.logger().error("Could not create the log file!", e);
     }
   }
@@ -93,10 +99,10 @@ public class LogWatcher implements AutoCloseable, Runnable {
   public void stop() {
 
     try {
-      if(task != null && !task.isCancelled()) {
+      if (task != null && !task.isCancelled()) {
         task.cancel();
       }
-    } catch(final IllegalStateException ex) {
+    } catch (final IllegalStateException ex) {
       Log.debug("Task already cancelled " + ex.getMessage());
     }
   }
@@ -104,7 +110,7 @@ public class LogWatcher implements AutoCloseable, Runnable {
   @Override
   public void close() {
 
-    if(printWriter != null) {
+    if (printWriter != null) {
       printWriter.flush();
       printWriter.close();
     }
@@ -118,17 +124,16 @@ public class LogWatcher implements AutoCloseable, Runnable {
   @Override
   public void run() {
 
-    if(printWriter == null) {
-      //Waiting for init
+    if (printWriter == null) {
+      // Waiting for init
       return;
     }
     final Iterator<String> iterator = logs.iterator();
-    while(iterator.hasNext()) {
+    while (iterator.hasNext()) {
       final String log = iterator.next();
       printWriter.println(log);
       iterator.remove();
     }
     printWriter.flush();
   }
-
 }

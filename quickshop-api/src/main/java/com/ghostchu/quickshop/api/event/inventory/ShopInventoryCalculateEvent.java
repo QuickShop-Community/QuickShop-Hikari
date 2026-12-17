@@ -3,9 +3,7 @@ package com.ghostchu.quickshop.api.event.inventory;
 import com.ghostchu.quickshop.api.event.AbstractQSEvent;
 import com.ghostchu.quickshop.api.shop.Shop;
 
-/**
- * Fire when shop inventory space/stock calculating.
- */
+/** Fire when shop inventory space/stock calculating. */
 public class ShopInventoryCalculateEvent extends AbstractQSEvent {
 
   private final Shop shop;
@@ -52,16 +50,16 @@ public class ShopInventoryCalculateEvent extends AbstractQSEvent {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopInventoryCalculateEvent)) return false;
-    final ShopInventoryCalculateEvent other = (ShopInventoryCalculateEvent)o;
-    if(!other.canEqual((Object)this)) return false;
-    if(!super.equals(o)) return false;
-    if(this.getSpace() != other.getSpace()) return false;
-    if(this.getStock() != other.getStock()) return false;
+    if (o == this) return true;
+    if (!(o instanceof ShopInventoryCalculateEvent)) return false;
+    final ShopInventoryCalculateEvent other = (ShopInventoryCalculateEvent) o;
+    if (!other.canEqual((Object) this)) return false;
+    if (!super.equals(o)) return false;
+    if (this.getSpace() != other.getSpace()) return false;
+    if (this.getStock() != other.getStock()) return false;
     final Object thisShop = this.getShop();
     final Object otherShop = other.getShop();
-    if(thisShop == null? otherShop != null : !thisShop.equals(otherShop)) return false;
+    if (thisShop == null ? otherShop != null : !thisShop.equals(otherShop)) return false;
     return true;
   }
 
@@ -78,13 +76,19 @@ public class ShopInventoryCalculateEvent extends AbstractQSEvent {
     result = result * PRIME + this.getSpace();
     result = result * PRIME + this.getStock();
     final Object shopValue = this.getShop();
-    result = result * PRIME + (shopValue == null? 43 : shopValue.hashCode());
+    result = result * PRIME + (shopValue == null ? 43 : shopValue.hashCode());
     return result;
   }
 
   @Override
   public String toString() {
 
-    return "ShopInventoryCalculateEvent(shop=" + this.getShop() + ", space=" + this.getSpace() + ", stock=" + this.getStock() + ")";
+    return "ShopInventoryCalculateEvent(shop="
+        + this.getShop()
+        + ", space="
+        + this.getSpace()
+        + ", stock="
+        + this.getStock()
+        + ")";
   }
 }

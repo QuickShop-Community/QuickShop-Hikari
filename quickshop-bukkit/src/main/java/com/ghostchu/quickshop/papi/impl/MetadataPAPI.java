@@ -26,14 +26,13 @@ public class MetadataPAPI implements PAPISubHandler {
   public String handle0(@NotNull final OfflinePlayer player, @NotNull final String paramsTrimmed) {
 
     final String[] args = paramsTrimmed.split("_");
-    if(args.length < 1) {
+    if (args.length < 1) {
       return null;
     }
-    return switch(args[0]) {
+    return switch (args[0]) {
       case "fork" -> plugin.getFork();
       case "version" -> plugin.getVersion();
       default -> null;
     };
   }
-
 }

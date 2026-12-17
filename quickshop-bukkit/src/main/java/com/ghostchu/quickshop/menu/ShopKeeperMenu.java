@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.menu;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2024 Daniel "creatorfromhell" Vidmar
@@ -38,12 +39,18 @@ public class ShopKeeperMenu extends QuickShopMenu {
   public ShopKeeperMenu() {
 
     // Load rows from config or use default (4 rows for modern layout)
-    final GuiConfig.MenuConfig menuConfig = QuickShop.getInstance().getGuiConfig().getMenuConfig("keeper");
-    this.rows = (menuConfig != null? menuConfig.getRows() : 4);
+    final GuiConfig.MenuConfig menuConfig =
+        QuickShop.getInstance().getGuiConfig().getMenuConfig("keeper");
+    this.rows = (menuConfig != null ? menuConfig.getRows() : 4);
     this.name = "qs:keeper";
     this.title = "Shop Keeper";
 
-    setOpen((open)->open.getMenu().setTitle(QuickShopMenu.getTitle(open.getPlayer().identifier(), menuConfig, this.title, null)));
+    setOpen(
+        (open) ->
+            open.getMenu()
+                .setTitle(
+                    QuickShopMenu.getTitle(
+                        open.getPlayer().identifier(), menuConfig, this.title, null)));
 
     addPage(new MainPage());
   }

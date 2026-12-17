@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.general;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -33,7 +34,8 @@ public class ShopItemMatchEvent extends AbstractQSEvent {
   protected final ItemStack comparison;
   protected boolean matches = false;
 
-  public ShopItemMatchEvent(@Nullable final ItemStack original, @Nullable final ItemStack comparison) {
+  public ShopItemMatchEvent(
+      @Nullable final ItemStack original, @Nullable final ItemStack comparison) {
 
     this.original = original;
     this.comparison = comparison;

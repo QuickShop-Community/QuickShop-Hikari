@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.packet.send;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -38,9 +39,10 @@ public class PacketHandlerSendSpawnEvent<T> extends PacketHandlerEvent implement
   private boolean cancelled;
   private @Nullable Component cancelReason;
 
-  public PacketHandlerSendSpawnEvent(final PacketHandler<?> packetHandler,
-                                     final PacketFactory<T> packetFactory,
-                                     final T spawnPacket) {
+  public PacketHandlerSendSpawnEvent(
+      final PacketHandler<?> packetHandler,
+      final PacketFactory<T> packetFactory,
+      final T spawnPacket) {
 
     super(packetHandler);
 

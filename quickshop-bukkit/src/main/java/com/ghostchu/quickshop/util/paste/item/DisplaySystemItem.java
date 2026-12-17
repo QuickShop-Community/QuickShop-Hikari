@@ -31,5 +31,4 @@ public class DisplaySystemItem implements SubPasteItem {
 
     return "Display Item Manager";
   }
-
 }

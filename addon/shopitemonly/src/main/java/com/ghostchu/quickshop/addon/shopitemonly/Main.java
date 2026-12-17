@@ -2,6 +2,8 @@ package com.ghostchu.quickshop.addon.shopitemonly;
 
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.shop.Shop;
+import java.util.ArrayList;
+import java.util.List;
 import net.tnemc.menu.core.manager.MenuManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -17,9 +19,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public final class Main extends JavaPlugin implements Listener {
 
   static Main instance;
@@ -34,7 +33,7 @@ public final class Main extends JavaPlugin implements Listener {
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
   }
 
   @Override
@@ -45,68 +44,70 @@ public final class Main extends JavaPlugin implements Listener {
     Bukkit.getPluginManager().registerEvents(this, this);
   }
 
-
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void invClose(final InventoryCloseEvent event) {
 
-    if(MenuManager.instance().inMenu(event.getPlayer().getUniqueId())) {
-      //if the player is in a quickshop-based menu we don't care about it.
+    if (MenuManager.instance().inMenu(event.getPlayer().getUniqueId())) {
+      // if the player is in a quickshop-based menu we don't care about it.
       return;
     }
 
     final Inventory inventory = event.getInventory();
-    if(inventory == null) {
+    if (inventory == null) {
       return;
     }
     final Location invLocation = inventory.getLocation();
-    if(invLocation == null) {
+    if (invLocation == null) {
       return;
     }
     final Shop shop = plugin.getShopManager().getShopIncludeAttached(invLocation);
-    if(shop == null) {
+    if (shop == null) {
       return;
     }
     final List<ItemStack> pendingForRemoval = new ArrayList<>();
-    for(final ItemStack stack : inventory.getStorageContents()) {
-      if(stack == null) {
+    for (final ItemStack stack : inventory.getStorageContents()) {
+      if (stack == null) {
         continue;
       }
-      if(stack.getType() == Material.AIR) {
+      if (stack.getType() == Material.AIR) {
         continue;
       }
-      if(shop.matches(stack)) {
+      if (shop.matches(stack)) {
         continue;
       }
       pendingForRemoval.add(stack);
     }
-    if(pendingForRemoval.isEmpty()) {
+    if (pendingForRemoval.isEmpty()) {
       return;
     }
-    for(final ItemStack item : pendingForRemoval) {
+    for (final ItemStack item : pendingForRemoval) {
       inventory.remove(item);
       invLocation.getWorld().dropItemNaturally(invLocation.add(0, 1, 0), item);
     }
-    plugin.text().of(event.getPlayer(), "addon.shopitemonly.message", pendingForRemoval.size()).send();
+    plugin
+        .text()
+        .of(event.getPlayer(), "addon.shopitemonly.message", pendingForRemoval.size())
+        .send();
   }
-
 
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void invMove(final InventoryMoveItemEvent event) {
 
-    if(event.getDestination() == null) { //Stupid CMIGUI plugin
+    if (event.getDestination() == null) { // Stupid CMIGUI plugin
       return;
     }
-    if(event.getDestination().getLocation() == null) {
+    if (event.getDestination().getLocation() == null) {
       return;
     }
-    final Shop shop = plugin.getShopManager().getShopIncludeAttached(event.getDestination().getLocation());
-    if(shop == null) {
+    final Shop shop =
+        plugin.getShopManager().getShopIncludeAttached(event.getDestination().getLocation());
+    if (shop == null) {
       return;
     }
-    if(event.getItem().getType() == Material.AIR) {
+    if (event.getItem().getType() == Material.AIR) {
       return;
     }
-    if(shop.matches(event.getItem())) {
+    if (shop.matches(event.getItem())) {
       return;
     }
     event.setCancelled(true);

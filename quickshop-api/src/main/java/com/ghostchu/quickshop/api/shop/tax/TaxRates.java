@@ -19,16 +19,15 @@ package com.ghostchu.quickshop.api.shop.tax;
  */
 
 /**
- * Provides a container for managing tax rates applied to both the interactor
- * and the owner during a transaction in the shop.
+ * Provides a container for managing tax rates applied to both the interactor and the owner during a
+ * transaction in the shop.
  *
- * This class stores and manages the tax rates for the interactor (e.g., the user
- * interacting with the shop) and the owner (e.g., the owner of the shop).
- * It includes methods to retrieve and modify these rates as well as to check
- * if taxes are applied to either party.
+ * <p>This class stores and manages the tax rates for the interactor (e.g., the user interacting
+ * with the shop) and the owner (e.g., the owner of the shop). It includes methods to retrieve and
+ * modify these rates as well as to check if taxes are applied to either party.
  *
- * Instances of this class are primarily used to encapsulate tax rates when
- * calculating taxes using a {@link TaxProvider}.
+ * <p>Instances of this class are primarily used to encapsulate tax rates when calculating taxes
+ * using a {@link TaxProvider}.
  *
  * @author creatorfromhell
  * @since 6.2.0.11

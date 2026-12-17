@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 
 public interface RankLimiter {
 
-
   int getShopLimit(@NotNull QUser p);
 
   boolean isLimit();

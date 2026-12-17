@@ -1,6 +1,5 @@
 package com.ghostchu.quickshop.shop.controlpanel.component;
 
-
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -54,42 +53,49 @@ public class InventoryComponent implements ControlComponent {
    * Checks if the provided Player can interact with the given Shop.
    *
    * @param sender The Player object requesting interaction.
-   * @param shop   The Shop object to check interaction with.
-   *
+   * @param shop The Shop object to check interaction with.
    * @return True if the Player can interact with the Shop, false otherwise.
    */
   @Override
-  public boolean applies(final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
+  public boolean applies(
+      final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
 
-    if(shop.isUnlimited()) {
+    if (shop.isUnlimited()) {
       return false;
     }
 
-    if(!QuickShop.getInstance().getConfig().getBoolean("shop.lock")) {
+    if (!QuickShop.getInstance().getConfig().getBoolean("shop.lock")) {
       return true;
     }
 
     return shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.ACCESS_INVENTORY)
-           || QuickShop.getInstance().perm().hasPermission(sender, "quickshop.other.open");
+        || QuickShop.getInstance().perm().hasPermission(sender, "quickshop.other.open");
   }
 
   /**
    * Generates a Component based on the player and shop provided.
    *
    * @param sender The Player object representing who triggered the generation.
-   * @param shop   The Shop object representing the shop for which components are being generated.
-   *
+   * @param shop The Shop object representing the shop for which components are being generated.
    * @return A Component object based on the provided player and shop.
    */
   @Override
-  public Component generate(final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
+  public Component generate(
+      final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
 
-    final Component text = ((QuickShop)plugin).text().of(sender, "controlpanel.inventory").forLocale();
-    final Component hoverText = ((QuickShop)plugin).text().of(sender, "controlpanel.inventory-hover").forLocale();
+    final Component text =
+        ((QuickShop) plugin).text().of(sender, "controlpanel.inventory").forLocale();
+    final Component hoverText =
+        ((QuickShop) plugin).text().of(sender, "controlpanel.inventory-hover").forLocale();
 
-    final String clickCommand = MsgUtil.fillArgs("/{0} {1} {2}", ((QuickShop)plugin).getMainCommand(), ((QuickShop)plugin).getCommandPrefix("silentinventory"), shop.getRuntimeRandomUniqueId().toString());
+    final String clickCommand =
+        MsgUtil.fillArgs(
+            "/{0} {1} {2}",
+            ((QuickShop) plugin).getMainCommand(),
+            ((QuickShop) plugin).getCommandPrefix("silentinventory"),
+            shop.getRuntimeRandomUniqueId().toString());
 
     return text.hoverEvent(HoverEvent.showText(hoverText))
-            .clickEvent(ClickEvent.runCommand(clickCommand));
+        .clickEvent(ClickEvent.runCommand(clickCommand));
   }
 }

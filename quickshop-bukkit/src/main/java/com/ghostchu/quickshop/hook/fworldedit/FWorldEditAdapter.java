@@ -18,7 +18,7 @@ public class FWorldEditAdapter implements Listener {
 
   public FWorldEditAdapter() {
 
-    this.worldEditPlugin = (WorldEditPlugin)Bukkit.getPluginManager().getPlugin("WorldEdit");
+    this.worldEditPlugin = (WorldEditPlugin) Bukkit.getPluginManager().getPlugin("WorldEdit");
     Bukkit.getPluginManager().registerEvents(this, QuickShop.getInstance().getJavaPlugin());
   }
 
@@ -28,18 +28,17 @@ public class FWorldEditAdapter implements Listener {
     final Actor actor = event.getActor();
     final World world = event.getWorld();
 
-    if(actor == null) {
+    if (actor == null) {
       return;
     }
 
     final String version = worldEditPlugin.getPluginMeta().getVersion();
-    //check if version is greater than 2.11.0
+    // check if version is greater than 2.11.0
     final boolean isLegacy = new Semver(version).isLowerThanOrEqualTo("2.11.0");
 
+    if (event.getStage() == EditSession.Stage.BEFORE_HISTORY) {
 
-    if(event.getStage() == EditSession.Stage.BEFORE_HISTORY) {
-
-      if(isLegacy) {
+      if (isLegacy) {
         event.getExtent().addProcessor(new ShopProcessorLegacy(world));
       } else {
         event.getExtent().addProcessor(new ShopProcessor(world));
@@ -56,5 +55,4 @@ public class FWorldEditAdapter implements Listener {
 
     worldEditPlugin.getWorldEdit().getEventBus().unregister(this);
   }
-
 }

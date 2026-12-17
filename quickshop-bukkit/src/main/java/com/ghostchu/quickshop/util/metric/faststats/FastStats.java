@@ -39,6 +39,7 @@ public class FastStats implements MetricPlatform<Metric> {
 
     this.collector = collector;
   }
+
   /**
    * Retrieves the unique identifier for the project associated with this MetricPlatform.
    *
@@ -74,7 +75,7 @@ public class FastStats implements MetricPlatform<Metric> {
    * type associated with this MetricPlatform.
    *
    * @param metric the metric of type {@code T} to be added; must not be null and should conform to
-   *               the expectations of the underlying system or validation logic.
+   *     the expectations of the underlying system or validation logic.
    */
   @Override
   public void addMetric(final Metric metric) {

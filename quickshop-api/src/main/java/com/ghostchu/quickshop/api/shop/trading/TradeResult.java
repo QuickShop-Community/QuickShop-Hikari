@@ -19,9 +19,8 @@ package com.ghostchu.quickshop.api.shop.trading;
  */
 
 import com.ghostchu.quickshop.api.shop.InventoryTransaction;
-import org.jetbrains.annotations.Nullable;
-
 import java.math.BigDecimal;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * TradeResult
@@ -29,8 +28,16 @@ import java.math.BigDecimal;
  * @author creatorfromhell
  * @since 6.3.0.0
  */
-public record TradeResult(boolean success, TradeType tradeType, @Nullable InventoryTransaction transaction, int requestedAmount, int tradedAmount,
-                          BigDecimal unitPrice, BigDecimal totalPrice, BigDecimal actorTax,
-                          BigDecimal ownerTax, @Nullable TradeFailureReason failureReason,
-                          @Nullable String messageKey, @Nullable String debugMessage) {
-}
+public record TradeResult(
+    boolean success,
+    TradeType tradeType,
+    @Nullable InventoryTransaction transaction,
+    int requestedAmount,
+    int tradedAmount,
+    BigDecimal unitPrice,
+    BigDecimal totalPrice,
+    BigDecimal actorTax,
+    BigDecimal ownerTax,
+    @Nullable TradeFailureReason failureReason,
+    @Nullable String messageKey,
+    @Nullable String debugMessage) {}

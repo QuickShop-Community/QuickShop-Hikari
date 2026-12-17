@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.economy;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -17,11 +18,10 @@ package com.ghostchu.quickshop.api.economy;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.util.Map;
 import java.util.Optional;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * EconomyManager
@@ -49,9 +49,8 @@ public interface EconomyManager {
    * Retrieves an Optional instance of EconomyProvider associated with the given id.
    *
    * @param id The unique identifier of the EconomyProvider to retrieve.
-   *
    * @return An Optional instance containing the EconomyProvider if found, or an empty Optional if
-   * not found.
+   *     not found.
    */
   Optional<EconomyProvider> provider(final @NotNull String id);
 

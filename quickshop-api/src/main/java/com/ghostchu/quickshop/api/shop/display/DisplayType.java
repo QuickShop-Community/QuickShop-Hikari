@@ -1,10 +1,9 @@
 package com.ghostchu.quickshop.api.shop.display;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import org.jetbrains.annotations.NotNull;
 
 public enum DisplayType {
   /*
@@ -12,7 +11,7 @@ public enum DisplayType {
    * ARMORSTAND = USE ARMORSTAND DISPLAY
    * VIRTUALITEM = USE VIRTUAL DROPPED ITEM (CLIENT SIDE)
    * */
-  //REALITEM(0),
+  // REALITEM(0),
   //  ARMORSTAND(1),
   VIRTUALITEM(2),
   DISPLAY_ENTITY(3),
@@ -22,7 +21,7 @@ public enum DisplayType {
 
   static {
     final Map<Integer, DisplayType> map = new HashMap<>(values().length);
-    for(final DisplayType type : values()) {
+    for (final DisplayType type : values()) {
       map.put(type.id, type);
     }
     TYPE_MAP = Collections.unmodifiableMap(map);

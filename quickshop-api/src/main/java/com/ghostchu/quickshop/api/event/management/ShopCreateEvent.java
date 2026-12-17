@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.management;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -33,11 +34,11 @@ import org.jetbrains.annotations.Nullable;
  */
 public class ShopCreateEvent extends ShopEvent {
 
-
   protected final QUser user;
   protected final Location location;
 
-  public ShopCreateEvent(final @Nullable Shop shop, final @NotNull QUser user, final @NotNull Location location) {
+  public ShopCreateEvent(
+      final @Nullable Shop shop, final @NotNull QUser user, final @NotNull Location location) {
 
     super(shop);
 
@@ -45,7 +46,11 @@ public class ShopCreateEvent extends ShopEvent {
     this.location = location;
   }
 
-  public ShopCreateEvent(final Phase phase, final @Nullable Shop shop, final @NotNull QUser user, final @NotNull Location location) {
+  public ShopCreateEvent(
+      final Phase phase,
+      final @Nullable Shop shop,
+      final @NotNull QUser user,
+      final @NotNull Location location) {
 
     super(phase, shop);
 
@@ -67,7 +72,6 @@ public class ShopCreateEvent extends ShopEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override

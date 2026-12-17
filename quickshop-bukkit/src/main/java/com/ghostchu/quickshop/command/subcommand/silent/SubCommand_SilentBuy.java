@@ -1,5 +1,7 @@
 package com.ghostchu.quickshop.command.subcommand.silent;
 
+import static com.ghostchu.quickshop.shop.SimpleShopManager.BUYING_TYPE;
+
 import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.api.command.CommandParser;
 import com.ghostchu.quickshop.api.shop.Shop;
@@ -10,9 +12,6 @@ import com.ghostchu.quickshop.util.Util;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
-import static com.ghostchu.quickshop.shop.SimpleShopManager.BUYING_TYPE;
-
-
 public class SubCommand_SilentBuy extends SubCommand_SilentBase {
 
   public SubCommand_SilentBuy(final QuickShop plugin) {
@@ -21,15 +20,16 @@ public class SubCommand_SilentBuy extends SubCommand_SilentBase {
   }
 
   @Override
-  protected void doSilentCommand(final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
+  protected void doSilentCommand(
+      final Player sender, @NotNull final Shop shop, @NotNull final CommandParser parser) {
 
-    if(!shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.SET_SHOPTYPE)
-       && !plugin.perm().hasPermission(sender, "quickshop.create.admin")) {
+    if (!shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.SET_SHOPTYPE)
+        && !plugin.perm().hasPermission(sender, "quickshop.create.admin")) {
       plugin.text().of(sender, "not-permission").send();
       return;
     }
 
-    if(!ShopUtil.canChangeShopType(plugin, sender, shop, BUYING_TYPE)) {
+    if (!ShopUtil.canChangeShopType(plugin, sender, shop, BUYING_TYPE)) {
       return;
     }
     shop.shopType(BUYING_TYPE);

@@ -6,6 +6,7 @@ paperApi = "1.21-R0.1-SNAPSHOT"
 paperApiPinned = "1.21.4-R0.1-SNAPSHOT"
 shadow = "9.6.1"
 versionsPlugin = "0.51.0"
+spotless = "8.1.0"
 
 commonsLang3 = "3.18.0"
 gson = "2.13.1"
@@ -100,3 +101,4 @@ worldedit-bukkit = { module = "com.sk89q.worldedit:worldedit-bukkit", version.re
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 versions = { id = "com.github.ben-manes.versions", version.ref = "versionsPlugin" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

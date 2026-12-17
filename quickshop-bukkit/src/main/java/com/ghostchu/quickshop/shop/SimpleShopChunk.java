@@ -2,16 +2,14 @@ package com.ghostchu.quickshop.shop;
 
 import com.ghostchu.quickshop.api.shop.ShopChunk;
 import it.unimi.dsi.fastutil.HashCommon;
+import java.util.Objects;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
-
 public class SimpleShopChunk implements ShopChunk {
 
-  @NotNull
-  private final String world;
+  @NotNull private final String world;
 
   private final int x;
 
@@ -27,7 +25,8 @@ public class SimpleShopChunk implements ShopChunk {
   @NotNull
   public static ShopChunk fromLocation(@NotNull final Location location) {
 
-    return new SimpleShopChunk(location.getWorld().getName(), location.getBlockX() >> 4, location.getBlockZ() >> 4);
+    return new SimpleShopChunk(
+        location.getWorld().getName(), location.getBlockX() >> 4, location.getBlockZ() >> 4);
   }
 
   @Override
@@ -64,11 +63,11 @@ public class SimpleShopChunk implements ShopChunk {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof SimpleShopChunk other)) return false;
+    if (o == this) return true;
+    if (!(o instanceof SimpleShopChunk other)) return false;
     return this.getX() == other.getX()
-           && this.getZ() == other.getZ()
-           && Objects.equals(this.getWorld(), other.getWorld());
+        && this.getZ() == other.getZ()
+        && Objects.equals(this.getWorld(), other.getWorld());
   }
 
   @Override
@@ -80,6 +79,12 @@ public class SimpleShopChunk implements ShopChunk {
   @Override
   public String toString() {
 
-    return "SimpleShopChunk(world=" + this.getWorld() + ", x=" + this.getX() + ", z=" + this.getZ() + ")";
+    return "SimpleShopChunk(world="
+        + this.getWorld()
+        + ", x="
+        + this.getX()
+        + ", z="
+        + this.getZ()
+        + ")";
   }
 }

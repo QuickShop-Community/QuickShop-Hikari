@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.compatibility.matcherplus.matchers.impl;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -35,25 +36,26 @@ public class AdvancedItemsCheck implements ItemCheck {
    * Check if this check applies to the specified ItemStack
    *
    * @param stack the ItemStack to check
-   *
    * @return true if the check applies to the ItemStack, otherwise false
    */
   @Override
   public boolean applies(final @Nullable ItemStack stack) {
 
-    if(stack == null || stack.getItemMeta() == null) {
+    if (stack == null || stack.getItemMeta() == null) {
 
       return false;
     }
-    return stack.getItemMeta().getPersistentDataContainer().has(new NamespacedKey("advanceditems", "advanceditem"), PersistentDataType.STRING);
+    return stack
+        .getItemMeta()
+        .getPersistentDataContainer()
+        .has(new NamespacedKey("advanceditems", "advanceditem"), PersistentDataType.STRING);
   }
 
   /**
    * Checks if two ItemStack objects match each other.
    *
-   * @param stack   the first ItemStack to compare
+   * @param stack the first ItemStack to compare
    * @param compare the second ItemStack to compare
-   *
    * @return true if the two ItemStack objects match, false otherwise
    */
   @Override
@@ -67,8 +69,11 @@ public class AdvancedItemsCheck implements ItemCheck {
 
   public String itemData(final ItemStack stack) {
 
-    if(stack.getItemMeta() != null) {
-      return stack.getItemMeta().getPersistentDataContainer().get(new NamespacedKey("advanceditems", "advanceditem"), PersistentDataType.STRING);
+    if (stack.getItemMeta() != null) {
+      return stack
+          .getItemMeta()
+          .getPersistentDataContainer()
+          .get(new NamespacedKey("advanceditems", "advanceditem"), PersistentDataType.STRING);
     }
     return null;
   }

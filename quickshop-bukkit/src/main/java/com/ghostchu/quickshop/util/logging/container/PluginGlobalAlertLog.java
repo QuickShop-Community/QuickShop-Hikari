@@ -25,9 +25,9 @@ public class PluginGlobalAlertLog {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof PluginGlobalAlertLog)) return false;
-    final PluginGlobalAlertLog other = (PluginGlobalAlertLog)o;
+    if (o == this) return true;
+    if (!(o instanceof PluginGlobalAlertLog)) return false;
+    final PluginGlobalAlertLog other = (PluginGlobalAlertLog) o;
     return Objects.equals(this.getContent(), other.getContent());
   }
 

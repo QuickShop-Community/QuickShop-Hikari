@@ -26,31 +26,20 @@ package com.ghostchu.quickshop.api.event;
  */
 public enum Phase {
 
-  /**
-   * Represents the Pre phase, which happens before an action occurs on object/value.
-   */
+  /** Represents the Pre phase, which happens before an action occurs on object/value. */
   PRE(false, false),
 
-  /**
-   * Represents the Pre phase, which happens before an action occurs on object/value.
-   */
+  /** Represents the Pre phase, which happens before an action occurs on object/value. */
   PRE_CANCELLABLE(false, true),
 
-  /**
-   * Represents the main phase, which is when the action is occurring.
-   */
+  /** Represents the main phase, which is when the action is occurring. */
   MAIN(true, true),
 
-  /**
-   * Represents the post phase, which happens after the action occurs.
-   */
+  /** Represents the post phase, which happens after the action occurs. */
   POST(false, false),
 
-  /**
-   * Represents the retrieval phase, which happens when calls are made to get an object/value
-   */
+  /** Represents the retrieval phase, which happens when calls are made to get an object/value */
   RETRIEVE(true, false);
-
 
   private final boolean allowUpdate;
   private final boolean cancellable;

@@ -16,6 +16,10 @@ import com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermissionGroup;
 import github.scarsz.discordsrv.api.commands.PluginSlashCommand;
 import github.scarsz.discordsrv.api.commands.SlashCommandProvider;
 import github.scarsz.discordsrv.dependencies.jda.api.entities.MessageEmbed;
+import java.sql.SQLException;
+import java.util.Collections;
+import java.util.Set;
+import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -24,11 +28,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
-
-import java.sql.SQLException;
-import java.util.Collections;
-import java.util.Set;
-import java.util.logging.Level;
 
 public class Main extends JavaPlugin implements Listener, SlashCommandProvider {
 
@@ -40,7 +39,7 @@ public class Main extends JavaPlugin implements Listener, SlashCommandProvider {
   public void sendModeratorChannelMessage(@NotNull final MessageEmbed embed) {
 
     final String channelId = getConfig().getString("moderator-channel", "000000000000000000");
-    if("000000000000000000".equals(channelId)) {
+    if ("000000000000000000".equals(channelId)) {
       return;
     }
     jdaWrapper.sendChannelMessage(channelId, embed);
@@ -66,23 +65,43 @@ public class Main extends JavaPlugin implements Listener, SlashCommandProvider {
     manager.register(new MessageRepository(quickshop));
     factory = new MessageFactory(quickshop, manager);
     this.jdaWrapper = new DiscordSRVWrapper();
-    quickshop.getShopPermissionManager().registerPermission(BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "discordalert");
-    quickshop.getShopPermissionManager().registerPermission(BuiltInShopPermissionGroup.ADMINISTRATOR.getNamespacedNode(), this, "discordalert");
+    quickshop
+        .getShopPermissionManager()
+        .registerPermission(
+            BuiltInShopPermissionGroup.STAFF.getNamespacedNode(), this, "discordalert");
+    quickshop
+        .getShopPermissionManager()
+        .registerPermission(
+            BuiltInShopPermissionGroup.ADMINISTRATOR.getNamespacedNode(), this, "discordalert");
     try {
-      this.databaseHelper = new DiscordDatabaseHelper(this, quickshop.getSqlManager(), quickshop.getDbPrefix());
-    } catch(final SQLException e) {
-      getLogger().log(Level.SEVERE, "Failed to connect to database, please check your database settings.", e);
+      this.databaseHelper =
+          new DiscordDatabaseHelper(this, quickshop.getSqlManager(), quickshop.getDbPrefix());
+    } catch (final SQLException e) {
+      getLogger()
+          .log(
+              Level.SEVERE,
+              "Failed to connect to database, please check your database settings.",
+              e);
       Bukkit.getPluginManager().disablePlugin(this);
       return;
     }
-    quickshop.getCommandManager().registerCmd(CommandContainer.builder()
-                                                      .permission("quickshopaddon.discord.use")
-                                                      .description((locale)->quickshop.text().of("addon.discord.commands.discord.description")
-                                                              .forLocale(locale)).prefix("discord").executor(new SubCommand_Discord(quickshop, this)).build());
+    quickshop
+        .getCommandManager()
+        .registerCmd(
+            CommandContainer.builder()
+                .permission("quickshopaddon.discord.use")
+                .description(
+                    (locale) ->
+                        quickshop
+                            .text()
+                            .of("addon.discord.commands.discord.description")
+                            .forLocale(locale))
+                .prefix("discord")
+                .executor(new SubCommand_Discord(quickshop, this))
+                .build());
     Bukkit.getPluginManager().registerEvents(this, this);
     Bukkit.getPluginManager().registerEvents(new QuickShopEventListener(this), this);
   }
-
 
   public MessageFactory getFactory() {
 
@@ -99,7 +118,6 @@ public class Main extends JavaPlugin implements Listener, SlashCommandProvider {
     return getConfig().getBoolean("features." + feature.getConfigNode(), true);
   }
 
-
   public DiscordDatabaseHelper getDatabaseHelper() {
 
     return databaseHelper;
@@ -110,18 +128,17 @@ public class Main extends JavaPlugin implements Listener, SlashCommandProvider {
 
     super.saveDefaultConfig();
     // perform configuration upgrade
-    if(getConfig().getInt("config-version") != 2) {
+    if (getConfig().getInt("config-version") != 2) {
       getConfig().set("moderator-channel", "000000000000000000");
       getConfig().set("config-version", 2);
       saveConfig();
     }
   }
 
-
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
   }
 
   @EventHandler(ignoreCancelled = true, priority = EventPriority.MONITOR)
@@ -129,5 +146,4 @@ public class Main extends JavaPlugin implements Listener, SlashCommandProvider {
 
     reloadConfig();
   }
-
 }

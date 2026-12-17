@@ -13,12 +13,8 @@ public class Timer {
   private long passedTime;
   private boolean isPaused = false;
 
-  /**
-   * Create a empty timer, use setTimer to start
-   */
-  public Timer() {
-
-  }
+  /** Create a empty timer, use setTimer to start */
+  public Timer() {}
 
   /**
    * Create a empty timer, auto start if autoStart is true
@@ -27,7 +23,7 @@ public class Timer {
    */
   public Timer(final boolean autoStart) {
 
-    if(autoStart) {
+    if (autoStart) {
       start();
     }
   }
@@ -42,9 +38,7 @@ public class Timer {
     this.startTime = startTime;
   }
 
-  /**
-   * Start the timer. Time Unit: ms
-   */
+  /** Start the timer. Time Unit: ms */
   public void start() {
 
     this.startTime = System.currentTimeMillis();
@@ -55,7 +49,6 @@ public class Timer {
    * Return how long time running after a specified time. THIS NOT WILL DESTORY AND STOP THE TIMER
    *
    * @param atTime The specified time
-   *
    * @return time
    */
   public long getPassedTimeOffsetFrom(final long atTime) {
@@ -63,9 +56,7 @@ public class Timer {
     return (atTime - startTime) + passedTime;
   }
 
-  /**
-   * Pause the timer. Time Unit: ms
-   */
+  /** Pause the timer. Time Unit: ms */
   public void pause() {
 
     this.passedTime = getPassedTime();
@@ -79,19 +70,17 @@ public class Timer {
    */
   public long getPassedTime() {
 
-    if(isPaused) {
+    if (isPaused) {
       return passedTime;
     } else {
       return System.currentTimeMillis() - startTime;
     }
   }
 
-  /**
-   * Resume the timer. Time Unit: ms
-   */
+  /** Resume the timer. Time Unit: ms */
   public void resume() {
 
-    if(isPaused) {
+    if (isPaused) {
       this.startTime = System.currentTimeMillis() - passedTime;
       passedTime = 0;
       isPaused = false;
@@ -113,11 +102,10 @@ public class Timer {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof Timer)) return false;
-    final Timer other = (Timer)o;
-    return this.startTime == other.startTime
-           && this.isPaused == other.isPaused;
+    if (o == this) return true;
+    if (!(o instanceof Timer)) return false;
+    final Timer other = (Timer) o;
+    return this.startTime == other.startTime && this.isPaused == other.isPaused;
   }
 
   @Override
@@ -129,6 +117,12 @@ public class Timer {
   @Override
   public String toString() {
 
-    return "Timer(startTime=" + this.startTime + ", passedTime=" + this.getPassedTime() + ", isPaused=" + this.isPaused + ")";
+    return "Timer(startTime="
+        + this.startTime
+        + ", passedTime="
+        + this.getPassedTime()
+        + ", isPaused="
+        + this.isPaused
+        + ")";
   }
 }

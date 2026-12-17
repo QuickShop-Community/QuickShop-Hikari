@@ -4,7 +4,6 @@ package com.ghostchu.quickshop.api.event;
  * Trigger while a calendar data was changed by Calendar Watcher. Useful for quickshop simple
  * scheduler.
  */
-
 public class CalendarEvent extends AbstractQSEvent {
 
   private CalendarTriggerType calendarTriggerType;
@@ -15,20 +14,29 @@ public class CalendarEvent extends AbstractQSEvent {
   }
 
   public enum CalendarTriggerType {
-    NOTHING_CHANGED, SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, YEAR;
+    NOTHING_CHANGED,
+    SECOND,
+    MINUTE,
+    HOUR,
+    DAY,
+    WEEK,
+    MONTH,
+    YEAR;
   }
 
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof CalendarEvent)) return false;
-    final CalendarEvent other = (CalendarEvent)o;
-    if(!other.canEqual((Object)this)) return false;
-    if(!super.equals(o)) return false;
+    if (o == this) return true;
+    if (!(o instanceof CalendarEvent)) return false;
+    final CalendarEvent other = (CalendarEvent) o;
+    if (!other.canEqual((Object) this)) return false;
+    if (!super.equals(o)) return false;
     final Object thisCalendarTriggerType = this.getCalendarTriggerType();
     final Object otherCalendarTriggerType = other.getCalendarTriggerType();
-    if(thisCalendarTriggerType == null? otherCalendarTriggerType != null : !thisCalendarTriggerType.equals(otherCalendarTriggerType)) {
+    if (thisCalendarTriggerType == null
+        ? otherCalendarTriggerType != null
+        : !thisCalendarTriggerType.equals(otherCalendarTriggerType)) {
       return false;
     }
     return true;
@@ -45,7 +53,9 @@ public class CalendarEvent extends AbstractQSEvent {
     final int PRIME = 59;
     int result = super.hashCode();
     final Object calendarTriggerTypeValue = this.getCalendarTriggerType();
-    result = result * PRIME + (calendarTriggerTypeValue == null? 43 : calendarTriggerTypeValue.hashCode());
+    result =
+        result * PRIME
+            + (calendarTriggerTypeValue == null ? 43 : calendarTriggerTypeValue.hashCode());
     return result;
   }
 

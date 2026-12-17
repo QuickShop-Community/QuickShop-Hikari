@@ -2,6 +2,12 @@ package com.ghostchu.quickshop.platform.paper;
 
 import com.ghostchu.quickshop.common.util.QuickSLF4JLogger;
 import com.ghostchu.quickshop.platform.Platform;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
@@ -23,13 +29,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
-import java.util.ArrayList;
-import java.util.Base64;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 @SuppressWarnings("removal")
 public class PaperPlatform implements Platform {
 
@@ -41,9 +40,7 @@ public class PaperPlatform implements Platform {
   }
 
   @Override
-  public void shutdown() {
-
-  }
+  public void shutdown() {}
 
   @Override
   public @NotNull String encodeStack(@NotNull final ItemStack stack) {
@@ -53,7 +50,7 @@ public class PaperPlatform implements Platform {
 
   @Override
   public @Nullable ItemStack decodeStack(@NotNull final String serialized) {
-    if(serialized.isEmpty()) {
+    if (serialized.isEmpty()) {
 
       return null;
     }
@@ -71,29 +68,28 @@ public class PaperPlatform implements Platform {
   public @NotNull Component getDisplayName(@NotNull final ItemMeta meta) {
 
     final Component displayName = meta.displayName();
-    if(displayName != null) {
+    if (displayName != null) {
       return displayName;
     }
 
     try {
-      if(meta.hasItemName()) {
+      if (meta.hasItemName()) {
         return meta.itemName();
       }
-    } catch(final NoSuchMethodError ignore) {
-      //old version
+    } catch (final NoSuchMethodError ignore) {
+      // old version
     }
 
     try {
       final Component customName = meta.customName();
-      if(customName != null) {
+      if (customName != null) {
         return customName;
       }
-    } catch(final NoSuchMethodError ignore) {
-      //old version
+    } catch (final NoSuchMethodError ignore) {
+      // old version
     }
     return Component.empty();
   }
-
 
   @Override
   public @NotNull Component getLine(@NotNull final Sign sign, final int line) {
@@ -120,7 +116,8 @@ public class PaperPlatform implements Platform {
   }
 
   @Override
-  public @NotNull Component setItemStackHoverEvent(@NotNull final Component oldComponent, @NotNull final ItemStack stack) {
+  public @NotNull Component setItemStackHoverEvent(
+      @NotNull final Component oldComponent, @NotNull final ItemStack stack) {
 
     return oldComponent.hoverEvent(stack.asHoverEvent());
   }
@@ -165,7 +162,7 @@ public class PaperPlatform implements Platform {
     String key;
     try {
       key = material.translationKey();
-    } catch(final Throwable error) {
+    } catch (final Throwable error) {
       key = material.getTranslationKey();
     }
     return postProcessingTranslationKey(key);
@@ -177,7 +174,7 @@ public class PaperPlatform implements Platform {
     String key;
     try {
       key = type.translationKey();
-    } catch(final Throwable error) {
+    } catch (final Throwable error) {
       key = type.getTranslationKey();
     }
     return postProcessingTranslationKey(key);
@@ -203,7 +200,7 @@ public class PaperPlatform implements Platform {
     String key;
     try {
       key = stack.getTranslationKey();
-    } catch(final Throwable error) {
+    } catch (final Throwable error) {
       key = stack.translationKey();
     }
     return postProcessingTranslationKey(key);
@@ -227,7 +224,7 @@ public class PaperPlatform implements Platform {
   public void sendMessage(@NotNull final CommandSender sender, @NotNull final Component component) {
 
     final String serialized = GsonComponentSerializer.gson().serialize(component);
-    if(serialized.toLowerCase().contains("quickshopdontsend")) {
+    if (serialized.toLowerCase().contains("quickshopdontsend")) {
       return;
     }
 
@@ -235,8 +232,13 @@ public class PaperPlatform implements Platform {
   }
 
   @Override
-  public void sendSignTextChange(@NotNull final Player player, @NotNull final Sign sign, final boolean glowing, @Nullable final DyeColor dyeColor, @NotNull final List<Component> components) {
-    if(dyeColor == null) {
+  public void sendSignTextChange(
+      @NotNull final Player player,
+      @NotNull final Sign sign,
+      final boolean glowing,
+      @Nullable final DyeColor dyeColor,
+      @NotNull final List<Component> components) {
+    if (dyeColor == null) {
       player.sendSignChange(sign.getLocation(), components, glowing);
       return;
     }
@@ -261,20 +263,20 @@ public class PaperPlatform implements Platform {
   @Override
   public void setLines(@NotNull final Sign sign, @NotNull final List<Component> component) {
 
-    for(int i = 0; i < Math.min(component.size(), 4); i++) {
+    for (int i = 0; i < Math.min(component.size(), 4); i++) {
       sign.line(i, component.get(i));
     }
     sign.update(true, false);
   }
 
   @Override
-  public void setLore(@NotNull final ItemStack stack, @NotNull final Collection<Component> components) {
+  public void setLore(
+      @NotNull final ItemStack stack, @NotNull final Collection<Component> components) {
 
     final ItemMeta meta = stack.getItemMeta();
     meta.lore(new ArrayList<>(components));
     stack.setItemMeta(meta);
   }
-
 
   @Override
   public void updateTranslationMappingSection(@NotNull final Map<String, String> mapping) {
@@ -287,7 +289,7 @@ public class PaperPlatform implements Platform {
 
     try {
       return parent.getSLF4JLogger();
-    } catch(final Throwable th) {
+    } catch (final Throwable th) {
       return QuickSLF4JLogger.initializeLoggerService(parent.getLogger());
     }
   }

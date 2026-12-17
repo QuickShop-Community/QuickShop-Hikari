@@ -11,7 +11,10 @@ public class ComponentJoiner {
   private Component mainComponent = Component.empty();
   private boolean first = true;
 
-  public ComponentJoiner(@NotNull final Component delimiter, @NotNull final Component prefix, @NotNull final Component suffix) {
+  public ComponentJoiner(
+      @NotNull final Component delimiter,
+      @NotNull final Component prefix,
+      @NotNull final Component suffix) {
 
     this.delimiter = delimiter;
     this.prefix = prefix;
@@ -29,7 +32,7 @@ public class ComponentJoiner {
 
   public void append(@NotNull final Component component) {
 
-    if(first) {
+    if (first) {
       first = false;
     } else {
       mainComponent = mainComponent.append(delimiter);

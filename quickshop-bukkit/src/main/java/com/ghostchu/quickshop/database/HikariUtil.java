@@ -6,22 +6,21 @@ import dev.dejvokep.boostedyaml.block.implementation.Section;
 
 public class HikariUtil {
 
-  private HikariUtil() {
-
-  }
+  private HikariUtil() {}
 
   public static cc.carm.lib.easysql.hikari.HikariConfig createHikariConfig() {
 
-    final cc.carm.lib.easysql.hikari.HikariConfig config = new cc.carm.lib.easysql.hikari.HikariConfig();
+    final cc.carm.lib.easysql.hikari.HikariConfig config =
+        new cc.carm.lib.easysql.hikari.HikariConfig();
     Section section = QuickShop.getInstance().getConfig().getSection("database");
-    if(section == null) {
+    if (section == null) {
       throw new IllegalArgumentException("database section in configuration not found");
     }
     section = section.getSection("properties");
-    if(section == null) {
+    if (section == null) {
       throw new IllegalArgumentException("database.properties section in configuration not found");
     }
-    for(final Object keyObj : section.getKeys()) {
+    for (final Object keyObj : section.getKeys()) {
 
       final String key = String.valueOf(keyObj);
       config.addDataSourceProperty(key, String.valueOf(section.get(key)));

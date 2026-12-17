@@ -2,9 +2,7 @@ package com.ghostchu.quickshop.api.shop;
 
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Result of PriceLimiter check
- */
+/** Result of PriceLimiter check */
 public interface PriceLimiterCheckResult {
 
   /**

@@ -24,9 +24,7 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Parent about all events.
- */
+/** Parent about all events. */
 public abstract class AbstractQSEvent extends Event {
 
   private static final HandlerList HANDLERS = new HandlerList();
@@ -54,7 +52,7 @@ public abstract class AbstractQSEvent extends Event {
   public boolean callCancellableEvent() {
 
     Bukkit.getPluginManager().callEvent(this);
-    if(this instanceof final Cancellable cancellable) {
+    if (this instanceof final Cancellable cancellable) {
 
       return cancellable.isCancelled();
     }
@@ -67,5 +65,4 @@ public abstract class AbstractQSEvent extends Event {
 
     return getHandlerList();
   }
-
 }

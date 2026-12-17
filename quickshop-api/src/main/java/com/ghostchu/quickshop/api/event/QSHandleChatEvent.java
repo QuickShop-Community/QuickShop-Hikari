@@ -51,19 +51,19 @@ public class QSHandleChatEvent extends AbstractQSEvent {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof QSHandleChatEvent)) return false;
-    final QSHandleChatEvent other = (QSHandleChatEvent)o;
-    if(!other.canEqual((Object)this)) return false;
-    if(!super.equals(o)) return false;
+    if (o == this) return true;
+    if (!(o instanceof QSHandleChatEvent)) return false;
+    final QSHandleChatEvent other = (QSHandleChatEvent) o;
+    if (!other.canEqual((Object) this)) return false;
+    if (!super.equals(o)) return false;
     final Object thisSender = this.getSender();
     final Object otherSender = other.getSender();
-    if(thisSender == null? otherSender != null : !thisSender.equals(otherSender)) return false;
+    if (thisSender == null ? otherSender != null : !thisSender.equals(otherSender)) return false;
     final Object thisMessage = this.getMessage();
     final Object otherMessage = other.getMessage();
-    if(thisMessage == null? otherMessage != null : !thisMessage.equals(otherMessage)) {
+    if (thisMessage == null ? otherMessage != null : !thisMessage.equals(otherMessage)) {
       return false;
-  }
+    }
     return true;
   }
 
@@ -78,9 +78,9 @@ public class QSHandleChatEvent extends AbstractQSEvent {
     final int PRIME = 59;
     int result = super.hashCode();
     final Object senderValue = this.getSender();
-    result = result * PRIME + (senderValue == null? 43 : senderValue.hashCode());
+    result = result * PRIME + (senderValue == null ? 43 : senderValue.hashCode());
     final Object messageValue = this.getMessage();
-    result = result * PRIME + (messageValue == null? 43 : messageValue.hashCode());
+    result = result * PRIME + (messageValue == null ? 43 : messageValue.hashCode());
     return result;
   }
 

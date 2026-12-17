@@ -6,9 +6,6 @@ import com.ghostchu.quickshop.util.Util;
 import com.ghostchu.quickshop.util.logger.Log;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -37,6 +34,8 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /*
  * QuickShop-Hikari
@@ -66,29 +65,30 @@ public final class TableZipCsvBackup {
 
   private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-  private static TableSchema readSchemaFromZip(@NotNull final File zipFile, @NotNull final String tableName)
-          throws IOException {
+  private static TableSchema readSchemaFromZip(
+      @NotNull final File zipFile, @NotNull final String tableName) throws IOException {
 
     final String entryName = tableName + ".schema.json";
-    try(final ZipFile zf = new ZipFile(zipFile)) {
+    try (final ZipFile zf = new ZipFile(zipFile)) {
       final ZipEntry entry = zf.getEntry(entryName);
-      if(entry == null) return null;
+      if (entry == null) return null;
 
-      try(final InputStream in = zf.getInputStream(entry);
+      try (final InputStream in = zf.getInputStream(entry);
           final InputStreamReader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
         return GSON.fromJson(reader, TableSchema.class);
       }
     }
   }
 
-  private static Object convertCsvString(final String raw, final ColumnSchema col) throws SQLException {
+  private static Object convertCsvString(final String raw, final ColumnSchema col)
+      throws SQLException {
 
-    if(raw == null) return null;
+    if (raw == null) return null;
     final String s = raw.trim();
-    if(s.isEmpty()) return null;
+    if (s.isEmpty()) return null;
 
     try {
-      switch(col.sqlType) {
+      switch (col.sqlType) {
         case Types.TINYINT:
         case Types.SMALLINT:
         case Types.INTEGER:
@@ -108,10 +108,10 @@ public final class TableZipCsvBackup {
 
         case Types.BIT:
         case Types.BOOLEAN:
-          if(s.equalsIgnoreCase("true") || s.equalsIgnoreCase("yes")) return true;
-          if(s.equalsIgnoreCase("false") || s.equalsIgnoreCase("no")) return false;
-          if(s.equals("1")) return true;
-          if(s.equals("0")) return false;
+          if (s.equalsIgnoreCase("true") || s.equalsIgnoreCase("yes")) return true;
+          if (s.equalsIgnoreCase("false") || s.equalsIgnoreCase("no")) return false;
+          if (s.equals("1")) return true;
+          if (s.equals("0")) return false;
           return Boolean.valueOf(s);
 
         case Types.DATE:
@@ -133,10 +133,19 @@ public final class TableZipCsvBackup {
         default:
           return s;
       }
-    } catch(final Exception ex) {
+    } catch (final Exception ex) {
 
-      throw new SQLException("Failed to convert CSV value '" + s + "' for column '" + col.name
-                             + "' (sqlType=" + col.sqlType + ", typeName=" + col.typeName + ")", ex);
+      throw new SQLException(
+          "Failed to convert CSV value '"
+              + s
+              + "' for column '"
+              + col.name
+              + "' (sqlType="
+              + col.sqlType
+              + ", typeName="
+              + col.typeName
+              + ")",
+          ex);
     }
   }
 
@@ -144,17 +153,20 @@ public final class TableZipCsvBackup {
     try {
       final Instant inst = Instant.parse(s);
       return Timestamp.from(inst);
-    } catch(final Exception ignored) { }
+    } catch (final Exception ignored) {
+    }
 
     try {
       final OffsetDateTime odt = OffsetDateTime.parse(s);
       return Timestamp.from(odt.toInstant());
-    } catch(final Exception ignored) { }
+    } catch (final Exception ignored) {
+    }
 
     try {
       final LocalDateTime ldt = LocalDateTime.parse(s);
       return Timestamp.valueOf(ldt);
-    } catch(final Exception ignored) { }
+    } catch (final Exception ignored) {
+    }
 
     return Timestamp.valueOf(s);
   }
@@ -162,19 +174,19 @@ public final class TableZipCsvBackup {
   public static void exportTables(@NotNull final File zipFile) throws SQLException, IOException {
 
     zipFile.getParentFile().mkdirs();
-    if(!zipFile.exists()) zipFile.createNewFile();
+    if (!zipFile.exists()) zipFile.createNewFile();
 
-    try(final ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zipFile))) {
-      for(final DataTables table : DataTables.values()) {
+    try (final ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zipFile))) {
+      for (final DataTables table : DataTables.values()) {
         Log.debug("Exporting table " + table.name());
 
         final File tableCsv = new File(Util.getCacheFolder(), table.logicalName() + ".csv");
         tableCsv.getParentFile().mkdirs();
-        if(tableCsv.exists()) tableCsv.delete();
+        if (tableCsv.exists()) tableCsv.delete();
         tableCsv.deleteOnExit();
 
         final TableSchema schema;
-        try(final SQLQuery query = table.createQuery().build().execute()) {
+        try (final SQLQuery query = table.createQuery().build().execute()) {
           final ResultSet rs = query.getResultSet();
 
           writeToCSV(rs, tableCsv);
@@ -200,9 +212,10 @@ public final class TableZipCsvBackup {
     }
   }
 
-  public static void importTables(@NotNull final File zipFile) throws SQLException, ClassNotFoundException, IOException {
+  public static void importTables(@NotNull final File zipFile)
+      throws SQLException, ClassNotFoundException, IOException {
 
-    for(final DataTables table : DataTables.values()) {
+    for (final DataTables table : DataTables.values()) {
       Log.debug("Purging table " + table.getName());
       table.purgeTable();
 
@@ -213,59 +226,65 @@ public final class TableZipCsvBackup {
   }
 
   public static void importFromCSV(@NotNull final File zipFile, @NotNull final DataTables table)
-          throws SQLException, ClassNotFoundException, IOException {
-
+      throws SQLException, ClassNotFoundException, IOException {
 
     String csvTableName = table.logicalName();
     TableSchema schema = readSchemaFromZip(zipFile, table.logicalName());
-    if(schema == null) {
+    if (schema == null) {
       csvTableName = table.getName();
       schema = readSchemaFromZip(zipFile, table.getName());
     }
 
-    if(schema == null) {
-      throw new IllegalStateException("Missing schema sidecar for table " + table.getName()
-                                      + " (expected " + table.getName() + ".schema.json in zip)");
+    if (schema == null) {
+      throw new IllegalStateException(
+          "Missing schema sidecar for table "
+              + table.getName()
+              + " (expected "
+              + table.getName()
+              + ".schema.json in zip)");
     }
 
     Log.debug("Loading CsvDriver...");
     Class.forName("org.relique.jdbc.csv.CsvDriver");
 
-    try(final Connection conn = DriverManager.getConnection("jdbc:relique:csv:zip:" + zipFile);
-        final Statement stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
+    try (final Connection conn = DriverManager.getConnection("jdbc:relique:csv:zip:" + zipFile);
+        final Statement stmt =
+            conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
         final ResultSet results = stmt.executeQuery("SELECT * FROM " + csvTableName)) {
 
       final String[] columnNames = schema.columnNames();
-      Log.debug("Schema columns (" + columnNames.length + "): " + CommonUtil.array2String(columnNames));
+      Log.debug(
+          "Schema columns (" + columnNames.length + "): " + CommonUtil.array2String(columnNames));
 
-      while(results.next()) {
+      while (results.next()) {
         final Object[] values = new Object[columnNames.length];
 
-        for(int i = 0; i < columnNames.length; i++) {
+        for (int i = 0; i < columnNames.length; i++) {
           final ColumnSchema col = schema.columns.get(i);
 
           final String raw = results.getString(col.name);
           values[i] = convertCsvString(raw, col);
         }
 
-        Log.debug("Inserting row: " + CommonUtil.array2String(
-                Arrays.stream(values).map(v->v == null? "null" : String.valueOf(v)).toArray(String[]::new)
-                                                             ));
+        Log.debug(
+            "Inserting row: "
+                + CommonUtil.array2String(
+                    Arrays.stream(values)
+                        .map(v -> v == null ? "null" : String.valueOf(v))
+                        .toArray(String[]::new)));
 
-        table.createInsert()
-                .setColumnNames(columnNames)
-                .setParams(values)
-                .execute();
+        table.createInsert().setColumnNames(columnNames).setParams(values).execute();
       }
     }
   }
 
-  public static void writeToCSV(@NotNull final ResultSet set, @NotNull final File csvFile) throws SQLException, IOException {
+  public static void writeToCSV(@NotNull final ResultSet set, @NotNull final File csvFile)
+      throws SQLException, IOException {
 
-    if(!csvFile.getParentFile().exists()) csvFile.getParentFile().mkdirs();
-    if(!csvFile.exists()) csvFile.createNewFile();
+    if (!csvFile.getParentFile().exists()) csvFile.getParentFile().mkdirs();
+    if (!csvFile.exists()) csvFile.createNewFile();
 
-    try(final PrintStream stream = new PrintStream(csvFile)) {
+    try (final PrintStream stream = new PrintStream(csvFile)) {
       Log.debug("Writing to CSV file: " + csvFile.getAbsolutePath());
       writeToCSV(set, stream);
     }
@@ -273,28 +292,29 @@ public final class TableZipCsvBackup {
 
   /**
    * Writes a result set to CSV as-is.
-   * <p>
-   * Do not replace this with {@code CsvDriver#writeToCsv}: for any result set that is not one of
+   *
+   * <p>Do not replace this with {@code CsvDriver#writeToCsv}: for any result set that is not one of
    * csvjdbc's own, that method falls back to its hard-coded {@code UTC} default and re-formats
-   * every timestamp of the connection's own time zone into UTC, which silently shifts all date
-   * and time values (and makes them drift again on every export/import cycle).
+   * every timestamp of the connection's own time zone into UTC, which silently shifts all date and
+   * time values (and makes them drift again on every export/import cycle).
    */
-  public static void writeToCSV(@NotNull final ResultSet set, @NotNull final PrintStream stream) throws SQLException {
+  public static void writeToCSV(@NotNull final ResultSet set, @NotNull final PrintStream stream)
+      throws SQLException {
 
     final ResultSetMetaData meta = set.getMetaData();
     final int columnCount = meta.getColumnCount();
     final StringBuilder line = new StringBuilder();
 
-    for(int i = 1; i <= columnCount; i++) {
-      if(i > 1) line.append(',');
+    for (int i = 1; i <= columnCount; i++) {
+      if (i > 1) line.append(',');
       line.append(escapeCsv(meta.getColumnLabel(i)));
     }
     stream.println(line);
 
-    while(set.next()) {
+    while (set.next()) {
       line.setLength(0);
-      for(int i = 1; i <= columnCount; i++) {
-        if(i > 1) line.append(',');
+      for (int i = 1; i <= columnCount; i++) {
+        if (i > 1) line.append(',');
         line.append(escapeCsv(readCsvValue(set, i, meta.getColumnType(i))));
       }
       stream.println(line);
@@ -302,25 +322,29 @@ public final class TableZipCsvBackup {
     stream.flush();
   }
 
-  private static @Nullable String readCsvValue(@NotNull final ResultSet set, final int index, final int sqlType) throws SQLException {
+  private static @Nullable String readCsvValue(
+      @NotNull final ResultSet set, final int index, final int sqlType) throws SQLException {
 
     final String raw = set.getString(index);
-    if(raw == null) {
+    if (raw == null) {
       return null;
     }
-    if(sqlType == Types.BIT || sqlType == Types.BOOLEAN) {
+    if (sqlType == Types.BIT || sqlType == Types.BOOLEAN) {
       // MySQL returns raw bytes for BIT columns, the importer expects true/false
-      return set.getBoolean(index)? "true" : "false";
+      return set.getBoolean(index) ? "true" : "false";
     }
     return raw;
   }
 
   private static @NotNull String escapeCsv(@Nullable final String value) {
 
-    if(value == null || value.isEmpty()) {
+    if (value == null || value.isEmpty()) {
       return "";
     }
-    if(value.indexOf(',') < 0 && value.indexOf('"') < 0 && value.indexOf('\n') < 0 && value.indexOf('\r') < 0) {
+    if (value.indexOf(',') < 0
+        && value.indexOf('"') < 0
+        && value.indexOf('\n') < 0
+        && value.indexOf('\r') < 0) {
       return value;
     }
     return '"' + value.replace("\"", "\"\"") + '"';
@@ -331,12 +355,13 @@ public final class TableZipCsvBackup {
     public String table;
     public List<ColumnSchema> columns = new ArrayList<>();
 
-    public static TableSchema from(final String tableName, final ResultSetMetaData md) throws SQLException {
+    public static TableSchema from(final String tableName, final ResultSetMetaData md)
+        throws SQLException {
 
       final TableSchema schema = new TableSchema();
       schema.table = tableName;
 
-      for(int i = 1; i <= md.getColumnCount(); i++) {
+      for (int i = 1; i <= md.getColumnCount(); i++) {
         final ColumnSchema col = new ColumnSchema();
         col.name = md.getColumnLabel(i); // label respects aliases; use getColumnName if you prefer
         col.sqlType = md.getColumnType(i);
@@ -352,7 +377,7 @@ public final class TableZipCsvBackup {
     public String[] columnNames() {
 
       final String[] arr = new String[columns.size()];
-      for(int i = 0; i < columns.size(); i++) arr[i] = columns.get(i).name;
+      for (int i = 0; i < columns.size(); i++) arr[i] = columns.get(i).name;
       return arr;
     }
   }

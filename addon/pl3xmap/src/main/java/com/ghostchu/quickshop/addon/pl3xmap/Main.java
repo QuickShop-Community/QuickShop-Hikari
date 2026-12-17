@@ -1,5 +1,7 @@
 package com.ghostchu.quickshop.addon.pl3xmap;
 
+import java.io.File;
+import javax.imageio.ImageIO;
 import net.pl3x.map.core.Pl3xMap;
 import net.pl3x.map.core.event.EventHandler;
 import net.pl3x.map.core.event.EventListener;
@@ -14,9 +16,6 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
-import javax.imageio.ImageIO;
-import java.io.File;
-
 public final class Main extends JavaPlugin implements EventListener, Listener {
 
   public static final String PL3X_KEY = "quickshop-hikari";
@@ -26,7 +25,7 @@ public final class Main extends JavaPlugin implements EventListener, Listener {
 
   private ShopMarkerManager manager = null;
 
-  //our configs
+  // our configs
   private boolean layerEnabled = false;
   private String layerName = "QuickShop-Hikari Shops";
   private int layerPriority = 99;
@@ -47,7 +46,7 @@ public final class Main extends JavaPlugin implements EventListener, Listener {
   @Override
   public void onDisable() {
 
-    HandlerList.unregisterAll((Plugin)this);
+    HandlerList.unregisterAll((Plugin) this);
   }
 
   @Override
@@ -68,14 +67,16 @@ public final class Main extends JavaPlugin implements EventListener, Listener {
 
     this.manager = new ShopMarkerManager();
 
-    if(this.layerEnabled) {
+    if (this.layerEnabled) {
 
-      if(this.useCustomIcon) {
+      if (this.useCustomIcon) {
         try {
 
           final File file = new File(this.getDataFolder(), this.icon);
-          Pl3xMap.api().getIconRegistry().register(new IconImage(PL3X_ICON_KEY, ImageIO.read(file), "png"));
-        } catch(final Exception ignore) {
+          Pl3xMap.api()
+              .getIconRegistry()
+              .register(new IconImage(PL3X_ICON_KEY, ImageIO.read(file), "png"));
+        } catch (final Exception ignore) {
 
           getLogger().warning("Failed to load icon file: " + this.icon);
         }
@@ -89,7 +90,7 @@ public final class Main extends JavaPlugin implements EventListener, Listener {
 
   @EventHandler
   public void onServerLoaded(@NotNull final ServerLoadedEvent event) {
-    if(!this.layerEnabled) {
+    if (!this.layerEnabled) {
       return;
     }
 
@@ -98,7 +99,7 @@ public final class Main extends JavaPlugin implements EventListener, Listener {
 
   @EventHandler
   public void onWorldLoaded(@NotNull final WorldLoadedEvent event) {
-    if(!this.layerEnabled) {
+    if (!this.layerEnabled) {
       return;
     }
 
@@ -107,7 +108,7 @@ public final class Main extends JavaPlugin implements EventListener, Listener {
 
   @EventHandler
   public void onWorldUnloaded(@NotNull final WorldUnloadedEvent event) {
-    if(!this.layerEnabled || manager == null) {
+    if (!this.layerEnabled || manager == null) {
       return;
     }
 
@@ -116,11 +117,12 @@ public final class Main extends JavaPlugin implements EventListener, Listener {
       this.manager.clearWorld(event.getWorld().getName());
 
       event.getWorld().getLayerRegistry().unregister(PL3X_KEY);
-    } catch (final Throwable ignore) {}
+    } catch (final Throwable ignore) {
+    }
   }
 
   private void registerWorld(@NotNull final World world) {
-    if(manager == null) {
+    if (manager == null) {
       return;
     }
 

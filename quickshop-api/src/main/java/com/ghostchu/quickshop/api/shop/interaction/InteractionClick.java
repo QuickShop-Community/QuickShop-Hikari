@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.shop.interaction;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -24,7 +25,6 @@ package com.ghostchu.quickshop.api.shop.interaction;
  * @since 6.2.0.11
  */
 public enum InteractionClick {
-
   SHOPBLOCK,
   CONTAINER,
   SIGN,

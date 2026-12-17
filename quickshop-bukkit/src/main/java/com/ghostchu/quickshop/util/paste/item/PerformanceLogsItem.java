@@ -4,12 +4,11 @@ import com.ghostchu.quickshop.QuickShop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.util.MsgUtil;
 import com.ghostchu.quickshop.util.logger.Log;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import org.jetbrains.annotations.NotNull;
-
 import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.StringJoiner;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.jetbrains.annotations.NotNull;
 
 public class PerformanceLogsItem implements SubPasteItem {
 
@@ -17,10 +16,16 @@ public class PerformanceLogsItem implements SubPasteItem {
 
   public PerformanceLogsItem() {
 
-    final String timeFormat = LegacyComponentSerializer.legacySection().serialize(QuickShop.getInstance().text().of("timeunit.std-time-format").forLocale(MsgUtil.getDefaultGameLanguageCode()));
+    final String timeFormat =
+        LegacyComponentSerializer.legacySection()
+            .serialize(
+                QuickShop.getInstance()
+                    .text()
+                    .of("timeunit.std-time-format")
+                    .forLocale(MsgUtil.getDefaultGameLanguageCode()));
     try {
       format = new SimpleDateFormat(timeFormat);
-    } catch(IllegalArgumentException e) {
+    } catch (IllegalArgumentException e) {
       format = new SimpleDateFormat("HH:mm:ss");
     }
   }
@@ -41,11 +46,15 @@ public class PerformanceLogsItem implements SubPasteItem {
   private String buildContent() {
 
     final StringJoiner builder = new StringJoiner("\n");
-    final List<String> debugLogs = Log.fetchLogs(Log.Type.PERFORMANCE).stream().map(recordEntry->"[" + format.format(recordEntry.getTimestamp()) + "] " + recordEntry).toList();
+    final List<String> debugLogs =
+        Log.fetchLogs(Log.Type.PERFORMANCE).stream()
+            .map(
+                recordEntry -> "[" + format.format(recordEntry.getTimestamp()) + "] " + recordEntry)
+            .toList();
     final List<String> tail = CommonUtil.tail(debugLogs, 1000);
     tail.forEach(builder::add);
-    return "<textarea readonly=\"true\" name=\"performancelogs\" style=\"height: 1000px; width: 100%;\">" +
-           builder +
-           "</textarea><br />";
+    return "<textarea readonly=\"true\" name=\"performancelogs\" style=\"height: 1000px; width: 100%;\">"
+        + builder
+        + "</textarea><br />";
   }
 }

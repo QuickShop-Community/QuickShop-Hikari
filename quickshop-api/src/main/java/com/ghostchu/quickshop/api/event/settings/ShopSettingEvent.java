@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.settings;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -24,13 +25,12 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * ShopSettingEvent - Represents an event that is tied to a shop setting.
- * <p>
- * This is a phased event, which has a lifecycle. The Pre, Main, and Post phases of the lifecycle
+ *
+ * <p>This is a phased event, which has a lifecycle. The Pre, Main, and Post phases of the lifecycle
  * relate to a change happening in the setting. The retrieve phase indicates that it's simple a call
  * to retrieve the setting.
  *
  * @param <T> Represents the type of the setting that this event is for.
- *
  * @author creatorfromhell
  * @since 6.2.0.9
  */
@@ -41,8 +41,7 @@ public class ShopSettingEvent<T> extends PhasedEvent {
   protected T old;
   protected T updated;
 
-  public ShopSettingEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                          final T old) {
+  public ShopSettingEvent(final @NotNull Phase phase, final @NotNull Shop shop, final T old) {
 
     super(phase);
     this.shop = shop;
@@ -50,8 +49,8 @@ public class ShopSettingEvent<T> extends PhasedEvent {
     this.updated = old;
   }
 
-  public ShopSettingEvent(final @NotNull Phase phase, final @NotNull Shop shop,
-                          final T old, final T updated) {
+  public ShopSettingEvent(
+      final @NotNull Phase phase, final @NotNull Shop shop, final T old, final T updated) {
 
     super(phase);
     this.shop = shop;
@@ -63,7 +62,6 @@ public class ShopSettingEvent<T> extends PhasedEvent {
    * Creates a new instance of PhasedEvent with the specified newPhase.
    *
    * @param newPhase The new Phase for the cloned PhasedEvent
-   *
    * @return A new instance of PhasedEvent with the specified newPhase
    */
   @Override
@@ -77,9 +75,8 @@ public class ShopSettingEvent<T> extends PhasedEvent {
    * value.
    *
    * @param newPhase The new phase for the cloned ShopSettingEvent
-   * @param old      The old value for the cloned ShopSettingEvent
-   * @param updated  The updated value for the cloned ShopSettingEvent
-   *
+   * @param old The old value for the cloned ShopSettingEvent
+   * @param updated The updated value for the cloned ShopSettingEvent
    * @return A new instance of ShopSettingEvent with the specified newPhase, old, and updated values
    */
   public ShopSettingEvent<T> clone(final Phase newPhase, final T old, final T updated) {
@@ -119,7 +116,7 @@ public class ShopSettingEvent<T> extends PhasedEvent {
    */
   public void updated(final T updated) {
 
-    if(!phase.allowUpdate()) {
+    if (!phase.allowUpdate()) {
 
       return;
     }

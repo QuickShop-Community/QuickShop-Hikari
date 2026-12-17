@@ -1,7 +1,6 @@
 package com.ghostchu.quickshop.api.database;
 
 import com.ghostchu.quickshop.api.obj.QUser;
-
 import java.util.Objects;
 
 public class ShopMetricRecord {
@@ -15,7 +14,14 @@ public class ShopMetricRecord {
   private int amount;
   private String player;
 
-  public ShopMetricRecord(final long time, final long shopId, final ShopOperationEnum type, final double total, final double tax, final int amount, final QUser player) {
+  public ShopMetricRecord(
+      final long time,
+      final long shopId,
+      final ShopOperationEnum type,
+      final double total,
+      final double tax,
+      final int amount,
+      final QUser player) {
 
     this.time = time;
     this.shopId = shopId;
@@ -36,9 +42,7 @@ public class ShopMetricRecord {
     private int amount;
     private QUser player;
 
-    ShopMetricRecordBuilder() {
-
-  }
+    ShopMetricRecordBuilder() {}
 
     public ShopMetricRecord.ShopMetricRecordBuilder time(final long time) {
 
@@ -84,13 +88,28 @@ public class ShopMetricRecord {
 
     public ShopMetricRecord build() {
 
-      return new ShopMetricRecord(this.time, this.shopId, this.type, this.total, this.tax, this.amount, this.player);
+      return new ShopMetricRecord(
+          this.time, this.shopId, this.type, this.total, this.tax, this.amount, this.player);
     }
 
     @Override
     public String toString() {
 
-      return "ShopMetricRecord.ShopMetricRecordBuilder(time=" + this.time + ", shopId=" + this.shopId + ", type=" + this.type + ", total=" + this.total + ", tax=" + this.tax + ", amount=" + this.amount + ", player=" + this.player + ")";
+      return "ShopMetricRecord.ShopMetricRecordBuilder(time="
+          + this.time
+          + ", shopId="
+          + this.shopId
+          + ", type="
+          + this.type
+          + ", total="
+          + this.total
+          + ", tax="
+          + this.tax
+          + ", amount="
+          + this.amount
+          + ", player="
+          + this.player
+          + ")";
     }
   }
 
@@ -177,28 +196,52 @@ public class ShopMetricRecord {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopMetricRecord)) return false;
-    final ShopMetricRecord other = (ShopMetricRecord)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopMetricRecord)) return false;
+    final ShopMetricRecord other = (ShopMetricRecord) o;
     return this.getV() == other.getV()
-           && this.getTime() == other.getTime()
-           && this.getShopId() == other.getShopId()
-           && Double.compare(this.getTotal(), other.getTotal()) == 0
-           && Double.compare(this.getTax(), other.getTax()) == 0
-           && this.getAmount() == other.getAmount()
-           && Objects.equals(this.getType(), other.getType())
-           && Objects.equals(this.getPlayer(), other.getPlayer());
+        && this.getTime() == other.getTime()
+        && this.getShopId() == other.getShopId()
+        && Double.compare(this.getTotal(), other.getTotal()) == 0
+        && Double.compare(this.getTax(), other.getTax()) == 0
+        && this.getAmount() == other.getAmount()
+        && Objects.equals(this.getType(), other.getType())
+        && Objects.equals(this.getPlayer(), other.getPlayer());
   }
 
   @Override
   public int hashCode() {
 
-    return Objects.hash(this.getV(), this.getTime(), this.getShopId(), this.getTotal(), this.getTax(), this.getAmount(), this.getType(), this.getPlayer());
+    return Objects.hash(
+        this.getV(),
+        this.getTime(),
+        this.getShopId(),
+        this.getTotal(),
+        this.getTax(),
+        this.getAmount(),
+        this.getType(),
+        this.getPlayer());
   }
 
   @Override
   public String toString() {
 
-    return "ShopMetricRecord(v=" + this.getV() + ", time=" + this.getTime() + ", shopId=" + this.getShopId() + ", type=" + this.getType() + ", total=" + this.getTotal() + ", tax=" + this.getTax() + ", amount=" + this.getAmount() + ", player=" + this.getPlayer() + ")";
+    return "ShopMetricRecord(v="
+        + this.getV()
+        + ", time="
+        + this.getTime()
+        + ", shopId="
+        + this.getShopId()
+        + ", type="
+        + this.getType()
+        + ", total="
+        + this.getTotal()
+        + ", tax="
+        + this.getTax()
+        + ", amount="
+        + this.getAmount()
+        + ", player="
+        + this.getPlayer()
+        + ")";
   }
 }

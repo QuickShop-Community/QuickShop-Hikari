@@ -23,15 +23,13 @@ import com.ghostchu.quickshop.api.event.display.DisplayManagerPutEvent;
 import com.ghostchu.quickshop.api.event.display.DisplayManagerRemoveEvent;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.api.shop.ShopChunk;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.concurrent.ConcurrentHashMap;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * Manages the display functionality for various display type entities.
  *
  * @param <T> The type of object or entity used for rendering displays.
- *
  * @author creatorfromhell
  * @since 6.3.0.0
  */
@@ -40,31 +38,33 @@ public interface DisplayManager<T> {
   /**
    * Retrieves a mapping between ShopChunk objects and their associated lists of display entities.
    *
-   * This method provides access to the internal data structure used by the display manager to store and
-   * organize displays according to their respective ShopChunk locations. The returned mapping allows
-   * efficient retrieval, addition, or removal of display entities based on chunk-specific contexts.
+   * <p>This method provides access to the internal data structure used by the display manager to
+   * store and organize displays according to their respective ShopChunk locations. The returned
+   * mapping allows efficient retrieval, addition, or removal of display entities based on
+   * chunk-specific contexts.
    *
-   * @return A {@code ConcurrentHashMap} where the keys represent {@code ShopChunk} objects,
-   *         and the values are lists of display entities of type {@code T} associated with the respective chunks.
+   * @return A {@code ConcurrentHashMap} where the keys represent {@code ShopChunk} objects, and the
+   *     values are lists of display entities of type {@code T} associated with the respective
+   *     chunks.
    */
   ConcurrentHashMap<ShopChunk, ConcurrentHashMap<Integer, T>> chunksMapping();
 
   /**
-   * Loads the required resources, configurations, or internal states for this display manager.
-   * This method prepares the manager for operation, ensuring it is in a ready state to handle
+   * Loads the required resources, configurations, or internal states for this display manager. This
+   * method prepares the manager for operation, ensuring it is in a ready state to handle
    * display-related actions, such as creating or managing displays.
    *
-   * Typically invoked during the initialization process or when reloading the manager.
+   * <p>Typically invoked during the initialization process or when reloading the manager.
    */
   void load();
 
   /**
-   * Unloads the resources, configurations, or internal states for this display manager.
-   * This method is typically used to clean up or release resources when the display manager
-   * is no longer needed or is being shut down.
+   * Unloads the resources, configurations, or internal states for this display manager. This method
+   * is typically used to clean up or release resources when the display manager is no longer needed
+   * or is being shut down.
    *
-   * Invoking this method ensures that the manager releases any held resources properly
-   * and avoids potential memory leaks or unintended behavior.
+   * <p>Invoking this method ensures that the manager releases any held resources properly and
+   * avoids potential memory leaks or unintended behavior.
    */
   void unload();
 
@@ -81,14 +81,16 @@ public interface DisplayManager<T> {
    * Adds a display object to the display manager, associating it with a specified {@code ShopChunk}
    * and a unique location hash.
    *
-   * This method creates a new {@code DisplayManagerPutEvent} to handle the insertion operation.
-   * The display is then added to the internal mapping of chunks to displays for efficient management.
+   * <p>This method creates a new {@code DisplayManagerPutEvent} to handle the insertion operation.
+   * The display is then added to the internal mapping of chunks to displays for efficient
+   * management.
    *
-   * @param key The {@code ShopChunk} representing the specific location for this display.
-   *            Must not be null.
-   * @param locationHash A unique integer hash that identifies the specific location within the chunk.
-   * @param display The display object to associate with the specified {@code ShopChunk}.
-   *                Must not be null.
+   * @param key The {@code ShopChunk} representing the specific location for this display. Must not
+   *     be null.
+   * @param locationHash A unique integer hash that identifies the specific location within the
+   *     chunk.
+   * @param display The display object to associate with the specified {@code ShopChunk}. Must not
+   *     be null.
    */
   default void put(@NotNull final ShopChunk key, final int locationHash, @NotNull final T display) {
 
@@ -99,27 +101,30 @@ public interface DisplayManager<T> {
   }
 
   /**
-   * Removes the specified display object associated with the given ShopChunk key
-   * from the manager. This operation detaches the display from the provided
-   * ShopChunk context.
+   * Removes the specified display object associated with the given ShopChunk key from the manager.
+   * This operation detaches the display from the provided ShopChunk context.
    *
-   * @param key The ShopChunk key representing the specific chunk related to the shop.
-   *            Must not be null.
-   * @param locationHash A unique integer hash that identifies the specific location within the chunk.
-   * @param display The display object to be removed from the manager. This represents
-   *                the display entity or type being managed. Must not be null.
+   * @param key The ShopChunk key representing the specific chunk related to the shop. Must not be
+   *     null.
+   * @param locationHash A unique integer hash that identifies the specific location within the
+   *     chunk.
+   * @param display The display object to be removed from the manager. This represents the display
+   *     entity or type being managed. Must not be null.
    */
-  default void remove(@NotNull final ShopChunk key, final int locationHash, @NotNull final T display) {
+  default void remove(
+      @NotNull final ShopChunk key, final int locationHash, @NotNull final T display) {
 
     final DisplayManagerRemoveEvent<T> event = new DisplayManagerRemoveEvent<>(key, display);
     event.callEvent();
 
-    chunksMapping().computeIfPresent(key, (mapKey, displays) -> {
+    chunksMapping()
+        .computeIfPresent(
+            key,
+            (mapKey, displays) -> {
+              displays.remove(locationHash);
 
-      displays.remove(locationHash);
-
-      return displays.isEmpty() ? null : displays;
-    });
+              return displays.isEmpty() ? null : displays;
+            });
   }
 
   default boolean allowEnchants() {

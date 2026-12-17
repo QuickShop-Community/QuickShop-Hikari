@@ -6,11 +6,10 @@ import com.ghostchu.quickshop.api.registry.builtin.itemexpression.ItemExpression
 import com.ghostchu.quickshop.api.registry.builtin.itemexpression.ItemExpressionRegistry;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.google.common.collect.ImmutableSet;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
-
 import java.util.Set;
 import java.util.concurrent.ConcurrentSkipListSet;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 
 public class SimpleItemExpressionRegistry implements ItemExpressionRegistry {
 
@@ -31,9 +30,9 @@ public class SimpleItemExpressionRegistry implements ItemExpressionRegistry {
   @Override
   public boolean match(final ItemStack stack, final String expression) {
 
-    for(final ItemExpressionHandler handler : handlers) {
-      if(handler.getPrefix().isBlank() || expression.startsWith(handler.getPrefix())) {
-        if(handler.match(stack, CommonUtil.subAfter(expression, handler.getInternalPrefix0()))) {
+    for (final ItemExpressionHandler handler : handlers) {
+      if (handler.getPrefix().isBlank() || expression.startsWith(handler.getPrefix())) {
+        if (handler.match(stack, CommonUtil.subAfter(expression, handler.getInternalPrefix0()))) {
           return true;
         }
       }
@@ -42,13 +41,17 @@ public class SimpleItemExpressionRegistry implements ItemExpressionRegistry {
   }
 
   @Override
-  public void registerHandler(final ItemExpressionHandler handler) throws PrefixAlreadyRegisteredException {
+  public void registerHandler(final ItemExpressionHandler handler)
+      throws PrefixAlreadyRegisteredException {
 
-    for(final ItemExpressionHandler itemExpressionHandler : handlers) {
-      if(itemExpressionHandler.getPrefix().equals(handler.getPrefix())) {
+    for (final ItemExpressionHandler itemExpressionHandler : handlers) {
+      if (itemExpressionHandler.getPrefix().equals(handler.getPrefix())) {
         // Same plugin register request
-        if(!itemExpressionHandler.getPlugin().getName().equals(handler.getPlugin().getName())) {
-          throw new PrefixAlreadyRegisteredException(itemExpressionHandler.getPrefix(), itemExpressionHandler.getPlugin(), itemExpressionHandler);
+        if (!itemExpressionHandler.getPlugin().getName().equals(handler.getPlugin().getName())) {
+          throw new PrefixAlreadyRegisteredException(
+              itemExpressionHandler.getPrefix(),
+              itemExpressionHandler.getPlugin(),
+              itemExpressionHandler);
         }
       }
     }
@@ -63,7 +66,7 @@ public class SimpleItemExpressionRegistry implements ItemExpressionRegistry {
     try {
       registerHandler(handler);
       return true;
-    } catch(final PrefixAlreadyRegisteredException e) {
+    } catch (final PrefixAlreadyRegisteredException e) {
       return false;
     }
   }
@@ -77,13 +80,12 @@ public class SimpleItemExpressionRegistry implements ItemExpressionRegistry {
   @Override
   public void unregisterHandler(final String prefix) {
 
-    handlers.removeIf(h->h.getPrefix().equals(prefix));
+    handlers.removeIf(h -> h.getPrefix().equals(prefix));
   }
 
   @Override
   public void unregisterHandlers(final Plugin plugin) {
 
-    handlers.removeIf(h->h.getPlugin().equals(plugin));
+    handlers.removeIf(h -> h.getPlugin().equals(plugin));
   }
-
 }

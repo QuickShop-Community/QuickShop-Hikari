@@ -7,6 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Calling when shop tax calculation
+ *
  * @deprecated use ShopEnhancedTaxEvent
  */
 @Deprecated(since = "6.2.0.11", forRemoval = true)
@@ -21,7 +22,7 @@ public class ShopTaxEvent extends AbstractQSEvent {
    * received money
    *
    * @param shop The shop
-   * @param tax  The tax
+   * @param tax The tax
    * @param user The user (buyer/seller)
    */
   public ShopTaxEvent(@NotNull final Shop shop, final double tax, @NotNull final QUser user) {

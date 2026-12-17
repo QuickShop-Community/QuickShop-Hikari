@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.economy.benefit;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -23,5 +24,4 @@ package com.ghostchu.quickshop.api.economy.benefit;
  * @author creatorfromhell
  * @since 6.2.0.11
  */
-public class BenefitsAlreadyException extends Exception {
-}
+public class BenefitsAlreadyException extends Exception {}

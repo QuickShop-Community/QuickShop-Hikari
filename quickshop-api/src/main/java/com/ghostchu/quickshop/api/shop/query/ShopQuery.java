@@ -20,7 +20,6 @@ package com.ghostchu.quickshop.api.shop.query;
 
 import com.ghostchu.quickshop.api.QuickShopAPI;
 import com.ghostchu.quickshop.api.shop.Shop;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -40,7 +39,6 @@ public class ShopQuery {
    *
    * @param filter The filter defining the criteria to apply to the query.
    * @param object The object to evaluate against the filter criteria.
-   *
    * @return The current query object with the applied filter, enabling method chaining.
    */
   public <T> ShopQuery filterBy(final Filter<T> filter, final T object) {

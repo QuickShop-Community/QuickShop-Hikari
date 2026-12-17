@@ -36,7 +36,7 @@ public class ShopTags {
 
   public void addTag(final UUID player, final String tag) {
 
-    if(!tags.containsKey(player)) {
+    if (!tags.containsKey(player)) {
       tags.put(player, new PlayerTags(player));
     }
     tags.get(player).addTag(tag);
@@ -45,20 +45,20 @@ public class ShopTags {
   public void removeTag(final UUID player, final String tag) {
 
     final PlayerTags playerTags = tags.get(player);
-    if(playerTags == null) {
+    if (playerTags == null) {
       return;
     }
 
     playerTags.removeTag(tag);
-    //remove our player object if empty to save memory
-    if(playerTags.getTags().isEmpty()) {
+    // remove our player object if empty to save memory
+    if (playerTags.getTags().isEmpty()) {
       tags.remove(player);
     }
   }
 
   public boolean removeAllTags(final UUID player) {
 
-    if(!tags.containsKey(player)) {
+    if (!tags.containsKey(player)) {
       return false;
     }
     tags.remove(player);

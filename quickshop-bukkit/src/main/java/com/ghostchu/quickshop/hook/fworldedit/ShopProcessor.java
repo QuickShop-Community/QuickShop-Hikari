@@ -34,11 +34,10 @@ import com.sk89q.worldedit.math.BlockVector3;
 import com.sk89q.worldedit.world.World;
 import com.sk89q.worldedit.world.block.BlockState;
 import com.sk89q.worldedit.world.block.BlockTypes;
+import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Map;
 
 /**
  * ShopProcessor
@@ -59,36 +58,51 @@ public class ShopProcessor implements IBatchProcessor {
   public IChunkSet processSet(final IChunk chunk, final IChunkGet get, final IChunkSet set) {
 
     final org.bukkit.World bukkitWorld = Bukkit.getWorld(this.world.getName());
-    if(bukkitWorld == null) {
+    if (bukkitWorld == null) {
       return set;
     }
 
     final Map<BlockVector3, FaweCompoundTag> tilesFrom = get.tiles();
 
-    if(tilesFrom.isEmpty()) {
+    if (tilesFrom.isEmpty()) {
       return set;
     }
 
-    for(final Map.Entry<BlockVector3, FaweCompoundTag> entry : tilesFrom.entrySet()) {
+    for (final Map.Entry<BlockVector3, FaweCompoundTag> entry : tilesFrom.entrySet()) {
 
       final BlockVector3 pos = entry.getKey();
 
       final BlockState fromBlock = get.getBlock(pos.x() & 15, pos.y(), pos.z() & 15);
       final BlockState toBlock = set.getBlock(pos.x() & 15, pos.y(), pos.z() & 15);
 
-      if(toBlock.getBlockType() == null || toBlock.getBlockType() == BlockTypes.__RESERVED__) {
+      if (toBlock.getBlockType() == null || toBlock.getBlockType() == BlockTypes.__RESERVED__) {
         continue;
       }
 
       final Location location = new Location(bukkitWorld, pos.x(), pos.y(), pos.z());
-      if(fromBlock.getBlockType().getMaterial().hasContainer() && !toBlock.getBlockType().getMaterial().hasContainer()) {
+      if (fromBlock.getBlockType().getMaterial().hasContainer()
+          && !toBlock.getBlockType().getMaterial().hasContainer()) {
 
-        final Shop shop = QuickShop.getInstance().getShopManager().getShop(location, true); // Because WorldEdit can only remove half of shop, so we can keep another half as shop if it is doublechest shop.
-        if(shop != null) {
-          Util.regionThread(shop.bukkitLocation(), () -> {
-            QuickShop.getInstance().logEvent(new ShopRemoveLog(QUserImpl.createFullFilled(CommonUtil.getNilUniqueId(), "WorldEdit", false), "WorldEdit", shop.saveToInfoStorage()));
-            QuickShop.getInstance().getShopManager().deleteShop(shop);
-          });
+        final Shop shop =
+            QuickShop.getInstance()
+                .getShopManager()
+                .getShop(
+                    location,
+                    true); // Because WorldEdit can only remove half of shop, so we can keep another
+        // half as shop if it is doublechest shop.
+        if (shop != null) {
+          Util.regionThread(
+              shop.bukkitLocation(),
+              () -> {
+                QuickShop.getInstance()
+                    .logEvent(
+                        new ShopRemoveLog(
+                            QUserImpl.createFullFilled(
+                                CommonUtil.getNilUniqueId(), "WorldEdit", false),
+                            "WorldEdit",
+                            shop.saveToInfoStorage()));
+                QuickShop.getInstance().getShopManager().deleteShop(shop);
+              });
         }
       }
     }

@@ -2,9 +2,7 @@ package com.ghostchu.quickshop.shop;
 
 import java.util.Objects;
 
-/**
- * TODO This class used for storage the shop sign
- */
+/** TODO This class used for storage the shop sign */
 public class ShopSignStorage {
 
   private static final boolean SHOP_SIGN = true;
@@ -33,9 +31,7 @@ public class ShopSignStorage {
     private int y;
     private int z;
 
-    ShopSignStorageBuilder() {
-
-  }
+    ShopSignStorageBuilder() {}
 
     public ShopSignStorage.ShopSignStorageBuilder world(final String world) {
 
@@ -69,7 +65,15 @@ public class ShopSignStorage {
     @Override
     public String toString() {
 
-      return "ShopSignStorage.ShopSignStorageBuilder(world=" + this.world + ", x=" + this.x + ", y=" + this.y + ", z=" + this.z + ")";
+      return "ShopSignStorage.ShopSignStorageBuilder(world="
+          + this.world
+          + ", x="
+          + this.x
+          + ", y="
+          + this.y
+          + ", z="
+          + this.z
+          + ")";
     }
   }
 
@@ -121,13 +125,13 @@ public class ShopSignStorage {
   @Override
   public boolean equals(final Object o) {
 
-    if(o == this) return true;
-    if(!(o instanceof ShopSignStorage)) return false;
-    final ShopSignStorage other = (ShopSignStorage)o;
+    if (o == this) return true;
+    if (!(o instanceof ShopSignStorage)) return false;
+    final ShopSignStorage other = (ShopSignStorage) o;
     return this.getX() == other.getX()
-           && this.getY() == other.getY()
-           && this.getZ() == other.getZ()
-           && Objects.equals(this.getWorld(), other.getWorld());
+        && this.getY() == other.getY()
+        && this.getZ() == other.getZ()
+        && Objects.equals(this.getWorld(), other.getWorld());
   }
 
   @Override
@@ -139,6 +143,14 @@ public class ShopSignStorage {
   @Override
   public String toString() {
 
-    return "ShopSignStorage(world=" + this.getWorld() + ", x=" + this.getX() + ", y=" + this.getY() + ", z=" + this.getZ() + ")";
+    return "ShopSignStorage(world="
+        + this.getWorld()
+        + ", x="
+        + this.getX()
+        + ", y="
+        + this.getY()
+        + ", z="
+        + this.getZ()
+        + ")";
   }
 }

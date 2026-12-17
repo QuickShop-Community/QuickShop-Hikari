@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.hook;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2026 Daniel "creatorfromhell" Vidmar
@@ -52,8 +53,8 @@ public class WorldEditHook implements Hook {
   public boolean canEnable() {
 
     return Bukkit.getPluginManager().isPluginEnabled("WorldEdit")
-           && !Bukkit.getPluginManager().isPluginEnabled("FastAsyncWorldEdit")
-           && QuickShop.getInstance().getConfig().getBoolean("plugin.WorldEdit", true);
+        && !Bukkit.getPluginManager().isPluginEnabled("FastAsyncWorldEdit")
+        && QuickShop.getInstance().getConfig().getBoolean("plugin.WorldEdit", true);
   }
 
   /**
@@ -64,7 +65,7 @@ public class WorldEditHook implements Hook {
   @Override
   public boolean enable() {
 
-    if(adapter == null) {
+    if (adapter == null) {
       adapter = new WorldEditAdapter();
       adapter.register();
       return true;
@@ -81,7 +82,7 @@ public class WorldEditHook implements Hook {
   @Override
   public boolean disable() {
 
-    if(adapter != null) {
+    if (adapter != null) {
 
       adapter.unregister();
       adapter = null;

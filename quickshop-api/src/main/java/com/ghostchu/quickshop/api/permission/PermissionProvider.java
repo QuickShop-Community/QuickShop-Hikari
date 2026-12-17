@@ -20,9 +20,8 @@ public interface PermissionProvider {
   /**
    * Test the sender has special permission
    *
-   * @param sender     CommandSender
+   * @param sender CommandSender
    * @param permission The permission want to check
-   *
    * @return hasPermission
    */
   boolean hasPermission(@NotNull CommandSender sender, @NotNull String permission);
@@ -30,11 +29,9 @@ public interface PermissionProvider {
   /**
    * Test the sender has special permission
    *
-   * @param sender     CommandSender
+   * @param sender CommandSender
    * @param permission The permission want to check
-   *
    * @return hasPermission
    */
   boolean hasPermission(@NotNull QUser sender, @NotNull String permission);
-
 }

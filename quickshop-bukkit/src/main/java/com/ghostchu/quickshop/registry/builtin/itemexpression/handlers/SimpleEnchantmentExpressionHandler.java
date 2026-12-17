@@ -41,21 +41,21 @@ public class SimpleEnchantmentExpressionHandler implements ItemExpressionHandler
   public boolean match(final ItemStack stack, final String expression) {
     // spilt with |
     final String[] split = expression.split("\\|");
-    if(split.length < 1) {
+    if (split.length < 1) {
       return false;
     }
     final String key = split[0];
     int minLevel = -1;
     final int maxLevel;
-    if(split.length > 1) {
-      if(CommonUtil.isInteger(split[1])) {
+    if (split.length > 1) {
+      if (CommonUtil.isInteger(split[1])) {
         minLevel = Integer.parseInt(split[1]);
       } else {
         return false;
       }
     }
-    if(split.length > 2) {
-      if(CommonUtil.isInteger(split[2])) {
+    if (split.length > 2) {
+      if (CommonUtil.isInteger(split[2])) {
         maxLevel = Integer.parseInt(split[2]);
       } else {
         return false;
@@ -64,31 +64,32 @@ public class SimpleEnchantmentExpressionHandler implements ItemExpressionHandler
       maxLevel = -1;
     }
     final Enchantment enchantment = Enchantment.getByKey(NamespacedKey.fromString(key));
-    if(enchantment == null) {
+    if (enchantment == null) {
       return false;
     }
 
     int level = 0;
-    // This is required for enchantment books as they store enchantments differently for some reason.
+    // This is required for enchantment books as they store enchantments differently for some
+    // reason.
     // We'll check both stored enchantments and regular enchantments, as it is possible to "enchant"
     // an enchanted book with an enchantment, rather than adding a stored enchantment.
     // Some plugins may do this by accident.
-    if(stack.getItemMeta() instanceof final EnchantmentStorageMeta meta) {
+    if (stack.getItemMeta() instanceof final EnchantmentStorageMeta meta) {
       level = meta.getStoredEnchantLevel(enchantment);
     }
-    if(level == 0) {
+    if (level == 0) {
       level = stack.getEnchantmentLevel(enchantment);
     }
 
-    if(level == 0) {
+    if (level == 0) {
       return false;
     }
 
-    if(minLevel != -1 && level < minLevel) {
+    if (minLevel != -1 && level < minLevel) {
       return false;
     }
     //noinspection RedundantIfStatement
-    if(maxLevel != -1 && level > maxLevel) {
+    if (maxLevel != -1 && level > maxLevel) {
       return false;
     }
     return true;

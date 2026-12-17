@@ -23,13 +23,14 @@ import java.util.Set;
 /**
  * Represents a per-player tag index used for fast lookup of tags and shops.
  *
- * <p>This index maintains a bidirectional mapping between shops and tags:</p>
+ * <p>This index maintains a bidirectional mapping between shops and tags:
+ *
  * <ul>
- *   <li>shopId → tags</li>
- *   <li>tag → shopIds</li>
+ *   <li>shopId → tags
+ *   <li>tag → shopIds
  * </ul>
  *
- * <p>Implementations are expected to be thread-safe.</p>
+ * <p>Implementations are expected to be thread-safe.
  *
  * @author creatorfromhell
  * @since 6.3.0.0
@@ -40,8 +41,7 @@ public interface PlayerTagIndex {
    * Adds a tag entry to the index.
    *
    * @param shopId the shop ID
-   * @param tag    the tag
-   *
+   * @param tag the tag
    * @since 6.3.0.0
    */
   void addTag(long shopId, String tag);
@@ -50,8 +50,7 @@ public interface PlayerTagIndex {
    * Removes a tag entry from the index.
    *
    * @param shopId the shop ID
-   * @param tag    the tag
-   *
+   * @param tag the tag
    * @since 6.3.0.0
    */
   void removeTag(long shopId, String tag);
@@ -60,9 +59,7 @@ public interface PlayerTagIndex {
    * Returns the tags applied to a shop.
    *
    * @param shopId the shop ID
-   *
    * @return tags associated with the shop
-   *
    * @since 6.3.0.0
    */
   Set<String> getTags(long shopId);
@@ -71,9 +68,7 @@ public interface PlayerTagIndex {
    * Returns all shops associated with a tag.
    *
    * @param tag the tag
-   *
    * @return shop IDs containing the tag
-   *
    * @since 6.3.0.0
    */
   Set<Long> getShops(String tag);
@@ -82,7 +77,6 @@ public interface PlayerTagIndex {
    * Returns all shop IDs currently tracked by this index.
    *
    * @return tracked shop IDs
-   *
    * @since 6.3.0.0
    */
   Set<Long> shops();
@@ -91,7 +85,6 @@ public interface PlayerTagIndex {
    * Returns the total number of tags tracked by this index.
    *
    * @return total tag count
-   *
    * @since 6.3.0.0
    */
   int totalTags();
@@ -100,10 +93,8 @@ public interface PlayerTagIndex {
    * Checks whether a shop has a specific tag.
    *
    * @param shopId the shop ID
-   * @param tag    the tag
-   *
+   * @param tag the tag
    * @return true if the tag exists
-   *
    * @since 6.3.0.0
    */
   boolean hasTag(long shopId, String tag);

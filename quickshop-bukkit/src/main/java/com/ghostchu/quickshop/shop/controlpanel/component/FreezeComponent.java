@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.controlpanel.component;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -52,34 +53,44 @@ public class FreezeComponent implements ControlComponent {
    * Checks if the provided Player can interact with the given Shop.
    *
    * @param sender The Player object requesting interaction.
-   * @param shop   The Shop object to check interaction with.
-   *
+   * @param shop The Shop object to check interaction with.
    * @return True if the Player can interact with the Shop, false otherwise.
    */
   @Override
-  public boolean applies(final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
+  public boolean applies(
+      final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
 
     return QuickShop.getInstance().perm().hasPermission(sender, "quickshop.other.freeze")
-           || (QuickShop.getInstance().perm().hasPermission(sender, "quickshop.togglefreeze")
-               && shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.SET_SHOPTYPE));
+        || (QuickShop.getInstance().perm().hasPermission(sender, "quickshop.togglefreeze")
+            && shop.playerAuthorize(sender.getUniqueId(), BuiltInShopPermission.SET_SHOPTYPE));
   }
 
   /**
    * Generates a Component based on the player and shop provided.
    *
    * @param sender The Player object representing who triggered the generation.
-   * @param shop   The Shop object representing the shop for which components are being generated.
-   *
+   * @param shop The Shop object representing the shop for which components are being generated.
    * @return A Component object based on the provided player and shop.
    */
   @Override
-  public Component generate(final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
+  public Component generate(
+      final @NotNull QuickShopAPI plugin, final @NotNull Player sender, final @NotNull Shop shop) {
 
-    final Component text = ((QuickShop)plugin).text().of(sender, "controlpanel.freeze", MsgUtil.bool2String(shop.isFrozen())).forLocale();
+    final Component text =
+        ((QuickShop) plugin)
+            .text()
+            .of(sender, "controlpanel.freeze", MsgUtil.bool2String(shop.isFrozen()))
+            .forLocale();
 
-    final Component hoverText = ((QuickShop)plugin).text().of(sender, "controlpanel.freeze-hover").forLocale();
-    final String clickCommand = MsgUtil.fillArgs("/{0} {1} {2}", ((QuickShop)plugin).getMainCommand(), ((QuickShop)plugin).getCommandPrefix("silentfreeze"), shop.getRuntimeRandomUniqueId().toString());
+    final Component hoverText =
+        ((QuickShop) plugin).text().of(sender, "controlpanel.freeze-hover").forLocale();
+    final String clickCommand =
+        MsgUtil.fillArgs(
+            "/{0} {1} {2}",
+            ((QuickShop) plugin).getMainCommand(),
+            ((QuickShop) plugin).getCommandPrefix("silentfreeze"),
+            shop.getRuntimeRandomUniqueId().toString());
     return text.hoverEvent(HoverEvent.showText(hoverText))
-            .clickEvent(ClickEvent.runCommand(clickCommand));
+        .clickEvent(ClickEvent.runCommand(clickCommand));
   }
 }

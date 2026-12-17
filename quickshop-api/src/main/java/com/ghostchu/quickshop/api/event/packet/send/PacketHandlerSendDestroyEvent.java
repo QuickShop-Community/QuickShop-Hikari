@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.api.event.packet.send;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -32,9 +33,10 @@ public class PacketHandlerSendDestroyEvent<T> extends PacketHandlerEvent {
   protected PacketFactory<T> packetFactory;
   protected T destroyPacket;
 
-  public PacketHandlerSendDestroyEvent(final PacketHandler<?> packetHandler,
-                                       final PacketFactory<T> packetFactory,
-                                       final T destroyPacket) {
+  public PacketHandlerSendDestroyEvent(
+      final PacketHandler<?> packetHandler,
+      final PacketFactory<T> packetFactory,
+      final T destroyPacket) {
 
     super(packetHandler);
 

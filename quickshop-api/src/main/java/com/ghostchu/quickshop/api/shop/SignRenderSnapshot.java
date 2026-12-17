@@ -18,9 +18,8 @@ package com.ghostchu.quickshop.api.shop;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import net.kyori.adventure.text.Component;
-
 import java.util.List;
+import net.kyori.adventure.text.Component;
 
 /**
  * SignRenderSnapshot
@@ -29,21 +28,19 @@ import java.util.List;
  * @since 6.3.0.0
  */
 public record SignRenderSnapshot(
-        boolean inventoryAvailable,
-        Component ownerName,
-        boolean stackingShop,
-        String shopTypeKey,
-        String tradingKey,
-        String stackTradingKey,
-        String outOfStockKey,
-        int remainingStock,
-        boolean overrideShopTypeText,
-        String shopStateKey,
-        Component itemName,
-        Component originalItemName,
-        int itemAmount,
-        String formattedPrice,
-        Component levelLine,
-        List<String> template) {
-
-}
+    boolean inventoryAvailable,
+    Component ownerName,
+    boolean stackingShop,
+    String shopTypeKey,
+    String tradingKey,
+    String stackTradingKey,
+    String outOfStockKey,
+    int remainingStock,
+    boolean overrideShopTypeText,
+    String shopStateKey,
+    Component itemName,
+    Component originalItemName,
+    int itemAmount,
+    String formattedPrice,
+    Component levelLine,
+    List<String> template) {}

@@ -1,4 +1,5 @@
 package com.ghostchu.quickshop.shop.interaction.behaviors;
+
 /*
  * QuickShop-Hikari
  * Copyright (C) 2025 Daniel "creatorfromhell" Vidmar
@@ -26,6 +27,7 @@ import com.ghostchu.quickshop.api.shop.interaction.InteractionType;
 import com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermissionGroup;
 import com.ghostchu.quickshop.menu.ShopKeeperMenu;
 import com.ghostchu.quickshop.util.Util;
+import java.util.concurrent.CompletableFuture;
 import net.tnemc.menu.core.compatibility.MenuPlayer;
 import net.tnemc.menu.core.manager.MenuManager;
 import net.tnemc.menu.core.viewer.MenuViewer;
@@ -37,8 +39,6 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.concurrent.CompletableFuture;
 
 /**
  * ControlPanelUI
@@ -62,33 +62,41 @@ public class ControlPanelUI implements InteractionBehavior {
   /**
    * Used to handle interactions that a player has with a shop.
    *
-   * @param shop        The shop involved in the interaction, not null.
-   * @param player      The player involved in the interaction, not null.
-   * @param event       The PlayerInteractEvent that triggered the interaction, not null.
-   * @param clickType   The type of click that triggered the interaction, not null.
+   * @param shop The shop involved in the interaction, not null.
+   * @param player The player involved in the interaction, not null.
+   * @param event The PlayerInteractEvent that triggered the interaction, not null.
+   * @param clickType The type of click that triggered the interaction, not null.
    * @param interaction The type of interaction that occurred, can be null.
    */
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull PlayerInteractEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull PlayerInteractEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
 
-    if(shop == null) return;
+    if (shop == null) return;
 
     final MenuViewer viewer = new MenuViewer(event.getPlayer().getUniqueId());
     viewer.addData(ShopKeeperMenu.SHOP_DATA_ID, shop.getShopId());
 
     final String group = shop.getPlayerGroup(event.getPlayer().getUniqueId());
-    if(group.equalsIgnoreCase(BuiltInShopPermissionGroup.STAFF.getNamespacedNode())
-       || group.equalsIgnoreCase(BuiltInShopPermissionGroup.ADMINISTRATOR.getNamespacedNode())) {
+    if (group.equalsIgnoreCase(BuiltInShopPermissionGroup.STAFF.getNamespacedNode())
+        || group.equalsIgnoreCase(BuiltInShopPermissionGroup.ADMINISTRATOR.getNamespacedNode())) {
 
+      final CompletableFuture<Integer> remainingStockFuture =
+          shop.shopType().remainingStockAsync(shop);
+      remainingStockFuture.thenAccept(
+          remainingStock -> {
+            viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
+            MenuManager.instance().addViewer(viewer);
 
-      final CompletableFuture<Integer> remainingStockFuture = shop.shopType().remainingStockAsync(shop);
-      remainingStockFuture.thenAccept(remainingStock ->{
-        viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
-        MenuManager.instance().addViewer(viewer);
-
-        final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(event.getPlayer());
-        MenuManager.instance().open("qs:keeper", 1, menuPlayer);
-      });
+            final MenuPlayer menuPlayer =
+                QuickShop.getInstance().createMenuPlayer(event.getPlayer());
+            MenuManager.instance().open("qs:keeper", 1, menuPlayer);
+          });
 
       event.setCancelled(true);
       event.setUseInteractedBlock(Event.Result.DENY);
@@ -97,27 +105,27 @@ public class ControlPanelUI implements InteractionBehavior {
     }
 
     Util.playClickSound(player);
-    shop.setSignText(((QuickShop)plugin).text().findRelativeLanguages(player));
-    if(shop.isFrozen()) {
-      ((QuickShop)plugin).text().of(event.getPlayer(), "shop-cannot-trade-when-freezing").send();
+    shop.setSignText(((QuickShop) plugin).text().findRelativeLanguages(player));
+    if (shop.isFrozen()) {
+      ((QuickShop) plugin).text().of(event.getPlayer(), "shop-cannot-trade-when-freezing").send();
       return;
     }
 
-    if(event.getPlayer().getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
+    if (event.getPlayer().getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
       return;
     }
 
+    final CompletableFuture<Integer> remainingStockFuture =
+        shop.shopType().remainingStockAsync(shop);
+    remainingStockFuture.thenAccept(
+        remainingStock -> {
+          viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
 
-    final CompletableFuture<Integer> remainingStockFuture = shop.shopType().remainingStockAsync(shop);
-    remainingStockFuture.thenAccept(remainingStock ->{
-      viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
+          MenuManager.instance().addViewer(viewer);
 
-      MenuManager.instance().addViewer(viewer);
-
-      final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(event.getPlayer());
-      MenuManager.instance().open("qs:trade", 1, menuPlayer);
-    });
-
+          final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(event.getPlayer());
+          MenuManager.instance().open("qs:trade", 1, menuPlayer);
+        });
 
     event.setCancelled(true);
     event.setUseInteractedBlock(Event.Result.DENY);
@@ -125,69 +133,83 @@ public class ControlPanelUI implements InteractionBehavior {
   }
 
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull PlayerInteractEntityEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
-    if(shop == null) return;
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull PlayerInteractEntityEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
+    if (shop == null) return;
 
-    //send control panel
+    // send control panel
     handle(plugin, shop, player);
 
-    //cancel event stuff
+    // cancel event stuff
     event.setCancelled(true);
   }
 
   @Override
-  public void handle(final @NotNull QuickShopAPI plugin, final @Nullable Shop shop, final @NotNull Player player, final @NotNull EntityDamageByEntityEvent event, final @NotNull InteractionClick clickType, final @Nullable InteractionType interaction) {
-    if(shop == null) return;
+  public void handle(
+      final @NotNull QuickShopAPI plugin,
+      final @Nullable Shop shop,
+      final @NotNull Player player,
+      final @NotNull EntityDamageByEntityEvent event,
+      final @NotNull InteractionClick clickType,
+      final @Nullable InteractionType interaction) {
+    if (shop == null) return;
 
-    //send control panel
+    // send control panel
     handle(plugin, shop, player);
 
-    //cancel event stuff
+    // cancel event stuff
     event.setCancelled(true);
   }
 
-  private void handle(final @NotNull QuickShopAPI plugin, @NotNull final Shop shop, final @NotNull Player player) {
+  private void handle(
+      final @NotNull QuickShopAPI plugin, @NotNull final Shop shop, final @NotNull Player player) {
     final MenuViewer viewer = new MenuViewer(player.getUniqueId());
     viewer.addData(ShopKeeperMenu.SHOP_DATA_ID, shop.getShopId());
 
     final String group = shop.getPlayerGroup(player.getUniqueId());
-    if(group.equalsIgnoreCase(BuiltInShopPermissionGroup.STAFF.getNamespacedNode())
-       || group.equalsIgnoreCase(BuiltInShopPermissionGroup.ADMINISTRATOR.getNamespacedNode())) {
+    if (group.equalsIgnoreCase(BuiltInShopPermissionGroup.STAFF.getNamespacedNode())
+        || group.equalsIgnoreCase(BuiltInShopPermissionGroup.ADMINISTRATOR.getNamespacedNode())) {
 
+      final CompletableFuture<Integer> remainingStockFuture =
+          shop.shopType().remainingStockAsync(shop);
+      remainingStockFuture.thenAccept(
+          remainingStock -> {
+            viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
 
-      final CompletableFuture<Integer> remainingStockFuture = shop.shopType().remainingStockAsync(shop);
-      remainingStockFuture.thenAccept(remainingStock ->{
+            MenuManager.instance().addViewer(viewer);
 
-        viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
-
-        MenuManager.instance().addViewer(viewer);
-
-        final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(player);
-        MenuManager.instance().open("qs:keeper", 1, menuPlayer);
-      });
+            final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(player);
+            MenuManager.instance().open("qs:keeper", 1, menuPlayer);
+          });
       return;
     }
 
     Util.playClickSound(player);
-    shop.setSignText(((QuickShop)plugin).text().findRelativeLanguages(player));
-    if(shop.isFrozen()) {
-      ((QuickShop)plugin).text().of(player, "shop-cannot-trade-when-freezing").send();
+    shop.setSignText(((QuickShop) plugin).text().findRelativeLanguages(player));
+    if (shop.isFrozen()) {
+      ((QuickShop) plugin).text().of(player, "shop-cannot-trade-when-freezing").send();
       return;
     }
 
-    if(player.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
+    if (player.getInventory().getItemInMainHand().getType() == Material.GOLDEN_AXE) {
       return;
     }
 
-    final CompletableFuture<Integer> remainingStockFuture = shop.shopType().remainingStockAsync(shop);
-    remainingStockFuture.thenAccept(remainingStock ->{
+    final CompletableFuture<Integer> remainingStockFuture =
+        shop.shopType().remainingStockAsync(shop);
+    remainingStockFuture.thenAccept(
+        remainingStock -> {
+          viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
 
-      viewer.addData(ShopKeeperMenu.SHOP_STOCK_ID, remainingStock);
+          MenuManager.instance().addViewer(viewer);
 
-      MenuManager.instance().addViewer(viewer);
-
-      final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(player);
-      MenuManager.instance().open("qs:trade", 1, menuPlayer);
-    });
+          final MenuPlayer menuPlayer = QuickShop.getInstance().createMenuPlayer(player);
+          MenuManager.instance().open("qs:trade", 1, menuPlayer);
+        });
   }
 }

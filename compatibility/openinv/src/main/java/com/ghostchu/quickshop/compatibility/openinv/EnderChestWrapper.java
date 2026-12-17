@@ -5,6 +5,7 @@ import com.ghostchu.quickshop.api.inventory.InventoryWrapperIterator;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapperManager;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapperType;
 import com.lishid.openinv.IOpenInv;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -13,8 +14,6 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.UUID;
 
 public class EnderChestWrapper implements InventoryWrapper {
 
@@ -28,7 +27,6 @@ public class EnderChestWrapper implements InventoryWrapper {
     this.uuid = uuid;
     final OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
     this.player = iOpenInv.loadPlayer(offlinePlayer);
-
   }
 
   public UUID getUuid() {
@@ -47,9 +45,7 @@ public class EnderChestWrapper implements InventoryWrapper {
     return InventoryWrapperIterator.ofBukkitInventory(player.getEnderChest());
   }
 
-  /**
-   * Clear the inventory
-   */
+  /** Clear the inventory */
   @Override
   public void clear() {
 

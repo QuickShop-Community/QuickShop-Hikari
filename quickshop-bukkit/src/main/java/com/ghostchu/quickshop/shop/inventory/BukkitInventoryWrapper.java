@@ -6,17 +6,16 @@ import com.ghostchu.quickshop.api.inventory.InventoryWrapperIterator;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapperManager;
 import com.ghostchu.quickshop.api.inventory.InventoryWrapperType;
 import com.ghostchu.quickshop.common.util.JsonUtil;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Supplier;
 import org.bukkit.Location;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.function.Supplier;
 
 public class BukkitInventoryWrapper implements InventoryWrapper {
 
@@ -27,10 +26,11 @@ public class BukkitInventoryWrapper implements InventoryWrapper {
 
   public BukkitInventoryWrapper(@NotNull final Inventory inventory) {
 
-    this(inventory, ()->null);
+    this(inventory, () -> null);
   }
 
-  public BukkitInventoryWrapper(@NotNull final Inventory inventory, final Supplier<String> eigenCodeProvider) {
+  public BukkitInventoryWrapper(
+      @NotNull final Inventory inventory, final Supplier<String> eigenCodeProvider) {
 
     this.inventory = inventory;
     this.manager = QuickShop.getInstance().getInventoryWrapperManager();
@@ -55,13 +55,12 @@ public class BukkitInventoryWrapper implements InventoryWrapper {
 
     final ItemStack[] content = this.inventory.getContents();
     final ItemStack[] snapshot = new ItemStack[content.length];
-    for(int i = 0; i < content.length; i++) {
-      if(content[i] != null) {
+    for (int i = 0; i < content.length; i++) {
+      if (content[i] != null) {
         snapshot[i] = content[i].clone();
       } else {
         snapshot[i] = null;
       }
-
     }
     return snapshot;
   }
@@ -93,7 +92,7 @@ public class BukkitInventoryWrapper implements InventoryWrapper {
   @Override
   public boolean isValid() {
 
-    if(this.inventory.getHolder(false) != null) {
+    if (this.inventory.getHolder(false) != null) {
       return true;
     } else {
       return this.inventory instanceof InventoryHolder;
