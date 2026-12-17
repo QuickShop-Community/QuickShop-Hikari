@@ -19,20 +19,26 @@ package com.ghostchu.quickshop.menu.browse;
  */
 
 import com.ghostchu.quickshop.QuickShop;
+import com.ghostchu.quickshop.api.event.general.ShopItemMatchEvent;
 import com.ghostchu.quickshop.api.shop.ItemMatcher;
 import com.ghostchu.quickshop.api.shop.Shop;
 import com.ghostchu.quickshop.common.util.CommonUtil;
 import com.ghostchu.quickshop.menu.browse.data.MarketItemData;
 import com.ghostchu.quickshop.menu.browse.data.MarketShopData;
 import com.ghostchu.quickshop.shop.ContainerShop;
+import com.ghostchu.quickshop.util.matcher.item.BukkitItemMatcherImpl;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import org.bukkit.Material;
+import org.bukkit.event.EventHandler;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.RegisteredListener;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -62,26 +68,50 @@ public final class MarketUtils {
     final Map<Material, List<MarketItemGroup>> groupsByMat = new EnumMap<>(Material.class);
     final ItemMatcher matcher = QuickShop.getInstance().getItemMatcher();
 
+    // similar items always share a group, so the matcher only runs once per distinct item
+    final Map<ItemStack, MarketItemGroup> groupByItem = new HashMap<>();
+
+    // bukkit matcher without match listeners only merges different items by shopId
+    final boolean shopIdLookup =
+        matcher instanceof BukkitItemMatcherImpl && !hasItemMatchListeners();
+    final Map<String, MarketItemGroup> groupByShopId = new HashMap<>();
+
     for (final MarketShopData shop : shops) {
 
-      MarketItemGroup matchingGroup = null;
       final MarketItemData stack = shop.item();
-      final List<MarketItemGroup> matGroups =
-          groupsByMat.computeIfAbsent(stack.material(), k -> new ArrayList<>());
-      // Find existing group that matches this shop's item
+      final ItemStack key = stack.template().asOne();
 
-      for (final MarketItemGroup group : matGroups) {
-        if (matcher.matches(group.getRepresentativeItem().template(), stack.template())) {
-          matchingGroup = group;
-          break;
-        }
-      }
-
-      // Create new group if no match found
+      MarketItemGroup matchingGroup = groupByItem.get(key);
       if (matchingGroup == null) {
-        matchingGroup = new MarketItemGroup(stack);
-        matGroups.add(matchingGroup);
-        groups.add(matchingGroup);
+        final String shopId =
+            shopIdLookup ? QuickShop.getInstance().platform().getItemShopId(key) : null;
+        final List<MarketItemGroup> matGroups =
+            groupsByMat.computeIfAbsent(stack.material(), k -> new ArrayList<>());
+
+        if (shopIdLookup) {
+          if (shopId != null) {
+            matchingGroup = groupByShopId.get(shopId);
+          }
+        } else {
+          // Find existing group that matches this shop's item
+          for (final MarketItemGroup group : matGroups) {
+            if (matcher.matches(group.getRepresentativeItem().template(), stack.template())) {
+              matchingGroup = group;
+              break;
+            }
+          }
+        }
+
+        // Create new group if no match found
+        if (matchingGroup == null) {
+          matchingGroup = new MarketItemGroup(stack);
+          matGroups.add(matchingGroup);
+          groups.add(matchingGroup);
+          if (shopId != null) {
+            groupByShopId.put(shopId, matchingGroup);
+          }
+        }
+        groupByItem.put(key, matchingGroup);
       }
 
       matchingGroup.addShop(shop);
@@ -93,6 +123,37 @@ public final class MarketUtils {
     }
 
     return groups;
+  }
+
+  /**
+   * Check if something listens to {@link ShopItemMatchEvent}. All QuickShop events use the same
+   * HandlerList, so the handler methods have to be checked.
+   *
+   * @return true if a listener may handle the event
+   */
+  private static boolean hasItemMatchListeners() {
+
+    for (final RegisteredListener registered :
+        ShopItemMatchEvent.getHandlerList().getRegisteredListeners()) {
+      boolean annotatedHandlers = false;
+      for (Class<?> type = registered.getListener().getClass();
+          type != null && type != Object.class;
+          type = type.getSuperclass()) {
+        for (final Method method : type.getDeclaredMethods()) {
+          if (!method.isAnnotationPresent(EventHandler.class) || method.getParameterCount() != 1) {
+            continue;
+          }
+          annotatedHandlers = true;
+          if (method.getParameterTypes()[0].isAssignableFrom(ShopItemMatchEvent.class)) {
+            return true;
+          }
+        }
+      }
+      if (!annotatedHandlers) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /**

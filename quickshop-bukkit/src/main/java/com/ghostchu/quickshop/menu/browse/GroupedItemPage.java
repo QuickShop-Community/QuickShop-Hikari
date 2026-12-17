@@ -19,6 +19,7 @@ package com.ghostchu.quickshop.menu.browse;
  */
 
 import static com.ghostchu.quickshop.menu.ShopBrowseMenu.BROWSE_FILTER;
+import static com.ghostchu.quickshop.menu.ShopBrowseMenu.BROWSE_GROUP_CACHE;
 import static com.ghostchu.quickshop.menu.ShopBrowseMenu.BROWSE_SEARCH;
 import static com.ghostchu.quickshop.menu.ShopBrowseMenu.BROWSE_SORT;
 import static com.ghostchu.quickshop.menu.ShopBrowseMenu.BROWSE_STOCK_ONLY;
@@ -41,6 +42,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
@@ -141,9 +143,25 @@ public class GroupedItemPage {
       shopsByMaterial.computeIfAbsent(shop.item().material(), key -> new ArrayList<>()).add(shop);
     }
 
-    // Process shops into groups with current filters/sort/search
+    // Process shops into groups with current filters/sort/search, reuse the last result when only
+    // the page changed
+    final GroupCacheKey cacheKey =
+        new GroupCacheKey(allShops, filterMode, sortMode, searchQuery, stockOnly);
     final List<MarketItemGroup> groups =
-        MarketUtils.processGroups(allShops, filterMode, sortMode, searchQuery, stockOnly);
+        viewer
+            .findData(BROWSE_GROUP_CACHE)
+            .filter(GroupCache.class::isInstance)
+            .map(GroupCache.class::cast)
+            .filter(cache -> cache.key().equals(cacheKey))
+            .map(GroupCache::groups)
+            .orElseGet(
+                () -> {
+                  final List<MarketItemGroup> processed =
+                      MarketUtils.processGroups(
+                          allShops, filterMode, sortMode, searchQuery, stockOnly);
+                  viewer.addData(BROWSE_GROUP_CACHE, new GroupCache(cacheKey, processed));
+                  return processed;
+                });
 
     // Calculate pagination (same pattern as MainPage)
     final int offset = 9;
@@ -387,6 +405,39 @@ public class GroupedItemPage {
       i++;
     }
   }
+
+  // shop list is compared by reference, it doesn't change while the menu is open
+  private record GroupCacheKey(
+      List<MarketShopData> shops,
+      BrowseFilterMode filterMode,
+      BrowseSortMode sortMode,
+      String searchQuery,
+      boolean stockOnly) {
+
+    @Override
+    public boolean equals(final Object o) {
+
+      return o instanceof final GroupCacheKey other
+          && this.shops == other.shops
+          && this.filterMode == other.filterMode
+          && this.sortMode == other.sortMode
+          && Objects.equals(this.searchQuery, other.searchQuery)
+          && this.stockOnly == other.stockOnly;
+    }
+
+    @Override
+    public int hashCode() {
+
+      return Objects.hash(
+          System.identityHashCode(this.shops),
+          this.filterMode,
+          this.sortMode,
+          this.searchQuery,
+          this.stockOnly);
+    }
+  }
+
+  private record GroupCache(GroupCacheKey key, List<MarketItemGroup> groups) {}
 
   private String getSortDisplayName(final UUID id, final BrowseSortMode mode) {
 
