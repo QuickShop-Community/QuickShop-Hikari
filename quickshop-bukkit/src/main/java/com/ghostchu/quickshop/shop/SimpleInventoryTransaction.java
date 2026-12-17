@@ -117,7 +117,7 @@ public class SimpleInventoryTransaction implements InventoryTransaction {
             : new AddItemOperation(item, amount, to);
 
     final OperationResult<?> addResult = this.executeOperation(addOperation);
-    if(!addResult.success()) {
+    if (!addResult.success()) {
 
       this.lastError = "Failed to add " + amount + "x " + itemSerializeString + " to " + to;
       callback.onFailed(this);
