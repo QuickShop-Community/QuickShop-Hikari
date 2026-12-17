@@ -91,21 +91,22 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-50">TagManager</a></span></div>
 <div class="block">Provides an API for managing tags associated with shops and players.
 
-<p>The <code>TagManager</code> allows plugins and internal systems to:</p>
+<p>The <code>TagManager</code> allows plugins and internal systems to:
+
 <ul>
-  <li>Add, remove, or toggle tags on shops</li>
-  <li>Query tags associated with a shop or player</li>
-  <li>Filter shops based on tag criteria</li>
-  <li>Clear tags globally, per shop, or per player</li>
-  <li>Retrieve tag statistics and counts</li>
+  <li>Add, remove, or toggle tags on shops
+  <li>Query tags associated with a shop or player
+  <li>Filter shops based on tag criteria
+  <li>Clear tags globally, per shop, or per player
+  <li>Retrieve tag statistics and counts
 </ul>
 
-<p>Tags are stored per player per shop, meaning each player maintains
-their own tagging view of shops. Tags may be used for systems such as
-favorites, watchlists, or custom player categorization.</p>
+<p>Tags are stored per player per shop, meaning each player maintains their own tagging view of
+shops. Tags may be used for systems such as favorites, watchlists, or custom player
+categorization.
 
-<p>Implementations are expected to maintain an in-memory cache for
-fast lookup while delegating persistence operations to <a href="TagService.html" title="interface in com.ghostchu.quickshop.api.shop.tag"><code>TagService</code></a>.</p></div>
+<p>Implementations are expected to maintain an in-memory cache for fast lookup while delegating
+persistence operations to <a href="TagService.html" title="interface in com.ghostchu.quickshop.api.shop.tag"><code>TagService</code></a>.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>6.3.0.0</dd>
@@ -263,13 +264,12 @@ operations.</div>
 <section class="detail" id="loadAllFromDB()">
 <h3>loadAllFromDB</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-60">loadAllFromDB</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-59">loadAllFromDB</a></span>()</div>
 <div class="block">Loads all tag-related data from the database into memory.
 
-This method initializes or refreshes the in-memory representation
-of tags and their associations by retrieving the complete tag data
-set from the underlying database. It should be called during
-application startup or when a full reload of tag data is needed.</div>
+<p>This method initializes or refreshes the in-memory representation of tags and their
+associations by retrieving the complete tag data set from the underlying database. It should be
+called during application startup or when a full reload of tag data is needed.</div>
 </div>
 </section>
 </li>
@@ -277,13 +277,13 @@ application startup or when a full reload of tag data is needed.</div>
 <section class="detail" id="addTag(long,java.util.UUID,java.lang.String)">
 <h3>addTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-74">addTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-72">addTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Adds a tag to a shop for a specific player.
 
-This method calls the underlying <code>addTag</code> implementation with default
-parameters, applying the tag and persisting it to the database.</div>
+<p>This method calls the underlying <code>addTag</code> implementation with default parameters,
+applying the tag and persisting it to the database.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>shopId</code> - the ID of the shop</dd>
@@ -299,7 +299,7 @@ parameters, applying the tag and persisting it to the database.</div>
 <section class="detail" id="addTag(long,java.util.UUID,java.lang.String,boolean)">
 <h3>addTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-90">addTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-86">addTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag,
  boolean&nbsp;db)</span></div>
@@ -322,13 +322,12 @@ parameters, applying the tag and persisting it to the database.</div>
 <section class="detail" id="toggleTag(long,java.util.UUID,java.lang.String)">
 <h3>toggleTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-106">toggleTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-99">toggleTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Toggles a tag on a shop for a player.
 
-<p>If the tag already exists it will be removed,
-otherwise it will be added.</p></div>
+<p>If the tag already exists it will be removed, otherwise it will be added.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>shopId</code> - the ID of the shop</dd>
@@ -346,7 +345,7 @@ otherwise it will be added.</p></div>
 <section class="detail" id="removeAllTags()">
 <h3>removeAllTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-115">removeAllTags</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-107">removeAllTags</a></span>()</div>
 <div class="block">Removes all tags from all shops for all players.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -361,7 +360,7 @@ otherwise it will be added.</p></div>
 <section class="detail" id="removeAllShopTags(long)">
 <h3>removeAllShopTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-126">removeAllShopTags</a></span><wbr><span class="parameters">(long&nbsp;shopId)</span></div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-116">removeAllShopTags</a></span><wbr><span class="parameters">(long&nbsp;shopId)</span></div>
 <div class="block">Removes all tags associated with a specific shop.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -378,7 +377,7 @@ otherwise it will be added.</p></div>
 <section class="detail" id="removeAllShopTagsBy(long,java.util.UUID)">
 <h3>removeAllShopTagsBy</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-138">removeAllShopTagsBy</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-126">removeAllShopTagsBy</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
 <div class="block">Removes all tags applied by a specific player to a shop.</div>
 <dl class="notes">
@@ -397,7 +396,7 @@ otherwise it will be added.</p></div>
 <section class="detail" id="removeAllPlayerTags(java.util.UUID)">
 <h3>removeAllPlayerTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-149">removeAllPlayerTags</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-135">removeAllPlayerTags</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
 <div class="block">Removes all tags applied by a player across every shop.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -414,7 +413,7 @@ otherwise it will be added.</p></div>
 <section class="detail" id="totalTags()">
 <h3>totalTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-158">totalTags</a></span>()</div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-143">totalTags</a></span>()</div>
 <div class="block">Gets the total number of tags currently stored.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -429,7 +428,7 @@ otherwise it will be added.</p></div>
 <section class="detail" id="totalTagsByPlayer(java.util.UUID)">
 <h3>totalTagsByPlayer</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-169">totalTagsByPlayer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-152">totalTagsByPlayer</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
 <div class="block">Gets the total number of tags applied by a specific player.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -446,11 +445,11 @@ otherwise it will be added.</p></div>
 <section class="detail" id="tagsCount(java.util.UUID)">
 <h3>tagsCount</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link">TreeMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-183">tagsCount</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link">TreeMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-164">tagsCount</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
 <div class="block">Returns a count of tags grouped by shop for a player.
 
-<p>The returned <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link"><code>TreeMap</code></a> maps shop IDs to the number of
-tags the player has applied to each shop.</p></div>
+<p>The returned <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link"><code>TreeMap</code></a> maps shop IDs to the number of tags the player has applied to
+each shop.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>player</code> - the player</dd>
@@ -466,7 +465,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="tagsFilteredByShop(java.util.UUID,long)">
 <h3>tagsFilteredByShop</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-195">tagsFilteredByShop</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-174">tagsFilteredByShop</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  long&nbsp;shopId)</span></div>
 <div class="block">Retrieves the tags applied by a player to a specific shop.</div>
 <dl class="notes">
@@ -485,7 +484,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="shopsFilteredByTag(java.util.UUID,java.lang.String)">
 <h3>shopsFilteredByTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-207">shopsFilteredByTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-184">shopsFilteredByTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Retrieves all shop IDs that match a given tag for a player.</div>
 <dl class="notes">
@@ -504,7 +503,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="shopsFilteredByTags(java.util.UUID,java.util.List)">
 <h3>shopsFilteredByTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-219">shopsFilteredByTags</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-194">shopsFilteredByTags</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;filterTags)</span></div>
 <div class="block">Retrieves shop IDs matching all provided tags for a player.</div>
 <dl class="notes">
@@ -523,7 +522,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="listShopsByFilter(org.bukkit.entity.Player,java.lang.String,int,java.util.List,java.lang.String,java.lang.String,java.lang.String)">
 <h3>listShopsByFilter</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-234">listShopsByFilter</a></span><wbr><span class="parameters">(org.bukkit.entity.Player&nbsp;player,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-208">listShopsByFilter</a></span><wbr><span class="parameters">(org.bukkit.entity.Player&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commandLabel,
  int&nbsp;page,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;filterTags,
@@ -532,7 +531,7 @@ tags the player has applied to each shop.</p></div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;noEntries)</span></div>
 <div class="block">Sends a formatted list of shops matching a tag filter to a player.
 
-<p>This is typically used by commands such as favorites or watchlists.</p></div>
+<p>This is typically used by commands such as favorites or watchlists.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>player</code> - the player to send the results to</dd>
@@ -550,7 +549,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="hasTag(long,java.util.UUID,java.lang.String)">
 <h3>hasTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-247">hasTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-226">hasTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Checks whether a player has applied a specific tag to a shop.</div>
@@ -571,7 +570,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="removeTag(java.util.UUID,java.lang.String)">
 <h3>removeTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-259">removeTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-236">removeTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Removes a specific tag from all shops for a player.</div>
 <dl class="notes">
@@ -590,7 +589,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="removeTag(long,java.util.UUID,java.lang.String)">
 <h3>removeTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-272">removeTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type"><a href="TaggingResult.html" title="enum class in com.ghostchu.quickshop.api.shop.tag">TaggingResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-247">removeTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Removes a specific tag from a single shop for a player.</div>
@@ -611,7 +610,7 @@ tags the player has applied to each shop.</p></div>
 <section class="detail" id="service()">
 <h3>service</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="TagService.html" title="interface in com.ghostchu.quickshop.api.shop.tag">TagService</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-282">service</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="TagService.html" title="interface in com.ghostchu.quickshop.api.shop.tag">TagService</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagManager.html#line-256">service</a></span>()</div>
 <div class="block">Returns the underlying <a href="TagService.html" title="interface in com.ghostchu.quickshop.api.shop.tag"><code>TagService</code></a> responsible for persistence and normalization
 operations.</div>
 <dl class="notes">

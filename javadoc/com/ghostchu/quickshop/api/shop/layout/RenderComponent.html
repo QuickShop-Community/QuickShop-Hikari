@@ -105,8 +105,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#appliesTo(java.lang.String)" class="member-name-link">appliesTo</a><wbr>(@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;line)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Determines if the given line contains the placeholder string
-associated with the render component.</div>
+<div class="block">Determines if the given line contains the placeholder string associated with the render
+component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#fullLine()" class="member-name-link">fullLine</a>()</code></div>
@@ -169,8 +169,8 @@ associated with the render component.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/RenderComponent.html#line-50">appliesTo</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;line)</span></div>
-<div class="block">Determines if the given line contains the placeholder string
-associated with the render component.</div>
+<div class="block">Determines if the given line contains the placeholder string associated with the render
+component.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>line</code> - the line to check against the placeholder, must not be null</dd>
@@ -185,9 +185,9 @@ associated with the render component.</div>
 <h3>fullLine</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/RenderComponent.html#line-62">fullLine</a></span>()</div>
-<div class="block">Determines if this render component is a full line replacement.
-If it is a full line replacement, no other renderers will be run
-on the same line, and the rendering process will skip to the next line.</div>
+<div class="block">Determines if this render component is a full line replacement. If it is a full line
+replacement, no other renderers will be run on the same line, and the rendering process will
+skip to the next line.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> if this is a full line replacement, <code>false</code> otherwise.</dd>
@@ -215,13 +215,13 @@ on the same line, and the rendering process will skip to the next line.</div>
 <div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/RenderComponent.html#line-81">renderSnapshot</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../SignRenderSnapshot.html" title="class in com.ghostchu.quickshop.api.shop">SignRenderSnapshot</a>&nbsp;snapshot,
  <a href="../../localization/text/ProxiedLocale.html" title="class in com.ghostchu.quickshop.api.localization.text">ProxiedLocale</a>&nbsp;locale)</span></div>
-<div class="block">Renders the snapshot of the current state of the <a href="../SignRenderSnapshot.html" title="class in com.ghostchu.quickshop.api.shop"><code>SignRenderSnapshot</code></a>.
-This method is responsible for rendering a visual representation of the
-shop based on the details provided in the snapshot.</div>
+<div class="block">Renders the snapshot of the current state of the <a href="../SignRenderSnapshot.html" title="class in com.ghostchu.quickshop.api.shop"><code>SignRenderSnapshot</code></a>. This method is
+responsible for rendering a visual representation of the shop based on the details provided in
+the snapshot.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>snapshot</code> - the <a href="../SignRenderSnapshot.html" title="class in com.ghostchu.quickshop.api.shop"><code>SignRenderSnapshot</code></a> containing all the data required
-            to render a representation of the shop, must not be null</dd>
+<dd><code>snapshot</code> - the <a href="../SignRenderSnapshot.html" title="class in com.ghostchu.quickshop.api.shop"><code>SignRenderSnapshot</code></a> containing all the data required to render a
+    representation of the shop, must not be null</dd>
 <dd><code>locale</code> - the locale to be used for rendering the components</dd>
 <dt>Returns:</dt>
 <dd>a <code>Component</code> representing the rendered snapshot output</dd>
@@ -233,7 +233,7 @@ shop based on the details provided in the snapshot.</div>
 <section class="detail" id="render(com.ghostchu.quickshop.api.shop.Shop,org.bukkit.inventory.ItemStack,com.ghostchu.quickshop.api.localization.text.ProxiedLocale)">
 <h3>render</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/RenderComponent.html#line-91">render</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/RenderComponent.html#line-94">render</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&nbsp;shop,
  @NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;item,
@@ -241,11 +241,14 @@ shop based on the details provided in the snapshot.</div>
 <div class="block">Renders a component based on the provided shop and item data.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>shop</code> - the shop instance containing all relevant data needed for rendering, must not be null</dd>
+<dd><code>shop</code> - the shop instance containing all relevant data needed for rendering, must not be
+    null</dd>
 <dd><code>item</code> - the item stack representing the item associated with the shop, must not be null</dd>
-<dd><code>locale</code> - the locale to be used for rendering the components, defining language and formatting settings</dd>
+<dd><code>locale</code> - the locale to be used for rendering the components, defining language and
+    formatting settings</dd>
 <dt>Returns:</dt>
-<dd>a <code>Component</code> representing the rendered output based on the provided shop and item data</dd>
+<dd>a <code>Component</code> representing the rendered output based on the provided shop and
+    item data</dd>
 </dl>
 </div>
 </section>

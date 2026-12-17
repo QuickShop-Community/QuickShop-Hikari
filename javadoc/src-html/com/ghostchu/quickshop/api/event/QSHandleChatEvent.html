@@ -64,19 +64,19 @@
 <span class="source-line-no">051</span><span id="line-51">  @Override</span>
 <span class="source-line-no">052</span><span id="line-52">  public boolean equals(final Object o) {</span>
 <span class="source-line-no">053</span><span id="line-53"></span>
-<span class="source-line-no">054</span><span id="line-54">    if(o == this) return true;</span>
-<span class="source-line-no">055</span><span id="line-55">    if(!(o instanceof QSHandleChatEvent)) return false;</span>
-<span class="source-line-no">056</span><span id="line-56">    final QSHandleChatEvent other = (QSHandleChatEvent)o;</span>
-<span class="source-line-no">057</span><span id="line-57">    if(!other.canEqual((Object)this)) return false;</span>
-<span class="source-line-no">058</span><span id="line-58">    if(!super.equals(o)) return false;</span>
+<span class="source-line-no">054</span><span id="line-54">    if (o == this) return true;</span>
+<span class="source-line-no">055</span><span id="line-55">    if (!(o instanceof QSHandleChatEvent)) return false;</span>
+<span class="source-line-no">056</span><span id="line-56">    final QSHandleChatEvent other = (QSHandleChatEvent) o;</span>
+<span class="source-line-no">057</span><span id="line-57">    if (!other.canEqual((Object) this)) return false;</span>
+<span class="source-line-no">058</span><span id="line-58">    if (!super.equals(o)) return false;</span>
 <span class="source-line-no">059</span><span id="line-59">    final Object thisSender = this.getSender();</span>
 <span class="source-line-no">060</span><span id="line-60">    final Object otherSender = other.getSender();</span>
-<span class="source-line-no">061</span><span id="line-61">    if(thisSender == null? otherSender != null : !thisSender.equals(otherSender)) return false;</span>
+<span class="source-line-no">061</span><span id="line-61">    if (thisSender == null ? otherSender != null : !thisSender.equals(otherSender)) return false;</span>
 <span class="source-line-no">062</span><span id="line-62">    final Object thisMessage = this.getMessage();</span>
 <span class="source-line-no">063</span><span id="line-63">    final Object otherMessage = other.getMessage();</span>
-<span class="source-line-no">064</span><span id="line-64">    if(thisMessage == null? otherMessage != null : !thisMessage.equals(otherMessage)) {</span>
+<span class="source-line-no">064</span><span id="line-64">    if (thisMessage == null ? otherMessage != null : !thisMessage.equals(otherMessage)) {</span>
 <span class="source-line-no">065</span><span id="line-65">      return false;</span>
-<span class="source-line-no">066</span><span id="line-66">  }</span>
+<span class="source-line-no">066</span><span id="line-66">    }</span>
 <span class="source-line-no">067</span><span id="line-67">    return true;</span>
 <span class="source-line-no">068</span><span id="line-68">  }</span>
 <span class="source-line-no">069</span><span id="line-69"></span>
@@ -91,9 +91,9 @@
 <span class="source-line-no">078</span><span id="line-78">    final int PRIME = 59;</span>
 <span class="source-line-no">079</span><span id="line-79">    int result = super.hashCode();</span>
 <span class="source-line-no">080</span><span id="line-80">    final Object senderValue = this.getSender();</span>
-<span class="source-line-no">081</span><span id="line-81">    result = result * PRIME + (senderValue == null? 43 : senderValue.hashCode());</span>
+<span class="source-line-no">081</span><span id="line-81">    result = result * PRIME + (senderValue == null ? 43 : senderValue.hashCode());</span>
 <span class="source-line-no">082</span><span id="line-82">    final Object messageValue = this.getMessage();</span>
-<span class="source-line-no">083</span><span id="line-83">    result = result * PRIME + (messageValue == null? 43 : messageValue.hashCode());</span>
+<span class="source-line-no">083</span><span id="line-83">    result = result * PRIME + (messageValue == null ? 43 : messageValue.hashCode());</span>
 <span class="source-line-no">084</span><span id="line-84">    return result;</span>
 <span class="source-line-no">085</span><span id="line-85">  }</span>
 <span class="source-line-no">086</span><span id="line-86"></span>

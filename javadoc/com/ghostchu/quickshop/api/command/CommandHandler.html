@@ -87,7 +87,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-25">CommandHandler</a>&lt;T extends org.bukkit.command.CommandSender&gt;</span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-24">CommandHandler</a>&lt;T extends org.bukkit.command.CommandSender&gt;</span></div>
 <div class="block">The command handler that processing sub commands under QS main command</div>
 </div>
 </section>
@@ -137,7 +137,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">This method is deprecated, please use <a href="#onCommand(T,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)"><code>onCommand(T, String, CommandParser)</code></a>
-instead.</div>
+    instead.</div>
 </div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
@@ -158,8 +158,7 @@ instead.</div>
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;cmdArgs)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">This method is deprecated, please use
-<a href="#onTabComplete(T,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)"><code>onTabComplete(T, String, CommandParser)</code></a> instead.</div>
+<div class="deprecation-comment">This method is deprecated, please use <a href="#onTabComplete(T,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)"><code>onTabComplete(T, String, CommandParser)</code></a> instead.</div>
 </div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
@@ -185,7 +184,7 @@ instead.</div>
 <section class="detail" id="findShop(T,com.ghostchu.quickshop.api.command.CommandParser,int)">
 <h3 id="findShop(org.bukkit.command.CommandSender,com.ghostchu.quickshop.api.command.CommandParser,int)">findShop</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-29">findShop</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-26">findShop</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
  <a href="CommandParser.html" title="class in com.ghostchu.quickshop.api.command">CommandParser</a>&nbsp;parser,
  int&nbsp;idIndex)</span></div>
 </div>
@@ -196,7 +195,7 @@ instead.</div>
 <h3 id="getLookingShop(org.bukkit.command.CommandSender)">getLookingShop</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@Nullable
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@Nullable <a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-51">getLookingShop</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender)</span>
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@Nullable <a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-48">getLookingShop</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender)</span>
                                throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></span></div>
 <div class="block">Getting the player now looking shop</div>
 <dl class="notes">
@@ -213,7 +212,7 @@ instead.</div>
 <h3 id="getTaggedShops(org.bukkit.command.CommandSender,java.lang.String)">getTaggedShops</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-69">getTaggedShops</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-66">getTaggedShops</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 </div>
@@ -224,7 +223,7 @@ instead.</div>
 <h3>getShopsByIds</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@Nullable
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>,<wbr><a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-85">getShopsByIds</a></span><wbr><span class="parameters">(@NotNull
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>,<wbr><a href="../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-82">getShopsByIds</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;&nbsp;ids)</span></div>
 <div class="block">Getting the shops by ids</div>
 <dl class="notes">
@@ -240,7 +239,7 @@ instead.</div>
 <section class="detail" id="onCommand_Internal(T,java.lang.String,java.lang.String[])">
 <h3 id="onCommand_Internal(org.bukkit.command.CommandSender,java.lang.String,java.lang.String[])">onCommand_Internal</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-95">onCommand_Internal</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-92">onCommand_Internal</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commandLabel,
  @NotNull
@@ -252,7 +251,7 @@ instead.</div>
 <section class="detail" id="onCommand(T,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)">
 <h3 id="onCommand(org.bukkit.command.CommandSender,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)">onCommand</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-121">onCommand</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-119">onCommand</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commandLabel,
  @NotNull
@@ -272,14 +271,14 @@ instead.</div>
 <h3 id="onCommand(org.bukkit.command.CommandSender,java.lang.String,java.lang.String[])">onCommand</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="4.2.0.0")
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-136">onCommand</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-134">onCommand</a></span><wbr><span class="parameters">(<a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commandLabel,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;cmdArgs)</span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
 <div class="deprecation-comment">This method is deprecated, please use <a href="#onCommand(T,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)"><code>onCommand(T, String, CommandParser)</code></a>
-instead.</div>
+    instead.</div>
 </div>
 <div class="block">Calling while command executed by specified sender</div>
 <dl class="notes">
@@ -333,15 +332,14 @@ instead.</div>
 <h3 id="onTabComplete(org.bukkit.command.CommandSender,java.lang.String,java.lang.String[])">onTabComplete</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#since()" title="class or interface in java.lang" class="external-link">since</a>="4.2.0.0")
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-188">onTabComplete</a></span><wbr><span class="parameters">(@NotNull
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandHandler.html#line-189">onTabComplete</a></span><wbr><span class="parameters">(@NotNull
  <a href="#type-param-T" title="type parameter in CommandHandler">T</a>&nbsp;sender,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;commandLabel,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;cmdArgs)</span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">This method is deprecated, please use
-<a href="#onTabComplete(T,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)"><code>onTabComplete(T, String, CommandParser)</code></a> instead.</div>
+<div class="deprecation-comment">This method is deprecated, please use <a href="#onTabComplete(T,java.lang.String,com.ghostchu.quickshop.api.command.CommandParser)"><code>onTabComplete(T, String, CommandParser)</code></a> instead.</div>
 </div>
 <div class="block">Calling while sender trying to tab-complete</div>
 <dl class="notes">

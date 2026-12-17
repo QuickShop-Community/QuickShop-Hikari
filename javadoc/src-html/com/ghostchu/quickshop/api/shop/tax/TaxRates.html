@@ -32,71 +32,70 @@
 <span class="source-line-no">019</span><span id="line-19"> */</span>
 <span class="source-line-no">020</span><span id="line-20"></span>
 <span class="source-line-no">021</span><span id="line-21">/**</span>
-<span class="source-line-no">022</span><span id="line-22"> * Provides a container for managing tax rates applied to both the interactor</span>
-<span class="source-line-no">023</span><span id="line-23"> * and the owner during a transaction in the shop.</span>
+<span class="source-line-no">022</span><span id="line-22"> * Provides a container for managing tax rates applied to both the interactor and the owner during a</span>
+<span class="source-line-no">023</span><span id="line-23"> * transaction in the shop.</span>
 <span class="source-line-no">024</span><span id="line-24"> *</span>
-<span class="source-line-no">025</span><span id="line-25"> * This class stores and manages the tax rates for the interactor (e.g., the user</span>
-<span class="source-line-no">026</span><span id="line-26"> * interacting with the shop) and the owner (e.g., the owner of the shop).</span>
-<span class="source-line-no">027</span><span id="line-27"> * It includes methods to retrieve and modify these rates as well as to check</span>
-<span class="source-line-no">028</span><span id="line-28"> * if taxes are applied to either party.</span>
-<span class="source-line-no">029</span><span id="line-29"> *</span>
-<span class="source-line-no">030</span><span id="line-30"> * Instances of this class are primarily used to encapsulate tax rates when</span>
-<span class="source-line-no">031</span><span id="line-31"> * calculating taxes using a {@link TaxProvider}.</span>
-<span class="source-line-no">032</span><span id="line-32"> *</span>
-<span class="source-line-no">033</span><span id="line-33"> * @author creatorfromhell</span>
-<span class="source-line-no">034</span><span id="line-34"> * @since 6.2.0.11</span>
-<span class="source-line-no">035</span><span id="line-35"> */</span>
-<span class="source-line-no">036</span><span id="line-36">public class TaxRates {</span>
-<span class="source-line-no">037</span><span id="line-37"></span>
-<span class="source-line-no">038</span><span id="line-38">  private double interactorRate;</span>
-<span class="source-line-no">039</span><span id="line-39">  private double shopRate;</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">  public TaxRates(final double interactorRate, final double shopRate) {</span>
-<span class="source-line-no">042</span><span id="line-42"></span>
-<span class="source-line-no">043</span><span id="line-43">    this.interactorRate = interactorRate;</span>
-<span class="source-line-no">044</span><span id="line-44">    this.shopRate = shopRate;</span>
-<span class="source-line-no">045</span><span id="line-45">  }</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">  /**</span>
-<span class="source-line-no">048</span><span id="line-48">   * Checks whether a tax rate is applied to the interactor.</span>
-<span class="source-line-no">049</span><span id="line-49">   *</span>
-<span class="source-line-no">050</span><span id="line-50">   * @return true if the interactor tax rate is not 0.0, false otherwise</span>
-<span class="source-line-no">051</span><span id="line-51">   * @since 6.2.0.11</span>
-<span class="source-line-no">052</span><span id="line-52">   */</span>
-<span class="source-line-no">053</span><span id="line-53">  public boolean taxInteractor() {</span>
-<span class="source-line-no">054</span><span id="line-54">    return interactorRate != 0.0;</span>
-<span class="source-line-no">055</span><span id="line-55">  }</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">  /**</span>
-<span class="source-line-no">058</span><span id="line-58">   * Checks whether a tax rate is applied to the shop.</span>
-<span class="source-line-no">059</span><span id="line-59">   *</span>
-<span class="source-line-no">060</span><span id="line-60">   * @return true if the shop tax rate is not 0.0, false otherwise</span>
-<span class="source-line-no">061</span><span id="line-61">   * @since 6.2.0.11</span>
-<span class="source-line-no">062</span><span id="line-62">   */</span>
-<span class="source-line-no">063</span><span id="line-63">  public boolean taxShop() {</span>
-<span class="source-line-no">064</span><span id="line-64">    return shopRate != 0.0;</span>
-<span class="source-line-no">065</span><span id="line-65">  }</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">  public double interactorRate() {</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">    return interactorRate;</span>
-<span class="source-line-no">070</span><span id="line-70">  }</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">  public void interactorRate(final double interactorRate) {</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">    this.interactorRate = interactorRate;</span>
-<span class="source-line-no">075</span><span id="line-75">  }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">  public double shopRate() {</span>
-<span class="source-line-no">078</span><span id="line-78"></span>
-<span class="source-line-no">079</span><span id="line-79">    return shopRate;</span>
-<span class="source-line-no">080</span><span id="line-80">  }</span>
-<span class="source-line-no">081</span><span id="line-81"></span>
-<span class="source-line-no">082</span><span id="line-82">  public void shopRate(final double shopRate) {</span>
-<span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">    this.shopRate = shopRate;</span>
-<span class="source-line-no">085</span><span id="line-85">  }</span>
-<span class="source-line-no">086</span><span id="line-86">}</span>
+<span class="source-line-no">025</span><span id="line-25"> * &lt;p&gt;This class stores and manages the tax rates for the interactor (e.g., the user interacting</span>
+<span class="source-line-no">026</span><span id="line-26"> * with the shop) and the owner (e.g., the owner of the shop). It includes methods to retrieve and</span>
+<span class="source-line-no">027</span><span id="line-27"> * modify these rates as well as to check if taxes are applied to either party.</span>
+<span class="source-line-no">028</span><span id="line-28"> *</span>
+<span class="source-line-no">029</span><span id="line-29"> * &lt;p&gt;Instances of this class are primarily used to encapsulate tax rates when calculating taxes</span>
+<span class="source-line-no">030</span><span id="line-30"> * using a {@link TaxProvider}.</span>
+<span class="source-line-no">031</span><span id="line-31"> *</span>
+<span class="source-line-no">032</span><span id="line-32"> * @author creatorfromhell</span>
+<span class="source-line-no">033</span><span id="line-33"> * @since 6.2.0.11</span>
+<span class="source-line-no">034</span><span id="line-34"> */</span>
+<span class="source-line-no">035</span><span id="line-35">public class TaxRates {</span>
+<span class="source-line-no">036</span><span id="line-36"></span>
+<span class="source-line-no">037</span><span id="line-37">  private double interactorRate;</span>
+<span class="source-line-no">038</span><span id="line-38">  private double shopRate;</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">  public TaxRates(final double interactorRate, final double shopRate) {</span>
+<span class="source-line-no">041</span><span id="line-41"></span>
+<span class="source-line-no">042</span><span id="line-42">    this.interactorRate = interactorRate;</span>
+<span class="source-line-no">043</span><span id="line-43">    this.shopRate = shopRate;</span>
+<span class="source-line-no">044</span><span id="line-44">  }</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">  /**</span>
+<span class="source-line-no">047</span><span id="line-47">   * Checks whether a tax rate is applied to the interactor.</span>
+<span class="source-line-no">048</span><span id="line-48">   *</span>
+<span class="source-line-no">049</span><span id="line-49">   * @return true if the interactor tax rate is not 0.0, false otherwise</span>
+<span class="source-line-no">050</span><span id="line-50">   * @since 6.2.0.11</span>
+<span class="source-line-no">051</span><span id="line-51">   */</span>
+<span class="source-line-no">052</span><span id="line-52">  public boolean taxInteractor() {</span>
+<span class="source-line-no">053</span><span id="line-53">    return interactorRate != 0.0;</span>
+<span class="source-line-no">054</span><span id="line-54">  }</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">  /**</span>
+<span class="source-line-no">057</span><span id="line-57">   * Checks whether a tax rate is applied to the shop.</span>
+<span class="source-line-no">058</span><span id="line-58">   *</span>
+<span class="source-line-no">059</span><span id="line-59">   * @return true if the shop tax rate is not 0.0, false otherwise</span>
+<span class="source-line-no">060</span><span id="line-60">   * @since 6.2.0.11</span>
+<span class="source-line-no">061</span><span id="line-61">   */</span>
+<span class="source-line-no">062</span><span id="line-62">  public boolean taxShop() {</span>
+<span class="source-line-no">063</span><span id="line-63">    return shopRate != 0.0;</span>
+<span class="source-line-no">064</span><span id="line-64">  }</span>
+<span class="source-line-no">065</span><span id="line-65"></span>
+<span class="source-line-no">066</span><span id="line-66">  public double interactorRate() {</span>
+<span class="source-line-no">067</span><span id="line-67"></span>
+<span class="source-line-no">068</span><span id="line-68">    return interactorRate;</span>
+<span class="source-line-no">069</span><span id="line-69">  }</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">  public void interactorRate(final double interactorRate) {</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">    this.interactorRate = interactorRate;</span>
+<span class="source-line-no">074</span><span id="line-74">  }</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">  public double shopRate() {</span>
+<span class="source-line-no">077</span><span id="line-77"></span>
+<span class="source-line-no">078</span><span id="line-78">    return shopRate;</span>
+<span class="source-line-no">079</span><span id="line-79">  }</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">  public void shopRate(final double shopRate) {</span>
+<span class="source-line-no">082</span><span id="line-82"></span>
+<span class="source-line-no">083</span><span id="line-83">    this.shopRate = shopRate;</span>
+<span class="source-line-no">084</span><span id="line-84">  }</span>
+<span class="source-line-no">085</span><span id="line-85">}</span>
 
 
 

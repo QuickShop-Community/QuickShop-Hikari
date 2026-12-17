@@ -90,7 +90,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-12">ShopSuccessPurchaseEvent</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-10">ShopSuccessPurchaseEvent</a></span>
 <span class="extends-implements">extends <a href="../AbstractQSEvent.html" title="class in com.ghostchu.quickshop.api.event">AbstractQSEvent</a></span></div>
 <div class="block">Calling when success purchase in shop</div>
 </div>
@@ -199,7 +199,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(com.ghostchu.quickshop.api.shop.Shop,com.ghostchu.quickshop.api.obj.QUser,com.ghostchu.quickshop.api.inventory.InventoryWrapper,int,double,double)">
 <h3>ShopSuccessPurchaseEvent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-41">ShopSuccessPurchaseEvent</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-36">ShopSuccessPurchaseEvent</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&nbsp;shop,
  @NotNull
  @NotNull <a href="../../obj/QUser.html" title="interface in com.ghostchu.quickshop.api.obj">QUser</a>&nbsp;purchaser,
@@ -214,7 +214,7 @@ loadScripts(document, 'script');</script>
 <dd><code>shop</code> - The shop bought from</dd>
 <dd><code>purchaser</code> - The player buying, may offline if purchase by plugin</dd>
 <dd><code>purchaserInventory</code> - The purchaseing target inventory, *MAY NOT A PLAYER INVENTORY IF
-                          PLUGIN PURCHASE THIS*</dd>
+    PLUGIN PURCHASE THIS*</dd>
 <dd><code>amount</code> - The amount they're buying</dd>
 <dd><code>total</code> - The money in this purchase</dd>
 <dd><code>tax</code> - The tax in this purchase</dd>
@@ -276,7 +276,7 @@ please use getBalance()</div>
 <h3>getPurchaser</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../../obj/QUser.html" title="interface in com.ghostchu.quickshop.api.obj">QUser</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-90">getPurchaser</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../../obj/QUser.html" title="interface in com.ghostchu.quickshop.api.obj">QUser</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-89">getPurchaser</a></span>()</div>
 <div class="block">Gets the purchaser, that maybe is a online/offline/virtual player.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -290,7 +290,7 @@ please use getBalance()</div>
 <h3>getPurchaserInventory</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../../inventory/InventoryWrapper.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapper</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-100">getPurchaserInventory</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../../inventory/InventoryWrapper.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapper</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-99">getPurchaserInventory</a></span>()</div>
 <div class="block">Gets the inventory of purchaser (the item will put to)</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -304,7 +304,7 @@ please use getBalance()</div>
 <h3>getShop</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-110">getShop</a></span>()</div>
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">@NotNull <a href="../../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-109">getShop</a></span>()</div>
 <div class="block">Gets the shop</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -317,7 +317,7 @@ please use getBalance()</div>
 <section class="detail" id="getTax()">
 <h3>getTax</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-120">getTax</a></span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopSuccessPurchaseEvent.html#line-119">getTax</a></span>()</div>
 <div class="block">Gets the tax in this purchase</div>
 <dl class="notes">
 <dt>Returns:</dt>

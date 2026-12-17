@@ -158,11 +158,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="taxProviders()">
 <h3>taxProviders</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-37">taxProviders</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-38">taxProviders</a></span>()</div>
 <div class="block">Retrieves a map of all registered tax providers, keyed by their unique identifiers.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>a map where the keys are unique identifiers of tax providers and the values are the corresponding <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax"><code>TaxProvider</code></a> instances</dd>
+<dd>a map where the keys are unique identifiers of tax providers and the values are the
+    corresponding <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax"><code>TaxProvider</code></a> instances</dd>
 <dt>Since:</dt>
 <dd>6.2.0.11</dd>
 </dl>
@@ -173,7 +174,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="taxAccount()">
 <h3>taxAccount</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-45">taxAccount</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-46">taxAccount</a></span>()</div>
 <div class="block">Retrieves the identifier of the tax account associated with the tax system.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -188,7 +189,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="showTax()">
 <h3>showTax</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-53">showTax</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-54">showTax</a></span>()</div>
 <div class="block">Determines whether tax-related information should be displayed.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -203,7 +204,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="taxUnlimited()">
 <h3>taxUnlimited</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-60">taxUnlimited</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-62">taxUnlimited</a></span>()</div>
 <div class="block">Determines whether unlimited shop transactions are subject to tax.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -218,10 +219,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="appliesTo()">
 <h3>appliesTo</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-70">appliesTo</a></span>()</div>
-<div class="block">Indicates to which entity or entities the tax applies.
-This could specify whether the tax is applicable to the player,
-the shop, or both.</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-71">appliesTo</a></span>()</div>
+<div class="block">Indicates to which entity or entities the tax applies. This could specify whether the tax is
+applicable to the player, the shop, or both.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>a string representing the entity or entities the tax applies to</dd>
@@ -235,7 +235,7 @@ the shop, or both.</div>
 <section class="detail" id="provider(com.ghostchu.quickshop.api.shop.tax.TaxProvider)">
 <h3>provider</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-78">provider</a></span><wbr><span class="parameters">(<a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a>&nbsp;provider)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-79">provider</a></span><wbr><span class="parameters">(<a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a>&nbsp;provider)</span></div>
 <div class="block">Registers a new tax provider for handling tax-related calculations.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -250,13 +250,14 @@ the shop, or both.</div>
 <section class="detail" id="provider(java.lang.String)">
 <h3>provider</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-87">provider</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</span></div>
+<div class="member-signature"><span class="return-type"><a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-89">provider</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</span></div>
 <div class="block">Retrieves the <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax"><code>TaxProvider</code></a> associated with the given identifier.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>identifier</code> - the unique identifier of the tax provider</dd>
 <dt>Returns:</dt>
-<dd>the <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax"><code>TaxProvider</code></a> associated with the specified identifier, or null if no provider exists for the identifier</dd>
+<dd>the <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax"><code>TaxProvider</code></a> associated with the specified identifier, or null if no
+    provider exists for the identifier</dd>
 <dt>Since:</dt>
 <dd>6.2.0.11</dd>
 </dl>
@@ -267,7 +268,7 @@ the shop, or both.</div>
 <section class="detail" id="provider()">
 <h3>provider</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-95">provider</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax">TaxProvider</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tax/TaxManager.html#line-97">provider</a></span>()</div>
 <div class="block">Retrieves the default <a href="TaxProvider.html" title="interface in com.ghostchu.quickshop.api.shop.tax"><code>TaxProvider</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>

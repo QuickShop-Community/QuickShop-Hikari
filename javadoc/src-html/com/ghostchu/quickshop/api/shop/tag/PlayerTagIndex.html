@@ -36,25 +36,25 @@
 <span class="source-line-no">023</span><span id="line-23">/**</span>
 <span class="source-line-no">024</span><span id="line-24"> * Represents a per-player tag index used for fast lookup of tags and shops.</span>
 <span class="source-line-no">025</span><span id="line-25"> *</span>
-<span class="source-line-no">026</span><span id="line-26"> * &lt;p&gt;This index maintains a bidirectional mapping between shops and tags:&lt;/p&gt;</span>
-<span class="source-line-no">027</span><span id="line-27"> * &lt;ul&gt;</span>
-<span class="source-line-no">028</span><span id="line-28"> *   &lt;li&gt;shopId → tags&lt;/li&gt;</span>
-<span class="source-line-no">029</span><span id="line-29"> *   &lt;li&gt;tag → shopIds&lt;/li&gt;</span>
-<span class="source-line-no">030</span><span id="line-30"> * &lt;/ul&gt;</span>
-<span class="source-line-no">031</span><span id="line-31"> *</span>
-<span class="source-line-no">032</span><span id="line-32"> * &lt;p&gt;Implementations are expected to be thread-safe.&lt;/p&gt;</span>
-<span class="source-line-no">033</span><span id="line-33"> *</span>
-<span class="source-line-no">034</span><span id="line-34"> * @author creatorfromhell</span>
-<span class="source-line-no">035</span><span id="line-35"> * @since 6.3.0.0</span>
-<span class="source-line-no">036</span><span id="line-36"> */</span>
-<span class="source-line-no">037</span><span id="line-37">public interface PlayerTagIndex {</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">  /**</span>
-<span class="source-line-no">040</span><span id="line-40">   * Adds a tag entry to the index.</span>
-<span class="source-line-no">041</span><span id="line-41">   *</span>
-<span class="source-line-no">042</span><span id="line-42">   * @param shopId the shop ID</span>
-<span class="source-line-no">043</span><span id="line-43">   * @param tag    the tag</span>
-<span class="source-line-no">044</span><span id="line-44">   *</span>
+<span class="source-line-no">026</span><span id="line-26"> * &lt;p&gt;This index maintains a bidirectional mapping between shops and tags:</span>
+<span class="source-line-no">027</span><span id="line-27"> *</span>
+<span class="source-line-no">028</span><span id="line-28"> * &lt;ul&gt;</span>
+<span class="source-line-no">029</span><span id="line-29"> *   &lt;li&gt;shopId → tags</span>
+<span class="source-line-no">030</span><span id="line-30"> *   &lt;li&gt;tag → shopIds</span>
+<span class="source-line-no">031</span><span id="line-31"> * &lt;/ul&gt;</span>
+<span class="source-line-no">032</span><span id="line-32"> *</span>
+<span class="source-line-no">033</span><span id="line-33"> * &lt;p&gt;Implementations are expected to be thread-safe.</span>
+<span class="source-line-no">034</span><span id="line-34"> *</span>
+<span class="source-line-no">035</span><span id="line-35"> * @author creatorfromhell</span>
+<span class="source-line-no">036</span><span id="line-36"> * @since 6.3.0.0</span>
+<span class="source-line-no">037</span><span id="line-37"> */</span>
+<span class="source-line-no">038</span><span id="line-38">public interface PlayerTagIndex {</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">  /**</span>
+<span class="source-line-no">041</span><span id="line-41">   * Adds a tag entry to the index.</span>
+<span class="source-line-no">042</span><span id="line-42">   *</span>
+<span class="source-line-no">043</span><span id="line-43">   * @param shopId the shop ID</span>
+<span class="source-line-no">044</span><span id="line-44">   * @param tag the tag</span>
 <span class="source-line-no">045</span><span id="line-45">   * @since 6.3.0.0</span>
 <span class="source-line-no">046</span><span id="line-46">   */</span>
 <span class="source-line-no">047</span><span id="line-47">  void addTag(long shopId, String tag);</span>
@@ -63,71 +63,62 @@
 <span class="source-line-no">050</span><span id="line-50">   * Removes a tag entry from the index.</span>
 <span class="source-line-no">051</span><span id="line-51">   *</span>
 <span class="source-line-no">052</span><span id="line-52">   * @param shopId the shop ID</span>
-<span class="source-line-no">053</span><span id="line-53">   * @param tag    the tag</span>
-<span class="source-line-no">054</span><span id="line-54">   *</span>
-<span class="source-line-no">055</span><span id="line-55">   * @since 6.3.0.0</span>
-<span class="source-line-no">056</span><span id="line-56">   */</span>
-<span class="source-line-no">057</span><span id="line-57">  void removeTag(long shopId, String tag);</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">  /**</span>
-<span class="source-line-no">060</span><span id="line-60">   * Returns the tags applied to a shop.</span>
-<span class="source-line-no">061</span><span id="line-61">   *</span>
-<span class="source-line-no">062</span><span id="line-62">   * @param shopId the shop ID</span>
-<span class="source-line-no">063</span><span id="line-63">   *</span>
-<span class="source-line-no">064</span><span id="line-64">   * @return tags associated with the shop</span>
-<span class="source-line-no">065</span><span id="line-65">   *</span>
-<span class="source-line-no">066</span><span id="line-66">   * @since 6.3.0.0</span>
-<span class="source-line-no">067</span><span id="line-67">   */</span>
-<span class="source-line-no">068</span><span id="line-68">  Set&lt;String&gt; getTags(long shopId);</span>
-<span class="source-line-no">069</span><span id="line-69"></span>
-<span class="source-line-no">070</span><span id="line-70">  /**</span>
-<span class="source-line-no">071</span><span id="line-71">   * Returns all shops associated with a tag.</span>
-<span class="source-line-no">072</span><span id="line-72">   *</span>
-<span class="source-line-no">073</span><span id="line-73">   * @param tag the tag</span>
-<span class="source-line-no">074</span><span id="line-74">   *</span>
-<span class="source-line-no">075</span><span id="line-75">   * @return shop IDs containing the tag</span>
-<span class="source-line-no">076</span><span id="line-76">   *</span>
-<span class="source-line-no">077</span><span id="line-77">   * @since 6.3.0.0</span>
-<span class="source-line-no">078</span><span id="line-78">   */</span>
-<span class="source-line-no">079</span><span id="line-79">  Set&lt;Long&gt; getShops(String tag);</span>
-<span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">  /**</span>
-<span class="source-line-no">082</span><span id="line-82">   * Returns all shop IDs currently tracked by this index.</span>
-<span class="source-line-no">083</span><span id="line-83">   *</span>
-<span class="source-line-no">084</span><span id="line-84">   * @return tracked shop IDs</span>
-<span class="source-line-no">085</span><span id="line-85">   *</span>
-<span class="source-line-no">086</span><span id="line-86">   * @since 6.3.0.0</span>
-<span class="source-line-no">087</span><span id="line-87">   */</span>
-<span class="source-line-no">088</span><span id="line-88">  Set&lt;Long&gt; shops();</span>
-<span class="source-line-no">089</span><span id="line-89"></span>
-<span class="source-line-no">090</span><span id="line-90">  /**</span>
-<span class="source-line-no">091</span><span id="line-91">   * Returns the total number of tags tracked by this index.</span>
-<span class="source-line-no">092</span><span id="line-92">   *</span>
-<span class="source-line-no">093</span><span id="line-93">   * @return total tag count</span>
+<span class="source-line-no">053</span><span id="line-53">   * @param tag the tag</span>
+<span class="source-line-no">054</span><span id="line-54">   * @since 6.3.0.0</span>
+<span class="source-line-no">055</span><span id="line-55">   */</span>
+<span class="source-line-no">056</span><span id="line-56">  void removeTag(long shopId, String tag);</span>
+<span class="source-line-no">057</span><span id="line-57"></span>
+<span class="source-line-no">058</span><span id="line-58">  /**</span>
+<span class="source-line-no">059</span><span id="line-59">   * Returns the tags applied to a shop.</span>
+<span class="source-line-no">060</span><span id="line-60">   *</span>
+<span class="source-line-no">061</span><span id="line-61">   * @param shopId the shop ID</span>
+<span class="source-line-no">062</span><span id="line-62">   * @return tags associated with the shop</span>
+<span class="source-line-no">063</span><span id="line-63">   * @since 6.3.0.0</span>
+<span class="source-line-no">064</span><span id="line-64">   */</span>
+<span class="source-line-no">065</span><span id="line-65">  Set&lt;String&gt; getTags(long shopId);</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">  /**</span>
+<span class="source-line-no">068</span><span id="line-68">   * Returns all shops associated with a tag.</span>
+<span class="source-line-no">069</span><span id="line-69">   *</span>
+<span class="source-line-no">070</span><span id="line-70">   * @param tag the tag</span>
+<span class="source-line-no">071</span><span id="line-71">   * @return shop IDs containing the tag</span>
+<span class="source-line-no">072</span><span id="line-72">   * @since 6.3.0.0</span>
+<span class="source-line-no">073</span><span id="line-73">   */</span>
+<span class="source-line-no">074</span><span id="line-74">  Set&lt;Long&gt; getShops(String tag);</span>
+<span class="source-line-no">075</span><span id="line-75"></span>
+<span class="source-line-no">076</span><span id="line-76">  /**</span>
+<span class="source-line-no">077</span><span id="line-77">   * Returns all shop IDs currently tracked by this index.</span>
+<span class="source-line-no">078</span><span id="line-78">   *</span>
+<span class="source-line-no">079</span><span id="line-79">   * @return tracked shop IDs</span>
+<span class="source-line-no">080</span><span id="line-80">   * @since 6.3.0.0</span>
+<span class="source-line-no">081</span><span id="line-81">   */</span>
+<span class="source-line-no">082</span><span id="line-82">  Set&lt;Long&gt; shops();</span>
+<span class="source-line-no">083</span><span id="line-83"></span>
+<span class="source-line-no">084</span><span id="line-84">  /**</span>
+<span class="source-line-no">085</span><span id="line-85">   * Returns the total number of tags tracked by this index.</span>
+<span class="source-line-no">086</span><span id="line-86">   *</span>
+<span class="source-line-no">087</span><span id="line-87">   * @return total tag count</span>
+<span class="source-line-no">088</span><span id="line-88">   * @since 6.3.0.0</span>
+<span class="source-line-no">089</span><span id="line-89">   */</span>
+<span class="source-line-no">090</span><span id="line-90">  int totalTags();</span>
+<span class="source-line-no">091</span><span id="line-91"></span>
+<span class="source-line-no">092</span><span id="line-92">  /**</span>
+<span class="source-line-no">093</span><span id="line-93">   * Checks whether a shop has a specific tag.</span>
 <span class="source-line-no">094</span><span id="line-94">   *</span>
-<span class="source-line-no">095</span><span id="line-95">   * @since 6.3.0.0</span>
-<span class="source-line-no">096</span><span id="line-96">   */</span>
-<span class="source-line-no">097</span><span id="line-97">  int totalTags();</span>
-<span class="source-line-no">098</span><span id="line-98"></span>
-<span class="source-line-no">099</span><span id="line-99">  /**</span>
-<span class="source-line-no">100</span><span id="line-100">   * Checks whether a shop has a specific tag.</span>
-<span class="source-line-no">101</span><span id="line-101">   *</span>
-<span class="source-line-no">102</span><span id="line-102">   * @param shopId the shop ID</span>
-<span class="source-line-no">103</span><span id="line-103">   * @param tag    the tag</span>
+<span class="source-line-no">095</span><span id="line-95">   * @param shopId the shop ID</span>
+<span class="source-line-no">096</span><span id="line-96">   * @param tag the tag</span>
+<span class="source-line-no">097</span><span id="line-97">   * @return true if the tag exists</span>
+<span class="source-line-no">098</span><span id="line-98">   * @since 6.3.0.0</span>
+<span class="source-line-no">099</span><span id="line-99">   */</span>
+<span class="source-line-no">100</span><span id="line-100">  boolean hasTag(long shopId, String tag);</span>
+<span class="source-line-no">101</span><span id="line-101"></span>
+<span class="source-line-no">102</span><span id="line-102">  /**</span>
+<span class="source-line-no">103</span><span id="line-103">   * Clears all cached tag data.</span>
 <span class="source-line-no">104</span><span id="line-104">   *</span>
-<span class="source-line-no">105</span><span id="line-105">   * @return true if the tag exists</span>
-<span class="source-line-no">106</span><span id="line-106">   *</span>
-<span class="source-line-no">107</span><span id="line-107">   * @since 6.3.0.0</span>
-<span class="source-line-no">108</span><span id="line-108">   */</span>
-<span class="source-line-no">109</span><span id="line-109">  boolean hasTag(long shopId, String tag);</span>
-<span class="source-line-no">110</span><span id="line-110"></span>
-<span class="source-line-no">111</span><span id="line-111">  /**</span>
-<span class="source-line-no">112</span><span id="line-112">   * Clears all cached tag data.</span>
-<span class="source-line-no">113</span><span id="line-113">   *</span>
-<span class="source-line-no">114</span><span id="line-114">   * @since 6.3.0.0</span>
-<span class="source-line-no">115</span><span id="line-115">   */</span>
-<span class="source-line-no">116</span><span id="line-116">  void clear();</span>
-<span class="source-line-no">117</span><span id="line-117">}</span>
+<span class="source-line-no">105</span><span id="line-105">   * @since 6.3.0.0</span>
+<span class="source-line-no">106</span><span id="line-106">   */</span>
+<span class="source-line-no">107</span><span id="line-107">  void clear();</span>
+<span class="source-line-no">108</span><span id="line-108">}</span>
 
 
 

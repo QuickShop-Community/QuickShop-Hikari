@@ -90,16 +90,17 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-44">TagService</a></span></div>
 <div class="block">Represents a service for managing shop tags.
 
-<p>This service is responsible for:</p>
+<p>This service is responsible for:
+
 <ul>
-  <li>Normalizing and displaying tags</li>
-  <li>Persisting tags to the database</li>
-  <li>Removing tags from shops</li>
-  <li>Toggling system-defined tags</li>
+  <li>Normalizing and displaying tags
+  <li>Persisting tags to the database
+  <li>Removing tags from shops
+  <li>Toggling system-defined tags
 </ul>
 
-<p>Implementations are expected to connect directly to the database layer,
-while a tag manager handles in-memory indexing and caching.</p></div>
+<p>Implementations are expected to connect directly to the database layer, while a tag manager
+handles in-memory indexing and caching.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>6.3.0.0</dd>
@@ -315,16 +316,16 @@ while a tag manager handles in-memory indexing and caching.</p></div>
 <div class="block">Generates a command based on the provided tag value and list mode.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>stored</code> - The tag value as a <code>String</code>. If <code>null</code>, the fallback "tag list" command is returned.</dd>
+<dd><code>stored</code> - The tag value as a <code>String</code>. If <code>null</code>, the fallback "tag list"
+    command is returned.</dd>
 <dd><code>list</code> - A <code>boolean</code> indicating whether the command should be in list format or not.
-              If <code>true</code>, the method returns commands in the "list" format (e.g., "favorite list").
-              If <code>false</code>, it returns commands in single format (e.g., "favorite").</dd>
+    If <code>true</code>, the method returns commands in the "list" format (e.g., "favorite list").
+    If <code>false</code>, it returns commands in single format (e.g., "favorite").</dd>
 <dt>Returns:</dt>
-<dd>A <code>String</code> representing the command based on the input <code>stored</code> and <code>list</code> values.
-        Possible outputs include:
-        - "tag list" if <code>stored</code> is <code>null</code>.
-        - "favorite", "watch", or "avoid" (and their respective list forms) for predefined system tags.
-        - "tag remove <stored>" for custom tags if <code>list</code> is <code>false</code>.</dd>
+<dd>A <code>String</code> representing the command based on the input <code>stored</code> and <code>
+    list</code> values. Possible outputs include: - "tag list" if <code>stored</code> is <code>null</code>. -
+    "favorite", "watch", or "avoid" (and their respective list forms) for predefined system
+    tags. - "tag remove <stored>" for custom tags if <code>list</code> is <code>false</code>.</dd>
 <dt>Since:</dt>
 <dd>6.3.0.0</dd>
 </dl>
@@ -335,12 +336,12 @@ while a tag manager handles in-memory indexing and caching.</p></div>
 <section class="detail" id="displayTag(org.bukkit.entity.Player,java.lang.String)">
 <h3>displayTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-103">displayTag</a></span><wbr><span class="parameters">(org.bukkit.entity.Player&nbsp;sender,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-101">displayTag</a></span><wbr><span class="parameters">(org.bukkit.entity.Player&nbsp;sender,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stored)</span></div>
 <div class="block">Formats a stored tag for display to a player.
 
-<p>System tags are converted into friendly display names, while
-custom tags are prefixed with a hash character.</p></div>
+<p>System tags are converted into friendly display names, while custom tags are prefixed with a
+hash character.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>sender</code> - the player receiving the display value</dd>
@@ -357,11 +358,11 @@ custom tags are prefixed with a hash character.</p></div>
 <section class="detail" id="displayTagOrHash(java.lang.String)">
 <h3>displayTagOrHash</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-117">displayTagOrHash</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stored)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-113">displayTagOrHash</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;stored)</span></div>
 <div class="block">Formats a stored tag for display while preserving system tags.
 
-<p>System tags beginning with <code>@</code> are returned unchanged,
-while custom tags are prefixed with a hash character.</p></div>
+<p>System tags beginning with <code>@</code> are returned unchanged, while custom tags are prefixed
+with a hash character.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stored</code> - the stored tag value</dd>
@@ -378,14 +379,13 @@ while custom tags are prefixed with a hash character.</p></div>
 <h3>normalizeTag</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@Nullable
-</span><span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-133">normalizeTag</a></span><wbr><span class="parameters">(@Nullable
+</span><span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-126">normalizeTag</a></span><wbr><span class="parameters">(@Nullable
  @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;input,
  boolean&nbsp;allowSystem)</span></div>
 <div class="block">Normalizes a tag into its stored form.
 
-<p>This includes trimming whitespace, lowercasing the value,
-removing a leading hash character, enforcing a maximum length, and validating allowed
-characters.</p></div>
+<p>This includes trimming whitespace, lowercasing the value, removing a leading hash character,
+enforcing a maximum length, and validating allowed characters.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>input</code> - the input tag</dd>
@@ -402,7 +402,7 @@ characters.</p></div>
 <section class="detail" id="addShopTag(java.util.UUID,long,java.lang.String)">
 <h3>addShopTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-146">addShopTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-138">addShopTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Adds a tag to a shop for a player.</div>
@@ -423,7 +423,7 @@ characters.</p></div>
 <section class="detail" id="removeShopTag(java.util.UUID,long,java.lang.String)">
 <h3>removeShopTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-159">removeShopTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-149">removeShopTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Removes a tag from a shop for a player.</div>
@@ -444,7 +444,7 @@ characters.</p></div>
 <section class="detail" id="removeAllShopTags(long)">
 <h3>removeAllShopTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-170">removeAllShopTags</a></span><wbr><span class="parameters">(long&nbsp;shopId)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-158">removeAllShopTags</a></span><wbr><span class="parameters">(long&nbsp;shopId)</span></div>
 <div class="block">Removes all tags from a shop.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -461,7 +461,7 @@ characters.</p></div>
 <section class="detail" id="removeAllShopTagsBy(long,java.util.UUID)">
 <h3>removeAllShopTagsBy</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-182">removeAllShopTagsBy</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-168">removeAllShopTagsBy</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
 <div class="block">Removes all tags applied by a specific player to a shop.</div>
 <dl class="notes">
@@ -480,13 +480,12 @@ characters.</p></div>
 <section class="detail" id="toggleSystemTag(java.util.UUID,long,java.lang.String)">
 <h3>toggleSystemTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-198">toggleSystemTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/TagService.html#line-181">toggleSystemTag</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Toggles a reserved system tag on a shop for a player.
 
-<p>If the tag does not exist it will be added. If it already exists
-it will be removed.</p></div>
+<p>If the tag does not exist it will be added. If it already exists it will be removed.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>player</code> - the player toggling the tag</dd>

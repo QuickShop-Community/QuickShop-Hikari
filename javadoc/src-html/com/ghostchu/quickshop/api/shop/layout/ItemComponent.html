@@ -59,33 +59,36 @@
 <span class="source-line-no">046</span><span id="line-46">  boolean appliesTo(@NotNull final ItemStack item);</span>
 <span class="source-line-no">047</span><span id="line-47"></span>
 <span class="source-line-no">048</span><span id="line-48">  /**</span>
-<span class="source-line-no">049</span><span id="line-49">   * Determines if the given {@link RenderComponent} and {@link ItemStack} are applicable to this component.</span>
-<span class="source-line-no">050</span><span id="line-50">   *</span>
-<span class="source-line-no">051</span><span id="line-51">   * @param renderComponent the {@link RenderComponent} to be evaluated, must not be null</span>
-<span class="source-line-no">052</span><span id="line-52">   * @param item the {@link ItemStack} to check applicability for, must not be null</span>
-<span class="source-line-no">053</span><span id="line-53">   * @return {@code true} if the render component and item stack are applicable, {@code false} otherwise</span>
-<span class="source-line-no">054</span><span id="line-54">   */</span>
-<span class="source-line-no">055</span><span id="line-55">  boolean appliesTo(@NotNull final RenderComponent renderComponent, final @NotNull ItemStack item);</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">  /**</span>
-<span class="source-line-no">058</span><span id="line-58">   * Renders a visual representation of the provided {@link ItemStack}.</span>
-<span class="source-line-no">059</span><span id="line-59">   *</span>
-<span class="source-line-no">060</span><span id="line-60">   * @param item the {@link ItemStack} to be rendered, must not be null</span>
-<span class="source-line-no">061</span><span id="line-61">   * @return a {@link Component} representing the rendered output of the given {@link ItemStack}</span>
-<span class="source-line-no">062</span><span id="line-62">   */</span>
-<span class="source-line-no">063</span><span id="line-63">  Component renderName(@NotNull final ItemStack item);</span>
-<span class="source-line-no">064</span><span id="line-64"></span>
-<span class="source-line-no">065</span><span id="line-65">  /**</span>
-<span class="source-line-no">066</span><span id="line-66">   * Renders a visual representation of the provided {@link RenderComponent} and {@link ItemStack}.</span>
-<span class="source-line-no">067</span><span id="line-67">   *</span>
-<span class="source-line-no">068</span><span id="line-68">   * @param renderComponent the {@link RenderComponent} to be used for generating the rendered output,</span>
-<span class="source-line-no">069</span><span id="line-69">   *                        must not be null</span>
-<span class="source-line-no">070</span><span id="line-70">   * @param item the {@link ItemStack} associated with the rendering process,</span>
-<span class="source-line-no">071</span><span id="line-71">   *             must not be null</span>
-<span class="source-line-no">072</span><span id="line-72">   * @return a {@link Component} representing the rendered output based on the given render component and item stack</span>
-<span class="source-line-no">073</span><span id="line-73">   */</span>
-<span class="source-line-no">074</span><span id="line-74">  Component renderFor(@NotNull final RenderComponent renderComponent, final @NotNull ItemStack item);</span>
-<span class="source-line-no">075</span><span id="line-75">}</span>
+<span class="source-line-no">049</span><span id="line-49">   * Determines if the given {@link RenderComponent} and {@link ItemStack} are applicable to this</span>
+<span class="source-line-no">050</span><span id="line-50">   * component.</span>
+<span class="source-line-no">051</span><span id="line-51">   *</span>
+<span class="source-line-no">052</span><span id="line-52">   * @param renderComponent the {@link RenderComponent} to be evaluated, must not be null</span>
+<span class="source-line-no">053</span><span id="line-53">   * @param item the {@link ItemStack} to check applicability for, must not be null</span>
+<span class="source-line-no">054</span><span id="line-54">   * @return {@code true} if the render component and item stack are applicable, {@code false}</span>
+<span class="source-line-no">055</span><span id="line-55">   *     otherwise</span>
+<span class="source-line-no">056</span><span id="line-56">   */</span>
+<span class="source-line-no">057</span><span id="line-57">  boolean appliesTo(@NotNull final RenderComponent renderComponent, final @NotNull ItemStack item);</span>
+<span class="source-line-no">058</span><span id="line-58"></span>
+<span class="source-line-no">059</span><span id="line-59">  /**</span>
+<span class="source-line-no">060</span><span id="line-60">   * Renders a visual representation of the provided {@link ItemStack}.</span>
+<span class="source-line-no">061</span><span id="line-61">   *</span>
+<span class="source-line-no">062</span><span id="line-62">   * @param item the {@link ItemStack} to be rendered, must not be null</span>
+<span class="source-line-no">063</span><span id="line-63">   * @return a {@link Component} representing the rendered output of the given {@link ItemStack}</span>
+<span class="source-line-no">064</span><span id="line-64">   */</span>
+<span class="source-line-no">065</span><span id="line-65">  Component renderName(@NotNull final ItemStack item);</span>
+<span class="source-line-no">066</span><span id="line-66"></span>
+<span class="source-line-no">067</span><span id="line-67">  /**</span>
+<span class="source-line-no">068</span><span id="line-68">   * Renders a visual representation of the provided {@link RenderComponent} and {@link ItemStack}.</span>
+<span class="source-line-no">069</span><span id="line-69">   *</span>
+<span class="source-line-no">070</span><span id="line-70">   * @param renderComponent the {@link RenderComponent} to be used for generating the rendered</span>
+<span class="source-line-no">071</span><span id="line-71">   *     output, must not be null</span>
+<span class="source-line-no">072</span><span id="line-72">   * @param item the {@link ItemStack} associated with the rendering process, must not be null</span>
+<span class="source-line-no">073</span><span id="line-73">   * @return a {@link Component} representing the rendered output based on the given render</span>
+<span class="source-line-no">074</span><span id="line-74">   *     component and item stack</span>
+<span class="source-line-no">075</span><span id="line-75">   */</span>
+<span class="source-line-no">076</span><span id="line-76">  Component renderFor(</span>
+<span class="source-line-no">077</span><span id="line-77">      @NotNull final RenderComponent renderComponent, final @NotNull ItemStack item);</span>
+<span class="source-line-no">078</span><span id="line-78">}</span>
 
 
 

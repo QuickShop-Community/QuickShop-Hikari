@@ -86,7 +86,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-35">ShopDisplay</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-34">ShopDisplay</a></span></div>
 <div class="block">ShopDisplay</div>
 <dl class="notes">
 <dt>Since:</dt>
@@ -190,7 +190,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="checkDisplay()">
 <h3>checkDisplay</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-40">checkDisplay</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-37">checkDisplay</a></span>()</div>
 <div class="block">Check the display location, and teleport, respawn if needs.</div>
 </div>
 </section>
@@ -199,7 +199,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="claimShopSign(org.bukkit.block.Sign)">
 <h3>claimShopSign</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-47">claimShopSign</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-44">claimShopSign</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.block.Sign&nbsp;sign)</span></div>
 <div class="block">Claim a sign as shop sign (modern method)</div>
 <dl class="notes">
@@ -213,7 +213,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getSignText(com.ghostchu.quickshop.api.localization.text.ProxiedLocale)">
 <h3>getSignText</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.kyori.adventure.text.Component&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-57">getSignText</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.kyori.adventure.text.Component&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-53">getSignText</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../localization/text/ProxiedLocale.html" title="class in com.ghostchu.quickshop.api.localization.text">ProxiedLocale</a>&nbsp;locale)</span></div>
 <div class="block">Get sign texts on shop's sign.</div>
 <dl class="notes">
@@ -221,7 +221,7 @@ loadScripts(document, 'script');</script>
 <dd><code>locale</code> - The locale to be created for</dd>
 <dt>Returns:</dt>
 <dd>String arrays represents sign texts: Index | Content Line 0: Header Line 1: Shop Type
-Line 2: Shop Item Name Line 3: Price</dd>
+    Line 2: Shop Item Name Line 3: Price</dd>
 </dl>
 </div>
 </section>
@@ -230,15 +230,15 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="getSignTextAsync(com.ghostchu.quickshop.api.localization.text.ProxiedLocale)">
 <h3>getSignTextAsync</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.kyori.adventure.text.Component&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-69">getSignTextAsync</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.kyori.adventure.text.Component&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-65">getSignTextAsync</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../localization/text/ProxiedLocale.html" title="class in com.ghostchu.quickshop.api.localization.text">ProxiedLocale</a>&nbsp;locale)</span></div>
 <div class="block">Retrieves the text to be displayed on the shop's sign asynchronously.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>locale</code> - The locale configuration used to generate the sign text.</dd>
 <dt>Returns:</dt>
-<dd>A CompletableFuture containing a list of <code>Component</code> objects that represent the text
-        for each line of the shop's sign.</dd>
+<dd>A CompletableFuture containing a list of <code>Component</code> objects that represent the
+    text for each line of the shop's sign.</dd>
 </dl>
 </div>
 </section>
@@ -248,7 +248,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <h3>getSigns</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.bukkit.block.Sign&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-76">getSigns</a></span>()</div>
+</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;org.bukkit.block.Sign&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-72">getSigns</a></span>()</div>
 <div class="block">Get shop signs, may have multi signs</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -261,7 +261,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="isDisableDisplay()">
 <h3>isDisableDisplay</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-84">isDisableDisplay</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-80">isDisableDisplay</a></span>()</div>
 <div class="block">Getting if this shop has been disabled the display</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -274,7 +274,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="setDisableDisplay(boolean)">
 <h3>setDisableDisplay</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-91">setDisableDisplay</a></span><wbr><span class="parameters">(boolean&nbsp;disabled)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-87">setDisableDisplay</a></span><wbr><span class="parameters">(boolean&nbsp;disabled)</span></div>
 <div class="block">Set the display disable state</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -287,7 +287,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="useCustomItemName()">
 <h3>useCustomItemName</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-98">useCustomItemName</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-94">useCustomItemName</a></span>()</div>
 <div class="block">Determines whether a custom item name should be used.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -300,7 +300,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="customItemName()">
 <h3>customItemName</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-105">customItemName</a></span>()</div>
+<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-101">customItemName</a></span>()</div>
 <div class="block">Customizes and returns a Component representing an item name.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -313,7 +313,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="isShopSign(org.bukkit.block.Sign)">
 <h3>isShopSign</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-114">isShopSign</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-109">isShopSign</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.block.Sign&nbsp;sign)</span></div>
 <div class="block">Checks if a Sign is a ShopSign</div>
 <dl class="notes">
@@ -329,7 +329,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="setSignText()">
 <h3>setSignText</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-119">setSignText</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-112">setSignText</a></span>()</div>
 <div class="block">Generate new sign texts on shop's sign.</div>
 </div>
 </section>
@@ -338,7 +338,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="setSignText(java.util.List)">
 <h3>setSignText</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-126">setSignText</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-119">setSignText</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.kyori.adventure.text.Component&gt;&nbsp;paramArrayOfString)</span></div>
 <div class="block">Set texts on shop's sign</div>
 <dl class="notes">
@@ -352,7 +352,7 @@ Line 2: Shop Item Name Line 3: Price</dd>
 <section class="detail" id="setSignText(com.ghostchu.quickshop.api.localization.text.ProxiedLocale)">
 <h3>setSignText</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-128">setSignText</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/meta/ShopDisplay.html#line-121">setSignText</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../localization/text/ProxiedLocale.html" title="class in com.ghostchu.quickshop.api.localization.text">ProxiedLocale</a>&nbsp;locale)</span></div>
 </div>
 </section>

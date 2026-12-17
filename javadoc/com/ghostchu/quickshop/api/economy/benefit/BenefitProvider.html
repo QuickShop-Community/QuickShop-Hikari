@@ -159,7 +159,7 @@ benefits.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A map where the key is a QUser object representing a user, and the value is a
-BigDecimal representing the benefit amount.</dd>
+    BigDecimal representing the benefit amount.</dd>
 </dl>
 </div>
 </section>
@@ -181,7 +181,7 @@ BigDecimal representing the benefit amount.</dd>
 <section class="detail" id="hasBenefit(com.ghostchu.quickshop.api.obj.QUser)">
 <h3>hasBenefit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-61">hasBenefit</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-60">hasBenefit</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../obj/QUser.html" title="interface in com.ghostchu.quickshop.api.obj">QUser</a>&nbsp;user)</span></div>
 <div class="block">Checks whether the specified user has a benefit associated with them.</div>
 <dl class="notes">
@@ -197,7 +197,7 @@ BigDecimal representing the benefit amount.</dd>
 <section class="detail" id="willOverflow(java.math.BigDecimal)">
 <h3>willOverflow</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-74">willOverflow</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;benefit)</span></div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-72">willOverflow</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;benefit)</span></div>
 <div class="block">Checks whether the given benefit amount will cause an overflow when added to the existing
 benefits.</div>
 <dl class="notes">
@@ -213,7 +213,7 @@ benefits.</div>
 <section class="detail" id="add(com.ghostchu.quickshop.api.obj.QUser,java.math.BigDecimal)">
 <h3>add</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-87">add</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-83">add</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../obj/QUser.html" title="interface in com.ghostchu.quickshop.api.obj">QUser</a>&nbsp;user,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;percent)</span>
      throws <span class="exceptions"><a href="BenefitOverflowException.html" title="class in com.ghostchu.quickshop.api.economy.benefit">BenefitOverflowException</a>,
@@ -236,7 +236,7 @@ benefits.</div>
 <section class="detail" id="remove(com.ghostchu.quickshop.api.obj.QUser)">
 <h3>remove</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-94">remove</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-91">remove</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../obj/QUser.html" title="interface in com.ghostchu.quickshop.api.obj">QUser</a>&nbsp;user)</span></div>
 <div class="block">Removes the specified user from this BenefitManager.</div>
 <dl class="notes">
@@ -251,12 +251,12 @@ benefits.</div>
 <h3>serialize</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-102">serialize</a></span>()</div>
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/benefit/BenefitProvider.html#line-99">serialize</a></span>()</div>
 <div class="block">Serializes the benefits associated with each user into a JSON string.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A JSON string representation of the benefits map, where the key is a serialized QUser
-object and the value is a Double representing the benefit amount.</dd>
+    object and the value is a Double representing the benefit amount.</dd>
 </dl>
 </div>
 </section>

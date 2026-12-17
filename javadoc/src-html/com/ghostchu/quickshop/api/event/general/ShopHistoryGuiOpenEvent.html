@@ -15,25 +15,25 @@
 <span class="source-line-no">002</span><span id="line-2"></span>
 <span class="source-line-no">003</span><span id="line-3">import com.ghostchu.quickshop.api.event.AbstractQSEvent;</span>
 <span class="source-line-no">004</span><span id="line-4">import com.ghostchu.quickshop.api.shop.Shop;</span>
-<span class="source-line-no">005</span><span id="line-5">import org.bukkit.entity.Player;</span>
-<span class="source-line-no">006</span><span id="line-6">import org.bukkit.inventory.Inventory;</span>
-<span class="source-line-no">007</span><span id="line-7"></span>
-<span class="source-line-no">008</span><span id="line-8">import java.util.List;</span>
-<span class="source-line-no">009</span><span id="line-9"></span>
-<span class="source-line-no">010</span><span id="line-10">public class ShopHistoryGuiOpenEvent extends AbstractQSEvent {</span>
-<span class="source-line-no">011</span><span id="line-11"></span>
-<span class="source-line-no">012</span><span id="line-12">  private final Player player;</span>
-<span class="source-line-no">013</span><span id="line-13">  private final List&lt;Shop&gt; shops;</span>
-<span class="source-line-no">014</span><span id="line-14">  private final Inventory inventory;</span>
-<span class="source-line-no">015</span><span id="line-15"></span>
-<span class="source-line-no">016</span><span id="line-16">  /**</span>
-<span class="source-line-no">017</span><span id="line-17">   * Called when user opened a Shop History GUI</span>
-<span class="source-line-no">018</span><span id="line-18">   *</span>
-<span class="source-line-no">019</span><span id="line-19">   * @param shops     The shops that related to GUI</span>
-<span class="source-line-no">020</span><span id="line-20">   * @param player    The player that open GUI</span>
-<span class="source-line-no">021</span><span id="line-21">   * @param inventory The GUI itself</span>
-<span class="source-line-no">022</span><span id="line-22">   */</span>
-<span class="source-line-no">023</span><span id="line-23">  public ShopHistoryGuiOpenEvent(final List&lt;Shop&gt; shops, final Player player, final Inventory inventory) {</span>
+<span class="source-line-no">005</span><span id="line-5">import java.util.List;</span>
+<span class="source-line-no">006</span><span id="line-6">import org.bukkit.entity.Player;</span>
+<span class="source-line-no">007</span><span id="line-7">import org.bukkit.inventory.Inventory;</span>
+<span class="source-line-no">008</span><span id="line-8"></span>
+<span class="source-line-no">009</span><span id="line-9">public class ShopHistoryGuiOpenEvent extends AbstractQSEvent {</span>
+<span class="source-line-no">010</span><span id="line-10"></span>
+<span class="source-line-no">011</span><span id="line-11">  private final Player player;</span>
+<span class="source-line-no">012</span><span id="line-12">  private final List&lt;Shop&gt; shops;</span>
+<span class="source-line-no">013</span><span id="line-13">  private final Inventory inventory;</span>
+<span class="source-line-no">014</span><span id="line-14"></span>
+<span class="source-line-no">015</span><span id="line-15">  /**</span>
+<span class="source-line-no">016</span><span id="line-16">   * Called when user opened a Shop History GUI</span>
+<span class="source-line-no">017</span><span id="line-17">   *</span>
+<span class="source-line-no">018</span><span id="line-18">   * @param shops The shops that related to GUI</span>
+<span class="source-line-no">019</span><span id="line-19">   * @param player The player that open GUI</span>
+<span class="source-line-no">020</span><span id="line-20">   * @param inventory The GUI itself</span>
+<span class="source-line-no">021</span><span id="line-21">   */</span>
+<span class="source-line-no">022</span><span id="line-22">  public ShopHistoryGuiOpenEvent(</span>
+<span class="source-line-no">023</span><span id="line-23">      final List&lt;Shop&gt; shops, final Player player, final Inventory inventory) {</span>
 <span class="source-line-no">024</span><span id="line-24"></span>
 <span class="source-line-no">025</span><span id="line-25">    this.player = player;</span>
 <span class="source-line-no">026</span><span id="line-26">    this.shops = shops;</span>

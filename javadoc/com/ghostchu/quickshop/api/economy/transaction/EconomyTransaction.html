@@ -203,8 +203,8 @@ transaction.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#toTax()" class="member-name-link">toTax</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Calculates and retrieves the tax amount associated with this transaction
-based on the defined tax rules or system configuration.</div>
+<div class="block">Calculates and retrieves the tax amount associated with this transaction based on the defined
+tax rules or system configuration.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#toTax(java.math.BigDecimal)" class="member-name-link">toTax</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;tax)</code></div>
@@ -245,7 +245,7 @@ based on the defined tax rules or system configuration.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>a String value representing the currency of the transaction, or null if no currency is
-set</dd>
+    set</dd>
 </dl>
 </div>
 </section>
@@ -330,7 +330,7 @@ set</dd>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the QUser object representing the user associated with this transaction, or null if no
-user is set</dd>
+    user is set</dd>
 </dl>
 </div>
 </section>
@@ -359,7 +359,7 @@ user is set</dd>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the QUser object representing the user associated with this transaction, or null if no
-user is set</dd>
+    user is set</dd>
 </dl>
 </div>
 </section>
@@ -412,8 +412,8 @@ transaction.</div>
 <h3>toTax</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-137">toTax</a></span>()</div>
-<div class="block">Calculates and retrieves the tax amount associated with this transaction
-based on the defined tax rules or system configuration.</div>
+<div class="block">Calculates and retrieves the tax amount associated with this transaction based on the defined
+tax rules or system configuration.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>a BigDecimal representing the calculated tax amount for the transaction</dd>
@@ -442,11 +442,12 @@ based on the defined tax rules or system configuration.</div>
 <section class="detail" id="fromTax()">
 <h3>fromTax</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-153">fromTax</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-154">fromTax</a></span>()</div>
 <div class="block">Retrieves the tax amount associated with the originator of the transaction.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the tax amount originating from the source of the transaction, represented as a BigDecimal</dd>
+<dd>the tax amount originating from the source of the transaction, represented as a
+    BigDecimal</dd>
 <dt>Since:</dt>
 <dd>6.2.0.11</dd>
 </dl>
@@ -457,7 +458,7 @@ based on the defined tax rules or system configuration.</div>
 <section class="detail" id="fromTax(java.math.BigDecimal)">
 <h3>fromTax</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-161">fromTax</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;tax)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-162">fromTax</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" title="class or interface in java.math" class="external-link">BigDecimal</a>&nbsp;tax)</span></div>
 <div class="block">Sets the tax amount for the current transaction originating from a specific source.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -472,7 +473,7 @@ based on the defined tax rules or system configuration.</div>
 <section class="detail" id="completable()">
 <h3>completable</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-168">completable</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-169">completable</a></span>()</div>
 <div class="block">Indicates whether the transaction is completable.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -485,7 +486,7 @@ based on the defined tax rules or system configuration.</div>
 <section class="detail" id="commit()">
 <h3>commit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-175">commit</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-176">commit</a></span>()</div>
 <div class="block">Commits the current transaction, finalizing all operations made.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -498,7 +499,7 @@ based on the defined tax rules or system configuration.</div>
 <section class="detail" id="safeCommit()">
 <h3>safeCommit</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-182">safeCommit</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-183">safeCommit</a></span>()</div>
 <div class="block">Safely commits the transaction, ensuring that all operations are successfully committed.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -527,13 +528,13 @@ based on the defined tax rules or system configuration.</div>
 <section class="detail" id="rollback(boolean)">
 <h3>rollback</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../operation/Operation.html" title="interface in com.ghostchu.quickshop.api.operation">Operation</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-202">rollback</a></span><wbr><span class="parameters">(boolean&nbsp;continueOnFail)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../operation/Operation.html" title="interface in com.ghostchu.quickshop.api.operation">Operation</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/economy/transaction/EconomyTransaction.html#line-201">rollback</a></span><wbr><span class="parameters">(boolean&nbsp;continueOnFail)</span></div>
 <div class="block">Rollbacks the list of operations in a transaction, with an option to continue rolling back even
 if one operation fails.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>continueOnFail</code> - a boolean flag indicating whether to continue rolling back if an
-                      operation fails</dd>
+    operation fails</dd>
 <dt>Returns:</dt>
 <dd>a List of Operation objects representing the rollback status of each operation</dd>
 </dl>

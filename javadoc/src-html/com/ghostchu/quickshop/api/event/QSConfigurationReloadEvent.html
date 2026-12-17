@@ -15,28 +15,26 @@
 <span class="source-line-no">002</span><span id="line-2"></span>
 <span class="source-line-no">003</span><span id="line-3">import org.bukkit.plugin.Plugin;</span>
 <span class="source-line-no">004</span><span id="line-4"></span>
-<span class="source-line-no">005</span><span id="line-5">/**</span>
-<span class="source-line-no">006</span><span id="line-6"> * Fire when QuickShop configuration reloaded.</span>
-<span class="source-line-no">007</span><span id="line-7"> */</span>
-<span class="source-line-no">008</span><span id="line-8">public class QSConfigurationReloadEvent extends AbstractQSEvent {</span>
+<span class="source-line-no">005</span><span id="line-5">/** Fire when QuickShop configuration reloaded. */</span>
+<span class="source-line-no">006</span><span id="line-6">public class QSConfigurationReloadEvent extends AbstractQSEvent {</span>
+<span class="source-line-no">007</span><span id="line-7"></span>
+<span class="source-line-no">008</span><span id="line-8">  private final Plugin instance;</span>
 <span class="source-line-no">009</span><span id="line-9"></span>
-<span class="source-line-no">010</span><span id="line-10">  private final Plugin instance;</span>
-<span class="source-line-no">011</span><span id="line-11"></span>
-<span class="source-line-no">012</span><span id="line-12">  /**</span>
-<span class="source-line-no">013</span><span id="line-13">   * Called when Quickshop plugin reloaded</span>
-<span class="source-line-no">014</span><span id="line-14">   *</span>
-<span class="source-line-no">015</span><span id="line-15">   * @param instance Quickshop instance</span>
-<span class="source-line-no">016</span><span id="line-16">   */</span>
-<span class="source-line-no">017</span><span id="line-17">  public QSConfigurationReloadEvent(final Plugin instance) {</span>
-<span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">    this.instance = instance;</span>
-<span class="source-line-no">020</span><span id="line-20">  }</span>
+<span class="source-line-no">010</span><span id="line-10">  /**</span>
+<span class="source-line-no">011</span><span id="line-11">   * Called when Quickshop plugin reloaded</span>
+<span class="source-line-no">012</span><span id="line-12">   *</span>
+<span class="source-line-no">013</span><span id="line-13">   * @param instance Quickshop instance</span>
+<span class="source-line-no">014</span><span id="line-14">   */</span>
+<span class="source-line-no">015</span><span id="line-15">  public QSConfigurationReloadEvent(final Plugin instance) {</span>
+<span class="source-line-no">016</span><span id="line-16"></span>
+<span class="source-line-no">017</span><span id="line-17">    this.instance = instance;</span>
+<span class="source-line-no">018</span><span id="line-18">  }</span>
+<span class="source-line-no">019</span><span id="line-19"></span>
+<span class="source-line-no">020</span><span id="line-20">  public Plugin getInstance() {</span>
 <span class="source-line-no">021</span><span id="line-21"></span>
-<span class="source-line-no">022</span><span id="line-22">  public Plugin getInstance() {</span>
-<span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">    return instance;</span>
-<span class="source-line-no">025</span><span id="line-25">  }</span>
-<span class="source-line-no">026</span><span id="line-26">}</span>
+<span class="source-line-no">022</span><span id="line-22">    return instance;</span>
+<span class="source-line-no">023</span><span id="line-23">  }</span>
+<span class="source-line-no">024</span><span id="line-24">}</span>
 
 
 

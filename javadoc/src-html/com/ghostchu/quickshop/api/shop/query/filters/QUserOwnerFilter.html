@@ -48,18 +48,17 @@
 <span class="source-line-no">035</span><span id="line-35">   * Determines whether the specified object satisfies the criteria defined by the implementation in</span>
 <span class="source-line-no">036</span><span id="line-36">   * the context of the given shop.</span>
 <span class="source-line-no">037</span><span id="line-37">   *</span>
-<span class="source-line-no">038</span><span id="line-38">   * @param shop   The shop to consider when evaluating the criteria.</span>
+<span class="source-line-no">038</span><span id="line-38">   * @param shop The shop to consider when evaluating the criteria.</span>
 <span class="source-line-no">039</span><span id="line-39">   * @param object The object to evaluate against the criteria.</span>
-<span class="source-line-no">040</span><span id="line-40">   *</span>
-<span class="source-line-no">041</span><span id="line-41">   * @return {@code true} if the object satisfies the criteria for the given shop, {@code false}</span>
-<span class="source-line-no">042</span><span id="line-42">   * otherwise.</span>
-<span class="source-line-no">043</span><span id="line-43">   */</span>
-<span class="source-line-no">044</span><span id="line-44">  @Override</span>
-<span class="source-line-no">045</span><span id="line-45">  public boolean applies(final @NotNull Shop shop, @NotNull final QUser object) {</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">    return shop.getOwner().equals(object);</span>
-<span class="source-line-no">048</span><span id="line-48">  }</span>
-<span class="source-line-no">049</span><span id="line-49">}</span>
+<span class="source-line-no">040</span><span id="line-40">   * @return {@code true} if the object satisfies the criteria for the given shop, {@code false}</span>
+<span class="source-line-no">041</span><span id="line-41">   *     otherwise.</span>
+<span class="source-line-no">042</span><span id="line-42">   */</span>
+<span class="source-line-no">043</span><span id="line-43">  @Override</span>
+<span class="source-line-no">044</span><span id="line-44">  public boolean applies(final @NotNull Shop shop, @NotNull final QUser object) {</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">    return shop.getOwner().equals(object);</span>
+<span class="source-line-no">047</span><span id="line-47">  }</span>
+<span class="source-line-no">048</span><span id="line-48">}</span>
 
 
 

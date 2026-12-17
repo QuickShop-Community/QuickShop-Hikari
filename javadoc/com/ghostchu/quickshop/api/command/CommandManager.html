@@ -75,7 +75,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-14">CommandManager</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-13">CommandManager</a></span></div>
 <div class="block">The manager that managing all sub-commands that registered Also performing permission checks in
 there.</div>
 </div>
@@ -146,7 +146,7 @@ command manager.</div>
 <h3>getRegisteredCommands</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CommandContainer.html" title="class in com.ghostchu.quickshop.api.command">CommandContainer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-21">getRegisteredCommands</a></span>()</div>
+</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CommandContainer.html" title="class in com.ghostchu.quickshop.api.command">CommandContainer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-20">getRegisteredCommands</a></span>()</div>
 <div class="block">Gets a list contains all registered commands</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -159,7 +159,7 @@ command manager.</div>
 <section class="detail" id="onCommand(org.bukkit.command.CommandSender,org.bukkit.command.Command,java.lang.String,java.lang.String[])">
 <h3>onCommand</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-24">onCommand</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-23">onCommand</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.command.CommandSender&nbsp;sender,
  @NotNull
  @NotNull org.bukkit.command.Command&nbsp;command,
@@ -175,7 +175,7 @@ command manager.</div>
 <h3>onTabComplete</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@Nullable
-</span><span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-30">onTabComplete</a></span><wbr><span class="parameters">(@NotNull
+</span><span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-29">onTabComplete</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.command.CommandSender&nbsp;sender,
  @NotNull
  @NotNull org.bukkit.command.Command&nbsp;command,
@@ -190,7 +190,7 @@ command manager.</div>
 <section class="detail" id="registerCmd(com.ghostchu.quickshop.api.command.CommandContainer)">
 <h3>registerCmd</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-44">registerCmd</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-42">registerCmd</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="CommandContainer.html" title="class in com.ghostchu.quickshop.api.command">CommandContainer</a>&nbsp;container)</span></div>
 <div class="block">This is a interface to allow addons to register the subcommand into quickshop command manager.</div>
 <dl class="notes">
@@ -206,7 +206,7 @@ command manager.</div>
 <section class="detail" id="unregisterCmd(java.lang.String)">
 <h3>unregisterCmd</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-52">unregisterCmd</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-50">unregisterCmd</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;prefix)</span></div>
 <div class="block">This is a interface to allow addons to unregister the registered/butil-in subcommand from
 command manager.</div>
@@ -221,7 +221,7 @@ command manager.</div>
 <section class="detail" id="unregisterCmd(com.ghostchu.quickshop.api.command.CommandContainer)">
 <h3>unregisterCmd</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-60">unregisterCmd</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/command/CommandManager.html#line-58">unregisterCmd</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="CommandContainer.html" title="class in com.ghostchu.quickshop.api.command">CommandContainer</a>&nbsp;container)</span></div>
 <div class="block">This is a interface to allow addons to unregister the registered/butil-in subcommand from
 command manager.</div>

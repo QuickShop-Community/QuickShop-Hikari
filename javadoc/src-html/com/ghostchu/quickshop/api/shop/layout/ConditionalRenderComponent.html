@@ -43,9 +43,9 @@
 <span class="source-line-no">030</span><span id="line-30">public interface ConditionalRenderComponent extends RenderComponent {</span>
 <span class="source-line-no">031</span><span id="line-31"></span>
 <span class="source-line-no">032</span><span id="line-32">  /**</span>
-<span class="source-line-no">033</span><span id="line-33">   * Determines if the specified shop represents a full-line replacement.</span>
-<span class="source-line-no">034</span><span id="line-34">   * A full-line replacement indicates that no other rendering components</span>
-<span class="source-line-no">035</span><span id="line-35">   * will be processed for the same line, and rendering will proceed to the next line.</span>
+<span class="source-line-no">033</span><span id="line-33">   * Determines if the specified shop represents a full-line replacement. A full-line replacement</span>
+<span class="source-line-no">034</span><span id="line-34">   * indicates that no other rendering components will be processed for the same line, and rendering</span>
+<span class="source-line-no">035</span><span id="line-35">   * will proceed to the next line.</span>
 <span class="source-line-no">036</span><span id="line-36">   *</span>
 <span class="source-line-no">037</span><span id="line-37">   * @param shop the shop instance to evaluate, must not be null</span>
 <span class="source-line-no">038</span><span id="line-38">   * @return {@code true} if the shop is a full-line replacement, {@code false} otherwise</span>
@@ -53,16 +53,17 @@
 <span class="source-line-no">040</span><span id="line-40">  boolean isFullLine(final Shop shop);</span>
 <span class="source-line-no">041</span><span id="line-41"></span>
 <span class="source-line-no">042</span><span id="line-42">  /**</span>
-<span class="source-line-no">043</span><span id="line-43">   * Determines if a specific render component for a shop sign is designated as a full-line replacement.</span>
-<span class="source-line-no">044</span><span id="line-44">   * If it is a full-line replacement, this indicates that no other renderers</span>
-<span class="source-line-no">045</span><span id="line-45">   * will be processed on the same line, and rendering proceeds to the next line.</span>
+<span class="source-line-no">043</span><span id="line-43">   * Determines if a specific render component for a shop sign is designated as a full-line</span>
+<span class="source-line-no">044</span><span id="line-44">   * replacement. If it is a full-line replacement, this indicates that no other renderers will be</span>
+<span class="source-line-no">045</span><span id="line-45">   * processed on the same line, and rendering proceeds to the next line.</span>
 <span class="source-line-no">046</span><span id="line-46">   *</span>
 <span class="source-line-no">047</span><span id="line-47">   * @param snapshot the {@link SignRenderSnapshot} containing data about the shop's current state,</span>
-<span class="source-line-no">048</span><span id="line-48">   *             must not be null</span>
-<span class="source-line-no">049</span><span id="line-49">   * @return {@code true} if the render component is a full-line replacement, {@code false} otherwise</span>
-<span class="source-line-no">050</span><span id="line-50">   */</span>
-<span class="source-line-no">051</span><span id="line-51">  boolean isFullLine(final SignRenderSnapshot snapshot);</span>
-<span class="source-line-no">052</span><span id="line-52">}</span>
+<span class="source-line-no">048</span><span id="line-48">   *     must not be null</span>
+<span class="source-line-no">049</span><span id="line-49">   * @return {@code true} if the render component is a full-line replacement, {@code false}</span>
+<span class="source-line-no">050</span><span id="line-50">   *     otherwise</span>
+<span class="source-line-no">051</span><span id="line-51">   */</span>
+<span class="source-line-no">052</span><span id="line-52">  boolean isFullLine(final SignRenderSnapshot snapshot);</span>
+<span class="source-line-no">053</span><span id="line-53">}</span>
 
 
 

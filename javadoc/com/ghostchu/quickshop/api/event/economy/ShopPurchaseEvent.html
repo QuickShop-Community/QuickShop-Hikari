@@ -96,7 +96,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopPurchaseEvent.html#line-15">ShopPurchaseEvent</a></span>
+<div class="type-signature"><span class="modifiers">public class </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopPurchaseEvent.html#line-13">ShopPurchaseEvent</a></span>
 <span class="extends-implements">extends <a href="../AbstractQSEvent.html" title="class in com.ghostchu.quickshop.api.event">AbstractQSEvent</a>
 implements <a href="../QSCancellable.html" title="interface in com.ghostchu.quickshop.api.event">QSCancellable</a></span></div>
 <div class="block">Calling when purchaser purchased a shop</div>
@@ -214,7 +214,7 @@ please listen to ShopSuccessPurchaseEvent.</div>
 <section class="detail" id="&lt;init&gt;(com.ghostchu.quickshop.api.shop.Shop,com.ghostchu.quickshop.api.obj.QUser,com.ghostchu.quickshop.api.inventory.InventoryWrapper,int,double)">
 <h3>ShopPurchaseEvent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopPurchaseEvent.html#line-43">ShopPurchaseEvent</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/event/economy/ShopPurchaseEvent.html#line-38">ShopPurchaseEvent</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../shop/Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&nbsp;shop,
  @NotNull
  @NotNull <a href="../../obj/QUser.html" title="interface in com.ghostchu.quickshop.api.obj">QUser</a>&nbsp;purchaser,
@@ -229,7 +229,7 @@ please listen to ShopSuccessPurchaseEvent.</div>
 <dd><code>shop</code> - The shop bought from</dd>
 <dd><code>purchaser</code> - The player buying, may offline if purchase by plugin</dd>
 <dd><code>purchaserInventory</code> - The purchaseing target inventory, *MAY NOT A PLAYER INVENTORY IF
-                          PLUGIN PURCHASE THIS*</dd>
+    PLUGIN PURCHASE THIS*</dd>
 <dd><code>amount</code> - The amount they're buying</dd>
 <dd><code>total</code> - The total balance in this purchase</dd>
 </dl>

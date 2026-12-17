@@ -85,7 +85,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-35">ShopInventory</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-34">ShopInventory</a></span></div>
 <div class="block">ShopInventory</div>
 <dl class="notes">
 <dt>Since:</dt>
@@ -122,8 +122,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getInventoryWrapperProvider()" class="member-name-link">getInventoryWrapperProvider</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Gets the InventoryWrapper provider name (the plugin name who register it), usually is
-QuickShop</div>
+<div class="block">Gets the InventoryWrapper provider name (the plugin name who register it), usually is QuickShop</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getRemainingSpace()" class="member-name-link">getRemainingSpace</a>()</code></div>
@@ -151,8 +150,8 @@ QuickShop</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#inventoryAvailableAsync()" class="member-name-link">inventoryAvailableAsync</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Asynchronously determines whether the shop's inventory is available,
-indicating that it is neither out of space nor out of stock.</div>
+<div class="block">Asynchronously determines whether the shop's inventory is available, indicating that it is
+neither out of space nor out of stock.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#matches(org.bukkit.inventory.ItemStack)" class="member-name-link">matches</a><wbr>(@NotNull org.bukkit.inventory.ItemStack&nbsp;paramItemStack)</code></div>
@@ -187,7 +186,7 @@ indicating that it is neither out of space nor out of stock.</div>
 <section class="detail" id="add(org.bukkit.inventory.ItemStack,int)">
 <h3>add</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-43">add</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-42">add</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;paramItemStack,
  int&nbsp;paramInt)</span></div>
 <div class="block">Add x ItemStack to the shop inventory</div>
@@ -203,7 +202,7 @@ indicating that it is neither out of space nor out of stock.</div>
 <section class="detail" id="remove(org.bukkit.inventory.ItemStack,int)">
 <h3>remove</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-51">remove</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-50">remove</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;paramItemStack,
  int&nbsp;paramInt)</span></div>
 <div class="block">Remove x ItemStack from the shop inventory</div>
@@ -220,7 +219,7 @@ indicating that it is neither out of space nor out of stock.</div>
 <h3>getInventory</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@Nullable
-</span><span class="return-type">@Nullable <a href="../../inventory/InventoryWrapper.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapper</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-58">getInventory</a></span>()</div>
+</span><span class="return-type">@Nullable <a href="../../inventory/InventoryWrapper.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapper</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-57">getInventory</a></span>()</div>
 <div class="block">Gets the shop Inventory</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -234,9 +233,8 @@ indicating that it is neither out of space nor out of stock.</div>
 <h3>getInventoryWrapperProvider</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-67">getInventoryWrapperProvider</a></span>()</div>
-<div class="block">Gets the InventoryWrapper provider name (the plugin name who register it), usually is
-QuickShop</div>
+</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-65">getInventoryWrapperProvider</a></span>()</div>
+<div class="block">Gets the InventoryWrapper provider name (the plugin name who register it), usually is QuickShop</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>InventoryWrapper</dd>
@@ -248,7 +246,7 @@ QuickShop</div>
 <section class="detail" id="getRemainingSpace()">
 <h3>getRemainingSpace</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-75">getRemainingSpace</a></span>()</div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-73">getRemainingSpace</a></span>()</div>
 <div class="block">Get shop remaining space.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -261,7 +259,7 @@ QuickShop</div>
 <section class="detail" id="getRemainingStock()">
 <h3>getRemainingStock</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-82">getRemainingStock</a></span>()</div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-80">getRemainingStock</a></span>()</div>
 <div class="block">Get shop remaining stock.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -274,12 +272,12 @@ QuickShop</div>
 <section class="detail" id="getRemainingStockAsync()">
 <h3>getRemainingStockAsync</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-90">getRemainingStockAsync</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-88">getRemainingStockAsync</a></span>()</div>
 <div class="block">Asynchronously retrieves the number of items currently in stock in the shop.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>A CompletableFuture representing the remaining stock count. The future completes
-        with the value of the stock count once the information becomes available.</dd>
+<dd>A CompletableFuture representing the remaining stock count. The future completes with
+    the value of the stock count once the information becomes available.</dd>
 </dl>
 </div>
 </section>
@@ -288,7 +286,7 @@ QuickShop</div>
 <section class="detail" id="getShopStackingAmount()">
 <h3>getShopStackingAmount</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-92">getShopStackingAmount</a></span>()</div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-90">getShopStackingAmount</a></span>()</div>
 </div>
 </section>
 </li>
@@ -296,7 +294,7 @@ QuickShop</div>
 <section class="detail" id="inventoryAvailable()">
 <h3>inventoryAvailable</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-99">inventoryAvailable</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-97">inventoryAvailable</a></span>()</div>
 <div class="block">Check if shop out of space or out of stock</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -309,13 +307,13 @@ QuickShop</div>
 <section class="detail" id="inventoryAvailableAsync()">
 <h3>inventoryAvailableAsync</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-108">inventoryAvailableAsync</a></span>()</div>
-<div class="block">Asynchronously determines whether the shop's inventory is available,
-indicating that it is neither out of space nor out of stock.</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-106">inventoryAvailableAsync</a></span>()</div>
+<div class="block">Asynchronously determines whether the shop's inventory is available, indicating that it is
+neither out of space nor out of stock.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>A CompletionStage that completes with a Boolean value indicating
-        whether the inventory is available (true) or not (false).</dd>
+<dd>A CompletionStage that completes with a Boolean value indicating whether the inventory
+    is available (true) or not (false).</dd>
 </dl>
 </div>
 </section>
@@ -324,7 +322,7 @@ indicating that it is neither out of space nor out of stock.</div>
 <section class="detail" id="matches(org.bukkit.inventory.ItemStack)">
 <h3>matches</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-117">matches</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-114">matches</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;paramItemStack)</span></div>
 <div class="block">Check the target ItemStack is matches with this shop's item.</div>
 <dl class="notes">
@@ -340,7 +338,7 @@ indicating that it is neither out of space nor out of stock.</div>
 <section class="detail" id="setInventory(com.ghostchu.quickshop.api.inventory.InventoryWrapper,com.ghostchu.quickshop.api.inventory.InventoryWrapperManager)">
 <h3>setInventory</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-119">setInventory</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/inventory/ShopInventory.html#line-116">setInventory</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../../inventory/InventoryWrapper.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapper</a>&nbsp;wrapper,
  @NotNull
  @NotNull <a href="../../inventory/InventoryWrapperManager.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapperManager</a>&nbsp;manager)</span></div>

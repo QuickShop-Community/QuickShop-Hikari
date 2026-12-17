@@ -83,7 +83,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-35">ShopPermission</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-34">ShopPermission</a></span></div>
 <div class="block">ShopPermission</div>
 <dl class="notes">
 <dt>Since:</dt>
@@ -181,7 +181,7 @@ loadScripts(document, 'script');</script>
 <h3>getPermissionAudiences</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-42">getPermissionAudiences</a></span>()</div>
+</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-41">getPermissionAudiences</a></span>()</div>
 <div class="block">Gets all player and their group on this shop</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -194,10 +194,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="resetPermissions()">
 <h3>resetPermissions</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-50">resetPermissions</a></span>()</div>
-<div class="block">Resets all permissions associated with the shop to their default state.
-This operation removes any customizations or modifications made to the
-permission settings and restores them to their original configuration.</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-49">resetPermissions</a></span>()</div>
+<div class="block">Resets all permissions associated with the shop to their default state. This operation removes
+any customizations or modifications made to the permission settings and restores them to their
+original configuration.</div>
 </div>
 </section>
 </li>
@@ -206,7 +206,7 @@ permission settings and restores them to their original configuration.</div>
 <h3>getPlayerGroup</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-59">getPlayerGroup</a></span><wbr><span class="parameters">(@NotNull
+</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-57">getPlayerGroup</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player)</span></div>
 <div class="block">Gets specific player group on specific shop</div>
 <dl class="notes">
@@ -222,7 +222,7 @@ permission settings and restores them to their original configuration.</div>
 <section class="detail" id="playerAuthorize(java.util.UUID,org.bukkit.plugin.Plugin,java.lang.String)">
 <h3>playerAuthorize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-71">playerAuthorize</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-68">playerAuthorize</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  @NotNull
  @NotNull org.bukkit.plugin.Plugin&nbsp;namespace,
@@ -244,7 +244,7 @@ permission settings and restores them to their original configuration.</div>
 <section class="detail" id="playerAuthorize(java.util.UUID,com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermission)">
 <h3>playerAuthorize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-81">playerAuthorize</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-78">playerAuthorize</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  @NotNull
  @NotNull <a href="BuiltInShopPermission.html" title="enum class in com.ghostchu.quickshop.api.shop.permission">BuiltInShopPermission</a>&nbsp;permission)</span></div>
@@ -263,7 +263,7 @@ permission settings and restores them to their original configuration.</div>
 <section class="detail" id="playersCanAuthorize(com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermission)">
 <h3>playersCanAuthorize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-90">playersCanAuthorize</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-86">playersCanAuthorize</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="BuiltInShopPermission.html" title="enum class in com.ghostchu.quickshop.api.shop.permission">BuiltInShopPermission</a>&nbsp;permission)</span></div>
 <div class="block">Gets the player list of who can authorize specific permission on this shop</div>
 <dl class="notes">
@@ -279,7 +279,7 @@ permission settings and restores them to their original configuration.</div>
 <section class="detail" id="playersCanAuthorize(com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermissionGroup)">
 <h3>playersCanAuthorize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-99">playersCanAuthorize</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-94">playersCanAuthorize</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="BuiltInShopPermissionGroup.html" title="enum class in com.ghostchu.quickshop.api.shop.permission">BuiltInShopPermissionGroup</a>&nbsp;permissionGroup)</span></div>
 <div class="block">Gets the player list of who can authorize specific group on this shop</div>
 <dl class="notes">
@@ -295,7 +295,7 @@ permission settings and restores them to their original configuration.</div>
 <section class="detail" id="playersCanAuthorize(org.bukkit.plugin.Plugin,java.lang.String)">
 <h3>playersCanAuthorize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-109">playersCanAuthorize</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-103">playersCanAuthorize</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.plugin.Plugin&nbsp;plugin,
  @NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;permission)</span></div>
@@ -314,7 +314,7 @@ permission settings and restores them to their original configuration.</div>
 <section class="detail" id="setPlayerGroup(java.util.UUID,java.lang.String)">
 <h3>setPlayerGroup</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-117">setPlayerGroup</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-111">setPlayerGroup</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  @Nullable
  @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;group)</span></div>
@@ -331,7 +331,7 @@ permission settings and restores them to their original configuration.</div>
 <section class="detail" id="setPlayerGroup(java.util.UUID,com.ghostchu.quickshop.api.shop.permission.BuiltInShopPermissionGroup)">
 <h3>setPlayerGroup</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-125">setPlayerGroup</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/permission/ShopPermission.html#line-119">setPlayerGroup</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;player,
  @Nullable
  @Nullable <a href="BuiltInShopPermissionGroup.html" title="enum class in com.ghostchu.quickshop.api.shop.permission">BuiltInShopPermissionGroup</a>&nbsp;group)</span></div>

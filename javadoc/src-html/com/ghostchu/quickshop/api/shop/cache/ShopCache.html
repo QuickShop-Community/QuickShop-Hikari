@@ -22,15 +22,18 @@
 <span class="source-line-no">009</span><span id="line-9">public interface ShopCache {</span>
 <span class="source-line-no">010</span><span id="line-10"></span>
 <span class="source-line-no">011</span><span id="line-11">  @Nullable</span>
-<span class="source-line-no">012</span><span id="line-12">  Shop get(@NotNull ShopCacheNamespacedKey namespacedKey, @NotNull Location location, boolean allowLoading);</span>
-<span class="source-line-no">013</span><span id="line-13"></span>
-<span class="source-line-no">014</span><span id="line-14">  void invalidateAll(@Nullable ShopCacheNamespacedKey namespacedKey);</span>
-<span class="source-line-no">015</span><span id="line-15"></span>
-<span class="source-line-no">016</span><span id="line-16">  void invalidate(@Nullable ShopCacheNamespacedKey namespacedKey, @NotNull Location location);</span>
-<span class="source-line-no">017</span><span id="line-17"></span>
-<span class="source-line-no">018</span><span id="line-18">  @NotNull</span>
-<span class="source-line-no">019</span><span id="line-19">  CacheStats getCacheStats(@NotNull ShopCacheNamespacedKey namespacedKey);</span>
-<span class="source-line-no">020</span><span id="line-20">}</span>
+<span class="source-line-no">012</span><span id="line-12">  Shop get(</span>
+<span class="source-line-no">013</span><span id="line-13">      @NotNull ShopCacheNamespacedKey namespacedKey,</span>
+<span class="source-line-no">014</span><span id="line-14">      @NotNull Location location,</span>
+<span class="source-line-no">015</span><span id="line-15">      boolean allowLoading);</span>
+<span class="source-line-no">016</span><span id="line-16"></span>
+<span class="source-line-no">017</span><span id="line-17">  void invalidateAll(@Nullable ShopCacheNamespacedKey namespacedKey);</span>
+<span class="source-line-no">018</span><span id="line-18"></span>
+<span class="source-line-no">019</span><span id="line-19">  void invalidate(@Nullable ShopCacheNamespacedKey namespacedKey, @NotNull Location location);</span>
+<span class="source-line-no">020</span><span id="line-20"></span>
+<span class="source-line-no">021</span><span id="line-21">  @NotNull</span>
+<span class="source-line-no">022</span><span id="line-22">  CacheStats getCacheStats(@NotNull ShopCacheNamespacedKey namespacedKey);</span>
+<span class="source-line-no">023</span><span id="line-23">}</span>
 
 
 

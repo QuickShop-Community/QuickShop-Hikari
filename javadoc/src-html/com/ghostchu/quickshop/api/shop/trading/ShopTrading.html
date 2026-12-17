@@ -75,28 +75,34 @@
 <span class="source-line-no">062</span><span id="line-62">  /**</span>
 <span class="source-line-no">063</span><span id="line-63">   * Execute buy action for player with x items.</span>
 <span class="source-line-no">064</span><span id="line-64">   *</span>
-<span class="source-line-no">065</span><span id="line-65">   * @param buyer          The player buying</span>
+<span class="source-line-no">065</span><span id="line-65">   * @param buyer The player buying</span>
 <span class="source-line-no">066</span><span id="line-66">   * @param buyerInventory The buyer inventory ( may not a player inventory )</span>
-<span class="source-line-no">067</span><span id="line-67">   * @param loc2Drop       The location to drops items if player inventory are full</span>
-<span class="source-line-no">068</span><span id="line-68">   * @param amount       How many to buy?</span>
-<span class="source-line-no">069</span><span id="line-69">   *</span>
-<span class="source-line-no">070</span><span id="line-70">   * @throws Exception Possible exception thrown if anything wrong.</span>
-<span class="source-line-no">071</span><span id="line-71">   */</span>
-<span class="source-line-no">072</span><span id="line-72">  TradeResult buy(@NotNull QUser buyer, @NotNull InventoryWrapper buyerInventory, @NotNull Location loc2Drop, int amount);</span>
-<span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">  /**</span>
-<span class="source-line-no">075</span><span id="line-75">   * Execute sell action for player with x items.</span>
-<span class="source-line-no">076</span><span id="line-76">   *</span>
-<span class="source-line-no">077</span><span id="line-77">   * @param seller          Seller</span>
-<span class="source-line-no">078</span><span id="line-78">   * @param sellerInventory Seller's inventory ( may not a player inventory )</span>
-<span class="source-line-no">079</span><span id="line-79">   * @param loc2Drop        The location to be drop if buyer inventory full ( if player enter a</span>
-<span class="source-line-no">080</span><span id="line-80">   *                        number that &lt; 0, it will turn to buying item)</span>
-<span class="source-line-no">081</span><span id="line-81">   * @param amount        How many to sell?</span>
-<span class="source-line-no">082</span><span id="line-82">   *</span>
-<span class="source-line-no">083</span><span id="line-83">   * @throws Exception Possible exception thrown if anything wrong.</span>
-<span class="source-line-no">084</span><span id="line-84">   */</span>
-<span class="source-line-no">085</span><span id="line-85">  TradeResult sell(@NotNull QUser seller, @NotNull InventoryWrapper sellerInventory, @NotNull Location loc2Drop, int amount);</span>
-<span class="source-line-no">086</span><span id="line-86">}</span>
+<span class="source-line-no">067</span><span id="line-67">   * @param loc2Drop The location to drops items if player inventory are full</span>
+<span class="source-line-no">068</span><span id="line-68">   * @param amount How many to buy?</span>
+<span class="source-line-no">069</span><span id="line-69">   * @throws Exception Possible exception thrown if anything wrong.</span>
+<span class="source-line-no">070</span><span id="line-70">   */</span>
+<span class="source-line-no">071</span><span id="line-71">  TradeResult buy(</span>
+<span class="source-line-no">072</span><span id="line-72">      @NotNull QUser buyer,</span>
+<span class="source-line-no">073</span><span id="line-73">      @NotNull InventoryWrapper buyerInventory,</span>
+<span class="source-line-no">074</span><span id="line-74">      @NotNull Location loc2Drop,</span>
+<span class="source-line-no">075</span><span id="line-75">      int amount);</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">  /**</span>
+<span class="source-line-no">078</span><span id="line-78">   * Execute sell action for player with x items.</span>
+<span class="source-line-no">079</span><span id="line-79">   *</span>
+<span class="source-line-no">080</span><span id="line-80">   * @param seller Seller</span>
+<span class="source-line-no">081</span><span id="line-81">   * @param sellerInventory Seller's inventory ( may not a player inventory )</span>
+<span class="source-line-no">082</span><span id="line-82">   * @param loc2Drop The location to be drop if buyer inventory full ( if player enter a number that</span>
+<span class="source-line-no">083</span><span id="line-83">   *     &lt; 0, it will turn to buying item)</span>
+<span class="source-line-no">084</span><span id="line-84">   * @param amount How many to sell?</span>
+<span class="source-line-no">085</span><span id="line-85">   * @throws Exception Possible exception thrown if anything wrong.</span>
+<span class="source-line-no">086</span><span id="line-86">   */</span>
+<span class="source-line-no">087</span><span id="line-87">  TradeResult sell(</span>
+<span class="source-line-no">088</span><span id="line-88">      @NotNull QUser seller,</span>
+<span class="source-line-no">089</span><span id="line-89">      @NotNull InventoryWrapper sellerInventory,</span>
+<span class="source-line-no">090</span><span id="line-90">      @NotNull Location loc2Drop,</span>
+<span class="source-line-no">091</span><span id="line-91">      int amount);</span>
+<span class="source-line-no">092</span><span id="line-92">}</span>
 
 
 

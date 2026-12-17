@@ -15,430 +15,532 @@
 <span class="source-line-no">002</span><span id="line-2"></span>
 <span class="source-line-no">003</span><span id="line-3">import com.ghostchu.quickshop.api.CommonUtil;</span>
 <span class="source-line-no">004</span><span id="line-4">import com.ghostchu.quickshop.api.QuickShopAPI;</span>
-<span class="source-line-no">005</span><span id="line-5">import net.kyori.adventure.text.Component;</span>
-<span class="source-line-no">006</span><span id="line-6">import net.kyori.adventure.text.format.NamedTextColor;</span>
-<span class="source-line-no">007</span><span id="line-7">import org.bukkit.command.CommandSender;</span>
-<span class="source-line-no">008</span><span id="line-8">import org.jetbrains.annotations.ApiStatus;</span>
-<span class="source-line-no">009</span><span id="line-9">import org.jetbrains.annotations.NotNull;</span>
-<span class="source-line-no">010</span><span id="line-10">import org.jetbrains.annotations.Nullable;</span>
-<span class="source-line-no">011</span><span id="line-11"></span>
-<span class="source-line-no">012</span><span id="line-12">import java.lang.reflect.Method;</span>
-<span class="source-line-no">013</span><span id="line-13">import java.util.List;</span>
-<span class="source-line-no">014</span><span id="line-14">import java.util.Objects;</span>
-<span class="source-line-no">015</span><span id="line-15">import java.util.function.Function;</span>
-<span class="source-line-no">016</span><span id="line-16">import java.util.function.Supplier;</span>
-<span class="source-line-no">017</span><span id="line-17"></span>
-<span class="source-line-no">018</span><span id="line-18">/**</span>
-<span class="source-line-no">019</span><span id="line-19"> * Builds a CommandContainer that can be registered into CommandManager.</span>
-<span class="source-line-no">020</span><span id="line-20"> *</span>
-<span class="source-line-no">021</span><span id="line-21"> * @author Ghost_chu</span>
-<span class="source-line-no">022</span><span id="line-22"> */</span>
-<span class="source-line-no">023</span><span id="line-23">public class CommandContainer {</span>
-<span class="source-line-no">024</span><span id="line-24"></span>
-<span class="source-line-no">025</span><span id="line-25">  @NotNull</span>
-<span class="source-line-no">026</span><span id="line-26">  private CommandHandler&lt;?&gt; executor;</span>
-<span class="source-line-no">027</span><span id="line-27"></span>
-<span class="source-line-no">028</span><span id="line-28">  private boolean hidden; // Hide from help, tabcomplete</span>
-<span class="source-line-no">029</span><span id="line-29">  /*</span>
-<span class="source-line-no">030</span><span id="line-30">    E.g you can use the command when having quickshop.removeall.self or quickshop.removeall.others permission</span>
-<span class="source-line-no">031</span><span id="line-31">  */</span>
-<span class="source-line-no">032</span><span id="line-32">  private List&lt;String&gt; selectivePermissions;</span>
-<span class="source-line-no">033</span><span id="line-33">  private List&lt;String&gt; permissions; // E.g quickshop.unlimited</span>
-<span class="source-line-no">034</span><span id="line-34">  @NotNull</span>
-<span class="source-line-no">035</span><span id="line-35">  private String prefix; // E.g /quickshop &lt;prefix&gt;</span>
-<span class="source-line-no">036</span><span id="line-36">  @Nullable</span>
-<span class="source-line-no">037</span><span id="line-37">  private Function&lt;@NotNull String, @Nullable Component&gt; description; // Will show in the /quickshop help, provide an arg that pass a player locale code</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">  private boolean disabled; //Set command is disabled or not.</span>
-<span class="source-line-no">040</span><span id="line-40">  @Nullable</span>
-<span class="source-line-no">041</span><span id="line-41">  private Supplier&lt;Boolean&gt; disabledSupplier; //Set command is disabled or not.</span>
-<span class="source-line-no">042</span><span id="line-42">  @Nullable</span>
-<span class="source-line-no">043</span><span id="line-43">  private Supplier&lt;Component&gt; disablePlaceholder; //Set the text shown if command disabled</span>
-<span class="source-line-no">044</span><span id="line-44">  @Nullable</span>
-<span class="source-line-no">045</span><span id="line-45">  private Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback; //Set the callback that should return a text to shown</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">  private Class&lt;?&gt; executorType;</span>
-<span class="source-line-no">048</span><span id="line-48"></span>
-<span class="source-line-no">049</span><span id="line-49">  /**</span>
-<span class="source-line-no">050</span><span id="line-50">   * Gets the text should be shown while command was disabled.</span>
-<span class="source-line-no">051</span><span id="line-51">   *</span>
-<span class="source-line-no">052</span><span id="line-52">   * @param sender the sender</span>
-<span class="source-line-no">053</span><span id="line-53">   *</span>
-<span class="source-line-no">054</span><span id="line-54">   * @return the text</span>
-<span class="source-line-no">055</span><span id="line-55">   */</span>
-<span class="source-line-no">056</span><span id="line-56">  @NotNull</span>
-<span class="source-line-no">057</span><span id="line-57">  public final Component getDisableText(@NotNull final CommandSender sender) {</span>
-<span class="source-line-no">058</span><span id="line-58"></span>
-<span class="source-line-no">059</span><span id="line-59">    if(this.getDisableCallback() != null) {</span>
-<span class="source-line-no">060</span><span id="line-60">      return this.getDisableCallback().apply(sender);</span>
-<span class="source-line-no">061</span><span id="line-61">    } else if(this.getDisablePlaceholder() != null &amp;&amp; !CommonUtil.isEmptyComponent(this.getDisablePlaceholder().get())) {</span>
-<span class="source-line-no">062</span><span id="line-62">      return this.getDisablePlaceholder().get();</span>
-<span class="source-line-no">063</span><span id="line-63">    } else {</span>
-<span class="source-line-no">064</span><span id="line-64">      return Component.empty().color(NamedTextColor.GRAY).append(QuickShopAPI.getInstance().getTextManager().of(sender, "command.feature-not-enabled").forLocale());</span>
-<span class="source-line-no">065</span><span id="line-65">    }</span>
-<span class="source-line-no">066</span><span id="line-66">  }</span>
-<span class="source-line-no">067</span><span id="line-67"></span>
-<span class="source-line-no">068</span><span id="line-68">  @ApiStatus.Internal</span>
-<span class="source-line-no">069</span><span id="line-69">  @NotNull</span>
-<span class="source-line-no">070</span><span id="line-70">  public Class&lt;?&gt; getExecutorType() {</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">    if(executorType == null) {</span>
-<span class="source-line-no">073</span><span id="line-73">      bakeExecutorType();</span>
+<span class="source-line-no">005</span><span id="line-5">import java.lang.reflect.Method;</span>
+<span class="source-line-no">006</span><span id="line-6">import java.util.List;</span>
+<span class="source-line-no">007</span><span id="line-7">import java.util.Objects;</span>
+<span class="source-line-no">008</span><span id="line-8">import java.util.function.Function;</span>
+<span class="source-line-no">009</span><span id="line-9">import java.util.function.Supplier;</span>
+<span class="source-line-no">010</span><span id="line-10">import net.kyori.adventure.text.Component;</span>
+<span class="source-line-no">011</span><span id="line-11">import net.kyori.adventure.text.format.NamedTextColor;</span>
+<span class="source-line-no">012</span><span id="line-12">import org.bukkit.command.CommandSender;</span>
+<span class="source-line-no">013</span><span id="line-13">import org.jetbrains.annotations.ApiStatus;</span>
+<span class="source-line-no">014</span><span id="line-14">import org.jetbrains.annotations.NotNull;</span>
+<span class="source-line-no">015</span><span id="line-15">import org.jetbrains.annotations.Nullable;</span>
+<span class="source-line-no">016</span><span id="line-16"></span>
+<span class="source-line-no">017</span><span id="line-17">/**</span>
+<span class="source-line-no">018</span><span id="line-18"> * Builds a CommandContainer that can be registered into CommandManager.</span>
+<span class="source-line-no">019</span><span id="line-19"> *</span>
+<span class="source-line-no">020</span><span id="line-20"> * @author Ghost_chu</span>
+<span class="source-line-no">021</span><span id="line-21"> */</span>
+<span class="source-line-no">022</span><span id="line-22">public class CommandContainer {</span>
+<span class="source-line-no">023</span><span id="line-23"></span>
+<span class="source-line-no">024</span><span id="line-24">  @NotNull private CommandHandler&lt;?&gt; executor;</span>
+<span class="source-line-no">025</span><span id="line-25"></span>
+<span class="source-line-no">026</span><span id="line-26">  private boolean hidden; // Hide from help, tabcomplete</span>
+<span class="source-line-no">027</span><span id="line-27">  /*</span>
+<span class="source-line-no">028</span><span id="line-28">    E.g you can use the command when having quickshop.removeall.self or quickshop.removeall.others permission</span>
+<span class="source-line-no">029</span><span id="line-29">  */</span>
+<span class="source-line-no">030</span><span id="line-30">  private List&lt;String&gt; selectivePermissions;</span>
+<span class="source-line-no">031</span><span id="line-31">  private List&lt;String&gt; permissions; // E.g quickshop.unlimited</span>
+<span class="source-line-no">032</span><span id="line-32">  @NotNull private String prefix; // E.g /quickshop &lt;prefix&gt;</span>
+<span class="source-line-no">033</span><span id="line-33"></span>
+<span class="source-line-no">034</span><span id="line-34">  @Nullable</span>
+<span class="source-line-no">035</span><span id="line-35">  private Function&lt;@NotNull String, @Nullable Component&gt;</span>
+<span class="source-line-no">036</span><span id="line-36">      description; // Will show in the /quickshop help, provide an arg that pass a player locale</span>
+<span class="source-line-no">037</span><span id="line-37"></span>
+<span class="source-line-no">038</span><span id="line-38">  // code</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">  private boolean disabled; // Set command is disabled or not.</span>
+<span class="source-line-no">041</span><span id="line-41">  @Nullable private Supplier&lt;Boolean&gt; disabledSupplier; // Set command is disabled or not.</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">  @Nullable</span>
+<span class="source-line-no">044</span><span id="line-44">  private Supplier&lt;Component&gt; disablePlaceholder; // Set the text shown if command disabled</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">  @Nullable</span>
+<span class="source-line-no">047</span><span id="line-47">  private Function&lt;@Nullable CommandSender, @NotNull Component&gt;</span>
+<span class="source-line-no">048</span><span id="line-48">      disableCallback; // Set the callback that should return a text to shown</span>
+<span class="source-line-no">049</span><span id="line-49"></span>
+<span class="source-line-no">050</span><span id="line-50">  private Class&lt;?&gt; executorType;</span>
+<span class="source-line-no">051</span><span id="line-51"></span>
+<span class="source-line-no">052</span><span id="line-52">  /**</span>
+<span class="source-line-no">053</span><span id="line-53">   * Gets the text should be shown while command was disabled.</span>
+<span class="source-line-no">054</span><span id="line-54">   *</span>
+<span class="source-line-no">055</span><span id="line-55">   * @param sender the sender</span>
+<span class="source-line-no">056</span><span id="line-56">   * @return the text</span>
+<span class="source-line-no">057</span><span id="line-57">   */</span>
+<span class="source-line-no">058</span><span id="line-58">  @NotNull</span>
+<span class="source-line-no">059</span><span id="line-59">  public final Component getDisableText(@NotNull final CommandSender sender) {</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">    if (this.getDisableCallback() != null) {</span>
+<span class="source-line-no">062</span><span id="line-62">      return this.getDisableCallback().apply(sender);</span>
+<span class="source-line-no">063</span><span id="line-63">    } else if (this.getDisablePlaceholder() != null</span>
+<span class="source-line-no">064</span><span id="line-64">        &amp;&amp; !CommonUtil.isEmptyComponent(this.getDisablePlaceholder().get())) {</span>
+<span class="source-line-no">065</span><span id="line-65">      return this.getDisablePlaceholder().get();</span>
+<span class="source-line-no">066</span><span id="line-66">    } else {</span>
+<span class="source-line-no">067</span><span id="line-67">      return Component.empty()</span>
+<span class="source-line-no">068</span><span id="line-68">          .color(NamedTextColor.GRAY)</span>
+<span class="source-line-no">069</span><span id="line-69">          .append(</span>
+<span class="source-line-no">070</span><span id="line-70">              QuickShopAPI.getInstance()</span>
+<span class="source-line-no">071</span><span id="line-71">                  .getTextManager()</span>
+<span class="source-line-no">072</span><span id="line-72">                  .of(sender, "command.feature-not-enabled")</span>
+<span class="source-line-no">073</span><span id="line-73">                  .forLocale());</span>
 <span class="source-line-no">074</span><span id="line-74">    }</span>
-<span class="source-line-no">075</span><span id="line-75">    return executorType;</span>
-<span class="source-line-no">076</span><span id="line-76">  }</span>
-<span class="source-line-no">077</span><span id="line-77"></span>
-<span class="source-line-no">078</span><span id="line-78">  @ApiStatus.Internal</span>
-<span class="source-line-no">079</span><span id="line-79">  public void bakeExecutorType() {</span>
+<span class="source-line-no">075</span><span id="line-75">  }</span>
+<span class="source-line-no">076</span><span id="line-76"></span>
+<span class="source-line-no">077</span><span id="line-77">  @ApiStatus.Internal</span>
+<span class="source-line-no">078</span><span id="line-78">  @NotNull</span>
+<span class="source-line-no">079</span><span id="line-79">  public Class&lt;?&gt; getExecutorType() {</span>
 <span class="source-line-no">080</span><span id="line-80"></span>
-<span class="source-line-no">081</span><span id="line-81">    for(final Method declaredMethod : getExecutor().getClass().getMethods()) {</span>
-<span class="source-line-no">082</span><span id="line-82">      if("onCommand".equals(declaredMethod.getName()) || "onTabComplete".equals(declaredMethod.getName())) {</span>
-<span class="source-line-no">083</span><span id="line-83">        if(declaredMethod.getParameterCount() != 3 || declaredMethod.isSynthetic() || declaredMethod.isBridge()) {</span>
-<span class="source-line-no">084</span><span id="line-84">          continue;</span>
-<span class="source-line-no">085</span><span id="line-85">        }</span>
-<span class="source-line-no">086</span><span id="line-86">        executorType = declaredMethod.getParameterTypes()[0];</span>
-<span class="source-line-no">087</span><span id="line-87">        return;</span>
-<span class="source-line-no">088</span><span id="line-88">      }</span>
-<span class="source-line-no">089</span><span id="line-89">    }</span>
-<span class="source-line-no">090</span><span id="line-90">    executorType = Object.class;</span>
-<span class="source-line-no">091</span><span id="line-91">  }</span>
-<span class="source-line-no">092</span><span id="line-92"></span>
-<span class="source-line-no">093</span><span id="line-93">  CommandContainer(@NotNull final CommandHandler&lt;?&gt; executor, final boolean hidden, final List&lt;String&gt; selectivePermissions, final List&lt;String&gt; permissions, @NotNull final String prefix, @Nullable final Function&lt;@NotNull String, @Nullable Component&gt; description, final boolean disabled, @Nullable final Supplier&lt;Boolean&gt; disabledSupplier, @Nullable final Supplier&lt;Component&gt; disablePlaceholder, @Nullable final Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback, final Class&lt;?&gt; executorType) {</span>
-<span class="source-line-no">094</span><span id="line-94"></span>
-<span class="source-line-no">095</span><span id="line-95">    if(executor == null) {</span>
-<span class="source-line-no">096</span><span id="line-96">      throw new NullPointerException("executor is marked non-null but is null");</span>
-<span class="source-line-no">097</span><span id="line-97">  }</span>
-<span class="source-line-no">098</span><span id="line-98">    if(prefix == null) {</span>
-<span class="source-line-no">099</span><span id="line-99">      throw new NullPointerException("prefix is marked non-null but is null");</span>
-<span class="source-line-no">100</span><span id="line-100">    }</span>
-<span class="source-line-no">101</span><span id="line-101">    this.executor = executor;</span>
-<span class="source-line-no">102</span><span id="line-102">    this.hidden = hidden;</span>
-<span class="source-line-no">103</span><span id="line-103">    this.selectivePermissions = selectivePermissions;</span>
-<span class="source-line-no">104</span><span id="line-104">    this.permissions = permissions;</span>
-<span class="source-line-no">105</span><span id="line-105">    this.prefix = prefix;</span>
-<span class="source-line-no">106</span><span id="line-106">    this.description = description;</span>
-<span class="source-line-no">107</span><span id="line-107">    this.disabled = disabled;</span>
-<span class="source-line-no">108</span><span id="line-108">    this.disabledSupplier = disabledSupplier;</span>
-<span class="source-line-no">109</span><span id="line-109">    this.disablePlaceholder = disablePlaceholder;</span>
-<span class="source-line-no">110</span><span id="line-110">    this.disableCallback = disableCallback;</span>
-<span class="source-line-no">111</span><span id="line-111">    this.executorType = executorType;</span>
-<span class="source-line-no">112</span><span id="line-112">  }</span>
-<span class="source-line-no">113</span><span id="line-113"></span>
-<span class="source-line-no">114</span><span id="line-114">  public static class CommandContainerBuilder {</span>
-<span class="source-line-no">115</span><span id="line-115"></span>
-<span class="source-line-no">116</span><span id="line-116">    private CommandHandler&lt;?&gt; executor;</span>
-<span class="source-line-no">117</span><span id="line-117">    private boolean hidden;</span>
-<span class="source-line-no">118</span><span id="line-118">    private java.util.ArrayList&lt;String&gt; selectivePermissions;</span>
-<span class="source-line-no">119</span><span id="line-119">    private java.util.ArrayList&lt;String&gt; permissions;</span>
-<span class="source-line-no">120</span><span id="line-120">    private String prefix;</span>
-<span class="source-line-no">121</span><span id="line-121">    private Function&lt;@NotNull String, @Nullable Component&gt; description;</span>
-<span class="source-line-no">122</span><span id="line-122">    private boolean disabled;</span>
-<span class="source-line-no">123</span><span id="line-123">    private Supplier&lt;Boolean&gt; disabledSupplier;</span>
-<span class="source-line-no">124</span><span id="line-124">    private Supplier&lt;Component&gt; disablePlaceholder;</span>
-<span class="source-line-no">125</span><span id="line-125">    private Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback;</span>
-<span class="source-line-no">126</span><span id="line-126">    private Class&lt;?&gt; executorType;</span>
-<span class="source-line-no">127</span><span id="line-127"></span>
-<span class="source-line-no">128</span><span id="line-128">    CommandContainerBuilder() {</span>
-<span class="source-line-no">129</span><span id="line-129"></span>
-<span class="source-line-no">130</span><span id="line-130">    }</span>
-<span class="source-line-no">131</span><span id="line-131"></span>
-<span class="source-line-no">132</span><span id="line-132">    public CommandContainer.CommandContainerBuilder executor(@NotNull final CommandHandler&lt;?&gt; executor) {</span>
-<span class="source-line-no">133</span><span id="line-133"></span>
-<span class="source-line-no">134</span><span id="line-134">      if(executor == null) {</span>
-<span class="source-line-no">135</span><span id="line-135">        throw new NullPointerException("executor is marked non-null but is null");</span>
-<span class="source-line-no">136</span><span id="line-136">      }</span>
-<span class="source-line-no">137</span><span id="line-137">      this.executor = executor;</span>
-<span class="source-line-no">138</span><span id="line-138">      return this;</span>
-<span class="source-line-no">139</span><span id="line-139">    }</span>
-<span class="source-line-no">140</span><span id="line-140"></span>
-<span class="source-line-no">141</span><span id="line-141">    public CommandContainer.CommandContainerBuilder hidden(final boolean hidden) {</span>
-<span class="source-line-no">142</span><span id="line-142"></span>
-<span class="source-line-no">143</span><span id="line-143">      this.hidden = hidden;</span>
-<span class="source-line-no">144</span><span id="line-144">      return this;</span>
-<span class="source-line-no">145</span><span id="line-145">    }</span>
-<span class="source-line-no">146</span><span id="line-146"></span>
-<span class="source-line-no">147</span><span id="line-147">    public CommandContainer.CommandContainerBuilder selectivePermission(final String selectivePermission) {</span>
-<span class="source-line-no">148</span><span id="line-148"></span>
-<span class="source-line-no">149</span><span id="line-149">      if(this.selectivePermissions == null) {</span>
-<span class="source-line-no">150</span><span id="line-150">        this.selectivePermissions = new java.util.ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">151</span><span id="line-151">      }</span>
-<span class="source-line-no">152</span><span id="line-152">      this.selectivePermissions.add(selectivePermission);</span>
-<span class="source-line-no">153</span><span id="line-153">      return this;</span>
-<span class="source-line-no">154</span><span id="line-154">    }</span>
+<span class="source-line-no">081</span><span id="line-81">    if (executorType == null) {</span>
+<span class="source-line-no">082</span><span id="line-82">      bakeExecutorType();</span>
+<span class="source-line-no">083</span><span id="line-83">    }</span>
+<span class="source-line-no">084</span><span id="line-84">    return executorType;</span>
+<span class="source-line-no">085</span><span id="line-85">  }</span>
+<span class="source-line-no">086</span><span id="line-86"></span>
+<span class="source-line-no">087</span><span id="line-87">  @ApiStatus.Internal</span>
+<span class="source-line-no">088</span><span id="line-88">  public void bakeExecutorType() {</span>
+<span class="source-line-no">089</span><span id="line-89"></span>
+<span class="source-line-no">090</span><span id="line-90">    for (final Method declaredMethod : getExecutor().getClass().getMethods()) {</span>
+<span class="source-line-no">091</span><span id="line-91">      if ("onCommand".equals(declaredMethod.getName())</span>
+<span class="source-line-no">092</span><span id="line-92">          || "onTabComplete".equals(declaredMethod.getName())) {</span>
+<span class="source-line-no">093</span><span id="line-93">        if (declaredMethod.getParameterCount() != 3</span>
+<span class="source-line-no">094</span><span id="line-94">            || declaredMethod.isSynthetic()</span>
+<span class="source-line-no">095</span><span id="line-95">            || declaredMethod.isBridge()) {</span>
+<span class="source-line-no">096</span><span id="line-96">          continue;</span>
+<span class="source-line-no">097</span><span id="line-97">        }</span>
+<span class="source-line-no">098</span><span id="line-98">        executorType = declaredMethod.getParameterTypes()[0];</span>
+<span class="source-line-no">099</span><span id="line-99">        return;</span>
+<span class="source-line-no">100</span><span id="line-100">      }</span>
+<span class="source-line-no">101</span><span id="line-101">    }</span>
+<span class="source-line-no">102</span><span id="line-102">    executorType = Object.class;</span>
+<span class="source-line-no">103</span><span id="line-103">  }</span>
+<span class="source-line-no">104</span><span id="line-104"></span>
+<span class="source-line-no">105</span><span id="line-105">  CommandContainer(</span>
+<span class="source-line-no">106</span><span id="line-106">      @NotNull final CommandHandler&lt;?&gt; executor,</span>
+<span class="source-line-no">107</span><span id="line-107">      final boolean hidden,</span>
+<span class="source-line-no">108</span><span id="line-108">      final List&lt;String&gt; selectivePermissions,</span>
+<span class="source-line-no">109</span><span id="line-109">      final List&lt;String&gt; permissions,</span>
+<span class="source-line-no">110</span><span id="line-110">      @NotNull final String prefix,</span>
+<span class="source-line-no">111</span><span id="line-111">      @Nullable final Function&lt;@NotNull String, @Nullable Component&gt; description,</span>
+<span class="source-line-no">112</span><span id="line-112">      final boolean disabled,</span>
+<span class="source-line-no">113</span><span id="line-113">      @Nullable final Supplier&lt;Boolean&gt; disabledSupplier,</span>
+<span class="source-line-no">114</span><span id="line-114">      @Nullable final Supplier&lt;Component&gt; disablePlaceholder,</span>
+<span class="source-line-no">115</span><span id="line-115">      @Nullable final Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback,</span>
+<span class="source-line-no">116</span><span id="line-116">      final Class&lt;?&gt; executorType) {</span>
+<span class="source-line-no">117</span><span id="line-117"></span>
+<span class="source-line-no">118</span><span id="line-118">    if (executor == null) {</span>
+<span class="source-line-no">119</span><span id="line-119">      throw new NullPointerException("executor is marked non-null but is null");</span>
+<span class="source-line-no">120</span><span id="line-120">    }</span>
+<span class="source-line-no">121</span><span id="line-121">    if (prefix == null) {</span>
+<span class="source-line-no">122</span><span id="line-122">      throw new NullPointerException("prefix is marked non-null but is null");</span>
+<span class="source-line-no">123</span><span id="line-123">    }</span>
+<span class="source-line-no">124</span><span id="line-124">    this.executor = executor;</span>
+<span class="source-line-no">125</span><span id="line-125">    this.hidden = hidden;</span>
+<span class="source-line-no">126</span><span id="line-126">    this.selectivePermissions = selectivePermissions;</span>
+<span class="source-line-no">127</span><span id="line-127">    this.permissions = permissions;</span>
+<span class="source-line-no">128</span><span id="line-128">    this.prefix = prefix;</span>
+<span class="source-line-no">129</span><span id="line-129">    this.description = description;</span>
+<span class="source-line-no">130</span><span id="line-130">    this.disabled = disabled;</span>
+<span class="source-line-no">131</span><span id="line-131">    this.disabledSupplier = disabledSupplier;</span>
+<span class="source-line-no">132</span><span id="line-132">    this.disablePlaceholder = disablePlaceholder;</span>
+<span class="source-line-no">133</span><span id="line-133">    this.disableCallback = disableCallback;</span>
+<span class="source-line-no">134</span><span id="line-134">    this.executorType = executorType;</span>
+<span class="source-line-no">135</span><span id="line-135">  }</span>
+<span class="source-line-no">136</span><span id="line-136"></span>
+<span class="source-line-no">137</span><span id="line-137">  public static class CommandContainerBuilder {</span>
+<span class="source-line-no">138</span><span id="line-138"></span>
+<span class="source-line-no">139</span><span id="line-139">    private CommandHandler&lt;?&gt; executor;</span>
+<span class="source-line-no">140</span><span id="line-140">    private boolean hidden;</span>
+<span class="source-line-no">141</span><span id="line-141">    private java.util.ArrayList&lt;String&gt; selectivePermissions;</span>
+<span class="source-line-no">142</span><span id="line-142">    private java.util.ArrayList&lt;String&gt; permissions;</span>
+<span class="source-line-no">143</span><span id="line-143">    private String prefix;</span>
+<span class="source-line-no">144</span><span id="line-144">    private Function&lt;@NotNull String, @Nullable Component&gt; description;</span>
+<span class="source-line-no">145</span><span id="line-145">    private boolean disabled;</span>
+<span class="source-line-no">146</span><span id="line-146">    private Supplier&lt;Boolean&gt; disabledSupplier;</span>
+<span class="source-line-no">147</span><span id="line-147">    private Supplier&lt;Component&gt; disablePlaceholder;</span>
+<span class="source-line-no">148</span><span id="line-148">    private Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback;</span>
+<span class="source-line-no">149</span><span id="line-149">    private Class&lt;?&gt; executorType;</span>
+<span class="source-line-no">150</span><span id="line-150"></span>
+<span class="source-line-no">151</span><span id="line-151">    CommandContainerBuilder() {}</span>
+<span class="source-line-no">152</span><span id="line-152"></span>
+<span class="source-line-no">153</span><span id="line-153">    public CommandContainer.CommandContainerBuilder executor(</span>
+<span class="source-line-no">154</span><span id="line-154">        @NotNull final CommandHandler&lt;?&gt; executor) {</span>
 <span class="source-line-no">155</span><span id="line-155"></span>
-<span class="source-line-no">156</span><span id="line-156">    public CommandContainer.CommandContainerBuilder selectivePermissions(final java.util.Collection&lt;? extends String&gt; selectivePermissions) {</span>
-<span class="source-line-no">157</span><span id="line-157"></span>
-<span class="source-line-no">158</span><span id="line-158">      if(selectivePermissions == null) {</span>
-<span class="source-line-no">159</span><span id="line-159">        throw new NullPointerException("selectivePermissions cannot be null");</span>
-<span class="source-line-no">160</span><span id="line-160">      }</span>
-<span class="source-line-no">161</span><span id="line-161">      if(this.selectivePermissions == null) {</span>
-<span class="source-line-no">162</span><span id="line-162">        this.selectivePermissions = new java.util.ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">163</span><span id="line-163">      }</span>
-<span class="source-line-no">164</span><span id="line-164">      this.selectivePermissions.addAll(selectivePermissions);</span>
-<span class="source-line-no">165</span><span id="line-165">      return this;</span>
-<span class="source-line-no">166</span><span id="line-166">    }</span>
-<span class="source-line-no">167</span><span id="line-167"></span>
-<span class="source-line-no">168</span><span id="line-168">    public CommandContainer.CommandContainerBuilder clearSelectivePermissions() {</span>
-<span class="source-line-no">169</span><span id="line-169"></span>
-<span class="source-line-no">170</span><span id="line-170">      if(this.selectivePermissions != null) this.selectivePermissions.clear();</span>
-<span class="source-line-no">171</span><span id="line-171">      return this;</span>
-<span class="source-line-no">172</span><span id="line-172">    }</span>
-<span class="source-line-no">173</span><span id="line-173"></span>
-<span class="source-line-no">174</span><span id="line-174">    public CommandContainer.CommandContainerBuilder permission(final String permission) {</span>
-<span class="source-line-no">175</span><span id="line-175"></span>
-<span class="source-line-no">176</span><span id="line-176">      if(this.permissions == null) this.permissions = new java.util.ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">177</span><span id="line-177">      this.permissions.add(permission);</span>
-<span class="source-line-no">178</span><span id="line-178">      return this;</span>
-<span class="source-line-no">179</span><span id="line-179">    }</span>
-<span class="source-line-no">180</span><span id="line-180"></span>
-<span class="source-line-no">181</span><span id="line-181">    public CommandContainer.CommandContainerBuilder permissions(final java.util.Collection&lt;? extends String&gt; permissions) {</span>
-<span class="source-line-no">182</span><span id="line-182"></span>
-<span class="source-line-no">183</span><span id="line-183">      if(permissions == null) {</span>
-<span class="source-line-no">184</span><span id="line-184">        throw new NullPointerException("permissions cannot be null");</span>
-<span class="source-line-no">185</span><span id="line-185">      }</span>
-<span class="source-line-no">186</span><span id="line-186">      if(this.permissions == null) this.permissions = new java.util.ArrayList&lt;String&gt;();</span>
-<span class="source-line-no">187</span><span id="line-187">      this.permissions.addAll(permissions);</span>
-<span class="source-line-no">188</span><span id="line-188">      return this;</span>
-<span class="source-line-no">189</span><span id="line-189">    }</span>
-<span class="source-line-no">190</span><span id="line-190"></span>
-<span class="source-line-no">191</span><span id="line-191">    public CommandContainer.CommandContainerBuilder clearPermissions() {</span>
-<span class="source-line-no">192</span><span id="line-192"></span>
-<span class="source-line-no">193</span><span id="line-193">      if(this.permissions != null) this.permissions.clear();</span>
-<span class="source-line-no">194</span><span id="line-194">      return this;</span>
-<span class="source-line-no">195</span><span id="line-195">    }</span>
-<span class="source-line-no">196</span><span id="line-196"></span>
-<span class="source-line-no">197</span><span id="line-197">    public CommandContainer.CommandContainerBuilder prefix(@NotNull final String prefix) {</span>
-<span class="source-line-no">198</span><span id="line-198"></span>
-<span class="source-line-no">199</span><span id="line-199">      if(prefix == null) {</span>
-<span class="source-line-no">200</span><span id="line-200">        throw new NullPointerException("prefix is marked non-null but is null");</span>
-<span class="source-line-no">201</span><span id="line-201">      }</span>
-<span class="source-line-no">202</span><span id="line-202">      this.prefix = prefix;</span>
-<span class="source-line-no">203</span><span id="line-203">      return this;</span>
-<span class="source-line-no">204</span><span id="line-204">    }</span>
-<span class="source-line-no">205</span><span id="line-205"></span>
-<span class="source-line-no">206</span><span id="line-206">    public CommandContainer.CommandContainerBuilder description(@Nullable final Function&lt;@NotNull String, @Nullable Component&gt; description) {</span>
+<span class="source-line-no">156</span><span id="line-156">      if (executor == null) {</span>
+<span class="source-line-no">157</span><span id="line-157">        throw new NullPointerException("executor is marked non-null but is null");</span>
+<span class="source-line-no">158</span><span id="line-158">      }</span>
+<span class="source-line-no">159</span><span id="line-159">      this.executor = executor;</span>
+<span class="source-line-no">160</span><span id="line-160">      return this;</span>
+<span class="source-line-no">161</span><span id="line-161">    }</span>
+<span class="source-line-no">162</span><span id="line-162"></span>
+<span class="source-line-no">163</span><span id="line-163">    public CommandContainer.CommandContainerBuilder hidden(final boolean hidden) {</span>
+<span class="source-line-no">164</span><span id="line-164"></span>
+<span class="source-line-no">165</span><span id="line-165">      this.hidden = hidden;</span>
+<span class="source-line-no">166</span><span id="line-166">      return this;</span>
+<span class="source-line-no">167</span><span id="line-167">    }</span>
+<span class="source-line-no">168</span><span id="line-168"></span>
+<span class="source-line-no">169</span><span id="line-169">    public CommandContainer.CommandContainerBuilder selectivePermission(</span>
+<span class="source-line-no">170</span><span id="line-170">        final String selectivePermission) {</span>
+<span class="source-line-no">171</span><span id="line-171"></span>
+<span class="source-line-no">172</span><span id="line-172">      if (this.selectivePermissions == null) {</span>
+<span class="source-line-no">173</span><span id="line-173">        this.selectivePermissions = new java.util.ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">174</span><span id="line-174">      }</span>
+<span class="source-line-no">175</span><span id="line-175">      this.selectivePermissions.add(selectivePermission);</span>
+<span class="source-line-no">176</span><span id="line-176">      return this;</span>
+<span class="source-line-no">177</span><span id="line-177">    }</span>
+<span class="source-line-no">178</span><span id="line-178"></span>
+<span class="source-line-no">179</span><span id="line-179">    public CommandContainer.CommandContainerBuilder selectivePermissions(</span>
+<span class="source-line-no">180</span><span id="line-180">        final java.util.Collection&lt;? extends String&gt; selectivePermissions) {</span>
+<span class="source-line-no">181</span><span id="line-181"></span>
+<span class="source-line-no">182</span><span id="line-182">      if (selectivePermissions == null) {</span>
+<span class="source-line-no">183</span><span id="line-183">        throw new NullPointerException("selectivePermissions cannot be null");</span>
+<span class="source-line-no">184</span><span id="line-184">      }</span>
+<span class="source-line-no">185</span><span id="line-185">      if (this.selectivePermissions == null) {</span>
+<span class="source-line-no">186</span><span id="line-186">        this.selectivePermissions = new java.util.ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">187</span><span id="line-187">      }</span>
+<span class="source-line-no">188</span><span id="line-188">      this.selectivePermissions.addAll(selectivePermissions);</span>
+<span class="source-line-no">189</span><span id="line-189">      return this;</span>
+<span class="source-line-no">190</span><span id="line-190">    }</span>
+<span class="source-line-no">191</span><span id="line-191"></span>
+<span class="source-line-no">192</span><span id="line-192">    public CommandContainer.CommandContainerBuilder clearSelectivePermissions() {</span>
+<span class="source-line-no">193</span><span id="line-193"></span>
+<span class="source-line-no">194</span><span id="line-194">      if (this.selectivePermissions != null) this.selectivePermissions.clear();</span>
+<span class="source-line-no">195</span><span id="line-195">      return this;</span>
+<span class="source-line-no">196</span><span id="line-196">    }</span>
+<span class="source-line-no">197</span><span id="line-197"></span>
+<span class="source-line-no">198</span><span id="line-198">    public CommandContainer.CommandContainerBuilder permission(final String permission) {</span>
+<span class="source-line-no">199</span><span id="line-199"></span>
+<span class="source-line-no">200</span><span id="line-200">      if (this.permissions == null) this.permissions = new java.util.ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">201</span><span id="line-201">      this.permissions.add(permission);</span>
+<span class="source-line-no">202</span><span id="line-202">      return this;</span>
+<span class="source-line-no">203</span><span id="line-203">    }</span>
+<span class="source-line-no">204</span><span id="line-204"></span>
+<span class="source-line-no">205</span><span id="line-205">    public CommandContainer.CommandContainerBuilder permissions(</span>
+<span class="source-line-no">206</span><span id="line-206">        final java.util.Collection&lt;? extends String&gt; permissions) {</span>
 <span class="source-line-no">207</span><span id="line-207"></span>
-<span class="source-line-no">208</span><span id="line-208">      this.description = description;</span>
-<span class="source-line-no">209</span><span id="line-209">      return this;</span>
-<span class="source-line-no">210</span><span id="line-210">    }</span>
-<span class="source-line-no">211</span><span id="line-211"></span>
-<span class="source-line-no">212</span><span id="line-212">    public CommandContainer.CommandContainerBuilder disabled(final boolean disabled) {</span>
-<span class="source-line-no">213</span><span id="line-213"></span>
-<span class="source-line-no">214</span><span id="line-214">      this.disabled = disabled;</span>
-<span class="source-line-no">215</span><span id="line-215">      return this;</span>
-<span class="source-line-no">216</span><span id="line-216">    }</span>
+<span class="source-line-no">208</span><span id="line-208">      if (permissions == null) {</span>
+<span class="source-line-no">209</span><span id="line-209">        throw new NullPointerException("permissions cannot be null");</span>
+<span class="source-line-no">210</span><span id="line-210">      }</span>
+<span class="source-line-no">211</span><span id="line-211">      if (this.permissions == null) this.permissions = new java.util.ArrayList&lt;String&gt;();</span>
+<span class="source-line-no">212</span><span id="line-212">      this.permissions.addAll(permissions);</span>
+<span class="source-line-no">213</span><span id="line-213">      return this;</span>
+<span class="source-line-no">214</span><span id="line-214">    }</span>
+<span class="source-line-no">215</span><span id="line-215"></span>
+<span class="source-line-no">216</span><span id="line-216">    public CommandContainer.CommandContainerBuilder clearPermissions() {</span>
 <span class="source-line-no">217</span><span id="line-217"></span>
-<span class="source-line-no">218</span><span id="line-218">    public CommandContainer.CommandContainerBuilder disabledSupplier(@Nullable final Supplier&lt;Boolean&gt; disabledSupplier) {</span>
-<span class="source-line-no">219</span><span id="line-219"></span>
-<span class="source-line-no">220</span><span id="line-220">      this.disabledSupplier = disabledSupplier;</span>
-<span class="source-line-no">221</span><span id="line-221">      return this;</span>
-<span class="source-line-no">222</span><span id="line-222">    }</span>
+<span class="source-line-no">218</span><span id="line-218">      if (this.permissions != null) this.permissions.clear();</span>
+<span class="source-line-no">219</span><span id="line-219">      return this;</span>
+<span class="source-line-no">220</span><span id="line-220">    }</span>
+<span class="source-line-no">221</span><span id="line-221"></span>
+<span class="source-line-no">222</span><span id="line-222">    public CommandContainer.CommandContainerBuilder prefix(@NotNull final String prefix) {</span>
 <span class="source-line-no">223</span><span id="line-223"></span>
-<span class="source-line-no">224</span><span id="line-224">    public CommandContainer.CommandContainerBuilder disablePlaceholder(@Nullable final Supplier&lt;Component&gt; disablePlaceholder) {</span>
-<span class="source-line-no">225</span><span id="line-225"></span>
-<span class="source-line-no">226</span><span id="line-226">      this.disablePlaceholder = disablePlaceholder;</span>
-<span class="source-line-no">227</span><span id="line-227">      return this;</span>
-<span class="source-line-no">228</span><span id="line-228">    }</span>
-<span class="source-line-no">229</span><span id="line-229"></span>
-<span class="source-line-no">230</span><span id="line-230">    public CommandContainer.CommandContainerBuilder disableCallback(@Nullable final Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback) {</span>
-<span class="source-line-no">231</span><span id="line-231"></span>
-<span class="source-line-no">232</span><span id="line-232">      this.disableCallback = disableCallback;</span>
-<span class="source-line-no">233</span><span id="line-233">      return this;</span>
-<span class="source-line-no">234</span><span id="line-234">    }</span>
-<span class="source-line-no">235</span><span id="line-235"></span>
-<span class="source-line-no">236</span><span id="line-236">    public CommandContainer.CommandContainerBuilder executorType(final Class&lt;?&gt; executorType) {</span>
+<span class="source-line-no">224</span><span id="line-224">      if (prefix == null) {</span>
+<span class="source-line-no">225</span><span id="line-225">        throw new NullPointerException("prefix is marked non-null but is null");</span>
+<span class="source-line-no">226</span><span id="line-226">      }</span>
+<span class="source-line-no">227</span><span id="line-227">      this.prefix = prefix;</span>
+<span class="source-line-no">228</span><span id="line-228">      return this;</span>
+<span class="source-line-no">229</span><span id="line-229">    }</span>
+<span class="source-line-no">230</span><span id="line-230"></span>
+<span class="source-line-no">231</span><span id="line-231">    public CommandContainer.CommandContainerBuilder description(</span>
+<span class="source-line-no">232</span><span id="line-232">        @Nullable final Function&lt;@NotNull String, @Nullable Component&gt; description) {</span>
+<span class="source-line-no">233</span><span id="line-233"></span>
+<span class="source-line-no">234</span><span id="line-234">      this.description = description;</span>
+<span class="source-line-no">235</span><span id="line-235">      return this;</span>
+<span class="source-line-no">236</span><span id="line-236">    }</span>
 <span class="source-line-no">237</span><span id="line-237"></span>
-<span class="source-line-no">238</span><span id="line-238">      this.executorType = executorType;</span>
-<span class="source-line-no">239</span><span id="line-239">      return this;</span>
-<span class="source-line-no">240</span><span id="line-240">    }</span>
-<span class="source-line-no">241</span><span id="line-241"></span>
-<span class="source-line-no">242</span><span id="line-242">    public CommandContainer build() {</span>
+<span class="source-line-no">238</span><span id="line-238">    public CommandContainer.CommandContainerBuilder disabled(final boolean disabled) {</span>
+<span class="source-line-no">239</span><span id="line-239"></span>
+<span class="source-line-no">240</span><span id="line-240">      this.disabled = disabled;</span>
+<span class="source-line-no">241</span><span id="line-241">      return this;</span>
+<span class="source-line-no">242</span><span id="line-242">    }</span>
 <span class="source-line-no">243</span><span id="line-243"></span>
-<span class="source-line-no">244</span><span id="line-244">      java.util.List&lt;String&gt; selectivePermissions;</span>
-<span class="source-line-no">245</span><span id="line-245">      switch(this.selectivePermissions == null? 0 : this.selectivePermissions.size()) {</span>
-<span class="source-line-no">246</span><span id="line-246">        case 0:</span>
-<span class="source-line-no">247</span><span id="line-247">          selectivePermissions = java.util.Collections.emptyList();</span>
-<span class="source-line-no">248</span><span id="line-248">          break;</span>
-<span class="source-line-no">249</span><span id="line-249">        case 1:</span>
-<span class="source-line-no">250</span><span id="line-250">          selectivePermissions = java.util.Collections.singletonList(this.selectivePermissions.get(0));</span>
-<span class="source-line-no">251</span><span id="line-251">          break;</span>
-<span class="source-line-no">252</span><span id="line-252">        default:</span>
-<span class="source-line-no">253</span><span id="line-253">          selectivePermissions = java.util.Collections.unmodifiableList(new java.util.ArrayList&lt;String&gt;(this.selectivePermissions));</span>
-<span class="source-line-no">254</span><span id="line-254">      }</span>
-<span class="source-line-no">255</span><span id="line-255">      java.util.List&lt;String&gt; permissions;</span>
-<span class="source-line-no">256</span><span id="line-256">      switch(this.permissions == null? 0 : this.permissions.size()) {</span>
-<span class="source-line-no">257</span><span id="line-257">        case 0:</span>
-<span class="source-line-no">258</span><span id="line-258">          permissions = java.util.Collections.emptyList();</span>
-<span class="source-line-no">259</span><span id="line-259">          break;</span>
-<span class="source-line-no">260</span><span id="line-260">        case 1:</span>
-<span class="source-line-no">261</span><span id="line-261">          permissions = java.util.Collections.singletonList(this.permissions.get(0));</span>
-<span class="source-line-no">262</span><span id="line-262">          break;</span>
-<span class="source-line-no">263</span><span id="line-263">        default:</span>
-<span class="source-line-no">264</span><span id="line-264">          permissions = java.util.Collections.unmodifiableList(new java.util.ArrayList&lt;String&gt;(this.permissions));</span>
-<span class="source-line-no">265</span><span id="line-265">      }</span>
-<span class="source-line-no">266</span><span id="line-266">      return new CommandContainer(this.executor, this.hidden, selectivePermissions, permissions, this.prefix, this.description, this.disabled, this.disabledSupplier, this.disablePlaceholder, this.disableCallback, this.executorType);</span>
-<span class="source-line-no">267</span><span id="line-267">    }</span>
-<span class="source-line-no">268</span><span id="line-268"></span>
-<span class="source-line-no">269</span><span id="line-269">    @Override</span>
-<span class="source-line-no">270</span><span id="line-270">    public String toString() {</span>
-<span class="source-line-no">271</span><span id="line-271"></span>
-<span class="source-line-no">272</span><span id="line-272">      return "CommandContainer.CommandContainerBuilder(executor=" + this.executor + ", hidden=" + this.hidden + ", selectivePermissions=" + this.selectivePermissions + ", permissions=" + this.permissions + ", prefix=" + this.prefix + ", description=" + this.description + ", disabled=" + this.disabled + ", disabledSupplier=" + this.disabledSupplier + ", disablePlaceholder=" + this.disablePlaceholder + ", disableCallback=" + this.disableCallback + ", executorType=" + this.executorType + ")";</span>
-<span class="source-line-no">273</span><span id="line-273">    }</span>
-<span class="source-line-no">274</span><span id="line-274">  }</span>
-<span class="source-line-no">275</span><span id="line-275"></span>
-<span class="source-line-no">276</span><span id="line-276">  public static CommandContainer.CommandContainerBuilder builder() {</span>
-<span class="source-line-no">277</span><span id="line-277"></span>
-<span class="source-line-no">278</span><span id="line-278">    return new CommandContainer.CommandContainerBuilder();</span>
-<span class="source-line-no">279</span><span id="line-279">  }</span>
-<span class="source-line-no">280</span><span id="line-280"></span>
-<span class="source-line-no">281</span><span id="line-281">  @NotNull</span>
-<span class="source-line-no">282</span><span id="line-282">  public CommandHandler&lt;?&gt; getExecutor() {</span>
-<span class="source-line-no">283</span><span id="line-283"></span>
-<span class="source-line-no">284</span><span id="line-284">    return this.executor;</span>
-<span class="source-line-no">285</span><span id="line-285">  }</span>
-<span class="source-line-no">286</span><span id="line-286"></span>
-<span class="source-line-no">287</span><span id="line-287">  public boolean isHidden() {</span>
-<span class="source-line-no">288</span><span id="line-288"></span>
-<span class="source-line-no">289</span><span id="line-289">    return this.hidden;</span>
-<span class="source-line-no">290</span><span id="line-290">  }</span>
-<span class="source-line-no">291</span><span id="line-291"></span>
-<span class="source-line-no">292</span><span id="line-292">  public List&lt;String&gt; getSelectivePermissions() {</span>
-<span class="source-line-no">293</span><span id="line-293"></span>
-<span class="source-line-no">294</span><span id="line-294">    return this.selectivePermissions;</span>
-<span class="source-line-no">295</span><span id="line-295">  }</span>
-<span class="source-line-no">296</span><span id="line-296"></span>
-<span class="source-line-no">297</span><span id="line-297">  public List&lt;String&gt; getPermissions() {</span>
-<span class="source-line-no">298</span><span id="line-298"></span>
-<span class="source-line-no">299</span><span id="line-299">    return this.permissions;</span>
-<span class="source-line-no">300</span><span id="line-300">  }</span>
-<span class="source-line-no">301</span><span id="line-301"></span>
-<span class="source-line-no">302</span><span id="line-302">  @NotNull</span>
-<span class="source-line-no">303</span><span id="line-303">  public String getPrefix() {</span>
-<span class="source-line-no">304</span><span id="line-304"></span>
-<span class="source-line-no">305</span><span id="line-305">    return this.prefix;</span>
-<span class="source-line-no">306</span><span id="line-306">  }</span>
-<span class="source-line-no">307</span><span id="line-307"></span>
-<span class="source-line-no">308</span><span id="line-308">  @Nullable</span>
-<span class="source-line-no">309</span><span id="line-309">  public Function&lt;@NotNull String, @Nullable Component&gt; getDescription() {</span>
-<span class="source-line-no">310</span><span id="line-310"></span>
-<span class="source-line-no">311</span><span id="line-311">    return this.description;</span>
-<span class="source-line-no">312</span><span id="line-312">  }</span>
+<span class="source-line-no">244</span><span id="line-244">    public CommandContainer.CommandContainerBuilder disabledSupplier(</span>
+<span class="source-line-no">245</span><span id="line-245">        @Nullable final Supplier&lt;Boolean&gt; disabledSupplier) {</span>
+<span class="source-line-no">246</span><span id="line-246"></span>
+<span class="source-line-no">247</span><span id="line-247">      this.disabledSupplier = disabledSupplier;</span>
+<span class="source-line-no">248</span><span id="line-248">      return this;</span>
+<span class="source-line-no">249</span><span id="line-249">    }</span>
+<span class="source-line-no">250</span><span id="line-250"></span>
+<span class="source-line-no">251</span><span id="line-251">    public CommandContainer.CommandContainerBuilder disablePlaceholder(</span>
+<span class="source-line-no">252</span><span id="line-252">        @Nullable final Supplier&lt;Component&gt; disablePlaceholder) {</span>
+<span class="source-line-no">253</span><span id="line-253"></span>
+<span class="source-line-no">254</span><span id="line-254">      this.disablePlaceholder = disablePlaceholder;</span>
+<span class="source-line-no">255</span><span id="line-255">      return this;</span>
+<span class="source-line-no">256</span><span id="line-256">    }</span>
+<span class="source-line-no">257</span><span id="line-257"></span>
+<span class="source-line-no">258</span><span id="line-258">    public CommandContainer.CommandContainerBuilder disableCallback(</span>
+<span class="source-line-no">259</span><span id="line-259">        @Nullable final Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback) {</span>
+<span class="source-line-no">260</span><span id="line-260"></span>
+<span class="source-line-no">261</span><span id="line-261">      this.disableCallback = disableCallback;</span>
+<span class="source-line-no">262</span><span id="line-262">      return this;</span>
+<span class="source-line-no">263</span><span id="line-263">    }</span>
+<span class="source-line-no">264</span><span id="line-264"></span>
+<span class="source-line-no">265</span><span id="line-265">    public CommandContainer.CommandContainerBuilder executorType(final Class&lt;?&gt; executorType) {</span>
+<span class="source-line-no">266</span><span id="line-266"></span>
+<span class="source-line-no">267</span><span id="line-267">      this.executorType = executorType;</span>
+<span class="source-line-no">268</span><span id="line-268">      return this;</span>
+<span class="source-line-no">269</span><span id="line-269">    }</span>
+<span class="source-line-no">270</span><span id="line-270"></span>
+<span class="source-line-no">271</span><span id="line-271">    public CommandContainer build() {</span>
+<span class="source-line-no">272</span><span id="line-272"></span>
+<span class="source-line-no">273</span><span id="line-273">      java.util.List&lt;String&gt; selectivePermissions;</span>
+<span class="source-line-no">274</span><span id="line-274">      switch (this.selectivePermissions == null ? 0 : this.selectivePermissions.size()) {</span>
+<span class="source-line-no">275</span><span id="line-275">        case 0:</span>
+<span class="source-line-no">276</span><span id="line-276">          selectivePermissions = java.util.Collections.emptyList();</span>
+<span class="source-line-no">277</span><span id="line-277">          break;</span>
+<span class="source-line-no">278</span><span id="line-278">        case 1:</span>
+<span class="source-line-no">279</span><span id="line-279">          selectivePermissions =</span>
+<span class="source-line-no">280</span><span id="line-280">              java.util.Collections.singletonList(this.selectivePermissions.get(0));</span>
+<span class="source-line-no">281</span><span id="line-281">          break;</span>
+<span class="source-line-no">282</span><span id="line-282">        default:</span>
+<span class="source-line-no">283</span><span id="line-283">          selectivePermissions =</span>
+<span class="source-line-no">284</span><span id="line-284">              java.util.Collections.unmodifiableList(</span>
+<span class="source-line-no">285</span><span id="line-285">                  new java.util.ArrayList&lt;String&gt;(this.selectivePermissions));</span>
+<span class="source-line-no">286</span><span id="line-286">      }</span>
+<span class="source-line-no">287</span><span id="line-287">      java.util.List&lt;String&gt; permissions;</span>
+<span class="source-line-no">288</span><span id="line-288">      switch (this.permissions == null ? 0 : this.permissions.size()) {</span>
+<span class="source-line-no">289</span><span id="line-289">        case 0:</span>
+<span class="source-line-no">290</span><span id="line-290">          permissions = java.util.Collections.emptyList();</span>
+<span class="source-line-no">291</span><span id="line-291">          break;</span>
+<span class="source-line-no">292</span><span id="line-292">        case 1:</span>
+<span class="source-line-no">293</span><span id="line-293">          permissions = java.util.Collections.singletonList(this.permissions.get(0));</span>
+<span class="source-line-no">294</span><span id="line-294">          break;</span>
+<span class="source-line-no">295</span><span id="line-295">        default:</span>
+<span class="source-line-no">296</span><span id="line-296">          permissions =</span>
+<span class="source-line-no">297</span><span id="line-297">              java.util.Collections.unmodifiableList(</span>
+<span class="source-line-no">298</span><span id="line-298">                  new java.util.ArrayList&lt;String&gt;(this.permissions));</span>
+<span class="source-line-no">299</span><span id="line-299">      }</span>
+<span class="source-line-no">300</span><span id="line-300">      return new CommandContainer(</span>
+<span class="source-line-no">301</span><span id="line-301">          this.executor,</span>
+<span class="source-line-no">302</span><span id="line-302">          this.hidden,</span>
+<span class="source-line-no">303</span><span id="line-303">          selectivePermissions,</span>
+<span class="source-line-no">304</span><span id="line-304">          permissions,</span>
+<span class="source-line-no">305</span><span id="line-305">          this.prefix,</span>
+<span class="source-line-no">306</span><span id="line-306">          this.description,</span>
+<span class="source-line-no">307</span><span id="line-307">          this.disabled,</span>
+<span class="source-line-no">308</span><span id="line-308">          this.disabledSupplier,</span>
+<span class="source-line-no">309</span><span id="line-309">          this.disablePlaceholder,</span>
+<span class="source-line-no">310</span><span id="line-310">          this.disableCallback,</span>
+<span class="source-line-no">311</span><span id="line-311">          this.executorType);</span>
+<span class="source-line-no">312</span><span id="line-312">    }</span>
 <span class="source-line-no">313</span><span id="line-313"></span>
-<span class="source-line-no">314</span><span id="line-314">  public boolean isDisabled() {</span>
-<span class="source-line-no">315</span><span id="line-315"></span>
-<span class="source-line-no">316</span><span id="line-316">    return this.disabled;</span>
-<span class="source-line-no">317</span><span id="line-317">  }</span>
-<span class="source-line-no">318</span><span id="line-318"></span>
-<span class="source-line-no">319</span><span id="line-319">  @Nullable</span>
-<span class="source-line-no">320</span><span id="line-320">  public Supplier&lt;Boolean&gt; getDisabledSupplier() {</span>
-<span class="source-line-no">321</span><span id="line-321"></span>
-<span class="source-line-no">322</span><span id="line-322">    return this.disabledSupplier;</span>
-<span class="source-line-no">323</span><span id="line-323">  }</span>
-<span class="source-line-no">324</span><span id="line-324"></span>
-<span class="source-line-no">325</span><span id="line-325">  @Nullable</span>
-<span class="source-line-no">326</span><span id="line-326">  public Supplier&lt;Component&gt; getDisablePlaceholder() {</span>
-<span class="source-line-no">327</span><span id="line-327"></span>
-<span class="source-line-no">328</span><span id="line-328">    return this.disablePlaceholder;</span>
-<span class="source-line-no">329</span><span id="line-329">  }</span>
-<span class="source-line-no">330</span><span id="line-330"></span>
-<span class="source-line-no">331</span><span id="line-331">  @Nullable</span>
-<span class="source-line-no">332</span><span id="line-332">  public Function&lt;@Nullable CommandSender, @NotNull Component&gt; getDisableCallback() {</span>
-<span class="source-line-no">333</span><span id="line-333"></span>
-<span class="source-line-no">334</span><span id="line-334">    return this.disableCallback;</span>
-<span class="source-line-no">335</span><span id="line-335">  }</span>
-<span class="source-line-no">336</span><span id="line-336"></span>
-<span class="source-line-no">337</span><span id="line-337">  public void setExecutor(@NotNull final CommandHandler&lt;?&gt; executor) {</span>
-<span class="source-line-no">338</span><span id="line-338"></span>
-<span class="source-line-no">339</span><span id="line-339">    if(executor == null) {</span>
-<span class="source-line-no">340</span><span id="line-340">      throw new NullPointerException("executor is marked non-null but is null");</span>
-<span class="source-line-no">341</span><span id="line-341">    }</span>
-<span class="source-line-no">342</span><span id="line-342">    this.executor = executor;</span>
-<span class="source-line-no">343</span><span id="line-343">  }</span>
+<span class="source-line-no">314</span><span id="line-314">    @Override</span>
+<span class="source-line-no">315</span><span id="line-315">    public String toString() {</span>
+<span class="source-line-no">316</span><span id="line-316"></span>
+<span class="source-line-no">317</span><span id="line-317">      return "CommandContainer.CommandContainerBuilder(executor="</span>
+<span class="source-line-no">318</span><span id="line-318">          + this.executor</span>
+<span class="source-line-no">319</span><span id="line-319">          + ", hidden="</span>
+<span class="source-line-no">320</span><span id="line-320">          + this.hidden</span>
+<span class="source-line-no">321</span><span id="line-321">          + ", selectivePermissions="</span>
+<span class="source-line-no">322</span><span id="line-322">          + this.selectivePermissions</span>
+<span class="source-line-no">323</span><span id="line-323">          + ", permissions="</span>
+<span class="source-line-no">324</span><span id="line-324">          + this.permissions</span>
+<span class="source-line-no">325</span><span id="line-325">          + ", prefix="</span>
+<span class="source-line-no">326</span><span id="line-326">          + this.prefix</span>
+<span class="source-line-no">327</span><span id="line-327">          + ", description="</span>
+<span class="source-line-no">328</span><span id="line-328">          + this.description</span>
+<span class="source-line-no">329</span><span id="line-329">          + ", disabled="</span>
+<span class="source-line-no">330</span><span id="line-330">          + this.disabled</span>
+<span class="source-line-no">331</span><span id="line-331">          + ", disabledSupplier="</span>
+<span class="source-line-no">332</span><span id="line-332">          + this.disabledSupplier</span>
+<span class="source-line-no">333</span><span id="line-333">          + ", disablePlaceholder="</span>
+<span class="source-line-no">334</span><span id="line-334">          + this.disablePlaceholder</span>
+<span class="source-line-no">335</span><span id="line-335">          + ", disableCallback="</span>
+<span class="source-line-no">336</span><span id="line-336">          + this.disableCallback</span>
+<span class="source-line-no">337</span><span id="line-337">          + ", executorType="</span>
+<span class="source-line-no">338</span><span id="line-338">          + this.executorType</span>
+<span class="source-line-no">339</span><span id="line-339">          + ")";</span>
+<span class="source-line-no">340</span><span id="line-340">    }</span>
+<span class="source-line-no">341</span><span id="line-341">  }</span>
+<span class="source-line-no">342</span><span id="line-342"></span>
+<span class="source-line-no">343</span><span id="line-343">  public static CommandContainer.CommandContainerBuilder builder() {</span>
 <span class="source-line-no">344</span><span id="line-344"></span>
-<span class="source-line-no">345</span><span id="line-345">  public void setHidden(final boolean hidden) {</span>
-<span class="source-line-no">346</span><span id="line-346"></span>
-<span class="source-line-no">347</span><span id="line-347">    this.hidden = hidden;</span>
-<span class="source-line-no">348</span><span id="line-348">  }</span>
-<span class="source-line-no">349</span><span id="line-349"></span>
-<span class="source-line-no">350</span><span id="line-350">  public void setSelectivePermissions(final List&lt;String&gt; selectivePermissions) {</span>
-<span class="source-line-no">351</span><span id="line-351"></span>
-<span class="source-line-no">352</span><span id="line-352">    this.selectivePermissions = selectivePermissions;</span>
-<span class="source-line-no">353</span><span id="line-353">  }</span>
-<span class="source-line-no">354</span><span id="line-354"></span>
-<span class="source-line-no">355</span><span id="line-355">  public void setPermissions(final List&lt;String&gt; permissions) {</span>
-<span class="source-line-no">356</span><span id="line-356"></span>
-<span class="source-line-no">357</span><span id="line-357">    this.permissions = permissions;</span>
-<span class="source-line-no">358</span><span id="line-358">  }</span>
-<span class="source-line-no">359</span><span id="line-359"></span>
-<span class="source-line-no">360</span><span id="line-360">  public void setPrefix(@NotNull final String prefix) {</span>
-<span class="source-line-no">361</span><span id="line-361"></span>
-<span class="source-line-no">362</span><span id="line-362">    if(prefix == null) {</span>
-<span class="source-line-no">363</span><span id="line-363">      throw new NullPointerException("prefix is marked non-null but is null");</span>
-<span class="source-line-no">364</span><span id="line-364">    }</span>
-<span class="source-line-no">365</span><span id="line-365">    this.prefix = prefix;</span>
-<span class="source-line-no">366</span><span id="line-366">  }</span>
-<span class="source-line-no">367</span><span id="line-367"></span>
-<span class="source-line-no">368</span><span id="line-368">  public void setDescription(@Nullable final Function&lt;@NotNull String, @Nullable Component&gt; description) {</span>
-<span class="source-line-no">369</span><span id="line-369"></span>
-<span class="source-line-no">370</span><span id="line-370">    this.description = description;</span>
-<span class="source-line-no">371</span><span id="line-371">  }</span>
-<span class="source-line-no">372</span><span id="line-372"></span>
-<span class="source-line-no">373</span><span id="line-373">  public void setDisabled(final boolean disabled) {</span>
+<span class="source-line-no">345</span><span id="line-345">    return new CommandContainer.CommandContainerBuilder();</span>
+<span class="source-line-no">346</span><span id="line-346">  }</span>
+<span class="source-line-no">347</span><span id="line-347"></span>
+<span class="source-line-no">348</span><span id="line-348">  @NotNull</span>
+<span class="source-line-no">349</span><span id="line-349">  public CommandHandler&lt;?&gt; getExecutor() {</span>
+<span class="source-line-no">350</span><span id="line-350"></span>
+<span class="source-line-no">351</span><span id="line-351">    return this.executor;</span>
+<span class="source-line-no">352</span><span id="line-352">  }</span>
+<span class="source-line-no">353</span><span id="line-353"></span>
+<span class="source-line-no">354</span><span id="line-354">  public boolean isHidden() {</span>
+<span class="source-line-no">355</span><span id="line-355"></span>
+<span class="source-line-no">356</span><span id="line-356">    return this.hidden;</span>
+<span class="source-line-no">357</span><span id="line-357">  }</span>
+<span class="source-line-no">358</span><span id="line-358"></span>
+<span class="source-line-no">359</span><span id="line-359">  public List&lt;String&gt; getSelectivePermissions() {</span>
+<span class="source-line-no">360</span><span id="line-360"></span>
+<span class="source-line-no">361</span><span id="line-361">    return this.selectivePermissions;</span>
+<span class="source-line-no">362</span><span id="line-362">  }</span>
+<span class="source-line-no">363</span><span id="line-363"></span>
+<span class="source-line-no">364</span><span id="line-364">  public List&lt;String&gt; getPermissions() {</span>
+<span class="source-line-no">365</span><span id="line-365"></span>
+<span class="source-line-no">366</span><span id="line-366">    return this.permissions;</span>
+<span class="source-line-no">367</span><span id="line-367">  }</span>
+<span class="source-line-no">368</span><span id="line-368"></span>
+<span class="source-line-no">369</span><span id="line-369">  @NotNull</span>
+<span class="source-line-no">370</span><span id="line-370">  public String getPrefix() {</span>
+<span class="source-line-no">371</span><span id="line-371"></span>
+<span class="source-line-no">372</span><span id="line-372">    return this.prefix;</span>
+<span class="source-line-no">373</span><span id="line-373">  }</span>
 <span class="source-line-no">374</span><span id="line-374"></span>
-<span class="source-line-no">375</span><span id="line-375">    this.disabled = disabled;</span>
-<span class="source-line-no">376</span><span id="line-376">  }</span>
+<span class="source-line-no">375</span><span id="line-375">  @Nullable</span>
+<span class="source-line-no">376</span><span id="line-376">  public Function&lt;@NotNull String, @Nullable Component&gt; getDescription() {</span>
 <span class="source-line-no">377</span><span id="line-377"></span>
-<span class="source-line-no">378</span><span id="line-378">  public void setDisabledSupplier(@Nullable final Supplier&lt;Boolean&gt; disabledSupplier) {</span>
-<span class="source-line-no">379</span><span id="line-379"></span>
-<span class="source-line-no">380</span><span id="line-380">    this.disabledSupplier = disabledSupplier;</span>
-<span class="source-line-no">381</span><span id="line-381">  }</span>
+<span class="source-line-no">378</span><span id="line-378">    return this.description;</span>
+<span class="source-line-no">379</span><span id="line-379">  }</span>
+<span class="source-line-no">380</span><span id="line-380"></span>
+<span class="source-line-no">381</span><span id="line-381">  public boolean isDisabled() {</span>
 <span class="source-line-no">382</span><span id="line-382"></span>
-<span class="source-line-no">383</span><span id="line-383">  public void setDisablePlaceholder(@Nullable final Supplier&lt;Component&gt; disablePlaceholder) {</span>
-<span class="source-line-no">384</span><span id="line-384"></span>
-<span class="source-line-no">385</span><span id="line-385">    this.disablePlaceholder = disablePlaceholder;</span>
-<span class="source-line-no">386</span><span id="line-386">  }</span>
-<span class="source-line-no">387</span><span id="line-387"></span>
-<span class="source-line-no">388</span><span id="line-388">  public void setDisableCallback(@Nullable final Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback) {</span>
-<span class="source-line-no">389</span><span id="line-389"></span>
-<span class="source-line-no">390</span><span id="line-390">    this.disableCallback = disableCallback;</span>
-<span class="source-line-no">391</span><span id="line-391">  }</span>
-<span class="source-line-no">392</span><span id="line-392"></span>
-<span class="source-line-no">393</span><span id="line-393">  public void setExecutorType(final Class&lt;?&gt; executorType) {</span>
+<span class="source-line-no">383</span><span id="line-383">    return this.disabled;</span>
+<span class="source-line-no">384</span><span id="line-384">  }</span>
+<span class="source-line-no">385</span><span id="line-385"></span>
+<span class="source-line-no">386</span><span id="line-386">  @Nullable</span>
+<span class="source-line-no">387</span><span id="line-387">  public Supplier&lt;Boolean&gt; getDisabledSupplier() {</span>
+<span class="source-line-no">388</span><span id="line-388"></span>
+<span class="source-line-no">389</span><span id="line-389">    return this.disabledSupplier;</span>
+<span class="source-line-no">390</span><span id="line-390">  }</span>
+<span class="source-line-no">391</span><span id="line-391"></span>
+<span class="source-line-no">392</span><span id="line-392">  @Nullable</span>
+<span class="source-line-no">393</span><span id="line-393">  public Supplier&lt;Component&gt; getDisablePlaceholder() {</span>
 <span class="source-line-no">394</span><span id="line-394"></span>
-<span class="source-line-no">395</span><span id="line-395">    this.executorType = executorType;</span>
+<span class="source-line-no">395</span><span id="line-395">    return this.disablePlaceholder;</span>
 <span class="source-line-no">396</span><span id="line-396">  }</span>
 <span class="source-line-no">397</span><span id="line-397"></span>
-<span class="source-line-no">398</span><span id="line-398">  @Override</span>
-<span class="source-line-no">399</span><span id="line-399">  public boolean equals(final Object o) {</span>
+<span class="source-line-no">398</span><span id="line-398">  @Nullable</span>
+<span class="source-line-no">399</span><span id="line-399">  public Function&lt;@Nullable CommandSender, @NotNull Component&gt; getDisableCallback() {</span>
 <span class="source-line-no">400</span><span id="line-400"></span>
-<span class="source-line-no">401</span><span id="line-401">    if(o == this) return true;</span>
-<span class="source-line-no">402</span><span id="line-402">    if(!(o instanceof CommandContainer)) return false;</span>
-<span class="source-line-no">403</span><span id="line-403">    final CommandContainer other = (CommandContainer)o;</span>
-<span class="source-line-no">404</span><span id="line-404">    return this.isHidden() == other.isHidden()</span>
-<span class="source-line-no">405</span><span id="line-405">           &amp;&amp; this.isDisabled() == other.isDisabled()</span>
-<span class="source-line-no">406</span><span id="line-406">           &amp;&amp; Objects.equals(this.getExecutor(), other.getExecutor())</span>
-<span class="source-line-no">407</span><span id="line-407">           &amp;&amp; Objects.equals(this.getSelectivePermissions(), other.getSelectivePermissions())</span>
-<span class="source-line-no">408</span><span id="line-408">           &amp;&amp; Objects.equals(this.getPermissions(), other.getPermissions())</span>
-<span class="source-line-no">409</span><span id="line-409">           &amp;&amp; Objects.equals(this.getPrefix(), other.getPrefix())</span>
-<span class="source-line-no">410</span><span id="line-410">           &amp;&amp; Objects.equals(this.getDescription(), other.getDescription())</span>
-<span class="source-line-no">411</span><span id="line-411">           &amp;&amp; Objects.equals(this.getDisabledSupplier(), other.getDisabledSupplier())</span>
-<span class="source-line-no">412</span><span id="line-412">           &amp;&amp; Objects.equals(this.getDisablePlaceholder(), other.getDisablePlaceholder())</span>
-<span class="source-line-no">413</span><span id="line-413">           &amp;&amp; Objects.equals(this.getDisableCallback(), other.getDisableCallback())</span>
-<span class="source-line-no">414</span><span id="line-414">           &amp;&amp; Objects.equals(this.getExecutorType(), other.getExecutorType());</span>
+<span class="source-line-no">401</span><span id="line-401">    return this.disableCallback;</span>
+<span class="source-line-no">402</span><span id="line-402">  }</span>
+<span class="source-line-no">403</span><span id="line-403"></span>
+<span class="source-line-no">404</span><span id="line-404">  public void setExecutor(@NotNull final CommandHandler&lt;?&gt; executor) {</span>
+<span class="source-line-no">405</span><span id="line-405"></span>
+<span class="source-line-no">406</span><span id="line-406">    if (executor == null) {</span>
+<span class="source-line-no">407</span><span id="line-407">      throw new NullPointerException("executor is marked non-null but is null");</span>
+<span class="source-line-no">408</span><span id="line-408">    }</span>
+<span class="source-line-no">409</span><span id="line-409">    this.executor = executor;</span>
+<span class="source-line-no">410</span><span id="line-410">  }</span>
+<span class="source-line-no">411</span><span id="line-411"></span>
+<span class="source-line-no">412</span><span id="line-412">  public void setHidden(final boolean hidden) {</span>
+<span class="source-line-no">413</span><span id="line-413"></span>
+<span class="source-line-no">414</span><span id="line-414">    this.hidden = hidden;</span>
 <span class="source-line-no">415</span><span id="line-415">  }</span>
 <span class="source-line-no">416</span><span id="line-416"></span>
-<span class="source-line-no">417</span><span id="line-417">  @Override</span>
-<span class="source-line-no">418</span><span id="line-418">  public int hashCode() {</span>
-<span class="source-line-no">419</span><span id="line-419"></span>
-<span class="source-line-no">420</span><span id="line-420">    return Objects.hash(this.isHidden(), this.isDisabled(), this.getExecutor(), this.getSelectivePermissions(), this.getPermissions(), this.getPrefix(), this.getDescription(), this.getDisabledSupplier(), this.getDisablePlaceholder(), this.getDisableCallback(), this.getExecutorType());</span>
-<span class="source-line-no">421</span><span id="line-421">  }</span>
-<span class="source-line-no">422</span><span id="line-422"></span>
-<span class="source-line-no">423</span><span id="line-423">  @Override</span>
-<span class="source-line-no">424</span><span id="line-424">  public String toString() {</span>
-<span class="source-line-no">425</span><span id="line-425"></span>
-<span class="source-line-no">426</span><span id="line-426">    return "CommandContainer(executor=" + this.getExecutor() + ", hidden=" + this.isHidden() + ", selectivePermissions=" + this.getSelectivePermissions() + ", permissions=" + this.getPermissions() + ", prefix=" + this.getPrefix() + ", description=" + this.getDescription() + ", disabled=" + this.isDisabled() + ", disabledSupplier=" + this.getDisabledSupplier() + ", disablePlaceholder=" + this.getDisablePlaceholder() + ", disableCallback=" + this.getDisableCallback() + ", executorType=" + this.getExecutorType() + ")";</span>
-<span class="source-line-no">427</span><span id="line-427">  }</span>
-<span class="source-line-no">428</span><span id="line-428">}</span>
+<span class="source-line-no">417</span><span id="line-417">  public void setSelectivePermissions(final List&lt;String&gt; selectivePermissions) {</span>
+<span class="source-line-no">418</span><span id="line-418"></span>
+<span class="source-line-no">419</span><span id="line-419">    this.selectivePermissions = selectivePermissions;</span>
+<span class="source-line-no">420</span><span id="line-420">  }</span>
+<span class="source-line-no">421</span><span id="line-421"></span>
+<span class="source-line-no">422</span><span id="line-422">  public void setPermissions(final List&lt;String&gt; permissions) {</span>
+<span class="source-line-no">423</span><span id="line-423"></span>
+<span class="source-line-no">424</span><span id="line-424">    this.permissions = permissions;</span>
+<span class="source-line-no">425</span><span id="line-425">  }</span>
+<span class="source-line-no">426</span><span id="line-426"></span>
+<span class="source-line-no">427</span><span id="line-427">  public void setPrefix(@NotNull final String prefix) {</span>
+<span class="source-line-no">428</span><span id="line-428"></span>
+<span class="source-line-no">429</span><span id="line-429">    if (prefix == null) {</span>
+<span class="source-line-no">430</span><span id="line-430">      throw new NullPointerException("prefix is marked non-null but is null");</span>
+<span class="source-line-no">431</span><span id="line-431">    }</span>
+<span class="source-line-no">432</span><span id="line-432">    this.prefix = prefix;</span>
+<span class="source-line-no">433</span><span id="line-433">  }</span>
+<span class="source-line-no">434</span><span id="line-434"></span>
+<span class="source-line-no">435</span><span id="line-435">  public void setDescription(</span>
+<span class="source-line-no">436</span><span id="line-436">      @Nullable final Function&lt;@NotNull String, @Nullable Component&gt; description) {</span>
+<span class="source-line-no">437</span><span id="line-437"></span>
+<span class="source-line-no">438</span><span id="line-438">    this.description = description;</span>
+<span class="source-line-no">439</span><span id="line-439">  }</span>
+<span class="source-line-no">440</span><span id="line-440"></span>
+<span class="source-line-no">441</span><span id="line-441">  public void setDisabled(final boolean disabled) {</span>
+<span class="source-line-no">442</span><span id="line-442"></span>
+<span class="source-line-no">443</span><span id="line-443">    this.disabled = disabled;</span>
+<span class="source-line-no">444</span><span id="line-444">  }</span>
+<span class="source-line-no">445</span><span id="line-445"></span>
+<span class="source-line-no">446</span><span id="line-446">  public void setDisabledSupplier(@Nullable final Supplier&lt;Boolean&gt; disabledSupplier) {</span>
+<span class="source-line-no">447</span><span id="line-447"></span>
+<span class="source-line-no">448</span><span id="line-448">    this.disabledSupplier = disabledSupplier;</span>
+<span class="source-line-no">449</span><span id="line-449">  }</span>
+<span class="source-line-no">450</span><span id="line-450"></span>
+<span class="source-line-no">451</span><span id="line-451">  public void setDisablePlaceholder(@Nullable final Supplier&lt;Component&gt; disablePlaceholder) {</span>
+<span class="source-line-no">452</span><span id="line-452"></span>
+<span class="source-line-no">453</span><span id="line-453">    this.disablePlaceholder = disablePlaceholder;</span>
+<span class="source-line-no">454</span><span id="line-454">  }</span>
+<span class="source-line-no">455</span><span id="line-455"></span>
+<span class="source-line-no">456</span><span id="line-456">  public void setDisableCallback(</span>
+<span class="source-line-no">457</span><span id="line-457">      @Nullable final Function&lt;@Nullable CommandSender, @NotNull Component&gt; disableCallback) {</span>
+<span class="source-line-no">458</span><span id="line-458"></span>
+<span class="source-line-no">459</span><span id="line-459">    this.disableCallback = disableCallback;</span>
+<span class="source-line-no">460</span><span id="line-460">  }</span>
+<span class="source-line-no">461</span><span id="line-461"></span>
+<span class="source-line-no">462</span><span id="line-462">  public void setExecutorType(final Class&lt;?&gt; executorType) {</span>
+<span class="source-line-no">463</span><span id="line-463"></span>
+<span class="source-line-no">464</span><span id="line-464">    this.executorType = executorType;</span>
+<span class="source-line-no">465</span><span id="line-465">  }</span>
+<span class="source-line-no">466</span><span id="line-466"></span>
+<span class="source-line-no">467</span><span id="line-467">  @Override</span>
+<span class="source-line-no">468</span><span id="line-468">  public boolean equals(final Object o) {</span>
+<span class="source-line-no">469</span><span id="line-469"></span>
+<span class="source-line-no">470</span><span id="line-470">    if (o == this) return true;</span>
+<span class="source-line-no">471</span><span id="line-471">    if (!(o instanceof CommandContainer)) return false;</span>
+<span class="source-line-no">472</span><span id="line-472">    final CommandContainer other = (CommandContainer) o;</span>
+<span class="source-line-no">473</span><span id="line-473">    return this.isHidden() == other.isHidden()</span>
+<span class="source-line-no">474</span><span id="line-474">        &amp;&amp; this.isDisabled() == other.isDisabled()</span>
+<span class="source-line-no">475</span><span id="line-475">        &amp;&amp; Objects.equals(this.getExecutor(), other.getExecutor())</span>
+<span class="source-line-no">476</span><span id="line-476">        &amp;&amp; Objects.equals(this.getSelectivePermissions(), other.getSelectivePermissions())</span>
+<span class="source-line-no">477</span><span id="line-477">        &amp;&amp; Objects.equals(this.getPermissions(), other.getPermissions())</span>
+<span class="source-line-no">478</span><span id="line-478">        &amp;&amp; Objects.equals(this.getPrefix(), other.getPrefix())</span>
+<span class="source-line-no">479</span><span id="line-479">        &amp;&amp; Objects.equals(this.getDescription(), other.getDescription())</span>
+<span class="source-line-no">480</span><span id="line-480">        &amp;&amp; Objects.equals(this.getDisabledSupplier(), other.getDisabledSupplier())</span>
+<span class="source-line-no">481</span><span id="line-481">        &amp;&amp; Objects.equals(this.getDisablePlaceholder(), other.getDisablePlaceholder())</span>
+<span class="source-line-no">482</span><span id="line-482">        &amp;&amp; Objects.equals(this.getDisableCallback(), other.getDisableCallback())</span>
+<span class="source-line-no">483</span><span id="line-483">        &amp;&amp; Objects.equals(this.getExecutorType(), other.getExecutorType());</span>
+<span class="source-line-no">484</span><span id="line-484">  }</span>
+<span class="source-line-no">485</span><span id="line-485"></span>
+<span class="source-line-no">486</span><span id="line-486">  @Override</span>
+<span class="source-line-no">487</span><span id="line-487">  public int hashCode() {</span>
+<span class="source-line-no">488</span><span id="line-488"></span>
+<span class="source-line-no">489</span><span id="line-489">    return Objects.hash(</span>
+<span class="source-line-no">490</span><span id="line-490">        this.isHidden(),</span>
+<span class="source-line-no">491</span><span id="line-491">        this.isDisabled(),</span>
+<span class="source-line-no">492</span><span id="line-492">        this.getExecutor(),</span>
+<span class="source-line-no">493</span><span id="line-493">        this.getSelectivePermissions(),</span>
+<span class="source-line-no">494</span><span id="line-494">        this.getPermissions(),</span>
+<span class="source-line-no">495</span><span id="line-495">        this.getPrefix(),</span>
+<span class="source-line-no">496</span><span id="line-496">        this.getDescription(),</span>
+<span class="source-line-no">497</span><span id="line-497">        this.getDisabledSupplier(),</span>
+<span class="source-line-no">498</span><span id="line-498">        this.getDisablePlaceholder(),</span>
+<span class="source-line-no">499</span><span id="line-499">        this.getDisableCallback(),</span>
+<span class="source-line-no">500</span><span id="line-500">        this.getExecutorType());</span>
+<span class="source-line-no">501</span><span id="line-501">  }</span>
+<span class="source-line-no">502</span><span id="line-502"></span>
+<span class="source-line-no">503</span><span id="line-503">  @Override</span>
+<span class="source-line-no">504</span><span id="line-504">  public String toString() {</span>
+<span class="source-line-no">505</span><span id="line-505"></span>
+<span class="source-line-no">506</span><span id="line-506">    return "CommandContainer(executor="</span>
+<span class="source-line-no">507</span><span id="line-507">        + this.getExecutor()</span>
+<span class="source-line-no">508</span><span id="line-508">        + ", hidden="</span>
+<span class="source-line-no">509</span><span id="line-509">        + this.isHidden()</span>
+<span class="source-line-no">510</span><span id="line-510">        + ", selectivePermissions="</span>
+<span class="source-line-no">511</span><span id="line-511">        + this.getSelectivePermissions()</span>
+<span class="source-line-no">512</span><span id="line-512">        + ", permissions="</span>
+<span class="source-line-no">513</span><span id="line-513">        + this.getPermissions()</span>
+<span class="source-line-no">514</span><span id="line-514">        + ", prefix="</span>
+<span class="source-line-no">515</span><span id="line-515">        + this.getPrefix()</span>
+<span class="source-line-no">516</span><span id="line-516">        + ", description="</span>
+<span class="source-line-no">517</span><span id="line-517">        + this.getDescription()</span>
+<span class="source-line-no">518</span><span id="line-518">        + ", disabled="</span>
+<span class="source-line-no">519</span><span id="line-519">        + this.isDisabled()</span>
+<span class="source-line-no">520</span><span id="line-520">        + ", disabledSupplier="</span>
+<span class="source-line-no">521</span><span id="line-521">        + this.getDisabledSupplier()</span>
+<span class="source-line-no">522</span><span id="line-522">        + ", disablePlaceholder="</span>
+<span class="source-line-no">523</span><span id="line-523">        + this.getDisablePlaceholder()</span>
+<span class="source-line-no">524</span><span id="line-524">        + ", disableCallback="</span>
+<span class="source-line-no">525</span><span id="line-525">        + this.getDisableCallback()</span>
+<span class="source-line-no">526</span><span id="line-526">        + ", executorType="</span>
+<span class="source-line-no">527</span><span id="line-527">        + this.getExecutorType()</span>
+<span class="source-line-no">528</span><span id="line-528">        + ")";</span>
+<span class="source-line-no">529</span><span id="line-529">  }</span>
+<span class="source-line-no">530</span><span id="line-530">}</span>
 
 
 

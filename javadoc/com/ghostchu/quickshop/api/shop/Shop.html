@@ -96,7 +96,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-26">Shop</a>&lt;U,<wbr>L&gt;</span><span class="extends-implements">
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-23">Shop</a>&lt;U,<wbr>L&gt;</span><span class="extends-implements">
 extends <a href="Locatable.html" title="interface in com.ghostchu.quickshop.api.shop">Locatable</a>&lt;L&gt;, <a href="inventory/ShopInventory.html" title="interface in com.ghostchu.quickshop.api.shop.inventory">ShopInventory</a>, <a href="meta/ShopMeta.html" title="interface in com.ghostchu.quickshop.api.shop.meta">ShopMeta</a>&lt;U&gt;, <a href="trading/ShopTrading.html" title="interface in com.ghostchu.quickshop.api.shop.trading">ShopTrading</a>, <a href="meta/ShopDisplay.html" title="interface in com.ghostchu.quickshop.api.shop.meta">ShopDisplay</a>, <a href="permission/ShopPermission.html" title="interface in com.ghostchu.quickshop.api.shop.permission">ShopPermission</a>, <a href="meta/ShopExtraHolder.html" title="interface in com.ghostchu.quickshop.api.shop.meta">ShopExtraHolder</a></span></div>
 <div class="block">A shop</div>
 </div>
@@ -260,7 +260,7 @@ extends <a href="Locatable.html" title="interface in com.ghostchu.quickshop.api.
 <section class="detail" id="SHOP_NAMESPACED_KEY">
 <h3>SHOP_NAMESPACED_KEY</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">org.bukkit.NamespacedKey</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-28">SHOP_NAMESPACED_KEY</a></span></div>
+<div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">org.bukkit.NamespacedKey</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-32">SHOP_NAMESPACED_KEY</a></span></div>
 </div>
 </section>
 </li>
@@ -276,7 +276,7 @@ extends <a href="Locatable.html" title="interface in com.ghostchu.quickshop.api.
 <section class="detail" id="getDurability()">
 <h3>getDurability</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">short</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-35">getDurability</a></span>()</div>
+<div class="member-signature"><span class="return-type">short</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-40">getDurability</a></span>()</div>
 <div class="block">Get shop's item durability, if have.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -292,7 +292,7 @@ extends <a href="Locatable.html" title="interface in com.ghostchu.quickshop.api.
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=true)
 @ScheduledForRemoval(inVersion="6.4.0.0")
 @NotNull
-</span><span class="return-type">@NotNull org.bukkit.configuration.ConfigurationSection</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-45">getExtra</a></span><wbr><span class="parameters">(@NotNull
+</span><span class="return-type">@NotNull org.bukkit.configuration.ConfigurationSection</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-49">getExtra</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.plugin.Plugin&nbsp;plugin)</span></div>
 <div class="deprecation-block"><span class="deprecated-label">Deprecated, for removal: This API element is subject to removal in a future version.</span></div>
 <div class="block">Getting ConfigurationSection (extra data) instance of your plugin namespace)</div>
@@ -301,7 +301,7 @@ extends <a href="Locatable.html" title="interface in com.ghostchu.quickshop.api.
 <dd><code>plugin</code> - The plugin and plugin name will used for namespace</dd>
 <dt>Returns:</dt>
 <dd>ExtraSection, save it through Shop#setExtra. If you don't save it, it may randomly lose
-or save</dd>
+    or save</dd>
 </dl>
 </div>
 </section>
@@ -310,7 +310,7 @@ or save</dd>
 <section class="detail" id="isAttached(org.bukkit.block.Block)">
 <h3>isAttached</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-57">isAttached</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-60">isAttached</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.block.Block&nbsp;paramBlock)</span></div>
 <div class="block">Check shop is or not attached the target block</div>
 <dl class="notes">
@@ -326,7 +326,7 @@ or save</dd>
 <section class="detail" id="isDirty()">
 <h3>isDirty</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-64">isDirty</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-67">isDirty</a></span>()</div>
 <div class="block">Gets if shop is dirty (so shop will be save)</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -339,7 +339,7 @@ or save</dd>
 <section class="detail" id="setDirty(boolean)">
 <h3>setDirty</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-71">setDirty</a></span><wbr><span class="parameters">(boolean&nbsp;isDirty)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-74">setDirty</a></span><wbr><span class="parameters">(boolean&nbsp;isDirty)</span></div>
 <div class="block">Sets dirty status</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -352,7 +352,7 @@ or save</dd>
 <section class="detail" id="isLoaded()">
 <h3>isLoaded</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-78">isLoaded</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-81">isLoaded</a></span>()</div>
 <div class="block">Get this container shop is loaded or unloaded.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -365,7 +365,7 @@ or save</dd>
 <section class="detail" id="isValid()">
 <h3>isValid</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-85">isValid</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-88">isValid</a></span>()</div>
 <div class="block">Whether Shop is valid</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -378,7 +378,7 @@ or save</dd>
 <section class="detail" id="onClick(org.bukkit.entity.Player)">
 <h3>onClick</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-90">onClick</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-91">onClick</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.entity.Player&nbsp;clicker)</span></div>
 <div class="block">Execute codes when player click the shop will did things</div>
 </div>
@@ -451,7 +451,7 @@ or save</dd>
 <section class="detail" id="setDirty()">
 <h3>setDirty</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-126">setDirty</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-124">setDirty</a></span>()</div>
 <div class="block">Sets shop is dirty</div>
 </div>
 </section>
@@ -462,7 +462,7 @@ or save</dd>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Deprecated.html#forRemoval()" title="class or interface in java.lang" class="external-link">forRemoval</a>=true)
 @ScheduledForRemoval(inVersion="6.4.0.0")
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-134">setExtra</a></span><wbr><span class="parameters">(@NotNull
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-132">setExtra</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.plugin.Plugin&nbsp;plugin,
  @Nullable
  @Nullable org.bukkit.configuration.ConfigurationSection&nbsp;data)</span></div>
@@ -481,7 +481,7 @@ or save</dd>
 <h3>update</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-150">update</a></span>()</div>
+</span><span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-146">update</a></span>()</div>
 <div class="block">Update shop data to database</div>
 </div>
 </section>
@@ -490,10 +490,10 @@ or save</dd>
 <section class="detail" id="updateSync()">
 <h3>updateSync</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-159">updateSync</a></span>()
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/Shop.html#line-155">updateSync</a></span>()
          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a></span></div>
-<div class="block">Update shop data to database synchronously. This will create the completeable future for the save
-function, and wait for it to complete. DON'T USE IF YOU DON'T KNOW WHAT YOU'RE DOING!</div>
+<div class="block">Update shop data to database synchronously. This will create the completeable future for the
+save function, and wait for it to complete. DON'T USE IF YOU DON'T KNOW WHAT YOU'RE DOING!</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a></code></dd>

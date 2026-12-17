@@ -43,13 +43,13 @@
 <span class="source-line-no">030</span><span id="line-30">public interface Filter&lt;T&gt; {</span>
 <span class="source-line-no">031</span><span id="line-31"></span>
 <span class="source-line-no">032</span><span id="line-32">  /**</span>
-<span class="source-line-no">033</span><span id="line-33">   * Determines whether the specified object satisfies the criteria defined by</span>
-<span class="source-line-no">034</span><span id="line-34">   * the implementation in the context of the given shop.</span>
+<span class="source-line-no">033</span><span id="line-33">   * Determines whether the specified object satisfies the criteria defined by the implementation in</span>
+<span class="source-line-no">034</span><span id="line-34">   * the context of the given shop.</span>
 <span class="source-line-no">035</span><span id="line-35">   *</span>
-<span class="source-line-no">036</span><span id="line-36">   * @param shop  The shop to consider when evaluating the criteria.</span>
+<span class="source-line-no">036</span><span id="line-36">   * @param shop The shop to consider when evaluating the criteria.</span>
 <span class="source-line-no">037</span><span id="line-37">   * @param object The object to evaluate against the criteria.</span>
-<span class="source-line-no">038</span><span id="line-38">   * @return {@code true} if the object satisfies the criteria for the given shop,</span>
-<span class="source-line-no">039</span><span id="line-39">   *         {@code false} otherwise.</span>
+<span class="source-line-no">038</span><span id="line-38">   * @return {@code true} if the object satisfies the criteria for the given shop, {@code false}</span>
+<span class="source-line-no">039</span><span id="line-39">   *     otherwise.</span>
 <span class="source-line-no">040</span><span id="line-40">   */</span>
 <span class="source-line-no">041</span><span id="line-41">  boolean applies(final @NotNull Shop shop, final @NotNull T object);</span>
 <span class="source-line-no">042</span><span id="line-42">}</span>

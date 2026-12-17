@@ -31,49 +31,49 @@
 <span class="source-line-no">018</span><span id="line-18"> * along with this program.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="source-line-no">019</span><span id="line-19"> */</span>
 <span class="source-line-no">020</span><span id="line-20"></span>
-<span class="source-line-no">021</span><span id="line-21">import org.jetbrains.annotations.NotNull;</span>
-<span class="source-line-no">022</span><span id="line-22">import org.jetbrains.annotations.Nullable;</span>
-<span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">import java.util.Comparator;</span>
-<span class="source-line-no">025</span><span id="line-25"></span>
-<span class="source-line-no">026</span><span id="line-26">/**</span>
-<span class="source-line-no">027</span><span id="line-27"> * ShopPrice</span>
-<span class="source-line-no">028</span><span id="line-28"> *</span>
-<span class="source-line-no">029</span><span id="line-29"> * @author creatorfromhell</span>
-<span class="source-line-no">030</span><span id="line-30"> * @since 6.3.0.0</span>
-<span class="source-line-no">031</span><span id="line-31"> */</span>
-<span class="source-line-no">032</span><span id="line-32">public interface ShopPrice&lt;U&gt; {</span>
-<span class="source-line-no">033</span><span id="line-33"></span>
-<span class="source-line-no">034</span><span id="line-34">  /**</span>
-<span class="source-line-no">035</span><span id="line-35">   * Retrieves the price of the shop.</span>
-<span class="source-line-no">036</span><span id="line-36">   *</span>
-<span class="source-line-no">037</span><span id="line-37">   * @return the price of the shop as an instance of type U, where U represents a generic type.</span>
-<span class="source-line-no">038</span><span id="line-38">   */</span>
-<span class="source-line-no">039</span><span id="line-39">  U price();</span>
-<span class="source-line-no">040</span><span id="line-40"></span>
-<span class="source-line-no">041</span><span id="line-41">  /**</span>
-<span class="source-line-no">042</span><span id="line-42">   * Sets the price for a shop.</span>
-<span class="source-line-no">043</span><span id="line-43">   *</span>
-<span class="source-line-no">044</span><span id="line-44">   * @param price the price to set for the shop; must be of type U and should not be null</span>
-<span class="source-line-no">045</span><span id="line-45">   */</span>
-<span class="source-line-no">046</span><span id="line-46">  void price(U price);</span>
-<span class="source-line-no">047</span><span id="line-47"></span>
-<span class="source-line-no">048</span><span id="line-48">  /**</span>
-<span class="source-line-no">049</span><span id="line-49">   * Formats a string representation based on the provided world and optional currency.</span>
-<span class="source-line-no">050</span><span id="line-50">   *</span>
-<span class="source-line-no">051</span><span id="line-51">   * @param world the name of the world for which the string is being formatted; must not be null</span>
-<span class="source-line-no">052</span><span id="line-52">   * @param currency the optional currency to include in the formatted string; can be null</span>
-<span class="source-line-no">053</span><span id="line-53">   * @return a formatted string combining the world and currency information; never null</span>
-<span class="source-line-no">054</span><span id="line-54">   */</span>
-<span class="source-line-no">055</span><span id="line-55">  @NotNull</span>
-<span class="source-line-no">056</span><span id="line-56">  String format(final @NotNull String world, final @Nullable String currency);</span>
-<span class="source-line-no">057</span><span id="line-57"></span>
-<span class="source-line-no">058</span><span id="line-58">  /**</span>
-<span class="source-line-no">059</span><span id="line-59">   * Formats a string representation based on the provided world, optional currency, and quantity.</span>
-<span class="source-line-no">060</span><span id="line-60">   *</span>
-<span class="source-line-no">061</span><span id="line-61">   * @param world the name of the world for which the string is being formatted; must not be null</span>
-<span class="source-line-no">062</span><span id="line-62">   * @param currency the optional currency to include in the formatted string; can be null</span>
-<span class="source-line-no">063</span><span id="line-63">   * @param quantity the quantity to include in the formatted string; represents a non-negative integer</span>
+<span class="source-line-no">021</span><span id="line-21">import java.util.Comparator;</span>
+<span class="source-line-no">022</span><span id="line-22">import org.jetbrains.annotations.NotNull;</span>
+<span class="source-line-no">023</span><span id="line-23">import org.jetbrains.annotations.Nullable;</span>
+<span class="source-line-no">024</span><span id="line-24"></span>
+<span class="source-line-no">025</span><span id="line-25">/**</span>
+<span class="source-line-no">026</span><span id="line-26"> * ShopPrice</span>
+<span class="source-line-no">027</span><span id="line-27"> *</span>
+<span class="source-line-no">028</span><span id="line-28"> * @author creatorfromhell</span>
+<span class="source-line-no">029</span><span id="line-29"> * @since 6.3.0.0</span>
+<span class="source-line-no">030</span><span id="line-30"> */</span>
+<span class="source-line-no">031</span><span id="line-31">public interface ShopPrice&lt;U&gt; {</span>
+<span class="source-line-no">032</span><span id="line-32"></span>
+<span class="source-line-no">033</span><span id="line-33">  /**</span>
+<span class="source-line-no">034</span><span id="line-34">   * Retrieves the price of the shop.</span>
+<span class="source-line-no">035</span><span id="line-35">   *</span>
+<span class="source-line-no">036</span><span id="line-36">   * @return the price of the shop as an instance of type U, where U represents a generic type.</span>
+<span class="source-line-no">037</span><span id="line-37">   */</span>
+<span class="source-line-no">038</span><span id="line-38">  U price();</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">  /**</span>
+<span class="source-line-no">041</span><span id="line-41">   * Sets the price for a shop.</span>
+<span class="source-line-no">042</span><span id="line-42">   *</span>
+<span class="source-line-no">043</span><span id="line-43">   * @param price the price to set for the shop; must be of type U and should not be null</span>
+<span class="source-line-no">044</span><span id="line-44">   */</span>
+<span class="source-line-no">045</span><span id="line-45">  void price(U price);</span>
+<span class="source-line-no">046</span><span id="line-46"></span>
+<span class="source-line-no">047</span><span id="line-47">  /**</span>
+<span class="source-line-no">048</span><span id="line-48">   * Formats a string representation based on the provided world and optional currency.</span>
+<span class="source-line-no">049</span><span id="line-49">   *</span>
+<span class="source-line-no">050</span><span id="line-50">   * @param world the name of the world for which the string is being formatted; must not be null</span>
+<span class="source-line-no">051</span><span id="line-51">   * @param currency the optional currency to include in the formatted string; can be null</span>
+<span class="source-line-no">052</span><span id="line-52">   * @return a formatted string combining the world and currency information; never null</span>
+<span class="source-line-no">053</span><span id="line-53">   */</span>
+<span class="source-line-no">054</span><span id="line-54">  @NotNull</span>
+<span class="source-line-no">055</span><span id="line-55">  String format(final @NotNull String world, final @Nullable String currency);</span>
+<span class="source-line-no">056</span><span id="line-56"></span>
+<span class="source-line-no">057</span><span id="line-57">  /**</span>
+<span class="source-line-no">058</span><span id="line-58">   * Formats a string representation based on the provided world, optional currency, and quantity.</span>
+<span class="source-line-no">059</span><span id="line-59">   *</span>
+<span class="source-line-no">060</span><span id="line-60">   * @param world the name of the world for which the string is being formatted; must not be null</span>
+<span class="source-line-no">061</span><span id="line-61">   * @param currency the optional currency to include in the formatted string; can be null</span>
+<span class="source-line-no">062</span><span id="line-62">   * @param quantity the quantity to include in the formatted string; represents a non-negative</span>
+<span class="source-line-no">063</span><span id="line-63">   *     integer</span>
 <span class="source-line-no">064</span><span id="line-64">   * @return a formatted string combining the world, currency, and quantity information; never null</span>
 <span class="source-line-no">065</span><span id="line-65">   */</span>
 <span class="source-line-no">066</span><span id="line-66">  @NotNull</span>
@@ -91,33 +91,35 @@
 <span class="source-line-no">078</span><span id="line-78">   *</span>
 <span class="source-line-no">079</span><span id="line-79">   * @param other the other {@code ShopPrice&lt;U&gt;} instance to compare with; must not be null</span>
 <span class="source-line-no">080</span><span id="line-80">   * @param reversed whether the comparison should be reversed (i.e., descending order)</span>
-<span class="source-line-no">081</span><span id="line-81">   * @return a negative integer, zero, or a positive integer as the price of this shop</span>
-<span class="source-line-no">082</span><span id="line-82">   *         is less than, equal to, or greater than the price of the other shop</span>
+<span class="source-line-no">081</span><span id="line-81">   * @return a negative integer, zero, or a positive integer as the price of this shop is less than,</span>
+<span class="source-line-no">082</span><span id="line-82">   *     equal to, or greater than the price of the other shop</span>
 <span class="source-line-no">083</span><span id="line-83">   */</span>
 <span class="source-line-no">084</span><span id="line-84">  default int comparePrice(final U other, final boolean reversed) {</span>
 <span class="source-line-no">085</span><span id="line-85"></span>
-<span class="source-line-no">086</span><span id="line-86">    if(reversed) {</span>
+<span class="source-line-no">086</span><span id="line-86">    if (reversed) {</span>
 <span class="source-line-no">087</span><span id="line-87">      return priceComparator().reversed().compare(this.price(), other);</span>
 <span class="source-line-no">088</span><span id="line-88">    }</span>
 <span class="source-line-no">089</span><span id="line-89">    return priceComparator().compare(this.price(), other);</span>
 <span class="source-line-no">090</span><span id="line-90">  }</span>
 <span class="source-line-no">091</span><span id="line-91"></span>
 <span class="source-line-no">092</span><span id="line-92">  /**</span>
-<span class="source-line-no">093</span><span id="line-93">   * Retrieves the maximum number of items that can currently be purchased or acquired</span>
-<span class="source-line-no">094</span><span id="line-94">   * based on the shop's available balance and the price of the items.</span>
+<span class="source-line-no">093</span><span id="line-93">   * Retrieves the maximum number of items that can currently be purchased or acquired based on the</span>
+<span class="source-line-no">094</span><span id="line-94">   * shop's available balance and the price of the items.</span>
 <span class="source-line-no">095</span><span id="line-95">   *</span>
 <span class="source-line-no">096</span><span id="line-96">   * @return the maximum number of items that can be afforded; always a non-negative integer.</span>
 <span class="source-line-no">097</span><span id="line-97">   */</span>
 <span class="source-line-no">098</span><span id="line-98">  int getMaxAffordable();</span>
 <span class="source-line-no">099</span><span id="line-99"></span>
 <span class="source-line-no">100</span><span id="line-100">  /**</span>
-<span class="source-line-no">101</span><span id="line-101">   * Determines whether the current shop can afford the transaction of a specified quantity of items.</span>
-<span class="source-line-no">102</span><span id="line-102">   *</span>
-<span class="source-line-no">103</span><span id="line-103">   * @param itemAmount the number of items involved in the transaction; must be a non-negative integer</span>
-<span class="source-line-no">104</span><span id="line-104">   * @return true if the shop can afford the specified number of items, false otherwise</span>
-<span class="source-line-no">105</span><span id="line-105">   */</span>
-<span class="source-line-no">106</span><span id="line-106">  boolean canAfford(final int itemAmount);</span>
-<span class="source-line-no">107</span><span id="line-107">}</span>
+<span class="source-line-no">101</span><span id="line-101">   * Determines whether the current shop can afford the transaction of a specified quantity of</span>
+<span class="source-line-no">102</span><span id="line-102">   * items.</span>
+<span class="source-line-no">103</span><span id="line-103">   *</span>
+<span class="source-line-no">104</span><span id="line-104">   * @param itemAmount the number of items involved in the transaction; must be a non-negative</span>
+<span class="source-line-no">105</span><span id="line-105">   *     integer</span>
+<span class="source-line-no">106</span><span id="line-106">   * @return true if the shop can afford the specified number of items, false otherwise</span>
+<span class="source-line-no">107</span><span id="line-107">   */</span>
+<span class="source-line-no">108</span><span id="line-108">  boolean canAfford(final int itemAmount);</span>
+<span class="source-line-no">109</span><span id="line-109">}</span>
 
 
 

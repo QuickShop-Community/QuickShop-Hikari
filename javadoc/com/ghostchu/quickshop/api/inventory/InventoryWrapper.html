@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-22">InventoryWrapper</a></span><span class="extends-implements">
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-19">InventoryWrapper</a></span><span class="extends-implements">
 extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link">Iterable</a>&lt;org.bukkit.inventory.ItemStack&gt;</span></div>
 <div class="block">Wrapper to handle inventory/fake inventory/custom inventory etc.</div>
 </div>
@@ -219,11 +219,11 @@ remove it</div>
 <section class="detail" id="changeItem(com.ghostchu.quickshop.api.inventory.InventoryWrapper.ItemChanger)">
 <h3>changeItem</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-32">changeItem</a></span><wbr><span class="parameters">(<a href="InventoryWrapper.ItemChanger.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapper.ItemChanger</a>&nbsp;itemChanger)</span></div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-29">changeItem</a></span><wbr><span class="parameters">(<a href="InventoryWrapper.ItemChanger.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapper.ItemChanger</a>&nbsp;itemChanger)</span></div>
 <div class="block">Change items in the inventory by index Set the item-stack type to air or amount to zero will
 remove it
-<p>
-It's not thread-safe, please use that in main-thread</div>
+
+<p>It's not thread-safe, please use that in main-thread</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -240,7 +240,7 @@ It's not thread-safe, please use that in main-thread</div>
 <h3>iterator</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="return-type">@NotNull <a href="InventoryWrapperIterator.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapperIterator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-61">iterator</a></span>()</div>
+</span><span class="return-type">@NotNull <a href="InventoryWrapperIterator.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapperIterator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-58">iterator</a></span>()</div>
 <div class="block">Return the iterator for this inventory It's not thread-safe, please use that in main-thread</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -255,7 +255,7 @@ It's not thread-safe, please use that in main-thread</div>
 <section class="detail" id="clear()">
 <h3>clear</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-68">clear</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-63">clear</a></span>()</div>
 <div class="block">Clear the inventory</div>
 </div>
 </section>
@@ -265,7 +265,7 @@ It's not thread-safe, please use that in main-thread</div>
 <h3>createSnapshot</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull org.bukkit.inventory.ItemStack[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-78">createSnapshot</a></span>()</div>
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull org.bukkit.inventory.ItemStack[]</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-73">createSnapshot</a></span>()</div>
 <div class="block">Create an Inventory snapshot (including Empty slots). QuickShop-Hikari will shoot a snapshot
 for inventory used for purchase failure rollback. Note: provide an invalid snapshot will cause
 rollback break whole Inventory! WARNING: High recommend to override this method, default method
@@ -365,7 +365,7 @@ this container was custom created or is a virtual / subcontainer.</div>
 <h3>removeItem</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="ItemRemoveResult.html" title="class in com.ghostchu.quickshop.api.inventory">ItemRemoveResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-184">removeItem</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack...&nbsp;itemStacks)</span></div>
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="ItemRemoveResult.html" title="class in com.ghostchu.quickshop.api.inventory">ItemRemoveResult</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-183">removeItem</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack...&nbsp;itemStacks)</span></div>
 <div class="block">Remove specific items from inventory</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -380,7 +380,7 @@ this container was custom created or is a virtual / subcontainer.</div>
 <section class="detail" id="restoreSnapshot(org.bukkit.inventory.ItemStack[])">
 <h3>restoreSnapshot</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-247">restoreSnapshot</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-246">restoreSnapshot</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.inventory.ItemStack[]&nbsp;snapshot)</span></div>
 <div class="block">Rollback Inventory by a snapshot. Snapshot can be created by InventoryWrapper#createSnapshot()
 WARNING: High recommend to override this method, default method doing by badways and
@@ -399,7 +399,7 @@ low-performance, may mess up Inventory item order.</div>
 <h3>addItem</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@NotNull
-</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, org.bukkit.inventory.ItemStack&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-265">addItem</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack...&nbsp;itemStacks)</span></div>
+</span><span class="modifiers">default</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, org.bukkit.inventory.ItemStack&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-268">addItem</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack...&nbsp;itemStacks)</span></div>
 <div class="block">Add specific items from inventory</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -414,7 +414,7 @@ low-performance, may mess up Inventory item order.</div>
 <section class="detail" id="setContents(org.bukkit.inventory.ItemStack[])">
 <h3>setContents</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-308">setContents</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack[]&nbsp;itemStacks)</span></div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapper.html#line-313">setContents</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack[]&nbsp;itemStacks)</span></div>
 <div class="block">Set the contents of inventory</div>
 <dl class="notes">
 <dt>Parameters:</dt>

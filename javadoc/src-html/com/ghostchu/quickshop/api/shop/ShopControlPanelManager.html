@@ -13,80 +13,73 @@
 <div class="source-container">
 <pre><span class="source-line-no">001</span><span id="line-1">package com.ghostchu.quickshop.api.shop;</span>
 <span class="source-line-no">002</span><span id="line-2"></span>
-<span class="source-line-no">003</span><span id="line-3">import org.bukkit.entity.Player;</span>
-<span class="source-line-no">004</span><span id="line-4">import org.bukkit.plugin.Plugin;</span>
-<span class="source-line-no">005</span><span id="line-5">import org.jetbrains.annotations.NotNull;</span>
-<span class="source-line-no">006</span><span id="line-6"></span>
-<span class="source-line-no">007</span><span id="line-7">import java.util.LinkedHashMap;</span>
-<span class="source-line-no">008</span><span id="line-8">import java.util.LinkedList;</span>
-<span class="source-line-no">009</span><span id="line-9"></span>
-<span class="source-line-no">010</span><span id="line-10">/**</span>
-<span class="source-line-no">011</span><span id="line-11"> * Shop Control Manager and registry</span>
-<span class="source-line-no">012</span><span id="line-12"> */</span>
-<span class="source-line-no">013</span><span id="line-13">public interface ShopControlPanelManager {</span>
-<span class="source-line-no">014</span><span id="line-14"></span>
-<span class="source-line-no">015</span><span id="line-15">  /**</span>
-<span class="source-line-no">016</span><span id="line-16">   * Open ShopControlPanels for the player about specified shop</span>
-<span class="source-line-no">017</span><span id="line-17">   *</span>
-<span class="source-line-no">018</span><span id="line-18">   * @param player the player to open</span>
-<span class="source-line-no">019</span><span id="line-19">   * @param shop   the shop to open</span>
-<span class="source-line-no">020</span><span id="line-20">   */</span>
-<span class="source-line-no">021</span><span id="line-21"></span>
-<span class="source-line-no">022</span><span id="line-22">  void openControlPanel(@NotNull Player player, @NotNull Shop shop);</span>
-<span class="source-line-no">023</span><span id="line-23"></span>
-<span class="source-line-no">024</span><span id="line-24">  /**</span>
-<span class="source-line-no">025</span><span id="line-25">   * Retrieves a map of control components associated with the shop control panel manager.</span>
-<span class="source-line-no">026</span><span id="line-26">   *</span>
-<span class="source-line-no">027</span><span id="line-27">   * @return A map containing control components where the key is a string identifier and the value</span>
-<span class="source-line-no">028</span><span id="line-28">   * is a ControlComponent object.</span>
-<span class="source-line-no">029</span><span id="line-29">   */</span>
-<span class="source-line-no">030</span><span id="line-30">  LinkedHashMap&lt;String, ControlComponent&gt; controlComponents();</span>
-<span class="source-line-no">031</span><span id="line-31"></span>
-<span class="source-line-no">032</span><span id="line-32">  /**</span>
-<span class="source-line-no">033</span><span id="line-33">   * Retrieves a list of enabled components.</span>
-<span class="source-line-no">034</span><span id="line-34">   *</span>
-<span class="source-line-no">035</span><span id="line-35">   * @return A LinkedList containing string identifiers of the enabled components.</span>
-<span class="source-line-no">036</span><span id="line-36">   */</span>
-<span class="source-line-no">037</span><span id="line-37">  LinkedList&lt;String&gt; enabledComponents();</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">  /**</span>
-<span class="source-line-no">040</span><span id="line-40">   * Adds the provided ControlComponent to the controlComponents map associated with the Shop</span>
-<span class="source-line-no">041</span><span id="line-41">   * Control Panel Manager.</span>
-<span class="source-line-no">042</span><span id="line-42">   *</span>
-<span class="source-line-no">043</span><span id="line-43">   * @param component The ControlComponent to add. Must not be null.</span>
-<span class="source-line-no">044</span><span id="line-44">   */</span>
-<span class="source-line-no">045</span><span id="line-45">  default void addComponent(@NotNull final ControlComponent component) {</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">    controlComponents().put(component.identifier(), component);</span>
-<span class="source-line-no">048</span><span id="line-48">  }</span>
-<span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">  /**</span>
-<span class="source-line-no">051</span><span id="line-51">   * Initializes the Shop Control Panel Manager and registers necessary components.</span>
-<span class="source-line-no">052</span><span id="line-52">   */</span>
-<span class="source-line-no">053</span><span id="line-53">  void initialize();</span>
-<span class="source-line-no">054</span><span id="line-54"></span>
-<span class="source-line-no">055</span><span id="line-55">  /**</span>
-<span class="source-line-no">056</span><span id="line-56">   * Register a {@link ShopControlPanel} to the manager</span>
-<span class="source-line-no">057</span><span id="line-57">   *</span>
-<span class="source-line-no">058</span><span id="line-58">   * @param panel the panel to register</span>
-<span class="source-line-no">059</span><span id="line-59">   */</span>
-<span class="source-line-no">060</span><span id="line-60">  void register(@NotNull ShopControlPanel panel);</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">  /**</span>
-<span class="source-line-no">063</span><span id="line-63">   * Unregister all {@link ShopControlPanel} from the manager that registered by specified plugin</span>
-<span class="source-line-no">064</span><span id="line-64">   *</span>
-<span class="source-line-no">065</span><span id="line-65">   * @param plugin the plugin to unregister</span>
-<span class="source-line-no">066</span><span id="line-66">   */</span>
-<span class="source-line-no">067</span><span id="line-67">  void unregister(@NotNull Plugin plugin);</span>
-<span class="source-line-no">068</span><span id="line-68"></span>
-<span class="source-line-no">069</span><span id="line-69">  /**</span>
-<span class="source-line-no">070</span><span id="line-70">   * Unregister a {@link ShopControlPanel} from the manager</span>
-<span class="source-line-no">071</span><span id="line-71">   *</span>
-<span class="source-line-no">072</span><span id="line-72">   * @param panel the panel to unregister</span>
-<span class="source-line-no">073</span><span id="line-73">   */</span>
-<span class="source-line-no">074</span><span id="line-74"></span>
-<span class="source-line-no">075</span><span id="line-75">  void unregister(@NotNull ShopControlPanel panel);</span>
-<span class="source-line-no">076</span><span id="line-76">}</span>
+<span class="source-line-no">003</span><span id="line-3">import java.util.LinkedHashMap;</span>
+<span class="source-line-no">004</span><span id="line-4">import java.util.LinkedList;</span>
+<span class="source-line-no">005</span><span id="line-5">import org.bukkit.entity.Player;</span>
+<span class="source-line-no">006</span><span id="line-6">import org.bukkit.plugin.Plugin;</span>
+<span class="source-line-no">007</span><span id="line-7">import org.jetbrains.annotations.NotNull;</span>
+<span class="source-line-no">008</span><span id="line-8"></span>
+<span class="source-line-no">009</span><span id="line-9">/** Shop Control Manager and registry */</span>
+<span class="source-line-no">010</span><span id="line-10">public interface ShopControlPanelManager {</span>
+<span class="source-line-no">011</span><span id="line-11"></span>
+<span class="source-line-no">012</span><span id="line-12">  /**</span>
+<span class="source-line-no">013</span><span id="line-13">   * Open ShopControlPanels for the player about specified shop</span>
+<span class="source-line-no">014</span><span id="line-14">   *</span>
+<span class="source-line-no">015</span><span id="line-15">   * @param player the player to open</span>
+<span class="source-line-no">016</span><span id="line-16">   * @param shop the shop to open</span>
+<span class="source-line-no">017</span><span id="line-17">   */</span>
+<span class="source-line-no">018</span><span id="line-18">  void openControlPanel(@NotNull Player player, @NotNull Shop shop);</span>
+<span class="source-line-no">019</span><span id="line-19"></span>
+<span class="source-line-no">020</span><span id="line-20">  /**</span>
+<span class="source-line-no">021</span><span id="line-21">   * Retrieves a map of control components associated with the shop control panel manager.</span>
+<span class="source-line-no">022</span><span id="line-22">   *</span>
+<span class="source-line-no">023</span><span id="line-23">   * @return A map containing control components where the key is a string identifier and the value</span>
+<span class="source-line-no">024</span><span id="line-24">   *     is a ControlComponent object.</span>
+<span class="source-line-no">025</span><span id="line-25">   */</span>
+<span class="source-line-no">026</span><span id="line-26">  LinkedHashMap&lt;String, ControlComponent&gt; controlComponents();</span>
+<span class="source-line-no">027</span><span id="line-27"></span>
+<span class="source-line-no">028</span><span id="line-28">  /**</span>
+<span class="source-line-no">029</span><span id="line-29">   * Retrieves a list of enabled components.</span>
+<span class="source-line-no">030</span><span id="line-30">   *</span>
+<span class="source-line-no">031</span><span id="line-31">   * @return A LinkedList containing string identifiers of the enabled components.</span>
+<span class="source-line-no">032</span><span id="line-32">   */</span>
+<span class="source-line-no">033</span><span id="line-33">  LinkedList&lt;String&gt; enabledComponents();</span>
+<span class="source-line-no">034</span><span id="line-34"></span>
+<span class="source-line-no">035</span><span id="line-35">  /**</span>
+<span class="source-line-no">036</span><span id="line-36">   * Adds the provided ControlComponent to the controlComponents map associated with the Shop</span>
+<span class="source-line-no">037</span><span id="line-37">   * Control Panel Manager.</span>
+<span class="source-line-no">038</span><span id="line-38">   *</span>
+<span class="source-line-no">039</span><span id="line-39">   * @param component The ControlComponent to add. Must not be null.</span>
+<span class="source-line-no">040</span><span id="line-40">   */</span>
+<span class="source-line-no">041</span><span id="line-41">  default void addComponent(@NotNull final ControlComponent component) {</span>
+<span class="source-line-no">042</span><span id="line-42"></span>
+<span class="source-line-no">043</span><span id="line-43">    controlComponents().put(component.identifier(), component);</span>
+<span class="source-line-no">044</span><span id="line-44">  }</span>
+<span class="source-line-no">045</span><span id="line-45"></span>
+<span class="source-line-no">046</span><span id="line-46">  /** Initializes the Shop Control Panel Manager and registers necessary components. */</span>
+<span class="source-line-no">047</span><span id="line-47">  void initialize();</span>
+<span class="source-line-no">048</span><span id="line-48"></span>
+<span class="source-line-no">049</span><span id="line-49">  /**</span>
+<span class="source-line-no">050</span><span id="line-50">   * Register a {@link ShopControlPanel} to the manager</span>
+<span class="source-line-no">051</span><span id="line-51">   *</span>
+<span class="source-line-no">052</span><span id="line-52">   * @param panel the panel to register</span>
+<span class="source-line-no">053</span><span id="line-53">   */</span>
+<span class="source-line-no">054</span><span id="line-54">  void register(@NotNull ShopControlPanel panel);</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">  /**</span>
+<span class="source-line-no">057</span><span id="line-57">   * Unregister all {@link ShopControlPanel} from the manager that registered by specified plugin</span>
+<span class="source-line-no">058</span><span id="line-58">   *</span>
+<span class="source-line-no">059</span><span id="line-59">   * @param plugin the plugin to unregister</span>
+<span class="source-line-no">060</span><span id="line-60">   */</span>
+<span class="source-line-no">061</span><span id="line-61">  void unregister(@NotNull Plugin plugin);</span>
+<span class="source-line-no">062</span><span id="line-62"></span>
+<span class="source-line-no">063</span><span id="line-63">  /**</span>
+<span class="source-line-no">064</span><span id="line-64">   * Unregister a {@link ShopControlPanel} from the manager</span>
+<span class="source-line-no">065</span><span id="line-65">   *</span>
+<span class="source-line-no">066</span><span id="line-66">   * @param panel the panel to unregister</span>
+<span class="source-line-no">067</span><span id="line-67">   */</span>
+<span class="source-line-no">068</span><span id="line-68">  void unregister(@NotNull ShopControlPanel panel);</span>
+<span class="source-line-no">069</span><span id="line-69">}</span>
 
 
 

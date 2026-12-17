@@ -80,7 +80,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-34">PacketFactory</a>&lt;T&gt;</span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-35">PacketFactory</a>&lt;T&gt;</span></div>
 <div class="block">A generic class representing a PacketFactory that can create packets of type T. This class can be
 extended to provide specific implementations for creating packets based on different versions or
 criteria.</div>
@@ -202,7 +202,7 @@ criteria.</div>
 <section class="detail" id="createMetaDataPacket(int,org.bukkit.inventory.ItemStack)">
 <h3>createMetaDataPacket</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-54">createMetaDataPacket</a></span><wbr><span class="parameters">(int&nbsp;id,
+<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-53">createMetaDataPacket</a></span><wbr><span class="parameters">(int&nbsp;id,
  @NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;itemStack)</span></div>
 <div class="block">Creates a metadata packet with the specified ID and ItemStack.</div>
@@ -220,7 +220,7 @@ criteria.</div>
 <section class="detail" id="createTextDisplaySpawnPacket(int,org.bukkit.Location)">
 <h3>createTextDisplaySpawnPacket</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-63">createTextDisplaySpawnPacket</a></span><wbr><span class="parameters">(int&nbsp;id,
+<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-62">createTextDisplaySpawnPacket</a></span><wbr><span class="parameters">(int&nbsp;id,
  @NotNull
  @NotNull org.bukkit.Location&nbsp;location)</span></div>
 <div class="block">Creates a text display spawn packet for the specified entity ID and location.</div>
@@ -238,14 +238,13 @@ criteria.</div>
 <section class="detail" id="createTextDisplayVisiblePacket(int,com.ghostchu.quickshop.api.shop.Shop,org.bukkit.inventory.ItemStack)">
 <h3>createTextDisplayVisiblePacket</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-74">createTextDisplayVisiblePacket</a></span><wbr><span class="parameters">(int&nbsp;id,
+<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-72">createTextDisplayVisiblePacket</a></span><wbr><span class="parameters">(int&nbsp;id,
  @NotNull
  @NotNull <a href="../Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&nbsp;shop,
  @NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;itemStack)</span></div>
-<div class="block">Creates a packet to toggle the visibility of a text display entity.
-This packet is associated with the specified entity ID, includes
-the provided item stack.</div>
+<div class="block">Creates a packet to toggle the visibility of a text display entity. This packet is associated
+with the specified entity ID, includes the provided item stack.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>id</code> - the unique identifier of the entity whose visibility is being toggled</dd>
@@ -260,7 +259,7 @@ the provided item stack.</div>
 <section class="detail" id="createVelocityPacket(int)">
 <h3>createVelocityPacket</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-83">createVelocityPacket</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
+<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-81">createVelocityPacket</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
 <div class="block">Creates a velocity packet with the specified ID.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -275,7 +274,7 @@ the provided item stack.</div>
 <section class="detail" id="createDestroyPacket(int)">
 <h3>createDestroyPacket</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-92">createDestroyPacket</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
+<div class="member-signature"><span class="return-type"><a href="#type-param-T" title="type parameter in PacketFactory">T</a></span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-89">createDestroyPacket</a></span><wbr><span class="parameters">(int&nbsp;id)</span></div>
 <div class="block">Creates a destroy packet for the given ID.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -290,7 +289,7 @@ the provided item stack.</div>
 <section class="detail" id="sendPacket(org.bukkit.entity.Player,T)">
 <h3 id="sendPacket(org.bukkit.entity.Player,java.lang.Object)">sendPacket</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-102">sendPacket</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-98">sendPacket</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.entity.Player&nbsp;player,
  @NotNull
  <a href="#type-param-T" title="type parameter in PacketFactory">T</a>&nbsp;packet)</span></div>
@@ -309,7 +308,7 @@ the provided item stack.</div>
 <section class="detail" id="registerSendChunk()">
 <h3>registerSendChunk</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-107">registerSendChunk</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-101">registerSendChunk</a></span>()</div>
 <div class="block">Registers the method to listen to the packet sending chunk data.</div>
 </div>
 </section>
@@ -318,7 +317,7 @@ the provided item stack.</div>
 <section class="detail" id="unregisterSendChunk()">
 <h3>unregisterSendChunk</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-112">unregisterSendChunk</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-104">unregisterSendChunk</a></span>()</div>
 <div class="block">Unregisters the method to listen to the packet sending chunk data.</div>
 </div>
 </section>
@@ -327,7 +326,7 @@ the provided item stack.</div>
 <section class="detail" id="registerUnloadChunk()">
 <h3>registerUnloadChunk</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-117">registerUnloadChunk</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-107">registerUnloadChunk</a></span>()</div>
 <div class="block">Registers the method to listen to the packet sending the unloading of a chunk.</div>
 </div>
 </section>
@@ -336,7 +335,7 @@ the provided item stack.</div>
 <section class="detail" id="unregisterUnloadChunk()">
 <h3>unregisterUnloadChunk</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-122">unregisterUnloadChunk</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/PacketFactory.html#line-110">unregisterUnloadChunk</a></span>()</div>
 <div class="block">Unregisters the method to listen to the packet sending the unloading of a chunk.</div>
 </div>
 </section>

@@ -81,7 +81,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-38">DisplayManager</a>&lt;T&gt;</span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-36">DisplayManager</a>&lt;T&gt;</span></div>
 <div class="block">Manages the display functionality for various display type entities.</div>
 <dl class="notes">
 <dt>Since:</dt>
@@ -135,8 +135,7 @@ and a unique location hash.</div>
  int&nbsp;locationHash,
  <a href="#type-param-T" title="type parameter in DisplayManager">T</a>&nbsp;display)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
-<div class="block">Removes the specified display object associated with the given ShopChunk key
-from the manager.</div>
+<div class="block">Removes the specified display object associated with the given ShopChunk key from the manager.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#unload()" class="member-name-link">unload</a>()</code></div>
@@ -167,13 +166,15 @@ from the manager.</div>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html" title="class or interface in java.util.concurrent" class="external-link">ConcurrentHashMap</a>&lt;<a href="../ShopChunk.html" title="interface in com.ghostchu.quickshop.api.shop">ShopChunk</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html" title="class or interface in java.util.concurrent" class="external-link">ConcurrentHashMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="#type-param-T" title="type parameter in DisplayManager">T</a>&gt;&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-50">chunksMapping</a></span>()</div>
 <div class="block">Retrieves a mapping between ShopChunk objects and their associated lists of display entities.
 
-This method provides access to the internal data structure used by the display manager to store and
-organize displays according to their respective ShopChunk locations. The returned mapping allows
-efficient retrieval, addition, or removal of display entities based on chunk-specific contexts.</div>
+<p>This method provides access to the internal data structure used by the display manager to
+store and organize displays according to their respective ShopChunk locations. The returned
+mapping allows efficient retrieval, addition, or removal of display entities based on
+chunk-specific contexts.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>A <code>ConcurrentHashMap</code> where the keys represent <code>ShopChunk</code> objects,
-        and the values are lists of display entities of type <code>T</code> associated with the respective chunks.</dd>
+<dd>A <code>ConcurrentHashMap</code> where the keys represent <code>ShopChunk</code> objects, and the
+    values are lists of display entities of type <code>T</code> associated with the respective
+    chunks.</dd>
 </dl>
 </div>
 </section>
@@ -183,11 +184,11 @@ efficient retrieval, addition, or removal of display entities based on chunk-spe
 <h3>load</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-59">load</a></span>()</div>
-<div class="block">Loads the required resources, configurations, or internal states for this display manager.
-This method prepares the manager for operation, ensuring it is in a ready state to handle
+<div class="block">Loads the required resources, configurations, or internal states for this display manager. This
+method prepares the manager for operation, ensuring it is in a ready state to handle
 display-related actions, such as creating or managing displays.
 
-Typically invoked during the initialization process or when reloading the manager.</div>
+<p>Typically invoked during the initialization process or when reloading the manager.</div>
 </div>
 </section>
 </li>
@@ -196,12 +197,12 @@ Typically invoked during the initialization process or when reloading the manage
 <h3>unload</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-69">unload</a></span>()</div>
-<div class="block">Unloads the resources, configurations, or internal states for this display manager.
-This method is typically used to clean up or release resources when the display manager
-is no longer needed or is being shut down.
+<div class="block">Unloads the resources, configurations, or internal states for this display manager. This method
+is typically used to clean up or release resources when the display manager is no longer needed
+or is being shut down.
 
-Invoking this method ensures that the manager releases any held resources properly
-and avoids potential memory leaks or unintended behavior.</div>
+<p>Invoking this method ensures that the manager releases any held resources properly and
+avoids potential memory leaks or unintended behavior.</div>
 </div>
 </section>
 </li>
@@ -227,7 +228,7 @@ and avoids potential memory leaks or unintended behavior.</div>
 <section class="detail" id="put(com.ghostchu.quickshop.api.shop.ShopChunk,int,T)">
 <h3 id="put(com.ghostchu.quickshop.api.shop.ShopChunk,int,java.lang.Object)">put</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-93">put</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-95">put</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../ShopChunk.html" title="interface in com.ghostchu.quickshop.api.shop">ShopChunk</a>&nbsp;key,
  int&nbsp;locationHash,
  @NotNull
@@ -235,15 +236,17 @@ and avoids potential memory leaks or unintended behavior.</div>
 <div class="block">Adds a display object to the display manager, associating it with a specified <code>ShopChunk</code>
 and a unique location hash.
 
-This method creates a new <code>DisplayManagerPutEvent</code> to handle the insertion operation.
-The display is then added to the internal mapping of chunks to displays for efficient management.</div>
+<p>This method creates a new <code>DisplayManagerPutEvent</code> to handle the insertion operation.
+The display is then added to the internal mapping of chunks to displays for efficient
+management.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>key</code> - The <code>ShopChunk</code> representing the specific location for this display.
-           Must not be null.</dd>
-<dd><code>locationHash</code> - A unique integer hash that identifies the specific location within the chunk.</dd>
-<dd><code>display</code> - The display object to associate with the specified <code>ShopChunk</code>.
-               Must not be null.</dd>
+<dd><code>key</code> - The <code>ShopChunk</code> representing the specific location for this display. Must not
+    be null.</dd>
+<dd><code>locationHash</code> - A unique integer hash that identifies the specific location within the
+    chunk.</dd>
+<dd><code>display</code> - The display object to associate with the specified <code>ShopChunk</code>. Must not
+    be null.</dd>
 </dl>
 </div>
 </section>
@@ -252,21 +255,21 @@ The display is then added to the internal mapping of chunks to displays for effi
 <section class="detail" id="remove(com.ghostchu.quickshop.api.shop.ShopChunk,int,T)">
 <h3 id="remove(com.ghostchu.quickshop.api.shop.ShopChunk,int,java.lang.Object)">remove</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-112">remove</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-114">remove</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="../ShopChunk.html" title="interface in com.ghostchu.quickshop.api.shop">ShopChunk</a>&nbsp;key,
  int&nbsp;locationHash,
  @NotNull
  <a href="#type-param-T" title="type parameter in DisplayManager">T</a>&nbsp;display)</span></div>
-<div class="block">Removes the specified display object associated with the given ShopChunk key
-from the manager. This operation detaches the display from the provided
-ShopChunk context.</div>
+<div class="block">Removes the specified display object associated with the given ShopChunk key from the manager.
+This operation detaches the display from the provided ShopChunk context.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>key</code> - The ShopChunk key representing the specific chunk related to the shop.
-           Must not be null.</dd>
-<dd><code>locationHash</code> - A unique integer hash that identifies the specific location within the chunk.</dd>
-<dd><code>display</code> - The display object to be removed from the manager. This represents
-               the display entity or type being managed. Must not be null.</dd>
+<dd><code>key</code> - The ShopChunk key representing the specific chunk related to the shop. Must not be
+    null.</dd>
+<dd><code>locationHash</code> - A unique integer hash that identifies the specific location within the
+    chunk.</dd>
+<dd><code>display</code> - The display object to be removed from the manager. This represents the display
+    entity or type being managed. Must not be null.</dd>
 </dl>
 </div>
 </section>
@@ -275,7 +278,7 @@ ShopChunk context.</div>
 <section class="detail" id="allowEnchants()">
 <h3>allowEnchants</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-125">allowEnchants</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-130">allowEnchants</a></span>()</div>
 </div>
 </section>
 </li>
@@ -283,7 +286,7 @@ ShopChunk context.</div>
 <section class="detail" id="useItemName()">
 <h3>useItemName</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-129">useItemName</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/display/DisplayManager.html#line-134">useItemName</a></span>()</div>
 </div>
 </section>
 </li>

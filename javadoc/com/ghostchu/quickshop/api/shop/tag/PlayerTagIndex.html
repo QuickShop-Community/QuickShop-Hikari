@@ -77,16 +77,17 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-37">PlayerTagIndex</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-38">PlayerTagIndex</a></span></div>
 <div class="block">Represents a per-player tag index used for fast lookup of tags and shops.
 
-<p>This index maintains a bidirectional mapping between shops and tags:</p>
+<p>This index maintains a bidirectional mapping between shops and tags:
+
 <ul>
-  <li>shopId → tags</li>
-  <li>tag → shopIds</li>
+  <li>shopId → tags
+  <li>tag → shopIds
 </ul>
 
-<p>Implementations are expected to be thread-safe.</p></div>
+<p>Implementations are expected to be thread-safe.</div>
 <dl class="notes">
 <dt>Since:</dt>
 <dd>6.3.0.0</dd>
@@ -186,7 +187,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="removeTag(long,java.lang.String)">
 <h3>removeTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-57">removeTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-56">removeTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Removes a tag entry from the index.</div>
 <dl class="notes">
@@ -203,7 +204,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getTags(long)">
 <h3>getTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-68">getTags</a></span><wbr><span class="parameters">(long&nbsp;shopId)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-65">getTags</a></span><wbr><span class="parameters">(long&nbsp;shopId)</span></div>
 <div class="block">Returns the tags applied to a shop.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -220,7 +221,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getShops(java.lang.String)">
 <h3>getShops</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-79">getShops</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-74">getShops</a></span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Returns all shops associated with a tag.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -237,7 +238,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="shops()">
 <h3>shops</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-88">shops</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-82">shops</a></span>()</div>
 <div class="block">Returns all shop IDs currently tracked by this index.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -252,7 +253,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="totalTags()">
 <h3>totalTags</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-97">totalTags</a></span>()</div>
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-90">totalTags</a></span>()</div>
 <div class="block">Returns the total number of tags tracked by this index.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -267,7 +268,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="hasTag(long,java.lang.String)">
 <h3>hasTag</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-109">hasTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-100">hasTag</a></span><wbr><span class="parameters">(long&nbsp;shopId,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tag)</span></div>
 <div class="block">Checks whether a shop has a specific tag.</div>
 <dl class="notes">
@@ -286,7 +287,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="clear()">
 <h3>clear</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-116">clear</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/tag/PlayerTagIndex.html#line-107">clear</a></span>()</div>
 <div class="block">Clears all cached tag data.</div>
 <dl class="notes">
 <dt>Since:</dt>

@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-13">InventoryWrapperIterator</a></span><span class="extends-implements">
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-10">InventoryWrapperIterator</a></span><span class="extends-implements">
 extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;org.bukkit.inventory.ItemStack&gt;</span></div>
 <div class="block">Iterator for InventoryWrapper</div>
 </div>
@@ -146,7 +146,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 <section class="detail" id="ofBukkitInventory(org.bukkit.inventory.Inventory)">
 <h3>ofBukkitInventory</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="InventoryWrapperIterator.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapperIterator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-23">ofBukkitInventory</a></span><wbr><span class="parameters">(org.bukkit.inventory.Inventory&nbsp;inventory)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="InventoryWrapperIterator.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapperIterator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-18">ofBukkitInventory</a></span><wbr><span class="parameters">(org.bukkit.inventory.Inventory&nbsp;inventory)</span></div>
 <div class="block">Return the default implementation for bukkit inventory</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -161,7 +161,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 <section class="detail" id="ofItemStacks(org.bukkit.inventory.ItemStack[])">
 <h3>ofItemStacks</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="InventoryWrapperIterator.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapperIterator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-61">ofItemStacks</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack[]&nbsp;itemStacks)</span></div>
+<div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="InventoryWrapperIterator.html" title="interface in com.ghostchu.quickshop.api.inventory">InventoryWrapperIterator</a></span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-55">ofItemStacks</a></span><wbr><span class="parameters">(org.bukkit.inventory.ItemStack[]&nbsp;itemStacks)</span></div>
 <div class="block">Return the default implementation for itemStack array</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -176,7 +176,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 <section class="detail" id="hasNext()">
 <h3>hasNext</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-89">hasNext</a></span>()</div>
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-83">hasNext</a></span>()</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Iterator.html#hasNext()" title="class or interface in java.util" class="external-link">hasNext</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;org.bukkit.inventory.ItemStack&gt;</code></dd>
@@ -189,7 +189,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 <h3>next</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@Nullable
-</span><span class="return-type">@Nullable org.bukkit.inventory.ItemStack</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-97">next</a></span>()</div>
+</span><span class="return-type">@Nullable org.bukkit.inventory.ItemStack</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-91">next</a></span>()</div>
 <div class="block">Get the next ItemStack instance To apply the changes, please use setCurrent method</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -204,7 +204,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 <section class="detail" id="remove()">
 <h3>remove</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-104">remove</a></span>()</div>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-96">remove</a></span>()</div>
 <div class="block">Remove the current ItemStack from inventory</div>
 <dl class="notes">
 <dt>Specified by:</dt>
@@ -217,7 +217,7 @@ extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/ja
 <section class="detail" id="setCurrent(org.bukkit.inventory.ItemStack)">
 <h3>setCurrent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-115">setCurrent</a></span><wbr><span class="parameters">(@Nullable
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/inventory/InventoryWrapperIterator.html#line-107">setCurrent</a></span><wbr><span class="parameters">(@Nullable
  @Nullable org.bukkit.inventory.ItemStack&nbsp;stack)</span></div>
 <div class="block">Set the current ItemStack instance</div>
 <dl class="notes">

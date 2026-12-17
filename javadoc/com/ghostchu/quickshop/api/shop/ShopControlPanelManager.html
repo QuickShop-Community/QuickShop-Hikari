@@ -77,7 +77,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-13">ShopControlPanelManager</a></span></div>
+<div class="type-signature"><span class="modifiers">public interface </span><span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-10">ShopControlPanelManager</a></span></div>
 <div class="block">Shop Control Manager and registry</div>
 </div>
 </section>
@@ -154,7 +154,7 @@ Control Panel Manager.</div>
 <section class="detail" id="openControlPanel(org.bukkit.entity.Player,com.ghostchu.quickshop.api.shop.Shop)">
 <h3>openControlPanel</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-22">openControlPanel</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-18">openControlPanel</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.entity.Player&nbsp;player,
  @NotNull
  @NotNull <a href="Shop.html" title="interface in com.ghostchu.quickshop.api.shop">Shop</a>&nbsp;shop)</span></div>
@@ -171,12 +171,12 @@ Control Panel Manager.</div>
 <section class="detail" id="controlComponents()">
 <h3>controlComponents</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link">LinkedHashMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="ControlComponent.html" title="interface in com.ghostchu.quickshop.api.shop">ControlComponent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-30">controlComponents</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedHashMap.html" title="class or interface in java.util" class="external-link">LinkedHashMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="ControlComponent.html" title="interface in com.ghostchu.quickshop.api.shop">ControlComponent</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-26">controlComponents</a></span>()</div>
 <div class="block">Retrieves a map of control components associated with the shop control panel manager.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>A map containing control components where the key is a string identifier and the value
-is a ControlComponent object.</dd>
+    is a ControlComponent object.</dd>
 </dl>
 </div>
 </section>
@@ -185,7 +185,7 @@ is a ControlComponent object.</dd>
 <section class="detail" id="enabledComponents()">
 <h3>enabledComponents</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html" title="class or interface in java.util" class="external-link">LinkedList</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-37">enabledComponents</a></span>()</div>
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedList.html" title="class or interface in java.util" class="external-link">LinkedList</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-33">enabledComponents</a></span>()</div>
 <div class="block">Retrieves a list of enabled components.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -198,7 +198,7 @@ is a ControlComponent object.</dd>
 <section class="detail" id="addComponent(com.ghostchu.quickshop.api.shop.ControlComponent)">
 <h3>addComponent</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-45">addComponent</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-41">addComponent</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="ControlComponent.html" title="interface in com.ghostchu.quickshop.api.shop">ControlComponent</a>&nbsp;component)</span></div>
 <div class="block">Adds the provided ControlComponent to the controlComponents map associated with the Shop
 Control Panel Manager.</div>
@@ -213,7 +213,7 @@ Control Panel Manager.</div>
 <section class="detail" id="initialize()">
 <h3>initialize</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-53">initialize</a></span>()</div>
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-47">initialize</a></span>()</div>
 <div class="block">Initializes the Shop Control Panel Manager and registers necessary components.</div>
 </div>
 </section>
@@ -222,7 +222,7 @@ Control Panel Manager.</div>
 <section class="detail" id="register(com.ghostchu.quickshop.api.shop.ShopControlPanel)">
 <h3>register</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-60">register</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-54">register</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="ShopControlPanel.html" title="interface in com.ghostchu.quickshop.api.shop">ShopControlPanel</a>&nbsp;panel)</span></div>
 <div class="block">Register a <a href="ShopControlPanel.html" title="interface in com.ghostchu.quickshop.api.shop"><code>ShopControlPanel</code></a> to the manager</div>
 <dl class="notes">
@@ -236,7 +236,7 @@ Control Panel Manager.</div>
 <section class="detail" id="unregister(org.bukkit.plugin.Plugin)">
 <h3>unregister</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-67">unregister</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-61">unregister</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.plugin.Plugin&nbsp;plugin)</span></div>
 <div class="block">Unregister all <a href="ShopControlPanel.html" title="interface in com.ghostchu.quickshop.api.shop"><code>ShopControlPanel</code></a> from the manager that registered by specified plugin</div>
 <dl class="notes">
@@ -250,7 +250,7 @@ Control Panel Manager.</div>
 <section class="detail" id="unregister(com.ghostchu.quickshop.api.shop.ShopControlPanel)">
 <h3>unregister</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-75">unregister</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name"><a href="../../../../../src-html/com/ghostchu/quickshop/api/shop/ShopControlPanelManager.html#line-68">unregister</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="ShopControlPanel.html" title="interface in com.ghostchu.quickshop.api.shop">ShopControlPanel</a>&nbsp;panel)</span></div>
 <div class="block">Unregister a <a href="ShopControlPanel.html" title="interface in com.ghostchu.quickshop.api.shop"><code>ShopControlPanel</code></a> from the manager</div>
 <dl class="notes">

@@ -44,69 +44,71 @@
 <span class="source-line-no">031</span><span id="line-31">  /**</span>
 <span class="source-line-no">032</span><span id="line-32">   * Retrieves a map of all registered tax providers, keyed by their unique identifiers.</span>
 <span class="source-line-no">033</span><span id="line-33">   *</span>
-<span class="source-line-no">034</span><span id="line-34">   * @return a map where the keys are unique identifiers of tax providers and the values are the corresponding {@link TaxProvider} instances</span>
-<span class="source-line-no">035</span><span id="line-35">   * @since 6.2.0.11</span>
-<span class="source-line-no">036</span><span id="line-36">   */</span>
-<span class="source-line-no">037</span><span id="line-37">  Map&lt;String, TaxProvider&gt; taxProviders();</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">  /**</span>
-<span class="source-line-no">040</span><span id="line-40">   * Retrieves the identifier of the tax account associated with the tax system.</span>
-<span class="source-line-no">041</span><span id="line-41">   *</span>
-<span class="source-line-no">042</span><span id="line-42">   * @return a string representing the identifier of the tax account</span>
-<span class="source-line-no">043</span><span id="line-43">   * @since 6.2.0.11</span>
-<span class="source-line-no">044</span><span id="line-44">   */</span>
-<span class="source-line-no">045</span><span id="line-45">  String taxAccount();</span>
-<span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">  /**</span>
-<span class="source-line-no">048</span><span id="line-48">   * Determines whether tax-related information should be displayed.</span>
-<span class="source-line-no">049</span><span id="line-49">   *</span>
-<span class="source-line-no">050</span><span id="line-50">   * @return true if tax information should be displayed, false otherwise</span>
-<span class="source-line-no">051</span><span id="line-51">   * @since 6.2.0.11</span>
-<span class="source-line-no">052</span><span id="line-52">   */</span>
-<span class="source-line-no">053</span><span id="line-53">  boolean showTax();</span>
-<span class="source-line-no">054</span><span id="line-54">  /**</span>
-<span class="source-line-no">055</span><span id="line-55">   * Determines whether unlimited shop transactions are subject to tax.</span>
-<span class="source-line-no">056</span><span id="line-56">   *</span>
-<span class="source-line-no">057</span><span id="line-57">   * @return true if unlimited transactions are taxed, false otherwise</span>
-<span class="source-line-no">058</span><span id="line-58">   * @since 6.2.0.11</span>
-<span class="source-line-no">059</span><span id="line-59">   */</span>
-<span class="source-line-no">060</span><span id="line-60">  boolean taxUnlimited();</span>
-<span class="source-line-no">061</span><span id="line-61"></span>
-<span class="source-line-no">062</span><span id="line-62">  /**</span>
-<span class="source-line-no">063</span><span id="line-63">   * Indicates to which entity or entities the tax applies.</span>
-<span class="source-line-no">064</span><span id="line-64">   * This could specify whether the tax is applicable to the player,</span>
-<span class="source-line-no">065</span><span id="line-65">   * the shop, or both.</span>
-<span class="source-line-no">066</span><span id="line-66">   *</span>
-<span class="source-line-no">067</span><span id="line-67">   * @return a string representing the entity or entities the tax applies to</span>
-<span class="source-line-no">068</span><span id="line-68">   * @since 6.2.0.11</span>
-<span class="source-line-no">069</span><span id="line-69">   */</span>
-<span class="source-line-no">070</span><span id="line-70">  String appliesTo();</span>
-<span class="source-line-no">071</span><span id="line-71"></span>
-<span class="source-line-no">072</span><span id="line-72">  /**</span>
-<span class="source-line-no">073</span><span id="line-73">   * Registers a new tax provider for handling tax-related calculations.</span>
-<span class="source-line-no">074</span><span id="line-74">   *</span>
-<span class="source-line-no">075</span><span id="line-75">   * @param provider the {@link TaxProvider} instance to be registered</span>
-<span class="source-line-no">076</span><span id="line-76">   * @since 6.2.0.11</span>
-<span class="source-line-no">077</span><span id="line-77">   */</span>
-<span class="source-line-no">078</span><span id="line-78">  void provider(final TaxProvider provider);</span>
-<span class="source-line-no">079</span><span id="line-79"></span>
-<span class="source-line-no">080</span><span id="line-80">  /**</span>
-<span class="source-line-no">081</span><span id="line-81">   * Retrieves the {@link TaxProvider} associated with the given identifier.</span>
-<span class="source-line-no">082</span><span id="line-82">   *</span>
-<span class="source-line-no">083</span><span id="line-83">   * @param identifier the unique identifier of the tax provider</span>
-<span class="source-line-no">084</span><span id="line-84">   * @return the {@link TaxProvider} associated with the specified identifier, or null if no provider exists for the identifier</span>
-<span class="source-line-no">085</span><span id="line-85">   * @since 6.2.0.11</span>
-<span class="source-line-no">086</span><span id="line-86">   */</span>
-<span class="source-line-no">087</span><span id="line-87">  TaxProvider provider(String identifier);</span>
-<span class="source-line-no">088</span><span id="line-88"></span>
-<span class="source-line-no">089</span><span id="line-89">  /**</span>
-<span class="source-line-no">090</span><span id="line-90">   * Retrieves the default {@link TaxProvider}.</span>
-<span class="source-line-no">091</span><span id="line-91">   *</span>
-<span class="source-line-no">092</span><span id="line-92">   * @return the default {@link TaxProvider}, or null if no default provider is set</span>
-<span class="source-line-no">093</span><span id="line-93">   * @since 6.2.0.11</span>
-<span class="source-line-no">094</span><span id="line-94">   */</span>
-<span class="source-line-no">095</span><span id="line-95">  TaxProvider provider();</span>
-<span class="source-line-no">096</span><span id="line-96">}</span>
+<span class="source-line-no">034</span><span id="line-34">   * @return a map where the keys are unique identifiers of tax providers and the values are the</span>
+<span class="source-line-no">035</span><span id="line-35">   *     corresponding {@link TaxProvider} instances</span>
+<span class="source-line-no">036</span><span id="line-36">   * @since 6.2.0.11</span>
+<span class="source-line-no">037</span><span id="line-37">   */</span>
+<span class="source-line-no">038</span><span id="line-38">  Map&lt;String, TaxProvider&gt; taxProviders();</span>
+<span class="source-line-no">039</span><span id="line-39"></span>
+<span class="source-line-no">040</span><span id="line-40">  /**</span>
+<span class="source-line-no">041</span><span id="line-41">   * Retrieves the identifier of the tax account associated with the tax system.</span>
+<span class="source-line-no">042</span><span id="line-42">   *</span>
+<span class="source-line-no">043</span><span id="line-43">   * @return a string representing the identifier of the tax account</span>
+<span class="source-line-no">044</span><span id="line-44">   * @since 6.2.0.11</span>
+<span class="source-line-no">045</span><span id="line-45">   */</span>
+<span class="source-line-no">046</span><span id="line-46">  String taxAccount();</span>
+<span class="source-line-no">047</span><span id="line-47"></span>
+<span class="source-line-no">048</span><span id="line-48">  /**</span>
+<span class="source-line-no">049</span><span id="line-49">   * Determines whether tax-related information should be displayed.</span>
+<span class="source-line-no">050</span><span id="line-50">   *</span>
+<span class="source-line-no">051</span><span id="line-51">   * @return true if tax information should be displayed, false otherwise</span>
+<span class="source-line-no">052</span><span id="line-52">   * @since 6.2.0.11</span>
+<span class="source-line-no">053</span><span id="line-53">   */</span>
+<span class="source-line-no">054</span><span id="line-54">  boolean showTax();</span>
+<span class="source-line-no">055</span><span id="line-55"></span>
+<span class="source-line-no">056</span><span id="line-56">  /**</span>
+<span class="source-line-no">057</span><span id="line-57">   * Determines whether unlimited shop transactions are subject to tax.</span>
+<span class="source-line-no">058</span><span id="line-58">   *</span>
+<span class="source-line-no">059</span><span id="line-59">   * @return true if unlimited transactions are taxed, false otherwise</span>
+<span class="source-line-no">060</span><span id="line-60">   * @since 6.2.0.11</span>
+<span class="source-line-no">061</span><span id="line-61">   */</span>
+<span class="source-line-no">062</span><span id="line-62">  boolean taxUnlimited();</span>
+<span class="source-line-no">063</span><span id="line-63"></span>
+<span class="source-line-no">064</span><span id="line-64">  /**</span>
+<span class="source-line-no">065</span><span id="line-65">   * Indicates to which entity or entities the tax applies. This could specify whether the tax is</span>
+<span class="source-line-no">066</span><span id="line-66">   * applicable to the player, the shop, or both.</span>
+<span class="source-line-no">067</span><span id="line-67">   *</span>
+<span class="source-line-no">068</span><span id="line-68">   * @return a string representing the entity or entities the tax applies to</span>
+<span class="source-line-no">069</span><span id="line-69">   * @since 6.2.0.11</span>
+<span class="source-line-no">070</span><span id="line-70">   */</span>
+<span class="source-line-no">071</span><span id="line-71">  String appliesTo();</span>
+<span class="source-line-no">072</span><span id="line-72"></span>
+<span class="source-line-no">073</span><span id="line-73">  /**</span>
+<span class="source-line-no">074</span><span id="line-74">   * Registers a new tax provider for handling tax-related calculations.</span>
+<span class="source-line-no">075</span><span id="line-75">   *</span>
+<span class="source-line-no">076</span><span id="line-76">   * @param provider the {@link TaxProvider} instance to be registered</span>
+<span class="source-line-no">077</span><span id="line-77">   * @since 6.2.0.11</span>
+<span class="source-line-no">078</span><span id="line-78">   */</span>
+<span class="source-line-no">079</span><span id="line-79">  void provider(final TaxProvider provider);</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">  /**</span>
+<span class="source-line-no">082</span><span id="line-82">   * Retrieves the {@link TaxProvider} associated with the given identifier.</span>
+<span class="source-line-no">083</span><span id="line-83">   *</span>
+<span class="source-line-no">084</span><span id="line-84">   * @param identifier the unique identifier of the tax provider</span>
+<span class="source-line-no">085</span><span id="line-85">   * @return the {@link TaxProvider} associated with the specified identifier, or null if no</span>
+<span class="source-line-no">086</span><span id="line-86">   *     provider exists for the identifier</span>
+<span class="source-line-no">087</span><span id="line-87">   * @since 6.2.0.11</span>
+<span class="source-line-no">088</span><span id="line-88">   */</span>
+<span class="source-line-no">089</span><span id="line-89">  TaxProvider provider(String identifier);</span>
+<span class="source-line-no">090</span><span id="line-90"></span>
+<span class="source-line-no">091</span><span id="line-91">  /**</span>
+<span class="source-line-no">092</span><span id="line-92">   * Retrieves the default {@link TaxProvider}.</span>
+<span class="source-line-no">093</span><span id="line-93">   *</span>
+<span class="source-line-no">094</span><span id="line-94">   * @return the default {@link TaxProvider}, or null if no default provider is set</span>
+<span class="source-line-no">095</span><span id="line-95">   * @since 6.2.0.11</span>
+<span class="source-line-no">096</span><span id="line-96">   */</span>
+<span class="source-line-no">097</span><span id="line-97">  TaxProvider provider();</span>
+<span class="source-line-no">098</span><span id="line-98">}</span>
 
 
 

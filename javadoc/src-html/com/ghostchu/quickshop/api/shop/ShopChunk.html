@@ -16,21 +16,19 @@
 <span class="source-line-no">003</span><span id="line-3">import org.bukkit.World;</span>
 <span class="source-line-no">004</span><span id="line-4">import org.jetbrains.annotations.NotNull;</span>
 <span class="source-line-no">005</span><span id="line-5"></span>
-<span class="source-line-no">006</span><span id="line-6">/**</span>
-<span class="source-line-no">007</span><span id="line-7"> * Shop chunk based searching</span>
-<span class="source-line-no">008</span><span id="line-8"> */</span>
-<span class="source-line-no">009</span><span id="line-9">public interface ShopChunk {</span>
+<span class="source-line-no">006</span><span id="line-6">/** Shop chunk based searching */</span>
+<span class="source-line-no">007</span><span id="line-7">public interface ShopChunk {</span>
+<span class="source-line-no">008</span><span id="line-8"></span>
+<span class="source-line-no">009</span><span id="line-9">  String getWorld();</span>
 <span class="source-line-no">010</span><span id="line-10"></span>
-<span class="source-line-no">011</span><span id="line-11">  String getWorld();</span>
+<span class="source-line-no">011</span><span id="line-11">  int getX();</span>
 <span class="source-line-no">012</span><span id="line-12"></span>
-<span class="source-line-no">013</span><span id="line-13">  int getX();</span>
+<span class="source-line-no">013</span><span id="line-13">  int getZ();</span>
 <span class="source-line-no">014</span><span id="line-14"></span>
-<span class="source-line-no">015</span><span id="line-15">  int getZ();</span>
+<span class="source-line-no">015</span><span id="line-15">  boolean isSame(@NotNull String world, int x, int z);</span>
 <span class="source-line-no">016</span><span id="line-16"></span>
-<span class="source-line-no">017</span><span id="line-17">  boolean isSame(@NotNull String world, int x, int z);</span>
-<span class="source-line-no">018</span><span id="line-18"></span>
-<span class="source-line-no">019</span><span id="line-19">  boolean isSame(@NotNull World world, int x, int z);</span>
-<span class="source-line-no">020</span><span id="line-20">}</span>
+<span class="source-line-no">017</span><span id="line-17">  boolean isSame(@NotNull World world, int x, int z);</span>
+<span class="source-line-no">018</span><span id="line-18">}</span>
 
 
 

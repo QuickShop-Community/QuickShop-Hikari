@@ -22,87 +22,84 @@
 <span class="source-line-no">009</span><span id="line-9">import org.jetbrains.annotations.NotNull;</span>
 <span class="source-line-no">010</span><span id="line-10">import org.jetbrains.annotations.Nullable;</span>
 <span class="source-line-no">011</span><span id="line-11"></span>
-<span class="source-line-no">012</span><span id="line-12">/**</span>
-<span class="source-line-no">013</span><span id="line-13"> * This event is called before the shop display item created</span>
-<span class="source-line-no">014</span><span id="line-14"> */</span>
-<span class="source-line-no">015</span><span id="line-15">public class ShopDisplayItemSpawnEvent extends AbstractQSEvent implements QSCancellable {</span>
+<span class="source-line-no">012</span><span id="line-12">/** This event is called before the shop display item created */</span>
+<span class="source-line-no">013</span><span id="line-13">public class ShopDisplayItemSpawnEvent extends AbstractQSEvent implements QSCancellable {</span>
+<span class="source-line-no">014</span><span id="line-14"></span>
+<span class="source-line-no">015</span><span id="line-15">  @NotNull private final DisplayType displayType;</span>
 <span class="source-line-no">016</span><span id="line-16"></span>
-<span class="source-line-no">017</span><span id="line-17">  @NotNull</span>
-<span class="source-line-no">018</span><span id="line-18">  private final DisplayType displayType;</span>
-<span class="source-line-no">019</span><span id="line-19"></span>
-<span class="source-line-no">020</span><span id="line-20">  @NotNull</span>
-<span class="source-line-no">021</span><span id="line-21">  private final ItemStack itemStack;</span>
-<span class="source-line-no">022</span><span id="line-22"></span>
-<span class="source-line-no">023</span><span id="line-23">  @NotNull</span>
-<span class="source-line-no">024</span><span id="line-24">  private final Shop shop;</span>
-<span class="source-line-no">025</span><span id="line-25"></span>
-<span class="source-line-no">026</span><span id="line-26">  private boolean cancelled;</span>
-<span class="source-line-no">027</span><span id="line-27">  private @Nullable Component cancelReason;</span>
-<span class="source-line-no">028</span><span id="line-28"></span>
-<span class="source-line-no">029</span><span id="line-29">  /**</span>
-<span class="source-line-no">030</span><span id="line-30">   * This event is called before the shop display item created</span>
-<span class="source-line-no">031</span><span id="line-31">   *</span>
-<span class="source-line-no">032</span><span id="line-32">   * @param shop        Target shop</span>
-<span class="source-line-no">033</span><span id="line-33">   * @param displayType The displayType</span>
-<span class="source-line-no">034</span><span id="line-34">   * @param itemStack   Target ItemStack</span>
-<span class="source-line-no">035</span><span id="line-35">   */</span>
-<span class="source-line-no">036</span><span id="line-36">  public ShopDisplayItemSpawnEvent(</span>
-<span class="source-line-no">037</span><span id="line-37">          @NotNull final Shop shop, @NotNull final ItemStack itemStack, @NotNull final DisplayType displayType) {</span>
-<span class="source-line-no">038</span><span id="line-38"></span>
-<span class="source-line-no">039</span><span id="line-39">    this.shop = shop;</span>
-<span class="source-line-no">040</span><span id="line-40">    this.itemStack = itemStack;</span>
-<span class="source-line-no">041</span><span id="line-41">    this.displayType = displayType;</span>
-<span class="source-line-no">042</span><span id="line-42">  }</span>
+<span class="source-line-no">017</span><span id="line-17">  @NotNull private final ItemStack itemStack;</span>
+<span class="source-line-no">018</span><span id="line-18"></span>
+<span class="source-line-no">019</span><span id="line-19">  @NotNull private final Shop shop;</span>
+<span class="source-line-no">020</span><span id="line-20"></span>
+<span class="source-line-no">021</span><span id="line-21">  private boolean cancelled;</span>
+<span class="source-line-no">022</span><span id="line-22">  private @Nullable Component cancelReason;</span>
+<span class="source-line-no">023</span><span id="line-23"></span>
+<span class="source-line-no">024</span><span id="line-24">  /**</span>
+<span class="source-line-no">025</span><span id="line-25">   * This event is called before the shop display item created</span>
+<span class="source-line-no">026</span><span id="line-26">   *</span>
+<span class="source-line-no">027</span><span id="line-27">   * @param shop Target shop</span>
+<span class="source-line-no">028</span><span id="line-28">   * @param displayType The displayType</span>
+<span class="source-line-no">029</span><span id="line-29">   * @param itemStack Target ItemStack</span>
+<span class="source-line-no">030</span><span id="line-30">   */</span>
+<span class="source-line-no">031</span><span id="line-31">  public ShopDisplayItemSpawnEvent(</span>
+<span class="source-line-no">032</span><span id="line-32">      @NotNull final Shop shop,</span>
+<span class="source-line-no">033</span><span id="line-33">      @NotNull final ItemStack itemStack,</span>
+<span class="source-line-no">034</span><span id="line-34">      @NotNull final DisplayType displayType) {</span>
+<span class="source-line-no">035</span><span id="line-35"></span>
+<span class="source-line-no">036</span><span id="line-36">    this.shop = shop;</span>
+<span class="source-line-no">037</span><span id="line-37">    this.itemStack = itemStack;</span>
+<span class="source-line-no">038</span><span id="line-38">    this.displayType = displayType;</span>
+<span class="source-line-no">039</span><span id="line-39">  }</span>
+<span class="source-line-no">040</span><span id="line-40"></span>
+<span class="source-line-no">041</span><span id="line-41">  @Override</span>
+<span class="source-line-no">042</span><span id="line-42">  public @Nullable Component getCancelReason() {</span>
 <span class="source-line-no">043</span><span id="line-43"></span>
-<span class="source-line-no">044</span><span id="line-44">  @Override</span>
-<span class="source-line-no">045</span><span id="line-45">  public @Nullable Component getCancelReason() {</span>
+<span class="source-line-no">044</span><span id="line-44">    return this.cancelReason;</span>
+<span class="source-line-no">045</span><span id="line-45">  }</span>
 <span class="source-line-no">046</span><span id="line-46"></span>
-<span class="source-line-no">047</span><span id="line-47">    return this.cancelReason;</span>
-<span class="source-line-no">048</span><span id="line-48">  }</span>
+<span class="source-line-no">047</span><span id="line-47">  @Override</span>
+<span class="source-line-no">048</span><span id="line-48">  public void setCancelled(final boolean cancel, @Nullable final Component reason) {</span>
 <span class="source-line-no">049</span><span id="line-49"></span>
-<span class="source-line-no">050</span><span id="line-50">  @Override</span>
-<span class="source-line-no">051</span><span id="line-51">  public void setCancelled(final boolean cancel, @Nullable final Component reason) {</span>
-<span class="source-line-no">052</span><span id="line-52"></span>
-<span class="source-line-no">053</span><span id="line-53">    this.cancelled = cancel;</span>
-<span class="source-line-no">054</span><span id="line-54">    this.cancelReason = reason;</span>
-<span class="source-line-no">055</span><span id="line-55">  }</span>
-<span class="source-line-no">056</span><span id="line-56"></span>
-<span class="source-line-no">057</span><span id="line-57">  /**</span>
-<span class="source-line-no">058</span><span id="line-58">   * Gets the current display type</span>
-<span class="source-line-no">059</span><span id="line-59">   *</span>
-<span class="source-line-no">060</span><span id="line-60">   * @return DisplayType</span>
-<span class="source-line-no">061</span><span id="line-61">   */</span>
-<span class="source-line-no">062</span><span id="line-62">  public @NotNull DisplayType getDisplayType() {</span>
+<span class="source-line-no">050</span><span id="line-50">    this.cancelled = cancel;</span>
+<span class="source-line-no">051</span><span id="line-51">    this.cancelReason = reason;</span>
+<span class="source-line-no">052</span><span id="line-52">  }</span>
+<span class="source-line-no">053</span><span id="line-53"></span>
+<span class="source-line-no">054</span><span id="line-54">  /**</span>
+<span class="source-line-no">055</span><span id="line-55">   * Gets the current display type</span>
+<span class="source-line-no">056</span><span id="line-56">   *</span>
+<span class="source-line-no">057</span><span id="line-57">   * @return DisplayType</span>
+<span class="source-line-no">058</span><span id="line-58">   */</span>
+<span class="source-line-no">059</span><span id="line-59">  public @NotNull DisplayType getDisplayType() {</span>
+<span class="source-line-no">060</span><span id="line-60"></span>
+<span class="source-line-no">061</span><span id="line-61">    return this.displayType;</span>
+<span class="source-line-no">062</span><span id="line-62">  }</span>
 <span class="source-line-no">063</span><span id="line-63"></span>
-<span class="source-line-no">064</span><span id="line-64">    return this.displayType;</span>
-<span class="source-line-no">065</span><span id="line-65">  }</span>
-<span class="source-line-no">066</span><span id="line-66"></span>
-<span class="source-line-no">067</span><span id="line-67">  /**</span>
-<span class="source-line-no">068</span><span id="line-68">   * Gets the ItemStack used for display</span>
-<span class="source-line-no">069</span><span id="line-69">   *</span>
-<span class="source-line-no">070</span><span id="line-70">   * @return The display ItemStack</span>
-<span class="source-line-no">071</span><span id="line-71">   */</span>
-<span class="source-line-no">072</span><span id="line-72">  public @NotNull ItemStack getItemStack() {</span>
+<span class="source-line-no">064</span><span id="line-64">  /**</span>
+<span class="source-line-no">065</span><span id="line-65">   * Gets the ItemStack used for display</span>
+<span class="source-line-no">066</span><span id="line-66">   *</span>
+<span class="source-line-no">067</span><span id="line-67">   * @return The display ItemStack</span>
+<span class="source-line-no">068</span><span id="line-68">   */</span>
+<span class="source-line-no">069</span><span id="line-69">  public @NotNull ItemStack getItemStack() {</span>
+<span class="source-line-no">070</span><span id="line-70"></span>
+<span class="source-line-no">071</span><span id="line-71">    return this.itemStack;</span>
+<span class="source-line-no">072</span><span id="line-72">  }</span>
 <span class="source-line-no">073</span><span id="line-73"></span>
-<span class="source-line-no">074</span><span id="line-74">    return this.itemStack;</span>
-<span class="source-line-no">075</span><span id="line-75">  }</span>
-<span class="source-line-no">076</span><span id="line-76"></span>
-<span class="source-line-no">077</span><span id="line-77">  /**</span>
-<span class="source-line-no">078</span><span id="line-78">   * Gets the shop</span>
-<span class="source-line-no">079</span><span id="line-79">   *</span>
-<span class="source-line-no">080</span><span id="line-80">   * @return the shop</span>
-<span class="source-line-no">081</span><span id="line-81">   */</span>
-<span class="source-line-no">082</span><span id="line-82">  public @NotNull Shop getShop() {</span>
+<span class="source-line-no">074</span><span id="line-74">  /**</span>
+<span class="source-line-no">075</span><span id="line-75">   * Gets the shop</span>
+<span class="source-line-no">076</span><span id="line-76">   *</span>
+<span class="source-line-no">077</span><span id="line-77">   * @return the shop</span>
+<span class="source-line-no">078</span><span id="line-78">   */</span>
+<span class="source-line-no">079</span><span id="line-79">  public @NotNull Shop getShop() {</span>
+<span class="source-line-no">080</span><span id="line-80"></span>
+<span class="source-line-no">081</span><span id="line-81">    return this.shop;</span>
+<span class="source-line-no">082</span><span id="line-82">  }</span>
 <span class="source-line-no">083</span><span id="line-83"></span>
-<span class="source-line-no">084</span><span id="line-84">    return this.shop;</span>
-<span class="source-line-no">085</span><span id="line-85">  }</span>
+<span class="source-line-no">084</span><span id="line-84">  @Override</span>
+<span class="source-line-no">085</span><span id="line-85">  public boolean isCancelled() {</span>
 <span class="source-line-no">086</span><span id="line-86"></span>
-<span class="source-line-no">087</span><span id="line-87">  @Override</span>
-<span class="source-line-no">088</span><span id="line-88">  public boolean isCancelled() {</span>
-<span class="source-line-no">089</span><span id="line-89"></span>
-<span class="source-line-no">090</span><span id="line-90">    return this.cancelled;</span>
-<span class="source-line-no">091</span><span id="line-91">  }</span>
-<span class="source-line-no">092</span><span id="line-92">}</span>
+<span class="source-line-no">087</span><span id="line-87">    return this.cancelled;</span>
+<span class="source-line-no">088</span><span id="line-88">  }</span>
+<span class="source-line-no">089</span><span id="line-89">}</span>
 
 
 

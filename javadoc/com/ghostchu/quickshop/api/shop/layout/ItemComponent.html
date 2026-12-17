@@ -101,7 +101,8 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#appliesTo(com.ghostchu.quickshop.api.shop.layout.RenderComponent,org.bukkit.inventory.ItemStack)" class="member-name-link">appliesTo</a><wbr>(@NotNull <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout">RenderComponent</a>&nbsp;renderComponent,
  @NotNull org.bukkit.inventory.ItemStack&nbsp;item)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Determines if the given <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> and <code>ItemStack</code> are applicable to this component.</div>
+<div class="block">Determines if the given <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> and <code>ItemStack</code> are applicable to this
+component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#appliesTo(org.bukkit.inventory.ItemStack)" class="member-name-link">appliesTo</a><wbr>(@NotNull org.bukkit.inventory.ItemStack&nbsp;item)</code></div>
@@ -171,17 +172,19 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="appliesTo(com.ghostchu.quickshop.api.shop.layout.RenderComponent,org.bukkit.inventory.ItemStack)">
 <h3>appliesTo</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/ItemComponent.html#line-55">appliesTo</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/ItemComponent.html#line-57">appliesTo</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout">RenderComponent</a>&nbsp;renderComponent,
  @NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;item)</span></div>
-<div class="block">Determines if the given <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> and <code>ItemStack</code> are applicable to this component.</div>
+<div class="block">Determines if the given <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> and <code>ItemStack</code> are applicable to this
+component.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>renderComponent</code> - the <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> to be evaluated, must not be null</dd>
 <dd><code>item</code> - the <code>ItemStack</code> to check applicability for, must not be null</dd>
 <dt>Returns:</dt>
-<dd><code>true</code> if the render component and item stack are applicable, <code>false</code> otherwise</dd>
+<dd><code>true</code> if the render component and item stack are applicable, <code>false</code>
+    otherwise</dd>
 </dl>
 </div>
 </section>
@@ -190,7 +193,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="renderName(org.bukkit.inventory.ItemStack)">
 <h3>renderName</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/ItemComponent.html#line-63">renderName</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/ItemComponent.html#line-65">renderName</a></span><wbr><span class="parameters">(@NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;item)</span></div>
 <div class="block">Renders a visual representation of the provided <code>ItemStack</code>.</div>
 <dl class="notes">
@@ -206,19 +209,19 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="renderFor(com.ghostchu.quickshop.api.shop.layout.RenderComponent,org.bukkit.inventory.ItemStack)">
 <h3>renderFor</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/ItemComponent.html#line-74">renderFor</a></span><wbr><span class="parameters">(@NotNull
+<div class="member-signature"><span class="return-type">net.kyori.adventure.text.Component</span>&nbsp;<span class="element-name"><a href="../../../../../../src-html/com/ghostchu/quickshop/api/shop/layout/ItemComponent.html#line-76">renderFor</a></span><wbr><span class="parameters">(@NotNull
  @NotNull <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout">RenderComponent</a>&nbsp;renderComponent,
  @NotNull
  @NotNull org.bukkit.inventory.ItemStack&nbsp;item)</span></div>
 <div class="block">Renders a visual representation of the provided <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> and <code>ItemStack</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>renderComponent</code> - the <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> to be used for generating the rendered output,
-                       must not be null</dd>
-<dd><code>item</code> - the <code>ItemStack</code> associated with the rendering process,
-            must not be null</dd>
+<dd><code>renderComponent</code> - the <a href="RenderComponent.html" title="interface in com.ghostchu.quickshop.api.shop.layout"><code>RenderComponent</code></a> to be used for generating the rendered
+    output, must not be null</dd>
+<dd><code>item</code> - the <code>ItemStack</code> associated with the rendering process, must not be null</dd>
 <dt>Returns:</dt>
-<dd>a <code>Component</code> representing the rendered output based on the given render component and item stack</dd>
+<dd>a <code>Component</code> representing the rendered output based on the given render
+    component and item stack</dd>
 </dl>
 </div>
 </section>
