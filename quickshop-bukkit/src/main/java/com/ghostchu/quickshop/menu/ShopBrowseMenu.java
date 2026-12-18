@@ -42,6 +42,7 @@ public class ShopBrowseMenu extends Menu {
   public static final String BROWSE_SEARCH = "BROWSE_SEARCH";
   public static final String BROWSE_STOCK_ONLY = "BROWSE_STOCK_ONLY";
   public static final String BROWSE_WORLD_ONLY = "BROWSE_WORLD_ONLY";
+  public static final String BROWSE_GROUP_CACHE = "BROWSE_GROUP_CACHE";
 
   // Data keys for shop list page (when viewing shops for a specific item)
   public static final String SELECTED_ITEM_SHOPS = "SELECTED_ITEM_SHOPS";

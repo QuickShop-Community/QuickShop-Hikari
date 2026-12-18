@@ -54,6 +54,7 @@ dependencyResolutionManagement {
         maven("https://repo.crazycrew.us/releases")
         maven("https://repo.essentialsx.net/releases/")
         maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
+        maven("https://repo.shulkerlabs.com/releases")
         maven("https://repo.glaremasters.me/repository/towny/")
         maven("https://repo.jsinco.dev/releases")
         maven("https://repo.magmaguy.com/releases")
