@@ -55,7 +55,7 @@
     "path": "compatibility/bungeecord",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "NyHevGvu",
+      "modrinth": "NyHevGVu",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -87,7 +87,7 @@
     "path": "compatibility/chestprotect",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "nP2Lz40f",
+      "modrinth": "nP2Lz4Of",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -103,7 +103,7 @@
     "path": "compatibility/clearlag",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "NuVt3G0B",
+      "modrinth": "NuVt3GOB",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -119,7 +119,7 @@
     "path": "compatibility/craftengine",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "1vAAwupy",
+      "modrinth": "lvAAwupy",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -151,7 +151,7 @@
     "path": "compatibility/ecoenchants",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "JLzUQdW",
+      "modrinth": "JLzUQCWv",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -167,7 +167,7 @@
     "path": "compatibility/elitemobs",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "QZXnxS0p",
+      "modrinth": "OZXnxSOp",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -263,7 +263,7 @@
     "path": "compatibility/openinv",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "TmlvhwJ9",
+      "modrinth": "TmlvhWJ9",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -343,7 +343,7 @@
     "path": "compatibility/slimefun",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "ISPtTmkJ",
+      "modrinth": "lSPtTmkJ",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -407,7 +407,7 @@
     "path": "compatibility/worldguard",
     "pattern": "Compat*.jar",
     "destinations": {
-      "modrinth": "JeErvlEF",
+      "modrinth": "JeFryWEF",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -423,7 +423,7 @@
     "path": "addon/bluemap",
     "pattern": "Addon*.jar",
     "destinations": {
-      "modrinth": "80e1WYTU",
+      "modrinth": "80eIwYTU",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -503,7 +503,7 @@
     "path": "addon/dynmap",
     "pattern": "Addon*.jar",
     "destinations": {
-      "modrinth": "5Y1H1FPk",
+      "modrinth": "5Y1HlFPk",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
@@ -551,7 +551,7 @@
     "path": "addon/pl3xmap",
     "pattern": "Addon*.jar",
     "destinations": {
-      "modrinth": "509zikjM",
+      "modrinth": "5Q9zikjM",
       "hangar": null,
       "curseforge": null,
       "voxel": null,
