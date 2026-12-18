@@ -6,6 +6,10 @@ name: Publish modrinth
         type: string
         required: true
         description: Version identifier
+      changelog_file:
+        type: string
+        required: true
+        description: Repo-relative Markdown changelog path, such as .changelog/6.4.0.4.md
       publish:
         type: boolean
         default: false
@@ -17,7 +21,7 @@ name: Publish modrinth
       target:
         type: string
         default: all
-        description: all, core, compat, addon or exact module ID
+        description: Comma-separated selectors: all, core, compat, addon or exact module IDs
 permissions:
   contents: read
 jobs:
@@ -37,4 +41,5 @@ jobs:
       version: ${{ needs.prepare.outputs.version }}
       channel: ${{ inputs.channel }}
       publish: ${{ inputs.publish }}
+      changelog_file: ${{ inputs.changelog_file }}
     secrets: inherit
