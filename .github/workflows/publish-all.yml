@@ -21,11 +21,11 @@ name: Publish all
       target:
         type: string
         default: all
-        description: Comma-separated selectors: all, core, compat, addon or exact module IDs
+        description: "Comma-separated selectors: all, core, compat, addon or exact module IDs"
       platforms:
         type: string
         default: modrinth,hangar
-        description: 'Comma-separated platforms: modrinth,hangar,curseforge,voxel,mc-foundry,builtbybit,github'
+        description: 'Comma-separated platforms: modrinth,hangar,curseforge,github'
 permissions:
   contents: write
 jobs:
