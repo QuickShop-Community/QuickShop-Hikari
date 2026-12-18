@@ -41,15 +41,53 @@ jobs:
         PUBLISH: ${{ inputs.publish }}
         CHANNEL: ${{ inputs.channel }}
         TARGET: ${{ inputs.target }}
-      run: "set -euo pipefail\n[[ \"$VERSION\" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,99}$ ]]\ncase \"$CHANNEL\" in snapshot|alpha|beta|release) ;; *) exit 1;; esac\nif\
-        \ [[ \"$CHANNEL\" == release && \"${VERSION,,}\" =~ (snapshot|alpha|beta|dev) ]]; then exit 1; fi\nif [[ \"$CHANNEL\" != release ]]; then VERSION=\"$VERSION-$CHANNEL.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT\"\
-        ; fi\nmkdir -p staged\njq -c --arg t \"$TARGET\" '[.[] | select($t==\"all\" or .kind==$t or .id==$t)]' .github/publishing/projects.json > selected.json\n\
-        jq -e 'length > 0' selected.json >/dev/null\nwhile IFS= read -r row; do\n  id=$(jq -r .id <<< \"$row\"); dir=$(jq -r .path <<< \"$row\"); pattern=$(jq -r\
-        \ .pattern <<< \"$row\")\n  mapfile -t jars < <(find \"$dir/build/libs\" -maxdepth 1 -type f -name \"$pattern\" ! -name '*-sources.jar' ! -name '*-javadoc.jar'\
-        \ ! -name '*-plain.jar' ! -name '*-dev.jar' ! -name 'original-*')\n  if [[ ${#jars[@]} != 1 ]]; then echo \"Expected one distributable JAR for $id\"; exit\
-        \ 1; fi\n  mkdir -p \"staged/$id\"; cp \"${jars[0]}\" \"staged/$id/plugin.jar\"\ndone < <(jq -c '.[]' selected.json)\necho \"matrix=$(jq -c . selected.json)\"\
-        \ >> \"$GITHUB_OUTPUT\"\necho \"version=$VERSION\" >> \"$GITHUB_OUTPUT\"\n{ echo \"## Publishing plan: $VERSION\"; jq -r '.[] | \"- \" + .id + \" \u2192 \"\
-        \ + (.destinations|tojson)' selected.json; } >> \"$GITHUB_STEP_SUMMARY\"\ncp selected.json staged/manifest.json\n"
+      run: |
+        set -euo pipefail
+        [[ "$VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,99}$ ]]
+        case "$CHANNEL" in snapshot|alpha|beta|release) ;; *) echo "Invalid channel: $CHANNEL"; exit 1;; esac
+        if [[ "$CHANNEL" == release && "${VERSION,,}" =~ (snapshot|alpha|beta|dev) ]]; then
+          echo "Release versions cannot include snapshot, alpha, beta, or dev."
+          exit 1
+        fi
+        if [[ "$CHANNEL" != release ]]; then VERSION="$VERSION-$CHANNEL.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"; fi
+        IFS=',' read -r -a TARGETS <<< "$TARGET"
+        for i in "${!TARGETS[@]}"; do
+          TARGETS[$i]=$(sed 's/^[[:space:]]*//; s/[[:space:]]*$//' <<< "${TARGETS[$i]}")
+          selector="${TARGETS[$i]}"
+          if [[ -z "$selector" ]]; then echo "Target list contains an empty selector."; exit 1; fi
+          case "$selector" in
+            all|core|compat|addon) ;;
+            *)
+              if ! jq -e --arg t "$selector" 'any(.[]; .id == $t)' .github/publishing/projects.json >/dev/null; then
+                echo "Unknown target selector: $selector"
+                exit 1
+              fi
+              ;;
+          esac
+        done
+        TARGETS_JSON=$(printf '%s\n' "${TARGETS[@]}" | jq -R . | jq -sc .)
+        jq -c --argjson targets "$TARGETS_JSON" '
+          [.[] | . as $project | select(
+            ($targets | index("all")) != null
+            or ($targets | index($project.kind)) != null
+            or ($targets | index($project.id)) != null
+          )]
+        ' .github/publishing/projects.json > selected.json
+        jq -e 'length > 0' selected.json >/dev/null
+        mkdir -p staged
+        while IFS= read -r row; do
+          id=$(jq -r .id <<< "$row")
+          dir=$(jq -r .path <<< "$row")
+          pattern=$(jq -r .pattern <<< "$row")
+          mapfile -t jars < <(find "$dir/build/libs" -maxdepth 1 -type f -name "$pattern" ! -name '*-sources.jar' ! -name '*-javadoc.jar' ! -name '*-plain.jar' ! -name '*-dev.jar' ! -name 'original-*')
+          if [[ ${#jars[@]} != 1 ]]; then echo "Expected one distributable JAR for $id"; exit 1; fi
+          mkdir -p "staged/$id"
+          cp "${jars[0]}" "staged/$id/plugin.jar"
+        done < <(jq -c '.[]' selected.json)
+        echo "matrix=$(jq -c . selected.json)" >> "$GITHUB_OUTPUT"
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+        { echo "## Publishing plan: $VERSION"; jq -r '.[] | "- " + .id + " → " + (.destinations|tojson)' selected.json; } >> "$GITHUB_STEP_SUMMARY"
+        cp selected.json staged/manifest.json
     - uses: actions/upload-artifact@v4
       with:
         name: publishing-jars
