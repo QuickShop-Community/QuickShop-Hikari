@@ -21,7 +21,7 @@ name: Publish modrinth
       target:
         type: string
         default: all
-        description: Comma-separated selectors: all, core, compat, addon or exact module IDs
+        description: "Comma-separated selectors: all, core, compat, addon or exact module IDs"
 permissions:
   contents: read
 jobs:
