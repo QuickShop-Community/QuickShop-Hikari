@@ -576,22 +576,6 @@
     }
   },
   {
-    "id": "addon-quests",
-    "kind": "addon",
-    "name": "QuickShop-Hikari quests Addon",
-    "slug": "quickshop-hikari-addon-quests",
-    "path": "addon/quests",
-    "pattern": "Addon*.jar",
-    "destinations": {
-      "modrinth": null,
-      "hangar": null,
-      "curseforge": null,
-      "voxel": null,
-      "mc-foundry": null,
-      "builtbybit": null
-    }
-  },
-  {
     "id": "addon-reremake-migrator",
     "kind": "addon",
     "name": "QuickShop-Hikari reremake-migrator Addon",

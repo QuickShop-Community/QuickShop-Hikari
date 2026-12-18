@@ -93,6 +93,8 @@
 ![MinecraftVersion]
 ![Ver]
 
+<img src="logo.png" width="200" height="200" align="center" />
+
 ## Introduction
 
 QuickShop-Hikari is a Shop plugin that allows players to create Chest Shops to easily sell and buy items, without the
