@@ -1,0 +1,41 @@
+name: Upload github
+'on':
+  workflow_call:
+    inputs:
+      matrix:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+      channel:
+        type: string
+        required: true
+      publish:
+        type: boolean
+        required: true
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: publishing-jars
+        path: staged
+    - if: ${{ inputs.publish }}
+      env:
+        MATRIX: ${{ inputs.matrix }}
+        VERSION: ${{ inputs.version }}
+        CHANNEL: ${{ inputs.channel }}
+        PUBLISH: ${{ inputs.publish }}
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        SHA: ${{ github.sha }}
+      run: |
+        set -euo pipefail
+        mkdir release-files
+        for dir in staged/*/; do cp "$dir/plugin.jar" "release-files/$(basename "$dir").jar"; done
+        args=(); [[ "$CHANNEL" == release ]] || args+=(--prerelease)
+        gh release create "$VERSION" release-files/*.jar --target "$SHA" --title "QuickShop-Hikari $VERSION" --generate-notes "${args[@]}"

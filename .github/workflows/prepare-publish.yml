@@ -1,0 +1,57 @@
+name: Prepare publishing
+'on':
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      publish:
+        type: boolean
+        default: false
+      channel:
+        type: string
+        default: snapshot
+      target:
+        type: string
+        default: all
+    outputs:
+      matrix:
+        value: ${{ jobs.build.outputs.matrix }}
+      version:
+        value: ${{ jobs.build.outputs.version }}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '25'
+    - uses: gradle/actions/setup-gradle@v4
+    - run: ./gradlew build
+    - id: plan
+      env:
+        VERSION: ${{ inputs.version }}
+        PUBLISH: ${{ inputs.publish }}
+        CHANNEL: ${{ inputs.channel }}
+        TARGET: ${{ inputs.target }}
+      run: "set -euo pipefail\n[[ \"$VERSION\" =~ ^[A-Za-z0-9][A-Za-z0-9._+-]{0,99}$ ]]\ncase \"$CHANNEL\" in snapshot|alpha|beta|release) ;; *) exit 1;; esac\nif\
+        \ [[ \"$CHANNEL\" == release && \"${VERSION,,}\" =~ (snapshot|alpha|beta|dev) ]]; then exit 1; fi\nif [[ \"$CHANNEL\" != release ]]; then VERSION=\"$VERSION-$CHANNEL.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT\"\
+        ; fi\nmkdir -p staged\njq -c --arg t \"$TARGET\" '[.[] | select($t==\"all\" or .kind==$t or .id==$t)]' .github/publishing/projects.json > selected.json\n\
+        jq -e 'length > 0' selected.json >/dev/null\nwhile IFS= read -r row; do\n  id=$(jq -r .id <<< \"$row\"); dir=$(jq -r .path <<< \"$row\"); pattern=$(jq -r\
+        \ .pattern <<< \"$row\")\n  mapfile -t jars < <(find \"$dir/build/libs\" -maxdepth 1 -type f -name \"$pattern\" ! -name '*-sources.jar' ! -name '*-javadoc.jar'\
+        \ ! -name '*-plain.jar' ! -name '*-dev.jar' ! -name 'original-*')\n  if [[ ${#jars[@]} != 1 ]]; then echo \"Expected one distributable JAR for $id\"; exit\
+        \ 1; fi\n  mkdir -p \"staged/$id\"; cp \"${jars[0]}\" \"staged/$id/plugin.jar\"\ndone < <(jq -c '.[]' selected.json)\necho \"matrix=$(jq -c . selected.json)\"\
+        \ >> \"$GITHUB_OUTPUT\"\necho \"version=$VERSION\" >> \"$GITHUB_OUTPUT\"\n{ echo \"## Publishing plan: $VERSION\"; jq -r '.[] | \"- \" + .id + \" \u2192 \"\
+        \ + (.destinations|tojson)' selected.json; } >> \"$GITHUB_STEP_SUMMARY\"\ncp selected.json staged/manifest.json\n"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: publishing-jars
+        path: staged
+        if-no-files-found: error

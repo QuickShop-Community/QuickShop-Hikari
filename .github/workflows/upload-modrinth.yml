@@ -1,0 +1,109 @@
+name: Upload modrinth
+'on':
+  workflow_call:
+    inputs:
+      matrix:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+      channel:
+        type: string
+        required: true
+      publish:
+        type: boolean
+        required: true
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: publishing-jars
+        path: staged
+    - env:
+        MATRIX: ${{ inputs.matrix }}
+        VERSION: ${{ inputs.version }}
+        CHANNEL: ${{ inputs.channel }}
+        PUBLISH: ${{ inputs.publish }}
+        PLATFORM: modrinth
+      run: |
+        set -euo pipefail
+        jq -r --arg p "$PLATFORM" '.[] | [.id, (.destinations[$p] // "UNCONFIGURED")] | @tsv' <<< "$MATRIX" >> "$GITHUB_STEP_SUMMARY"
+        if [[ "$PUBLISH" == true ]]; then
+         jq -e --arg p "$PLATFORM" 'all(.[]; (.destinations[$p] // "") != "") and ([.[].destinations[$p]] | length == (unique|length))' <<< "$MATRIX" >/dev/null
+        fi
+  core:
+    needs:
+    - validate
+    if: ${{ always() && needs.validate.result == 'success' && inputs.publish }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        project: ${{ fromJSON(inputs.matrix) }}
+    steps:
+    - uses: actions/download-artifact@v4
+      if: ${{ matrix.project.kind == 'core' }}
+      with:
+        name: publishing-jars
+        path: staged
+    - if: ${{ matrix.project.kind == 'core' }}
+      uses: Kir-Antipov/mc-publish@v3.3
+      with:
+        modrinth-id: ${{ matrix.project.destinations.modrinth }}
+        modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+        files: ${{ format('staged/{0}/plugin.jar', matrix.project.id) }}
+        version: ${{ inputs.version }}
+        name: ${{ format('{0} {1}', matrix.project.name, inputs.version) }}
+        version-type: ${{ inputs.channel == 'snapshot' && 'alpha' || inputs.channel }}
+        game-versions: '>=1.20 <=26.2'
+        game-version-filter: releases
+        loaders: |-
+          paper
+          purpur
+          folia
+        java: '25'
+        retry-attempts: 1
+        modrinth-featured: false
+        modrinth-dependencies: ${{ matrix.project.kind != 'core' && 'ijC5dDkD(required)' || '' }}
+  extensions:
+    needs:
+    - validate
+    - core
+    if: ${{ always() && needs.validate.result == 'success' && inputs.publish && (needs.core.result == 'success' || needs.core.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        project: ${{ fromJSON(inputs.matrix) }}
+    steps:
+    - uses: actions/download-artifact@v4
+      if: ${{ matrix.project.kind != 'core' }}
+      with:
+        name: publishing-jars
+        path: staged
+    - if: ${{ matrix.project.kind != 'core' }}
+      uses: Kir-Antipov/mc-publish@v3.3
+      with:
+        modrinth-id: ${{ matrix.project.destinations.modrinth }}
+        modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+        files: ${{ format('staged/{0}/plugin.jar', matrix.project.id) }}
+        version: ${{ inputs.version }}
+        name: ${{ format('{0} {1}', matrix.project.name, inputs.version) }}
+        version-type: ${{ inputs.channel == 'snapshot' && 'alpha' || inputs.channel }}
+        game-versions: '>=1.20 <=26.2'
+        game-version-filter: releases
+        loaders: |-
+          paper
+          purpur
+          folia
+        java: '25'
+        retry-attempts: 1
+        modrinth-featured: false
+        modrinth-dependencies: ${{ matrix.project.kind != 'core' && 'ijC5dDkD(required)' || '' }}
