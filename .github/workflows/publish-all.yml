@@ -1,0 +1,105 @@
+name: Publish all
+'on':
+  workflow_dispatch:
+    inputs:
+      version:
+        type: string
+        required: true
+        description: Version identifier
+      publish:
+        type: boolean
+        default: false
+        description: Enable real uploads
+      channel:
+        type: string
+        default: snapshot
+        description: snapshot, alpha, beta or release
+      target:
+        type: string
+        default: all
+        description: all, core, compat, addon or exact module ID
+      platforms:
+        type: string
+        default: modrinth,hangar
+        description: 'Comma-separated platforms: modrinth,hangar,curseforge,voxel,mc-foundry,builtbybit,github'
+permissions:
+  contents: write
+jobs:
+  prepare:
+    uses: ./.github/workflows/prepare-publish.yml
+    with:
+      version: ${{ inputs.version }}
+      publish: ${{ inputs.publish }}
+      channel: ${{ inputs.channel }}
+      target: ${{ inputs.target }}
+    secrets: inherit
+  modrinth:
+    needs: prepare
+    if: ${{ contains(format(',{0},', inputs.platforms), ',modrinth,') }}
+    uses: ./.github/workflows/upload-modrinth.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit
+  hangar:
+    needs: prepare
+    if: ${{ contains(format(',{0},', inputs.platforms), ',hangar,') }}
+    uses: ./.github/workflows/upload-hangar.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit
+  curseforge:
+    needs: prepare
+    if: ${{ contains(format(',{0},', inputs.platforms), ',curseforge,') }}
+    uses: ./.github/workflows/upload-curseforge.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit
+  voxel:
+    needs: prepare
+    if: ${{ contains(format(',{0},', inputs.platforms), ',voxel,') }}
+    uses: ./.github/workflows/upload-voxel.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit
+  mc-foundry:
+    needs: prepare
+    if: ${{ contains(format(',{0},', inputs.platforms), ',mc-foundry,') }}
+    uses: ./.github/workflows/upload-mc-foundry.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit
+  builtbybit:
+    needs: prepare
+    if: ${{ contains(format(',{0},', inputs.platforms), ',builtbybit,') }}
+    uses: ./.github/workflows/upload-builtbybit.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit
+  github:
+    needs: prepare
+    if: ${{ contains(format(',{0},', inputs.platforms), ',github,') }}
+    uses: ./.github/workflows/upload-github.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit

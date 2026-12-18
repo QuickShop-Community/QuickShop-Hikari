@@ -1,0 +1,40 @@
+name: Publish curseforge
+'on':
+  workflow_dispatch:
+    inputs:
+      version:
+        type: string
+        required: true
+        description: Version identifier
+      publish:
+        type: boolean
+        default: false
+        description: Enable real uploads
+      channel:
+        type: string
+        default: snapshot
+        description: snapshot, alpha, beta or release
+      target:
+        type: string
+        default: all
+        description: all, core, compat, addon or exact module ID
+permissions:
+  contents: read
+jobs:
+  prepare:
+    uses: ./.github/workflows/prepare-publish.yml
+    with:
+      version: ${{ inputs.version }}
+      publish: ${{ inputs.publish }}
+      channel: ${{ inputs.channel }}
+      target: ${{ inputs.target }}
+    secrets: inherit
+  upload:
+    needs: prepare
+    uses: ./.github/workflows/upload-curseforge.yml
+    with:
+      matrix: ${{ needs.prepare.outputs.matrix }}
+      version: ${{ needs.prepare.outputs.version }}
+      channel: ${{ inputs.channel }}
+      publish: ${{ inputs.publish }}
+    secrets: inherit

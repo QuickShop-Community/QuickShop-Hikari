@@ -1,0 +1,642 @@
+[
+  {
+    "id": "core",
+    "kind": "core",
+    "name": "QuickShop-Hikari",
+    "slug": "quickshop-hikari",
+    "path": "quickshop-bukkit",
+    "pattern": "QuickShop-Hikari-*.jar",
+    "destinations": {
+      "modrinth": "ijC5dDkD",
+      "hangar": "QuickShop-Hikari",
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-bentobox",
+    "kind": "compat",
+    "name": "QuickShop-Hikari bentobox Compatibility",
+    "slug": "quickshop-hikari-compat-bentobox",
+    "path": "compatibility/bentobox",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "J0WuUSKs",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-bolt",
+    "kind": "compat",
+    "name": "QuickShop-Hikari bolt Compatibility",
+    "slug": "quickshop-hikari-compat-bolt",
+    "path": "compatibility/bolt",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "B6rYQ50E",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-bungeecord",
+    "kind": "compat",
+    "name": "QuickShop-Hikari bungeecord Compatibility",
+    "slug": "quickshop-hikari-compat-bungeecord",
+    "path": "compatibility/bungeecord",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "NyHevGvu",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-bungeecord-geyser",
+    "kind": "compat",
+    "name": "QuickShop-Hikari bungeecord-geyser Compatibility",
+    "slug": "quickshop-hikari-compat-bungeecord-geyser",
+    "path": "compatibility/bungeecord-geyser",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "5KMFjdcG",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-chestprotect",
+    "kind": "compat",
+    "name": "QuickShop-Hikari chestprotect Compatibility",
+    "slug": "quickshop-hikari-compat-chestprotect",
+    "path": "compatibility/chestprotect",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "nP2Lz40f",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-clearlag",
+    "kind": "compat",
+    "name": "QuickShop-Hikari clearlag Compatibility",
+    "slug": "quickshop-hikari-compat-clearlag",
+    "path": "compatibility/clearlag",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "NuVt3G0B",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-craftengine",
+    "kind": "compat",
+    "name": "QuickShop-Hikari craftengine Compatibility",
+    "slug": "quickshop-hikari-compat-craftengine",
+    "path": "compatibility/craftengine",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "1vAAwupy",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-dominion",
+    "kind": "compat",
+    "name": "QuickShop-Hikari dominion Compatibility",
+    "slug": "quickshop-hikari-compat-dominion",
+    "path": "compatibility/dominion",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "xpfYpDV8",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-ecoenchants",
+    "kind": "compat",
+    "name": "QuickShop-Hikari ecoenchants Compatibility",
+    "slug": "quickshop-hikari-compat-ecoenchants",
+    "path": "compatibility/ecoenchants",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "JLzUQdW",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-elitemobs",
+    "kind": "compat",
+    "name": "QuickShop-Hikari elitemobs Compatibility",
+    "slug": "quickshop-hikari-compat-elitemobs",
+    "path": "compatibility/elitemobs",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "QZXnxS0p",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-griefprevention",
+    "kind": "compat",
+    "name": "QuickShop-Hikari griefprevention Compatibility",
+    "slug": "quickshop-hikari-compat-griefprevention",
+    "path": "compatibility/griefprevention",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "nf4tSx35",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-husktowns",
+    "kind": "compat",
+    "name": "QuickShop-Hikari husktowns Compatibility",
+    "slug": "quickshop-hikari-compat-husktowns",
+    "path": "compatibility/husktowns",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "KNXUtM1w",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-itemsadder",
+    "kind": "compat",
+    "name": "QuickShop-Hikari itemsadder Compatibility",
+    "slug": "quickshop-hikari-compat-itemsadder",
+    "path": "compatibility/itemsadder",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "rcruq5xP",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-lands",
+    "kind": "compat",
+    "name": "QuickShop-Hikari lands Compatibility",
+    "slug": "quickshop-hikari-compat-lands",
+    "path": "compatibility/lands",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "mcWMhOcp",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-matcherplus",
+    "kind": "compat",
+    "name": "QuickShop-Hikari matcherplus Compatibility",
+    "slug": "quickshop-hikari-compat-matcherplus",
+    "path": "compatibility/matcherplus",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "F5vq8sIA",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-openinv",
+    "kind": "compat",
+    "name": "QuickShop-Hikari openinv Compatibility",
+    "slug": "quickshop-hikari-compat-openinv",
+    "path": "compatibility/openinv",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "TmlvhwJ9",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-plotsquared",
+    "kind": "compat",
+    "name": "QuickShop-Hikari plotsquared Compatibility",
+    "slug": "quickshop-hikari-compat-plotsquared",
+    "path": "compatibility/plotsquared",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "dvj7pSft",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-reforges",
+    "kind": "compat",
+    "name": "QuickShop-Hikari reforges Compatibility",
+    "slug": "quickshop-hikari-compat-reforges",
+    "path": "compatibility/reforges",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "Q9xEWBEY",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-residence",
+    "kind": "compat",
+    "name": "QuickShop-Hikari residence Compatibility",
+    "slug": "quickshop-hikari-compat-residence",
+    "path": "compatibility/residence",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "H0TS2N2V",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-simpleclaimsystem",
+    "kind": "compat",
+    "name": "QuickShop-Hikari simpleclaimsystem Compatibility",
+    "slug": "quickshop-hikari-compat-simpleclaimsystem",
+    "path": "compatibility/simpleclaimsystem",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "3Bwq1Ino",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-slimefun",
+    "kind": "compat",
+    "name": "QuickShop-Hikari slimefun Compatibility",
+    "slug": "quickshop-hikari-compat-slimefun",
+    "path": "compatibility/slimefun",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "ISPtTmkJ",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-superiorskyblock",
+    "kind": "compat",
+    "name": "QuickShop-Hikari superiorskyblock Compatibility",
+    "slug": "quickshop-hikari-compat-superiorskyblock",
+    "path": "compatibility/superiorskyblock",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "E5WbiIen",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-towny",
+    "kind": "compat",
+    "name": "QuickShop-Hikari towny Compatibility",
+    "slug": "quickshop-hikari-compat-towny",
+    "path": "compatibility/towny",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "3h3DcDEK",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-velocity",
+    "kind": "compat",
+    "name": "QuickShop-Hikari velocity Compatibility",
+    "slug": "quickshop-hikari-compat-velocity",
+    "path": "compatibility/velocity",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "tceIGFMP",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "compat-worldguard",
+    "kind": "compat",
+    "name": "QuickShop-Hikari worldguard Compatibility",
+    "slug": "quickshop-hikari-compat-worldguard",
+    "path": "compatibility/worldguard",
+    "pattern": "Compat*.jar",
+    "destinations": {
+      "modrinth": "JeErvlEF",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-bluemap",
+    "kind": "addon",
+    "name": "QuickShop-Hikari bluemap Addon",
+    "slug": "quickshop-hikari-addon-bluemap",
+    "path": "addon/bluemap",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "80e1WYTU",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-discordsrv",
+    "kind": "addon",
+    "name": "QuickShop-Hikari discordsrv Addon",
+    "slug": "quickshop-hikari-addon-discordsrv",
+    "path": "addon/discordsrv",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "7bHzUe89",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-discount",
+    "kind": "addon",
+    "name": "QuickShop-Hikari discount Addon",
+    "slug": "quickshop-hikari-addon-discount",
+    "path": "addon/discount",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "7531bsjU",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-displaycontrol",
+    "kind": "addon",
+    "name": "QuickShop-Hikari displaycontrol Addon",
+    "slug": "quickshop-hikari-addon-displaycontrol",
+    "path": "addon/displaycontrol",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "iLDiQAXv",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-dyesigns",
+    "kind": "addon",
+    "name": "QuickShop-Hikari dyesigns Addon",
+    "slug": "quickshop-hikari-addon-dyesigns",
+    "path": "addon/dyesigns",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "2IdTNt6d",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-dynmap",
+    "kind": "addon",
+    "name": "QuickShop-Hikari dynmap Addon",
+    "slug": "quickshop-hikari-addon-dynmap",
+    "path": "addon/dynmap",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "5Y1H1FPk",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-limited",
+    "kind": "addon",
+    "name": "QuickShop-Hikari limited Addon",
+    "slug": "quickshop-hikari-addon-limited",
+    "path": "addon/limited",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "NBks3H7r",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-list",
+    "kind": "addon",
+    "name": "QuickShop-Hikari list Addon",
+    "slug": "quickshop-hikari-addon-list",
+    "path": "addon/list",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "J25up3Hd",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-pl3xmap",
+    "kind": "addon",
+    "name": "QuickShop-Hikari pl3xmap Addon",
+    "slug": "quickshop-hikari-addon-pl3xmap",
+    "path": "addon/pl3xmap",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "509zikjM",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-plan",
+    "kind": "addon",
+    "name": "QuickShop-Hikari plan Addon",
+    "slug": "quickshop-hikari-addon-plan",
+    "path": "addon/plan",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "hwwUeYBr",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-quests",
+    "kind": "addon",
+    "name": "QuickShop-Hikari quests Addon",
+    "slug": "quickshop-hikari-addon-quests",
+    "path": "addon/quests",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": null,
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-reremake-migrator",
+    "kind": "addon",
+    "name": "QuickShop-Hikari reremake-migrator Addon",
+    "slug": "quickshop-hikari-addon-reremake-migrator",
+    "path": "addon/reremake-migrator",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "3oMB1IUa",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-shopitemonly",
+    "kind": "addon",
+    "name": "QuickShop-Hikari shopitemonly Addon",
+    "slug": "quickshop-hikari-addon-shopitemonly",
+    "path": "addon/shopitemonly",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "9H3ceyb9",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  },
+  {
+    "id": "addon-squaremap",
+    "kind": "addon",
+    "name": "QuickShop-Hikari squaremap Addon",
+    "slug": "quickshop-hikari-addon-squaremap",
+    "path": "addon/squaremap",
+    "pattern": "Addon*.jar",
+    "destinations": {
+      "modrinth": "XHm2z7ly",
+      "hangar": null,
+      "curseforge": null,
+      "voxel": null,
+      "mc-foundry": null,
+      "builtbybit": null
+    }
+  }
+]
