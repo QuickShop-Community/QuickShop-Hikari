@@ -69,10 +69,7 @@ jobs:
         changelog-file: ${{ inputs.changelog_file }}
         game-versions: '>=1.20 <=26.4'
         game-version-filter: releases
-        loaders: |-
-          paper
-          purpur
-          folia
+        loaders: ${{ matrix.project.loaders }}
         java: '25'
         retry-attempts: 1
         modrinth-featured: false
@@ -108,10 +105,7 @@ jobs:
         changelog-file: ${{ inputs.changelog_file }}
         game-versions: '>=1.20 <=26.4'
         game-version-filter: releases
-        loaders: |-
-          paper
-          purpur
-          folia
+        loaders: ${{ matrix.project.loaders }}
         java: '25'
         retry-attempts: 1
         modrinth-featured: false
