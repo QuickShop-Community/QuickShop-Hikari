@@ -14,7 +14,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -35,7 +35,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -56,7 +56,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -77,7 +77,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "bungeecord"
     ]
   },
@@ -96,7 +96,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "bungeecord"
     ]
   },
@@ -115,7 +115,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -136,7 +136,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -157,7 +157,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -178,7 +178,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -199,7 +199,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -220,7 +220,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -241,7 +241,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -262,7 +262,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -283,7 +283,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -304,7 +304,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -325,7 +325,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -346,7 +346,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -367,7 +367,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -388,7 +388,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -409,7 +409,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -430,7 +430,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -451,7 +451,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -472,7 +472,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -493,7 +493,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -514,7 +514,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "velocity"
     ]
   },
@@ -533,7 +533,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -554,7 +554,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -575,7 +575,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -596,7 +596,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -617,7 +617,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -638,7 +638,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -659,7 +659,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -680,7 +680,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -701,7 +701,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -722,7 +722,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -743,7 +743,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -764,7 +764,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -785,7 +785,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
@@ -806,7 +806,7 @@
       "mc-foundry": null,
       "builtbybit": null
     },
-    "modrinth_loaders": [
+    "loaders": [
       "paper",
       "purpur",
       "folia"
