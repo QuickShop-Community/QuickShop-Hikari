@@ -90,6 +90,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#isVirtualDisplaySupports()" tabindex="0">isVirtualDisplaySupports()</a></li>
 <li><a href="#isNewNmsName()" tabindex="0">isNewNmsName()</a></li>
 <li><a href="#isNewPotionAPI()" tabindex="0">isNewPotionAPI()</a></li>
+<li><a href="#getHighestSupportedVersion()" tabindex="0">getHighestSupportedVersion()</a></li>
+<li><a href="#getHighestSupportedMinecraftVersion()" tabindex="0">getHighestSupportedMinecraftVersion()</a></li>
 </ol>
 </li>
 </ol>
@@ -196,6 +198,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#get(java.lang.String,java.util.function.Consumer)" class="member-name-link">get</a><wbr>(@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;nmsVersion,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;fallback)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getHighestSupportedMinecraftVersion()" class="member-name-link">getHighestSupportedMinecraftVersion</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Gets the highest supported Minecraft version string.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @NotNull <a href="GameVersion.html" title="enum class in com.ghostchu.quickshop.api">GameVersion</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getHighestSupportedVersion()" class="member-name-link">getHighestSupportedVersion</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Gets the highest Minecraft game version supported by QuickShop.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMcVersion()" class="member-name-link">getMcVersion</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -508,6 +520,34 @@ not permitted.)</div>
 <h3>isNewPotionAPI</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/ghostchu/quickshop/api/GameVersion.html#line-134">isNewPotionAPI</a></span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHighestSupportedVersion()">
+<h3>getHighestSupportedVersion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@NotNull
+</span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NotNull <a href="GameVersion.html" title="enum class in com.ghostchu.quickshop.api">GameVersion</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/ghostchu/quickshop/api/GameVersion.html#line-144">getHighestSupportedVersion</a></span>()</div>
+<div class="block">Gets the highest Minecraft game version supported by QuickShop.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The highest supported game version, or UNKNOWN if none are supported.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHighestSupportedMinecraftVersion()">
+<h3>getHighestSupportedMinecraftVersion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@NotNull
+</span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@NotNull <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name"><a href="../../../../src-html/com/ghostchu/quickshop/api/GameVersion.html#line-165">getHighestSupportedMinecraftVersion</a></span>()</div>
+<div class="block">Gets the highest supported Minecraft version string.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The highest supported Minecraft version, or "UNKNOWN".</dd>
+</dl>
 </div>
 </section>
 </li>

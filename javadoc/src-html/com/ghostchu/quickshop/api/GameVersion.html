@@ -148,7 +148,42 @@
 <span class="source-line-no">135</span><span id="line-135"></span>
 <span class="source-line-no">136</span><span id="line-136">    return this.newPotionAPI;</span>
 <span class="source-line-no">137</span><span id="line-137">  }</span>
-<span class="source-line-no">138</span><span id="line-138">}</span>
+<span class="source-line-no">138</span><span id="line-138"></span>
+<span class="source-line-no">139</span><span id="line-139">  /**</span>
+<span class="source-line-no">140</span><span id="line-140">   * Gets the highest Minecraft game version supported by QuickShop.</span>
+<span class="source-line-no">141</span><span id="line-141">   *</span>
+<span class="source-line-no">142</span><span id="line-142">   * @return The highest supported game version, or UNKNOWN if none are supported.</span>
+<span class="source-line-no">143</span><span id="line-143">   */</span>
+<span class="source-line-no">144</span><span id="line-144">  @NotNull</span>
+<span class="source-line-no">145</span><span id="line-145">  public static GameVersion getHighestSupportedVersion() {</span>
+<span class="source-line-no">146</span><span id="line-146"></span>
+<span class="source-line-no">147</span><span id="line-147">    final GameVersion[] versions = GameVersion.values();</span>
+<span class="source-line-no">148</span><span id="line-148"></span>
+<span class="source-line-no">149</span><span id="line-149">    for (int i = versions.length - 1; i &gt;= 0; i--) {</span>
+<span class="source-line-no">150</span><span id="line-150">      final GameVersion version = versions[i];</span>
+<span class="source-line-no">151</span><span id="line-151"></span>
+<span class="source-line-no">152</span><span id="line-152">      if (version != UNKNOWN &amp;&amp; version.isCoreSupports()) {</span>
+<span class="source-line-no">153</span><span id="line-153">        return version;</span>
+<span class="source-line-no">154</span><span id="line-154">      }</span>
+<span class="source-line-no">155</span><span id="line-155">    }</span>
+<span class="source-line-no">156</span><span id="line-156"></span>
+<span class="source-line-no">157</span><span id="line-157">    return UNKNOWN;</span>
+<span class="source-line-no">158</span><span id="line-158">  }</span>
+<span class="source-line-no">159</span><span id="line-159"></span>
+<span class="source-line-no">160</span><span id="line-160">  /**</span>
+<span class="source-line-no">161</span><span id="line-161">   * Gets the highest supported Minecraft version string.</span>
+<span class="source-line-no">162</span><span id="line-162">   *</span>
+<span class="source-line-no">163</span><span id="line-163">   * @return The highest supported Minecraft version, or "UNKNOWN".</span>
+<span class="source-line-no">164</span><span id="line-164">   */</span>
+<span class="source-line-no">165</span><span id="line-165">  @NotNull</span>
+<span class="source-line-no">166</span><span id="line-166">  public static String getHighestSupportedMinecraftVersion() {</span>
+<span class="source-line-no">167</span><span id="line-167"></span>
+<span class="source-line-no">168</span><span id="line-168">    final GameVersion version = getHighestSupportedVersion();</span>
+<span class="source-line-no">169</span><span id="line-169">    final String[] versions = version.getMcVersion();</span>
+<span class="source-line-no">170</span><span id="line-170"></span>
+<span class="source-line-no">171</span><span id="line-171">    return versions.length == 0 ? "UNKNOWN" : versions[versions.length - 1];</span>
+<span class="source-line-no">172</span><span id="line-172">  }</span>
+<span class="source-line-no">173</span><span id="line-173">}</span>
 
 
 
