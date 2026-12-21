@@ -67,7 +67,7 @@ jobs:
         name: ${{ format('{0} {1}', matrix.project.name, inputs.version) }}
         version-type: ${{ inputs.channel == 'snapshot' && 'alpha' || inputs.channel }}
         changelog-file: ${{ inputs.changelog_file }}
-        game-versions: '>=1.20 <=26.4'
+        game-versions: '>=1.20 <=26.4.1'
         game-version-filter: releases
         loaders: ${{ join(matrix.project.loaders, ',') }}
         java: '25'
@@ -103,7 +103,7 @@ jobs:
         name: ${{ format('{0} {1}', matrix.project.name, inputs.version) }}
         version-type: ${{ inputs.channel == 'snapshot' && 'alpha' || inputs.channel }}
         changelog-file: ${{ inputs.changelog_file }}
-        game-versions: '>=1.20 <=26.4'
+        game-versions: '>=1.20 <=26.4.1'
         game-version-filter: releases
         loaders: ${{ join(matrix.project.loaders, ',') }}
         java: '25'
