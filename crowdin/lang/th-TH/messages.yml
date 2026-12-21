@@ -1075,35 +1075,7 @@ addon:
           }
         }
       out-of-stock: |
-        {
-            "embed":
-                {
-                    "title": ":mailbox_with_no_mail: Your shop has run out of stock",
-                    "description": "Your shop inventory is empty now!\\nYou need to refill the shop container with items to continue selling items!",
-                    "color": 16065893,
-                    "author": {
-                        "name": "QuickShop-Hikari",
-                        "icon_url": ""
-                    },
-                    "thumbnail": {
-                        "url": ""
-                    },
-                    "image": {
-                        "url": ""
-                    },
-                    "footer": {
-                        "text": "QuickShop-Hikari Discord Notification",
-                        "icon_url": ""
-                    },
-                    "fields": [
-                        {
-                            "name": "Shop",
-                            "value": "%%shop.display-name%%",
-                            "inline": false
-                        }
-                    ]
-                }
-        }
+                                
       mod-shop-created: |
         {
           "embed": {
