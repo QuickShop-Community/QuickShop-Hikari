@@ -820,7 +820,8 @@ public class QuickShop implements QuickShopAPI, Reloadable {
       logger.warn("supported by this version of QuickShop-Hikari.");
       logger.warn("");
       logger.warn("Current Minecraft Version: {}", Bukkit.getMinecraftVersion());
-      logger.warn("Highest Supported Version: {}", GameVersion.getHighestSupportedMinecraftVersion());
+      logger.warn(
+          "Highest Supported Version: {}", GameVersion.getHighestSupportedMinecraftVersion());
       logger.warn("");
       logger.warn("Display logic is falling back to the last known working");
       logger.warn("implementation for compatibility.");
