@@ -124,7 +124,7 @@ tags:
   avoid:
     added: "<green>Bu mağaza kaçınılması gerekenler listenize eklendi."
     removed: "<green>Bu mağaza kaçınılması gerekenler listenizden çıkarıldı."
-    unable: "<red>Unable to toggle avoid on this shop."
+    unable: "<red>Bu mağaza için kaçınma seçeneği etkinleştirilemiyor."
     none: "<red>Kaçındığınız mağaza yok."
     label: "<yellow>Kaçın"
   favorite:
@@ -143,7 +143,7 @@ tags:
     title-avoided-shops: "<green>Avoided shops</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
     title-favorited-shops: "<green>Favori mağazalar</green> <gray>(Toplam<yellow>{0}</yellow>)</gray>"
     title-watched-shops: "<green>Takip edilen mağazalar</green> <gray>(Toplam <yellow>{0}</yellow>)</gray>"
-    list-player-shops-title: "<green>Your tagged shops</green> <gray>(<yellow>{0}</yellow> shops, <yellow>{1}</yellow> tags)</gray>"
+    list-player-shops-title: "<green>Etiketlediğiniz mağazalar</green> <gray>(<yellow>{0}</yellow> mağaza, <yellow>{1}</yellow> etiket)</gray>"
     list-player-shop-title: "<green>Shop tags</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
     list-tag-title: "<green>Tag <aqua>{0}</aqua> usage</green> <gray>(<yellow>{1}</yellow> shops)</gray>"
     shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>View all tags on this shop\">View {10} tags</hover></click>]</light_purple>"
@@ -151,7 +151,7 @@ tags:
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>Teleport to this shop\">Teleport</hover></click>]</light_purple>"
     added: "<green>Added tag <aqua>{0}</aqua> to this shop."
     duplicate: "<red>This shop already has tag <aqua>{0}</aqua>."
-    failed-add: "<red>An error occurred while adding tag <aqua>{0}</aqua> to this shop."
+    failed-add: "<red>Bu mağazaya <aqua>{0}</aqua> etiketi eklenirken bir hata oluştu."
     failed-remove: "<red>An error occurred while removing tag <aqua>{0}</aqua> from this shop."
     removed: "<green>Removed tag <aqua>{0}</aqua> from this shop."
     does-not-exist: "<red>This shop does not have tag <aqua>{0}</aqua>."
@@ -195,7 +195,7 @@ currency-not-exists: <red>Ayarlamak istediğiniz para birimi bulunamadı. Belki 
 no-nearby-shop: <red>Yakınlarda {0} ile uyuşan market yok.
 translation-author: 'Ghost_chu, Andre_601, catzalli'
 integrations-check-failed-trade: <red>{0} entegrasyonu market ticaretini reddetti
-shop-transaction-failed: "<red>Sorry, but an internal error occurred while processing your purchase. The purchase has been cancelled and any other operations have been rolled back. Reason: {0}"
+shop-transaction-failed: "<red>Üzgünüz, ancak satın alma işleminiz işlenirken bir dahili hata oluştu. Satın alma işlemi iptal edildi ve diğer tüm işlemler geri alındı. Nedeni: {0}"
 success-change-owner-to-server: <green>Market sahibi başarıyla Sunucu yapıldı.
 shop-name-not-found: <red>The shop named <yellow>{0} <red>not exists.
 shop-name-too-long: <red>Bu isim çok uzun (maks. {0} uzunluğunda olmalı), başka bir tane seçin!
@@ -351,7 +351,7 @@ translation-contributors: 'Katkıda Bulunanlar: Timtower, Netherfoam, KaiNoMood,
 empty-success: <green>Market boşaltma başarılı
 taxaccount-set: <green>Bu dükkanın vergi hesabı <yellow>{0} olarak ayarlandı
 support-disable-reason:
-  hot-reload: <yellow>Unsupported hot reloaded, restart the server and check again.
+  hot-reload: <yellow>hot-reload desteklenmiyor. Sunucuyu yeniden başlatın ve tekrar kontrol edin.
   outdated: <yellow>This version of QuickShop already outdated, up-to-date before requesting support!
   bad-hosts: |-
     <yellow>This server HOSTS has been modified and QuickShop some functions require connect to Mojang API correctly. Fix the HOSTS before asking support, Windows at C:\windows\system32\drivers\etc\hosts, Linux at /etc/hosts.
@@ -404,7 +404,7 @@ backup-failed: Veri tabanı yedeklenemedi. Detaylar için konsolu kontrol edin.
 shop-staff-cleared: <green>Başarıyla marketinizin bütün personelleri kadırıldı.
 price-too-high: <red>Market fiyatı çok yüksek! {0} fiyatından yüksek bir tane oluşturamazsınız.
 plugin-cancelled: '<red>Operation cancelled, Reason: {0}'
-player-sold-to-your-store: <green>{0} sold {1} {2} to your shop for {3}.
+player-sold-to-your-store: <green>{0}, dükkânınıza {3} karşılığında {1} {2} sattı.
 shop-out-of-stock: <dark_purple>{0}, {1}, {2} koordinatlarındaki marketinde {3} tükendi!
 how-many-buy: <green>Sohbete kaç tane <aqua>Satın almak<green> istediğinizi yazın. <yellow>{0}<green> tane alabilirsiniz. Hepsini satın almak için <aqua>{1}<green> yazın.
 language-info-panel:
@@ -445,8 +445,8 @@ controlpanel:
   remove-hover: <yellow>Bu marketi kaldırmak için tıkla.
   toggledisplay-hover: <yellow>Mağazanın hologramının durumunu değiştir
   refill: '<green>Doldur: Eşyaları doldur <yellow>[<light_purple><bold>DOLDUR<yellow>]'
-  inventory: '<green>Inventory: </green><yellow>[<bold><light_purple>View Inventory</light_purple></bold>]'
-  inventory-hover: <yellow>Open the shop's inventory.
+  inventory: '<green>Envanter: </green><yellow>[<bold><light_purple>Envanteri Görüntüle</light_purple></bold>]'
+  inventory-hover: <yellow>Mağazanın envanterini aç.
   freeze-hover: <yellow>Marketin dondurulma durumunu değiştir.
   lock-hover: <yellow>Marketin kilit korumasını aktif/deaktif et.
   item-hover: <yellow>Market öğesini değiştirmek için tıkla
@@ -680,7 +680,7 @@ debug:
   sql-exception: <red>An error occurred while executing the SQL query, check the Console for details!
   sql-disabled: '<red>For security reason, SQL queries are disabled in this server, If you really need this feature, you can add the following flag to startup arguments: <aqua>{0}</aqua> with `true` value to enable it.'
   force-shop-reload: <yellow>Forcing reload all loaded shops...
-  force-shop-reload-complete: <green>Forced <aqua>{0}</aqua> shops to be reloaded.
+  force-shop-reload-complete: <green><aqua>{0}</aqua> mağazalarının yeniden yüklenmesi sağlandı.
   force-shop-loader-reload: <yellow>Forcing shop-loader reloading...
   force-shop-loader-reload-unloading-shops: <yellow>Unloading <aqua>{0}</aqua> loaded shops...
   force-shop-loader-reload-unloading-shops-from-memory: <yellow>Removing <aqua>{0}</aqua> shops from memory...
@@ -698,7 +698,7 @@ debug:
   update-player-shops-task-started: <gold>The tasks has been started, please wait for it to complete.
   item-info-store-as-string: "<green>The store you looking at: <gold>{0}</gold> Hash: <white>{1}</white>"
   item-info-hand-as-string: "<green>The item in your hand: <gold>{0}</gold> Hash: <white>{1}</white>"
-  item-matching-result: "<green>Hand2Store: <aqua>{0}</aqua>, Store2Hand: <aqua>{1}</aqua>"
+  item-matching-result: "<green>Elden Depoya: <aqua>{0}</aqua>, Depodan Ele: <aqua>{1}</aqua>"
   hikari-cp-size-tweak: "<green>HikariCP MaximumPoolSize and MinimumIdle was set to <white>{0}</white>"
   hikari-cp-testing: "<green>Please wait, testing HikariCP connection..."
   hikari-cp-working: "<green>Pass! HikariCP working well!"
@@ -717,7 +717,7 @@ debug:
   property-removed: "<green>Removed property key <white>{0}</white>"
   property-changed: "<green>Property key <white>{0}</white> was changed from <white>{1}</white> to <white>{2}</white>"
   marked-as-dirty: "<green>Marked all stores as dirty status, they will be force save in next auto-save task. (Restart the server to force execute store saving task)"
-  display-removed: "<green>Successfully removed <yellow>{0}</yellow> QuickShop display items/entities from the worlds."
+  display-removed: "<green><yellow>{0}</yellow> QuickShop vitrin öğesi/varlığı dünyalardan başarıyla kaldırıldı.</green>"
 database:
   scanning: <green>Scanning the isolated data in QuickShop databases, the database load may increase in scan progress, this might need a while...
   scanning-async: <yellow>Scanning the isolated data in QuickShop databases on async task thread, the database load may increase in scan progress, this might need a while, try again later.
@@ -740,15 +740,15 @@ database:
   trim-start: <green>Database trim started, please wait...
   trim-exception: <red>Database trim failed, an exception raised during database trimming, check the server console.
   generated-at: '<yellow>Generated at: <gold>{0}</gold>'
-  purge-date: <red>You must given a date.
+  purge-date: <red>Bir tarih belirtmelisiniz.
   purge-warning: <yellow>Bu işlem, mağaza oluşturma/değiştirme/silme, satın alma, işlem ve sistem günlükleri dahil olmak üzere veritabanınızda depolanan geçmişi temizleyecektir. Bu verileri silmek disk alanını boşaltabilir, ancak tüm geçmiş ölçümleri kaybolur ve ölçümlere bağlı diğer eklentiler çalışmayı durdurur. Bu işlemi yürütmeye devam etmek için '/quickshop database purgelogs \<before-days> Onaylamak'
   purge-task-created: <green>Task created! Database are silent purging history records in background.
   purge-done-with-line: <green>Purge task completed, total <gold>{0}</gold> lines purged from database.
-  purge-done-with-error: <red>Purge task failed, check the server console for details.
+  purge-done-with-error: <red>Temizleme görevi başarısız oldu; ayrıntılar için sunucu konsolunu kontrol edin.
   purge-players-cache: <yellow>Please wait, purging players caches...
   purge-players-completed: |-
     <green>Successfully purged {0} players caches from both memory and database.<newline><aqua>Note: You server performance may impact by this operation.
-  purge-players-error: <red>Failed to purge players caches, please check the server console.
+  purge-players-error: <red>Oyuncuların önbellekleri temizlenemedi; lütfen sunucu konsolunu kontrol edin.
   suggestion:
     trim: <yellow>This database require a isolated data trim, execute command <aqua>/qs database trim</aqua> to trim the database.
 always-counting-removal-early-warning: <red>Always Counting feature is scheduled for removal, you shouldn't use it anymore and will stop work in future.
@@ -789,7 +789,7 @@ benefit-query-list: <yellow> - </yellow><white>Player <gold>{0}</gold>, Benefit 
 batch-operations-based-on-tags-no-failure: <green>Successfully batch processed <yellow>{0}</yellow> shops.
 batch-operations-based-on-tags-have-failure: <yellow>Total <yellow>{0}</yellow> shops in batch processing successfully completed, but <red>{1}</red> requests not completed.
 batch-operations-based-on-tags-have-failure-with-reason: '<yellow>Total <yellow>{0}</yellow> shops in batch processing successfully completed, but <red>{1}</red> requests not completed. Reason: <gold>{2}</gold>'
-batch-operations-based-on-tags-have-failure-error-messages-may-appears-above: <gray>The error messages will send to you above this message in the chat.
+batch-operations-based-on-tags-have-failure-error-messages-may-appears-above: <gray>Hata mesajları, sohbet penceresinde bu mesajın üstüne gönderilecektir.
 addon:
   towny:
     commands:
