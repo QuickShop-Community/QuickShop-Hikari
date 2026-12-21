@@ -135,4 +135,39 @@ public enum GameVersion {
 
     return this.newPotionAPI;
   }
+
+  /**
+   * Gets the highest Minecraft game version supported by QuickShop.
+   *
+   * @return The highest supported game version, or UNKNOWN if none are supported.
+   */
+  @NotNull
+  public static GameVersion getHighestSupportedVersion() {
+
+    final GameVersion[] versions = GameVersion.values();
+
+    for (int i = versions.length - 1; i >= 0; i--) {
+      final GameVersion version = versions[i];
+
+      if (version != UNKNOWN && version.isCoreSupports()) {
+        return version;
+      }
+    }
+
+    return UNKNOWN;
+  }
+
+  /**
+   * Gets the highest supported Minecraft version string.
+   *
+   * @return The highest supported Minecraft version, or "UNKNOWN".
+   */
+  @NotNull
+  public static String getHighestSupportedMinecraftVersion() {
+
+    final GameVersion version = getHighestSupportedVersion();
+    final String[] versions = version.getMcVersion();
+
+    return versions.length == 0 ? "UNKNOWN" : versions[versions.length - 1];
+  }
 }
