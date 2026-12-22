@@ -147,12 +147,12 @@ tags:
     list-player-shop-title: "<green>Mağaza etiketleri</green> <gray>(Toplam <yellow>{0}</yellow>)</gray>"
     list-tag-title: "<green>Etiket <aqua>{0}</aqua> kullanımı</green> <gray>(<yellow>{1}</yellow> mağaza)</gray>"
     shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Fiyat <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Bu dükkândaki tüm etiketleri görüntüle\">{10} etiketi görüntüle</hover></click>]</light_purple>"
-    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove Tag</hover></click>]</red>"
+    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Fiyat <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Bu etiketi bu dükkândan kaldır\">Etiketi Kaldır</hover></click>]</red>"
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>Teleport to this shop\">Teleport</hover></click>]</light_purple>"
     added: "<green>Added tag <aqua>{0}</aqua> to this shop."
     duplicate: "<red>This shop already has tag <aqua>{0}</aqua>."
     failed-add: "<red>Bu mağazaya <aqua>{0}</aqua> etiketi eklenirken bir hata oluştu."
-    failed-remove: "<red>An error occurred while removing tag <aqua>{0}</aqua> from this shop."
+    failed-remove: "<red>Bu mağazadan <aqua>{0}</aqua> etiketi kaldırılırken bir hata oluştu."
     removed: "<green>Removed tag <aqua>{0}</aqua> from this shop."
     does-not-exist: "<red>This shop does not have tag <aqua>{0}</aqua>."
     cleared: "<green>Cleared all tags from this shop."
@@ -832,7 +832,7 @@ addon:
     no-plot-whitelist-creation: <red>You cannot create shop outside of Plot.
     no-plot-whitelist-trade: <red>You cannot purchase shop outside of Plot.
     creation-denied: <red>Bu arsada market oluşturma izniniz yok.
-    trade-denied: <red>You don't have permission to purchase shops in this Plot.
+    trade-denied: <red>Bu Arsada dükkân satın alma iznin yok.
     flag:
       create: QuickShop-Hikari mağazaları oluştur
       trade: QuickShop-Hikari dükkânlarını satın al
@@ -841,11 +841,11 @@ addon:
     owner-member-create-only: <red>Sadece ada sahibi veya üyesi orada dükkan oluşturabilir.
   fabledskyblock:
     owner-create-only: <red>Sadece ada sahibi orada dükkân açabilir.
-    owner-member-create-only: <red>Only island owner or member can create shop there.
+    owner-member-create-only: <red>Orada yalnızca ada sahibi veya üyesi dükkân açabilir.
   worldguard:
     creation-flag-test-failed: <red>Bu WorldGuard bölgesinde market oluşturma izniniz yok.
     trade-flag-test-failed: <red>Bu WorldGuard bölgesinde takas izniniz yok.
-    reached-per-region-amount-limit: "<red>You have reached the maximum amount of shops in this region."
+    reached-per-region-amount-limit: "<red>Bu bölgedeki maksimum mağaza sayısına ulaştın."
   discord:
     __to_translators: 'To translators: `addon.discord.discord-messages` use a special variable in strings, %%LANG_KEY%% instead of QuickShop''s style {LANG_INDEX}, do not translate anything inside double ''%'' section. BUT for any other section texts, it respect the normal QuickShop Text System syntax ({0},{1} etc.) This may be difficult to understand because two different variable forms are used in the same program at the same time, but trust me, it is reasonable. (you don''t need translate this string, it''s a comment)'
     __to_users: QuickShop Metin Sistemi gibi, Discord eklentisi de kullanıcının dilini otomatik olarak algılayacak ve Discord mesajlarını kullanıcının dilinde gönderecek. Bunun için QuickShop-Hikari’nin dil sistemi ayarlarını takip edecek.
