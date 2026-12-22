@@ -140,7 +140,7 @@ tags:
     none: "<red>Hiçbir herhangi bir mağazayı takip etmiyorsun."
     label: "<yellow>İzleniyor"
   tag:
-    title-avoided-shops: "<green>Avoided shops</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
+    title-avoided-shops: "<green>Kaçınılan mağazalar</green> <gray>(Toplam <yellow>{0}</yellow>)</gray>"
     title-favorited-shops: "<green>Favori mağazalar</green> <gray>(Toplam<yellow>{0}</yellow>)</gray>"
     title-watched-shops: "<green>Takip edilen mağazalar</green> <gray>(Toplam <yellow>{0}</yellow>)</gray>"
     list-player-shops-title: "<green>Etiketlediğiniz mağazalar</green> <gray>(<yellow>{0}</yellow> mağaza, <yellow>{1}</yellow> etiket)</gray>"
