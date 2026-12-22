@@ -144,9 +144,9 @@ tags:
     title-favorited-shops: "<green>Favori mağazalar</green> <gray>(Toplam<yellow>{0}</yellow>)</gray>"
     title-watched-shops: "<green>Takip edilen mağazalar</green> <gray>(Toplam <yellow>{0}</yellow>)</gray>"
     list-player-shops-title: "<green>Etiketlediğiniz mağazalar</green> <gray>(<yellow>{0}</yellow> mağaza, <yellow>{1}</yellow> etiket)</gray>"
-    list-player-shop-title: "<green>Shop tags</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
-    list-tag-title: "<green>Tag <aqua>{0}</aqua> usage</green> <gray>(<yellow>{1}</yellow> shops)</gray>"
-    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>View all tags on this shop\">View {10} tags</hover></click>]</light_purple>"
+    list-player-shop-title: "<green>Mağaza etiketleri</green> <gray>(Toplam <yellow>{0}</yellow>)</gray>"
+    list-tag-title: "<green>Etiket <aqua>{0}</aqua> kullanımı</green> <gray>(<yellow>{1}</yellow> mağaza)</gray>"
+    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Fiyat <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Bu dükkândaki tüm etiketleri görüntüle\">{10} etiketi görüntüle</hover></click>]</light_purple>"
     entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove Tag</hover></click>]</red>"
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>Teleport to this shop\">Teleport</hover></click>]</light_purple>"
     added: "<green>Added tag <aqua>{0}</aqua> to this shop."
@@ -786,27 +786,27 @@ benefit-added: <green>Player <aqua>{0}</aqua> has been added into shop benefits!
 benefit-updated: <green>Player <aqua>{0}</aqua>'s benefits has been updated!
 benefit-query: <green>This shop have <yellow>{0}</yellow> players in benefits list!
 benefit-query-list: <yellow> - </yellow><white>Player <gold>{0}</gold>, Benefit <gold>{1}%</gold></white>
-batch-operations-based-on-tags-no-failure: <green>Successfully batch processed <yellow>{0}</yellow> shops.
+batch-operations-based-on-tags-no-failure: <green><yellow>{0}</yellow> mağaza başarıyla toplu olarak işlendi.
 batch-operations-based-on-tags-have-failure: <yellow>Total <yellow>{0}</yellow> shops in batch processing successfully completed, but <red>{1}</red> requests not completed.
 batch-operations-based-on-tags-have-failure-with-reason: '<yellow>Total <yellow>{0}</yellow> shops in batch processing successfully completed, but <red>{1}</red> requests not completed. Reason: <gold>{2}</gold>'
 batch-operations-based-on-tags-have-failure-error-messages-may-appears-above: <gray>Hata mesajları, sohbet penceresinde bu mesajın üstüne gönderilecektir.
 addon:
   towny:
     commands:
-      town: <yellow>Set or unset a shop to a Town shop
-      nation: <yellow>Set or unset a shop to a Nation shop
-    make-shop-owned-by-town: <green>You have made the shop owned by town <yellow>{0}</yellow>.
-    make-shop-no-longer-owned-by-town: <green>You have reset shop ownership, it now transfer back to original shop owner.
-    make-shop-owned-by-nation: <green>You have made the shop owned by nation <yellow>{0}</yellow>.
-    make-shop-no-longer-owned-by-nation: <green>You have reset shop ownership, it now transfer back to original shop owner.
+      town: <yellow>Bir dükkânı Kasaba dükkânı olarak ayarla veya bu ayarı kaldır
+      nation: <yellow>Bir dükkânı Ulus dükkânı olarak ayarla veya bu ayarı kaldır
+    make-shop-owned-by-town: <green>Dükkânı <yellow>{0}</yellow> kasabasının mülkiyetine geçirdin.
+    make-shop-no-longer-owned-by-town: <green>Mağaza sahipliğini sıfırladın; mağaza şimdi asıl sahibine geri devrediliyor.
+    make-shop-owned-by-nation: <green>Mağazayı <yellow>{0}</yellow> ulusuna ait hâle getirdin.
+    make-shop-no-longer-owned-by-nation: <green>Mağaza sahipliğini sıfırladın; mağaza şimdi asıl sahibine geri devrediliyor.
     shop-owning-changing-notice: <grey>This shop now owned by a town/nation, original shop owner has been automatically added into administrator list, modify or add any new owner / staff by using command /qs permission
     target-shop-already-is-town-shop: <red>Hedef dükkan zaten bir kasabaya ait.
     target-shop-already-is-nation-shop: <red>Hedef dükkan zaten bir kasabaya ait.
     target-shop-not-in-town-region: <red>Hedef dükkan kasabada değil.
     target-shop-not-in-nation-region: <red>Hedef dükkan kasabada değil.
-    item-not-allowed: <red>This shop's item are not allowed used by town/nation shop, pick another one!
-    operation-disabled-due-shop-status: <red>This shop operation has been disabled due this already is a town/nation shop.
-    plot-type-disallowed: <red>You can't create town/nation shop on this type of plot.
+    item-not-allowed: <red>Bu dükkânın öğesi kasaba/ülke dükkânında kullanılamaz, başka bir tane seç!
+    operation-disabled-due-shop-status: <red>Bu dükkân işlemi, zaten bir kasaba/ulus dükkânı olduğu için devre dışı bırakıldı.
+    plot-type-disallowed: <red>Bu tür bir arsada kasaba/ulus dükkânı kuramazsın.
     flags:
       own: <red>You can only create shops at your owned shop type towny plot.
       modify: <red>You didn't have build permission on this towny plot.
@@ -834,13 +834,13 @@ addon:
     creation-denied: <red>Bu arsada market oluşturma izniniz yok.
     trade-denied: <red>You don't have permission to purchase shops in this Plot.
     flag:
-      create: Create QuickShop-Hikari shops
-      trade: Purchase QuickShop-Hikari shops
+      create: QuickShop-Hikari mağazaları oluştur
+      trade: QuickShop-Hikari dükkânlarını satın al
   superiorskyblock:
     owner-create-only: <red>Sadece ada sahibi orada dükkan açabilir.
     owner-member-create-only: <red>Sadece ada sahibi veya üyesi orada dükkan oluşturabilir.
   fabledskyblock:
-    owner-create-only: <red>Only island owner can create shop there.
+    owner-create-only: <red>Sadece ada sahibi orada dükkân açabilir.
     owner-member-create-only: <red>Only island owner or member can create shop there.
   worldguard:
     creation-flag-test-failed: <red>Bu WorldGuard bölgesinde market oluşturma izniniz yok.
@@ -848,10 +848,10 @@ addon:
     reached-per-region-amount-limit: "<red>You have reached the maximum amount of shops in this region."
   discord:
     __to_translators: 'To translators: `addon.discord.discord-messages` use a special variable in strings, %%LANG_KEY%% instead of QuickShop''s style {LANG_INDEX}, do not translate anything inside double ''%'' section. BUT for any other section texts, it respect the normal QuickShop Text System syntax ({0},{1} etc.) This may be difficult to understand because two different variable forms are used in the same program at the same time, but trust me, it is reasonable. (you don''t need translate this string, it''s a comment)'
-    __to_users: Like the QuickShop Text System, Discord addon will also auto-detect user language and use user's language to send Discord message, it following the QuickShop-Hikari's language system settings.
+    __to_users: QuickShop Metin Sistemi gibi, Discord eklentisi de kullanıcının dilini otomatik olarak algılayacak ve Discord mesajlarını kullanıcının dilinde gönderecek. Bunun için QuickShop-Hikari’nin dil sistemi ayarlarını takip edecek.
     __to_message_designer: 'Discord mesajınızı GUI ile tasarlayın: https://glitchii.github.io/embedbuilder/, ardından JSON kodunu kopyalayıp çeviri alanına yapıştırın ve işte bu kadar!'
-    discord-enabled: <aqua>Successfully <green>enabled</green> your QuickShop discord messages, now you can receive the shop messages from Discord.
-    discord-disabled: <aqua>Successfully <red>disabled</red> your QuickShop discord messages, now you won't receive the shop messages from Discord anymore.
+    discord-enabled: <aqua>QuickShop Discord mesajlarını başarıyla <green>etkinleştirdin</green>, artık mağaza mesajlarını Discord'dan alabilirsin.
+    discord-disabled: <aqua>QuickShop Discord mesajlarını başarıyla <red>devre dışı bıraktın</red>, artık Discord'dan mağaza mesajları almayacaksın.
     discord-not-integrated: <red>Discord hesabını henüz bağlamamışsın! Lütfen önce Discord hesabını bağla!
     feature-enabled-for-user: <aqua>Siz, <gold>{0}</gold> bildirimini <green>etkinleştirdiniz.</green>
     feature-disabled-for-user: <aqua>Siz, <gold>{0}</gold> bildirimini <red>devredışı bıraktınız.</red>
@@ -866,8 +866,8 @@ addon:
         {
          "embed":
            {
-             "title": ":inbox_tray: Somebody sold items to your shop",
-             "description": "The player %%purchase.name%% sold x%%purchase.amount%% %%shop.item.name%% to your shop.",
+             "title": ":inbox_tray: Birisi dükkânına eşya sattı",
+             "description": "Oyuncu %%purchase.name%%, dükkânına x%%purchase.amount%% %%shop.item.name%% sattı.",
              "color": 52084,
              "author": {
                "name": "QuickShop-Hikari",
@@ -880,37 +880,37 @@ addon:
                "url": ""
              },
              "footer": {
-               "text": "QuickShop-Hikari Discord Notification",
+               "text": "QuickShop-Hikari Discord Bildirimi",
                "icon_url": ""
              },
              "fields": [
                {
-                 "name": "Shop",
+                 "name": "Dükkân",
                  "value": "%%shop.display-name%%",
                  "inline": false
                },
                {
-                 "name": "Purchaser",
+                 "name": "Satıcı",
                  "value": "%%purchase.name%%",
                  "inline": true
                },
                {
-                 "name": "Item",
+                 "name": "Öğe",
                  "value": "%%shop.item.name%%",
                  "inline": true
                },
                {
-                 "name": "Amount",
+                 "name": "Miktar",
                  "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
                  "inline": true
                },
                {
-                 "name": "Your paid",
+                 "name": "Ödediğin tutar",
                  "value": "%%purchase.balance-formatted%%",
                  "inline": true
                },
                {
-                 "name": "Taxes",
+                 "name": "Vergiler",
                  "value": "%%purchase.taxes-formatted%%",
                  "inline": true
                }
@@ -921,8 +921,8 @@ addon:
         {
            "embed":
              {
-               "title": ":outbox_tray: Somebody bought items from shop",
-               "description": "The player %%purchase.name%% bought x%%purchase.amount%% %%shop.item.name%% from your shop.",
+               "title": ":outbox_tray: Birisi dükkânından öğe satın aldı",
+               "description": "%%purchase.name%% adlı oyuncu dükkânından x%%purchase.amount%% %%shop.item.name%% satın aldı.",
                "color": 52084,
                "author": {
                    "name": "QuickShop-Hikari",
@@ -935,37 +935,37 @@ addon:
                    "url": ""
                },
                "footer": {
-                   "text": "QuickShop-Hikari Discord Notification",
+                   "text": "QuickShop-Hikari Discord Bildirimi",
                    "icon_url": ""
                },
                "fields": [
                    {
-                       "name": "Shop",
+                       "name": "Dükkân",
                        "value": "%%shop.display-name%%",
                        "inline": false
                    },
                    {
-                       "name": "Purchaser",
+                       "name": "Satın alan",
                        "value": "%%purchase.name%%",
                        "inline": true
                    },
                    {
-                       "name": "Item",
+                       "name": "Öğe",
                        "value": "%%shop.item.name%%",
                        "inline": true
                    },
                    {
-                       "name": "Amount",
+                       "name": "Miktar",
                        "value": "%%purchase.amount%%(x%%shop.stacking-amount%%)",
                        "inline": true
                    },
                    {
-                       "name": "Your earn",
+                       "name": "Kazancın",
                        "value": "%%purchase.balance-formatted%%",
                        "inline": true
                    },
                    {
-                       "name": "Taxes",
+                       "name": "Vergiler",
                        "value": "%%purchase.taxes-formatted%%",
                        "inline": true
                    }
@@ -976,8 +976,8 @@ addon:
         {
         "embed":
           {
-              "title": ":dollar: Somebody purchased in a shop",
-              "description": "The player %%purchase.name%% purchase x%%purchase.amount%% %%shop.item.name%% from the shop.",
+              "title": ":dollar: Birisi bir dükkânda alışveriş yaptı",
+              "description": "Oyuncu %%purchase.name%%, dükkândan x%%purchase.amount%% %%shop.item.name%% satın aldı.",
               "color": 6061450,
               "author": {
                   "name": "QuickShop-Hikari",
@@ -990,37 +990,37 @@ addon:
                   "url": ""
               },
               "footer": {
-                  "text": "QuickShop-Hikari Discord Notification",
+                  "text": "QuickShop-Hikari Discord Bildirimi",
                   "icon_url": ""
               },
               "fields": [
                   {
-                      "name": "Shop",
+                      "name": "Dükkân",
                       "value": "%%shop.display-name%%",
                       "inline": false
                   },
                   {
-                      "name": "Purchaser",
+                      "name": "Alıcı",
                       "value": "%%purchase.name%%",
                       "inline": true
                   },
                   {
-                      "name": "Item",
+                      "name": "Öğe",
                       "value": "%%shop.item.name%%",
                       "inline": true
                   },
                   {
-                      "name": "Amount",
+                      "name": "Miktar",
                       "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
                       "inline": true
                   },
                   {
-                      "name": "Balance",
+                      "name": "Bakiye",
                       "value": "%%purchase.balance-formatted%%",
                       "inline": true
                   },
                   {
-                      "name": "Taxes",
+                      "name": "Vergiler",
                       "value": "%%purchase.taxes-formatted%%",
                       "inline": true
                   }
@@ -1139,8 +1139,8 @@ addon:
       mod-remove-shop: |
         {
             "embed": {
-                "title": ":recycle: A shop was removed from this server",
-                "description": "A shop was removed from this server.",
+                "title": ":recycle: Bu sunucudan bir dükkân kaldırıldı",
+                "description": "Bu sunucudan bir dükkân kaldırıldı.",
                 "color": 6061450,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1153,17 +1153,17 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord Bildirimi",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "Dükkân",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "Reason",
+                        "name": "Neden",
                         "value": "%%delete.reason%%",
                         "inline": false
                     }
