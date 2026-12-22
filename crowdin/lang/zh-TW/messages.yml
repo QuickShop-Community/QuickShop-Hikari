@@ -115,9 +115,9 @@ pagination:
 tags:
   commands:
     tag: "<yellow>管理你的商店標籤。"
-    favorite: "<yellow>Toggle favorite on looked-at shop."
-    watch: "<yellow>Toggle watch on looked-at shop."
-    avoid: "<yellow>Toggle avoid on looked-at shop."
+    favorite: "<yellow>切換眼前商店的收藏狀態。"
+    watch: "<yellow>切換眼前商店的觀察狀態。"
+    avoid: "<yellow>切換眼前商店的屏蔽狀態。"
   general:
     database-error: "<red>An error occurred while executing a tag operation."
     list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>View all shops with this tag\">View Shops</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove</hover></click>]</red>"
@@ -137,15 +137,15 @@ tags:
   watch:
     added: "<green>你正在觀察此商店。"
     removed: "<green>你不再觀察此商店。"
-    unable: "<red>Unable to toggle watch on this shop."
+    unable: "<red>無法切換此商店的觀察狀態。"
     none: "<red>你沒有在觀察任何商店。"
     label: "<yellow>正在觀察"
   tag:
     title-avoided-shops: "<green>已屏蔽的商店</green><gray>（共<yellow>{0}</yellow>間）</gray>"
     title-favorited-shops: "<green>喜愛的商店</green><gray>（共<yellow>{0}</yellow>間）</gray>"
-    title-watched-shops: "<green>Watched shops</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
+    title-watched-shops: "<green>觀察中的商店</green><gray>（共<yellow>{0}</yellow>間）</gray>"
     list-player-shops-title: "<green>你已標籤的商店</green><gray>（<yellow>{0}</yellow>間商店，<yellow>{1}</yellow>個標籤）</gray>"
-    list-player-shop-title: "<green>商店標籤</green><gray>（共<yellow>{0}</yellow>）</gray>"
+    list-player-shop-title: "<green>商店標籤</green><gray>（共<yellow>{0}</yellow>個）</gray>"
     list-tag-title: "<green>Tag <aqua>{0}</aqua> usage</green> <gray>(<yellow>{1}</yellow> shops)</gray>"
     shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>View all tags on this shop\">View {10} tags</hover></click>]</light_purple>"
     entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove Tag</hover></click>]</red>"
@@ -1716,7 +1716,7 @@ gui:
     title: "<dark_aqua>Market Browser</dark_aqua>"
     shop-list:
       buying-label: "<#FFA500>收購</#FFA500>"
-      selling-label: "<green>Selling</green>"
+      selling-label: "<green>出售</green>"
       price-indicator:
         average: "● Average"
         selling:
@@ -1751,15 +1751,15 @@ gui:
         - "<gray>Shops: <white>{0}</white></gray>"
       lore-selling:
         - "<green>▼ Selling ({0} shops)</green>"
-        - "<gray> Price: <white>{1} - {2}</white></gray>"
-        - "<gray> Average: <yellow>{3}</yellow></gray>"
-        - "<gray> Median: <gold>{4}</gold></gray>"
-        - "<gray> Stock: <aqua>{5}</aqua></gray>"
+        - "<gray>價格：<white>{1} - {2}</white></gray>"
+        - "<gray>平均價格：<yellow>{3}</yellow></gray>"
+        - "<gray>中位數價格：<gold>{4}</gold></gray>"
+        - "<gray>庫存：<aqua>{5}</aqua></gray>"
       lore-buying:
         - "<#FFA500>▲ Buying ({0} shops)</#FFA500>"
-        - "<gray> Price: <white>{1} - {2}</white></gray>"
-        - "<gray> Average: <yellow>{3}</yellow></gray>"
-        - "<gray> Median: <gold>{4}</gold></gray>"
+        - "<gray>價格：<white>{1} - {2}</white></gray>"
+        - "<gray>平均價格：<yellow>{3}</yellow></gray>"
+        - "<gray>中位數價格：<gold>{4}</gold></gray>"
       lore-footer:
         - "<yellow>Click to view all shops</yellow>"
     search:
@@ -1780,21 +1780,21 @@ gui:
       price-asc: "Price ↑"
       price-desc: "Price ↓"
       stock: "Stock"
-      name: "Name"
+      name: "名稱"
     filter:
       display: "<aqua>Filter: {0}</aqua>"
       lore:
         - "<gray>Click to cycle</gray>"
-      all: "All"
-      selling: "Selling"
-      buying: "Buying"
-      all-indicator: "<white>All Shops</white>"
-      selling-indicator: "<green>Selling Shops</green>"
+      all: "全部"
+      selling: "出售"
+      buying: "收購"
+      all-indicator: "<white>全部商店</white>"
+      selling-indicator: "<green>出售模式的商店</green>"
       buying-indicator: "<#FFA500>Buying Shops</#FFA500>"
     stock-filter:
       display: "<gold>In Stock Only: {0}</gold>"
       lore:
-        - "<gray>Click to toggle</gray>"
+        - "<gray>點擊切換</gray>"
     back:
       display: "<white>Back to Market</white>"
   shared:
