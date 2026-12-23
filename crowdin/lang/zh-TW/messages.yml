@@ -20,12 +20,12 @@ tabcomplete:
   price: '[價格]'
   name: '[名稱]'
   range: '[範圍]'
-  list: 'list'
+  list: '清單'
   page: '[頁數 #]'
   shop-id: '[商店 id]'
   currency: '[貨幣名稱]'
   percentage: '[percentage%]'
-  add: 'add'
+  add: '新增'
   remove: '移除'
   clear: '清除'
   clearall: '清除全部'
@@ -45,7 +45,7 @@ paste-disabled: |-
   <red>已停用 Paste 功能！你將無法請求技術支援。
   原因：{0}
 quick-fill:
-  entry-own: ' <yellow>- <red>[own] <aqua>{0} <light_purple>{1}'
+  entry-own: '<yellow>- <red>[擁有]<aqua>{0}<light_purple>{1}'
   hover:
     - '<yellow>名稱：<aqua>{0}'
     - '<yellow>擁有者：<aqua>{0}'
@@ -61,7 +61,7 @@ quick-fill:
     - '<yellow>物品：<aqua>{item}'
     - '<yellow>座標：<aqua>{location}'
   header: '<yellow>你有多個名為「<green>{0}<yellow>」的商店，請選擇一個以繼續：'
-  entry-normal: ' <yellow>- <aqua>{0} <light_purple>{1}'
+  entry-normal: '<yellow>- <aqua>{0}<light_purple>{1}'
   entry-cooperation: ' <yellow> <red> [co] <aqua> {0} <light_purple> {1}'
 3rd-plugin-build-check-failed-admin: '<gray>(限管理員)<light_purple>{0}<dark_gray>拒絕權限檢查。如果這不是預期的話，請再式一次<light_purple>{1} <gray>新增至監聽器黑名單。指引：https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
 average-price-nearby: '<green>附近的平均價格：<yellow>{0}'
@@ -111,7 +111,7 @@ virtual-player-component-hover: "<gray>這是一個虛擬玩家。\n<gray>引用
 real-player-component-hover: "<gray>這是一個真實存在的玩家。\n<green>UUID：<yellow>{0}</yellow></green>\n<green>使用者名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>\n<gray>如果要使用同名的虛擬系統帳戶，請新增 <dark_gray>\"[]\"</dark_gray> 到使用者名的兩側：<dark_gray>[{1}]</dark_gray>。"
 pagination:
   header: "<green>{0}</green>："
-  footer: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>Previous page\"><white><</white></hover></click>]</light_purple> <gray>{1}/{2}</gray> <light_purple>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Next page\"><white>></white></hover></click>]</light_purple>"
+  footer: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>上一頁\"><white><</white></hover></click>]</light_purple> <gray>{1}/{2}</gray> <light_purple>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>下一頁\"><white>></white></hover></click>]</light_purple>"
 tags:
   commands:
     tag: "<yellow>管理你的商店標籤。"
@@ -149,7 +149,7 @@ tags:
     list-tag-title: "<green>Tag <aqua>{0}</aqua> usage</green> <gray>(<yellow>{1}</yellow> shops)</gray>"
     shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>View all tags on this shop\">View {10} tags</hover></click>]</light_purple>"
     entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove Tag</hover></click>]</red>"
-    list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>Teleport to this shop\">Teleport</hover></click>]</light_purple>"
+    list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>傳送到此商店\">傳送</hover></click>]</light_purple>"
     added: "<green>已新增標籤<aqua>{0}</aqua>到此商店。"
     duplicate: "<red>此商店已有標籤<aqua>{0}</aqua>。"
     failed-add: "<red>新增標籤<aqua>{0}</aqua>到此商店時發生了錯誤。"
@@ -182,7 +182,7 @@ menu:
   this-shop-is-selling: <green>此商店正在<aqua>出售<green>物品。
   this-shop-is-buying: <green>此商店正在<light_purple>收購<green>物品。
   this-shop-is-frozen: <blue>已凍結</blue>
-  this-shop-is-active: <aqua>ACTIVE</aqua>
+  this-shop-is-active: <aqua>己啟用</aqua>
   this-shop-is-state: <green>此商店目前狀態為{0}<green>。
   shop-stack: '<green>每份物品的數量：<yellow>{0}'
   space: '<green>空間：<yellow>{0}'
@@ -1500,7 +1500,7 @@ addon:
       list: <yellow>列出你或指定玩家擁有的所有商店
     table-prefix: '<yellow><green>{0}</green>的商店 <gray>（總共 {1})</gray>：'
     table-prefix-pageable: '<yellow><green>{0}</green> 的商店<gray>（頁面 {1} / {2}）</gray>：'
-    entry: "<yellow><hover:show_text:'<yellow>{1}</yellow><br><gray>{2} {3},{4},{5}</gray><br><aqua>Price <yellow>{6}</yellow> - <light_purple>x{7}</light_purple> <yellow>{8}</yellow><br><green>{9}<br><green>{10}'>{0}.<aqua>{1}</hover>"
+    entry: "<yellow><hover:show_text:'<yellow>{1}</yellow><br><gray>{2}{3}，{4}，{5}</gray><br><aqua>價格<yellow>{6}</yellow> - <light_purple>x{7}</light_purple><yellow>{8}</yellow><br><green>{9}<br><green>{10}'>{0}.<aqua>{1}</hover>"
   shopitemonly:
     message: <red>你不能將非商店交易物品放入商店容器中，所有非商店交易的物品都會被直接丟到地上。
   limited:
@@ -1528,7 +1528,7 @@ addon:
       無限商店：{6}
       座標：{7}
   bluemap:
-    markerset-title: QuickShop-Hikari Shops
+    markerset-title: QuickShop-Hikari商店
     marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
       名稱：{0}
@@ -1638,7 +1638,7 @@ gui:
     info-stock:
       display: "<yellow>庫存資訊</yellow>"
       lore:
-        - "<gray>Available: <white>{0}</white></gray>"
+        - "<gray>可用：<white>{0}</white></gray>"
     info-price:
       display: "<gold>價格資訊</gold>"
       lore:
@@ -1649,7 +1649,7 @@ gui:
       lore:
         - "<gray>擁有者：<white>{0}</white></gray>"
     custom-amount:
-      display: "<bold><blue>Custom Order</blue></bold>"
+      display: "<bold><blue>自訂訂單</blue></bold>"
     quantity-button:
       display-buy: "<green>購買 x{0}個</green>"
       display-sell: "<gold>出售 x{0}個</gold>"
@@ -1664,14 +1664,14 @@ gui:
         - ""
         - "<yellow>點擊更改價格</yellow>"
     display-toggle:
-      display: "<bold><green>切換預覧</green></bold>"
+      display: "<bold><green>切換預覽</green></bold>"
       lore:
-        - "<gray>Toggle item preview in shops</gray>"
+        - "<gray>切換商店物品預覽狀態</gray>"
         - "<gray>狀態：<white>{0}</white>。點擊切換狀態。</gray>"
     freeze-toggle:
-      display: "<bold><green>Toggle Freeze</green></bold>"
+      display: "<bold><green>切換凍結狀態</green></bold>"
       lore:
-        - "<gray>Currently <white>{0}</white></gray>"
+        - "<gray>目前為<white>{0}</white></gray>"
         - "<gray>點擊來<white>{1}</white></gray>"
     mode-toggle:
       display: "<bold><green>更改模式</green></bold>"
@@ -1713,7 +1713,7 @@ gui:
     back:
       display: "<white>回到商店</white>"
   browse:
-    title: "<dark_aqua>Market Browser</dark_aqua>"
+    title: "<dark_aqua>市場瀏覽器</dark_aqua>"
     shop-list:
       buying-label: "<#FFA500>收購</#FFA500>"
       selling-label: "<green>出售</green>"
@@ -1732,36 +1732,36 @@ gui:
       display: "<yellow>{0}間</yellow>"
       lore:
         - "<gray>擁有者：<white>{0}</white></gray>"
-        - "<gray>Type: {1}</gray>"
-        - "<gray>Price: {2}</gray>"
+        - "<gray>類型：{1}</gray>"
+        - "<gray>價格：{2}</gray>"
         - "<gray><aqua>{3}</aqua></gray>"
         - "<gray>座標：<white>{4}</white></gray>"
         - "<dark_gray>{5}</dark_gray>"
-      teleport: "<newline><yellow>Click to teleport</yellow>"
+      teleport: "<newline><yellow>點擊傳送</yellow>"
     shop-item:
       lore:
         - "<green>擁有者：</green><yellow>{0}</yellow>"
-        - "<green>Location: </green><yellow>{1}</yellow>"
-        - "<green>Type: </green><yellow>{2}</yellow>"
+        - "<green>座標：</green><yellow>{1}</yellow>"
+        - "<green>類型：</green><yellow>{2}</yellow>"
         - "<green>價格：</green><yellow>{3}</yellow>"
         - "<green>庫存: </green><yellow>{4}個</yellow>"
     grouped-item:
       display: "<yellow>{0}</yellow>"
       lore-title:
-        - "<gray>Shops: <white>{0}</white></gray>"
+        - "<gray>商店：<white>{0}</white></gray>"
       lore-selling:
-        - "<green>▼ Selling ({0} shops)</green>"
+        - "<green>▼ 出售（{0}間商店）<green>"
         - "<gray>價格：<white>{1} - {2}</white></gray>"
         - "<gray>平均價格：<yellow>{3}</yellow></gray>"
         - "<gray>中位數價格：<gold>{4}</gold></gray>"
         - "<gray>庫存：<aqua>{5}</aqua></gray>"
       lore-buying:
-        - "<#FFA500>▲ Buying ({0} shops)</#FFA500>"
+        - "<#FFA500>▲ 收購（{0}間商店）</#FFA500>"
         - "<gray>價格：<white>{1} - {2}</white></gray>"
         - "<gray>平均價格：<yellow>{3}</yellow></gray>"
         - "<gray>中位數價格：<gold>{4}</gold></gray>"
       lore-footer:
-        - "<yellow>Click to view all shops</yellow>"
+        - "<yellow>點擊檢視所有商店</yellow>"
     search:
       display: "<yellow>搜尋：{0}</yellow>"
       lore:
@@ -1774,15 +1774,15 @@ gui:
         - "<gray>商店：<white>{1}</white></gray>"
         - "<gray>平均價格：<gold>{2}</gold></gray>"
     sort:
-      display: "<green>Sort: {0}</green>"
+      display: "<green>排序：{0}</green>"
       lore:
         - "<gray>Click to cycle</gray>"
-      price-asc: "Price ↑"
-      price-desc: "Price ↓"
-      stock: "Stock"
+      price-asc: "價格 ↑"
+      price-desc: "價格 ↓"
+      stock: "庫存量"
       name: "名稱"
     filter:
-      display: "<aqua>Filter: {0}</aqua>"
+      display: "<aqua>篩選器：{0}</aqua>"
       lore:
         - "<gray>Click to cycle</gray>"
       all: "全部"
@@ -1790,13 +1790,13 @@ gui:
       buying: "收購"
       all-indicator: "<white>全部商店</white>"
       selling-indicator: "<green>出售模式的商店</green>"
-      buying-indicator: "<#FFA500>Buying Shops</#FFA500>"
+      buying-indicator: "<#FFA500>收購模式的商店</#FFA500>"
     stock-filter:
       display: "<gold>In Stock Only: {0}</gold>"
       lore:
         - "<gray>點擊切換</gray>"
     back:
-      display: "<white>Back to Market</white>"
+      display: "<white>返回市場</white>"
   shared:
     previous-page:
       display: "<white><<上一頁</white>"
@@ -1865,9 +1865,9 @@ history:
       - "<white>買家︰<yellow>{1}</yellow></white>"
       - "<white>物品：<yellow>{2}<aqua>{3}</aqua></yellow></white>"
       - "<white>Amount: <yellow>{4}</yellow></white>"
-      - "<white>Total: <yellow>{5}</yellow></white>"
-      - "<white>Tax: <yellow>{5}</yellow></white>"
-      - "<white>Net: <yellow>{6}</yellow></white>"
+      - "<white>總計：<yellow>{5}</yellow></white>"
+      - "<white>稅金：<yellow>{5}</yellow></white>"
+      - "<white>淨賺：<yellow>{6}</yellow></white>"
     query-icon: "<gray>請稍候，正在查詢……</gray>"
     current-page: "<white>第{0}頁</white>"
     multi-shops-icon-title: "<yellow>多間商店</yellow>"
