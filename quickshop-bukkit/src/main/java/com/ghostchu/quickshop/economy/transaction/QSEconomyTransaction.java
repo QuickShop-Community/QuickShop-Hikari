@@ -520,7 +520,8 @@ public class QSEconomyTransaction implements EconomyTransaction {
 
     this.ownerPayment = CalculateUtil.multiply(amountAfterTax, fullAmount.subtract(payout));
     Log.transaction("Benefit for owner remaining: " + ownerPayment.toPlainString());
-    if (ownerPayment.compareTo(BigDecimal.ZERO) > 0
+    if (to != null
+        && ownerPayment.compareTo(BigDecimal.ZERO) > 0
         && !this.executeOperation(new EconomyDepositOperation(to, ownerPayment, world, currency))) {
 
       this.lastError =
