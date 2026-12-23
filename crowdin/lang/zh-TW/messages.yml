@@ -1718,17 +1718,17 @@ gui:
       buying-label: "<#FFA500>收購</#FFA500>"
       selling-label: "<green>出售</green>"
       price-indicator:
-        average: "● Average"
+        average: "● 平均價"
         selling:
-          great: "▼▼ Great Deal!"
-          good: "▼ Below Avg"
-          bad: "▲▲ Expensive"
-          worst: "▲ Above Avg"
+          great: "▼▼ 很划算！"
+          good: "▼ 低於平均價"
+          bad: "▲▲ 超級貴"
+          worst: "▲ 高於平均價"
         buying:
           great: "▲▲ 太划算了！"
-          good: "▲ Above Avg"
-          bad: "▼▼ Low Offer"
-          worst: "▼▼ Below Avg"
+          good: "▲ 高於平均價"
+          bad: "▼▼ 價壓得有點低"
+          worst: "▼▼ 低於平均價"
       display: "<yellow>{0}間</yellow>"
       lore:
         - "<gray>擁有者：<white>{0}</white></gray>"
