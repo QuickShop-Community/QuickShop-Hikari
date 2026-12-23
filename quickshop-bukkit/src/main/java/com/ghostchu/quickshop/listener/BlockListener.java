@@ -23,6 +23,7 @@ import org.bukkit.block.BlockState;
 import org.bukkit.block.TileState;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Directional;
+import org.bukkit.block.data.type.Chest;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -235,7 +236,7 @@ public class BlockListener extends AbstractProtectionListener {
     final Block placingBlock = e.getBlock();
     final Player player = e.getPlayer();
 
-    if (type != Material.CHEST) {
+    if (!(placingBlock.getBlockData() instanceof Chest)) {
       return;
     }
     Block chest = null;
@@ -243,7 +244,7 @@ public class BlockListener extends AbstractProtectionListener {
     // Chest combine mechanic based checking
     if (player.isSneaking()) {
       final Block blockAgainst = e.getBlockAgainst();
-      if (blockAgainst.getType() == Material.CHEST
+      if (blockAgainst.getType() == type
           && placingBlock.getFace(blockAgainst) != BlockFace.UP
           && placingBlock.getFace(blockAgainst) != BlockFace.DOWN
           && !Util.isDoubleChest(blockAgainst.getBlockData())) {
@@ -261,7 +262,7 @@ public class BlockListener extends AbstractProtectionListener {
             && !face.equals(placingChestFacing.getOppositeFace())) {
           final Block nearByBlock = placingBlock.getRelative(face);
           final BlockData nearByBlockData = nearByBlock.getBlockData();
-          if (nearByBlock.getType() == Material.CHEST
+          if (nearByBlock.getType() == type
               // non double chest
               && !Util.isDoubleChest(nearByBlockData)
               // same facing
