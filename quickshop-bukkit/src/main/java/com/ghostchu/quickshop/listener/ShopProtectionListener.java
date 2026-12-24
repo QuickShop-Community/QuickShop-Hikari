@@ -190,7 +190,7 @@ public class ShopProtectionListener extends AbstractProtectionListener {
       return;
     }
 
-    final Location sourceLocation = event.getDestination().getLocation();
+    final Location sourceLocation = event.getSource().getLocation();
     if (sourceLocation == null) {
       return;
     }
