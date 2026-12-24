@@ -388,6 +388,9 @@ public abstract class AbstractShopManager implements ShopManager {
       @NotNull final UUID runtimeRandomUniqueId, final boolean includeInvalid) {
 
     final Shop shop = allShops.get(runtimeRandomUniqueId);
+    if (shop == null) {
+      return null;
+    }
     if (includeInvalid
         || (plugin.onFolia()
             && !QuickShop.folia().getScheduler().isOwnedByCurrentRegion(shop.bukkitLocation()))
@@ -403,30 +406,27 @@ public abstract class AbstractShopManager implements ShopManager {
     Shop shop = getShop(loc);
 
     // failed, get attached shop
-    if (shop == null) {
+    if (shop == null && !fromAttach) {
 
-      final Block block = loc.getBlock();
-      if (!Util.isShoppables(block.getType())) {
-        return null;
-      }
       final Block currentBlock = loc.getBlock();
-      if (!fromAttach) {
-        // sign
-        if (Util.isWallSign(currentBlock.getType())) {
-          final Block attached = Util.getAttached(currentBlock);
-          if (attached != null) {
-            shop = this.findShopIncludeAttached(attached.getLocation(), true);
-          }
-        } else {
-          // optimize for performance
-          final BlockState state = currentBlock.getState(false);
-          if (!(state instanceof InventoryHolder)) {
-            return null;
-          }
-          @Nullable final Block half = Util.getSecondHalf(currentBlock);
-          if (half != null) {
-            shop = getShop(half.getLocation());
-          }
+      // sign
+      if (Util.isWallSign(currentBlock.getType())) {
+        final Block attached = Util.getAttached(currentBlock);
+        if (attached != null) {
+          shop = this.findShopIncludeAttached(attached.getLocation(), true);
+        }
+      } else {
+        if (!Util.isShoppables(currentBlock.getType())) {
+          return null;
+        }
+        // optimize for performance
+        final BlockState state = currentBlock.getState(false);
+        if (!(state instanceof InventoryHolder)) {
+          return null;
+        }
+        @Nullable final Block half = Util.getSecondHalf(currentBlock);
+        if (half != null) {
+          shop = getShop(half.getLocation());
         }
       }
     }
