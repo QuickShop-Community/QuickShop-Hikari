@@ -61,7 +61,7 @@ public class ShopPurger {
         final OfflinePlayer player =
             shop.getOwner().getUniqueIdIfRealPlayer().map(Bukkit::getOfflinePlayer).orElse(null);
         if (player == null) {
-          return;
+          continue;
         }
         if (!player.hasPlayedBefore()) {
           Log.debug("Shop " + shop + " detection skipped: Owner never played before.");
