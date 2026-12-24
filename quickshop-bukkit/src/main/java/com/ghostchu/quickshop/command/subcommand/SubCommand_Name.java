@@ -68,6 +68,11 @@ public class SubCommand_Name implements CommandHandler<Player> {
     // Then strip all of them, Shop name reference is disallow any color
     shopName = ChatColor.stripColor(shopName);
 
+    if (shopName.isBlank()) {
+      plugin.text().of(sender, "shop-name-invalid", parser.getArgs().getFirst()).send();
+      return;
+    }
+
     final int maxLength = plugin.getConfig().getInt("shop.name-max-length", 32);
     if (shopName.length() > maxLength) {
       plugin.text().of(sender, "shop-name-too-long", maxLength).send();
