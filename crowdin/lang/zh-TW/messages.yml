@@ -45,7 +45,7 @@ paste-disabled: |-
   <red>已停用 Paste 功能！你將無法請求技術支援。
   原因：{0}
 quick-fill:
-  entry-own: '<yellow>- <red>[擁有]<aqua>{0}<light_purple>{1}'
+  entry-own: ' <yellow>- <red>[擁有]<aqua>{0}<light_purple>{1}'
   hover:
     - '<yellow>名稱：<aqua>{0}'
     - '<yellow>擁有者：<aqua>{0}'
@@ -61,7 +61,7 @@ quick-fill:
     - '<yellow>物品：<aqua>{item}'
     - '<yellow>座標：<aqua>{location}'
   header: '<yellow>你有多個名為「<green>{0}<yellow>」的商店，請選擇一個以繼續：'
-  entry-normal: '<yellow>- <aqua>{0}<light_purple>{1}'
+  entry-normal: ' <yellow>- <aqua>{0}<light_purple>{1}'
   entry-cooperation: ' <yellow> <red> [co] <aqua> {0} <light_purple> {1}'
 3rd-plugin-build-check-failed-admin: '<gray>(限管理員)<light_purple>{0}<dark_gray>拒絕權限檢查。如果這不是預期的話，請再式一次<light_purple>{1} <gray>新增至監聽器黑名單。指引：https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
 average-price-nearby: '<green>附近的平均價格：<yellow>{0}'
@@ -119,8 +119,8 @@ tags:
     watch: "<yellow>切換眼前商店的觀察狀態。"
     avoid: "<yellow>切換眼前商店的屏蔽狀態。"
   general:
-    database-error: "<red>An error occurred while executing a tag operation."
-    list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>View all shops with this tag\">View Shops</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove</hover></click>]</red>"
+    database-error: "<red>進行標籤有關的操作時發生了錯誤。"
+    list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>檢視所有含此標籤的商店\">檢視商店</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>從此商店移除此標籤\">移除</hover></click>]</red>"
     invalid: "<red>無效標籤。只接受文字、連接號（-）和下橫線（_）。字數上限：<yellow>{0}</yellow>"
   avoid:
     added: "<green>已將此商店加入屏蔽清單。"
@@ -146,9 +146,9 @@ tags:
     title-watched-shops: "<green>觀察中的商店</green><gray>（共<yellow>{0}</yellow>間）</gray>"
     list-player-shops-title: "<green>你已標籤的商店</green><gray>（<yellow>{0}</yellow>間商店，<yellow>{1}</yellow>個標籤）</gray>"
     list-player-shop-title: "<green>商店標籤</green><gray>（共<yellow>{0}</yellow>個）</gray>"
-    list-tag-title: "<green>Tag <aqua>{0}</aqua> usage</green> <gray>(<yellow>{1}</yellow> shops)</gray>"
-    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>View all tags on this shop\">View {10} tags</hover></click>]</light_purple>"
-    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove Tag</hover></click>]</red>"
+    list-tag-title: "<green>標籤使用次數為<aqua>{0}</aqua>次</green><gray>（<yellow>{1}</yellow>間商店）</gray>"
+    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>檢視此商店所有標籤\">檢視{10}個標籤</hover></click>]</light_purple>"
+    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>從此商店移除此標籤\">移除標籤</hover></click>]</red>"
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>傳送到此商店\">傳送</hover></click>]</light_purple>"
     added: "<green>已新增標籤<aqua>{0}</aqua>到此商店。"
     duplicate: "<red>此商店已有標籤<aqua>{0}</aqua>。"
@@ -158,12 +158,12 @@ tags:
     does-not-exist: "<red>此商店沒有標籤<aqua>{0}</aqua>。"
     cleared: "<green>從此商店清除全部標籤。"
     cleared-all: "<green>從所有商店清除全部標籤。"
-    cleared-tag: "<green>Cleared tag <aqua>{0}</aqua> from all your tagged shops."
-    no-tags-all: "<red>There are no tags on any shop."
+    cleared-tag: "<green>已從你所有含標籤<aqua>{0}</aqua>的商店中清除此標籤。"
+    no-tags-all: "<red>所有商店都沒被加上標籤。"
     no-tags: "<red>此商店沒有任何標籤。"
-    no-tagged-shops-player: "<red>You have no tags on this shop."
-    no-tagged-shops: "<red>You have no tagged shops."
-    no-tagged-shops-tag: "<red>You have no shops with tag <aqua>{0}</aqua>."
+    no-tagged-shops-player: "<red>你沒有為此商店加上標籤。"
+    no-tagged-shops: "<red>你沒有含標籤的商店。"
+    no-tagged-shops-tag: "<red>你沒有含標籤<aqua>{0}</aqua>的商店。"
 menu:
   sell-tax: <green>你付了 <yellow>{0}</yellow> 的稅。
   owner: '<green>擁有者：{0}'
@@ -196,7 +196,7 @@ currency-not-exists: <red>找不到你想要設定的貨幣，可能是拼寫錯
 no-nearby-shop: <red>找不到符合 {0} 的商店。
 translation-author: 'flandretw'
 integrations-check-failed-trade: <red>集成模組 {0} 拒絕了與商店交易的操作。
-shop-transaction-failed: "<red>Sorry, but an internal error occurred while processing your purchase. The purchase has been cancelled and any other operations have been rolled back. Reason: {0}"
+shop-transaction-failed: "<red>抱歉，由於購買時發生了內部錯誤，你的購買已被取消，任何其他操作也已經被還原。原因：{0}"
 success-change-owner-to-server: <green>成功地將商店擁有者轉交給伺服器。
 shop-name-not-found: <red>商店名稱：<yellow>{0}</yellow> 並不存在。
 shop-name-too-long: <red>商店的名稱太長了（最大長度 {0}），請再想想別的吧！
@@ -374,9 +374,9 @@ support-disable-reason:
 supertool-is-disabled: <red>超級工具已被停用，現在不能使用超級工具破壞任何商店。
 unknown-owner: 未知
 restricted-prices: '<red>{0} 是無效的價格：最高 {1}，最低 {2}。'
-restricted-price-max: '<red>Restricted price for {0}: Max {1}'
-restricted-price-min: '<red>Restricted price for {0}: Min {1}'
-shop-type-change-price-restricted: '<red>The current price is not valid for a {0} shop. The allowed range is {1} - {2}. Change the price before changing the shop type.'
+restricted-price-max: '<red>{0}的價格上限為：{1}'
+restricted-price-min: '<red>{0}的價格下限為：{1}'
+shop-type-change-price-restricted: '<red>目前價格對於{0}商店為無效。有效範圍為{1} - {2}。請先更改價錢，再更改商店類型。'
 nearby-shop-this-way: <green>商店距離你 {0} 格遠。
 owner-bypass-check: <yellow>繞過所有檢查並完成交易（因為你是商店擁有者！）
 april-rick-and-roll-easter-egg: "<hover:show_text:'Click to open in browser for time limited rewards!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><green>快來點擊此處領取 QuickShop-Hikari 開發人員提供的限時獎勵吧！</green></click></hover>"
@@ -398,17 +398,17 @@ signs:
   selling: 出售 {0} 個
   status-available: <green>
   item-left: ''
-  item-duration: 'Dur: {0}'
+  item-duration: '時長：{0}'
   item-level: '等級：{0}'
   splash-potion: "噴濺"
   linger-potion: "滯留"
 negative-amount: <red>我的天啊，沒想到居然有人想要交易負數的數量。
 display-turn-on: <green>成功地啟用商店懸浮物顯示。
 display-turn-off: <green>成功地關閉商店懸浮物顯示。
-display-turn-on-owned: <green>Successfully turned on shop display for all owned shops.
-display-turn-off-owned: <green>Successfully turned off shop display for all owned shops.
-display-turn-on-all: <green>Successfully turned on shop display for all server shops.
-display-turn-off-all: <green>Successfully turned off shop display for all server shops.
+display-turn-on-owned: <green>己成功開啟你所有商店的懸浮物顯示。
+display-turn-off-owned: <green>己成功關閉你所有商店的懸浮物顯示。
+display-turn-on-all: <green>己成功開啟伺服器上所有商店的懸浮物顯示。
+display-turn-off-all: <green>己成功關閉伺服器上所有商店的懸浮物顯示。
 shop-staff-deleted: <green>成功地將員工 {0} 從你的商店移除。
 nearby-shop-header: '<green>附近匹配商店 <aqua>{0}</aqua>：'
 backup-failed: 無法備份商店資料庫，請查看控制台以獲得詳細資訊。
@@ -543,12 +543,12 @@ command:
     taxaccount: <yellow>設定商店使用的稅金帳戶
     name: <yellow>命名商店一個專有名稱
     toggledisplay: <yellow>切換商店顯示物品狀態
-    toggledisplayall: <yellow>Toggle all shop display items you own, or for the server.
+    toggledisplayall: <yellow>切換成你所有商店都顯示你擁有的物品，或在伺服器上所有商店中顯示。
     permission: <yellow>商店權限管理
     lookup: <yellow>管理物品索引表
     database: <yellow>查看和維護 QuickShop 資料庫
     benefit: <yellow>設定商店擁有者和其他玩家之間的利益分配
-    benefitall: <yellow>Settings of divide benefits between shop owner and other players for all shops you own.
+    benefitall: <yellow>為你擁有的所有商店設定商店擁有者和其他玩家之間的利益分配。
     browse: <yellow>瀏覽此伺服器中存在的商店。
     tag: <yellow>新增、刪除或查詢商店標籤
     suggestprice: <yellow>基於其它商店的情況，為商店提出建議價格
@@ -844,7 +844,7 @@ addon:
     buy-quest-required: <red>你必須先完成任務 <aqua>{0}</aqua> 才可從商店裡購買物品。
   dominion:
     creation-denied: <red>您無權在此區域建立商店。
-    trade-denied: <red>The shop must be within a Dominion to trade with it.
+    trade-denied: <red>商店必須位於領地內才能進行交易。
   plotsquared:
     no-plot-whitelist-creation: <red>你無法在畫布外建立商店。
     no-plot-whitelist-trade: <red>你無法在畫布外購買商店。
@@ -1750,7 +1750,7 @@ gui:
       lore-title:
         - "<gray>商店：<white>{0}</white></gray>"
       lore-selling:
-        - "<green>▼ 出售（{0}間商店）<green>"
+        - "<green>▼ 出售（{0}間商店）</green>"
         - "<gray>價格：<white>{1} - {2}</white></gray>"
         - "<gray>平均價格：<yellow>{3}</yellow></gray>"
         - "<gray>中位數價格：<gold>{4}</gold></gray>"
@@ -1776,7 +1776,7 @@ gui:
     sort:
       display: "<green>排序：{0}</green>"
       lore:
-        - "<gray>Click to cycle</gray>"
+        - "<gray>點擊切換</gray>"
       price-asc: "價格 ↑"
       price-desc: "價格 ↓"
       stock: "庫存量"
@@ -1784,7 +1784,7 @@ gui:
     filter:
       display: "<aqua>篩選器：{0}</aqua>"
       lore:
-        - "<gray>Click to cycle</gray>"
+        - "<gray>點擊切換</gray>"
       all: "全部"
       selling: "出售"
       buying: "收購"
@@ -1792,7 +1792,7 @@ gui:
       selling-indicator: "<green>出售模式的商店</green>"
       buying-indicator: "<#FFA500>收購模式的商店</#FFA500>"
     stock-filter:
-      display: "<gold>In Stock Only: {0}</gold>"
+      display: "<gold>只顯示尚有庫存：{0}</gold>"
       lore:
         - "<gray>點擊切換</gray>"
     back:
@@ -1864,7 +1864,7 @@ history:
       - "<white>商店：<yellow>{0}</yellow></white>"
       - "<white>買家︰<yellow>{1}</yellow></white>"
       - "<white>物品：<yellow>{2}<aqua>{3}</aqua></yellow></white>"
-      - "<white>Amount: <yellow>{4}</yellow></white>"
+      - "<white>數量：<yellow>{4}</yellow></white>"
       - "<white>總計：<yellow>{5}</yellow></white>"
       - "<white>稅金：<yellow>{5}</yellow></white>"
       - "<white>淨賺：<yellow>{6}</yellow></white>"
