@@ -252,6 +252,9 @@ public class SubCommand_Tag implements CommandHandler<Player> {
                   // TODO: Fix up this message a bit
                   final long shopID = (Long) entry;
                   final Shop shop = plugin.getShopManager().getShop(shopID);
+                  if (shop == null) {
+                    return;
+                  }
 
                   MsgUtil.sendDirectMessage(
                       sender,
