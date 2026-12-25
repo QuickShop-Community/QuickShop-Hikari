@@ -152,6 +152,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
   private boolean sendStockMessageToStaff;
   private boolean useShopableChecks;
   private boolean useShopCache;
+  private boolean debugShopDeletion;
   private IShopLayoutProvider shopLayoutProvider;
   private DateTimeFormatter dateTimeFormatter;
 
@@ -228,6 +229,7 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
     this.tradeAllKeyword = plugin.getConfig().getString("shop.word-for-trade-all-items", "all");
     this.disableCreativePurchase =
         plugin.getConfig().getBoolean("shop.disable-creative-mode-trading");
+    this.debugShopDeletion = plugin.getConfig().getBoolean("debug.shop-deletion", false);
     this.sendStockMessageToStaff =
         plugin.getConfig().getBoolean("shop.sending-stock-message-to-staffs");
     this.useShopableChecks = plugin.getConfig().getBoolean("shop.shoppable-check", false);
@@ -2018,6 +2020,18 @@ public class SimpleShopManager extends AbstractShopManager implements ShopManage
 
       // if we're already in deletion, don't do anything
       return;
+    }
+
+    if (this.debugShopDeletion) {
+      plugin
+          .logger()
+          .info(
+              "[ShopDeletionDebug] Deleting shop {} (owner={}, location={}, thread={})",
+              shop.getShopId(),
+              shop.getOwner(),
+              shop.bukkitLocation(),
+              Thread.currentThread().getName(),
+              new Throwable("Shop deletion stacktrace"));
     }
 
     inDeletion.add(shop.getShopId());
