@@ -6,10 +6,10 @@ how-much-to-trade-for: <green>將你想交易<yellow>{1}x {0}</yellow>嘅金額�
 client-language-changed: <green>QuickShop偵測到你嘅client呢邊嘅語言有改動，我哋而家為你切換到{0}。
 shops-backingup: 喺資料庫度建立緊店舖backup……
 _comment: 你好呀，翻譯人員！如果你喺GitHub或者原始碼度改緊呢度嘅內容，請移玉步至https://crowdin.com/project/qs-hikari。
-unlimited-shop-owner-changed: <yellow>This unlimited shop owner has been changed to {0}.
+unlimited-shop-owner-changed: <yellow>已經轉好咗呢間無限制舖頭畀新老細 {0}。
 bad-command-usage-detailed: '<red>Bad command arguments! Accepts the following parameters: <gray>{0}'
 thats-not-a-number: <red>無效數字
-shop-name-disallowed: <red>The shop name <yellow>{0} <red>is disallowed. Pick another one!
+shop-name-disallowed: <red>唔改得<yellow> {0} </yellow>做舖頭名。揀過另一個啦！
 console-only-danger: <red>This is a dangerous command, so that only the Console can execute it.
 not-a-number: <red>你只可以入一個數字，而你入咗 {0}。
 not-looking-at-valid-shop-block: <red>找不到用來創建商店的箱子，你需正視著一個。
@@ -35,44 +35,44 @@ tabcomplete:
   tag: '[標籤]'
 taxaccount-unset: <green>This shop's tax account now following server global setting.
 blacklisted-item: <red>You cannot sell this item because it is on the blacklist
-command-type-mismatch: <red>This command only can executed by <aqua>{0}.
+command-type-mismatch: <red>呢個指令只可以由 <aqua>{0}</aqua> 執行。
 server-crash-warning: '<red>警吿：喺伺服器運行途中用 /quickshop reload指令去取代 / 刪除 QuickShop Jar檔可能會令伺服器崩潰。'
-you-cant-afford-to-change-price: <red>您的商店中改价格要 {0}。
-safe-mode: <red>QuickShop now in safe-mode, you cannot open this shop container, please contact with server administrator to fix the errors.
-forbidden-vanilla-behavior: <red>The operation is forbidden due to it not being consisten with vanilla behaviour
+you-cant-afford-to-change-price: <red>你要畀 {0} 去改你舖頭貨品嘅價錢。
+safe-mode: <red>QuickShop 而家行緊安全模式。你唔會開到呢間舖頭嘅容器方塊，請聯絡 Server 管理員嚟修復呢個問題。
+forbidden-vanilla-behavior: <red>呢個操作因為唔符合原版行為而被禁止
 shop-out-of-space-name: <dark_purple>你間舖頭 {0} 滿咗喇！
 paste-disabled: |-
   <red>貼上功能已被停用！你唔可以請求技術支援。原因：{0}
 quick-fill:
-  entry-own: ' <yellow>- <red>[own] <aqua>{0} <light_purple>{1}'
+  entry-own: ' <yellow>- <red>[擁有] <aqua>{0} <light_purple>{1}'
   hover:
-    - '&eName: &b{0}'
-    - '&eOwner: &b{0}'
-    - '&eType: &b{0}'
-    - '&ePrice: &b{0}'
-    - '&eItem: &b{0}'
-    - '&eLocation: &b{0}'
+    - '<yellow>名：<aqua>{0}'
+    - '<yellow>老細：<aqua>{0}'
+    - '<yellow>類型：<aqua>{0}'
+    - '<yellow>價錢：<aqua>{0}'
+    - '<yellow>貨品：<aqua>{0}'
+    - '<yellow>座標：<aqua>{0}'
   hover-arg-filled:
-    - '&eName: &b{name}'
-    - '&eOwner: &b{owner}'
-    - '&eType: &b{type}'
-    - '&ePrice: &b{price}'
-    - '&eItem: &b{item}'
-    - '&eLocation: &b{location}'
-  header: '<yellow>You have multiple shops with name "<green>{0}<yellow>", choose one to continue:'
+    - '<yellow>名：<aqua>{name}'
+    - '<yellow>老細：<aqua>{owner}'
+    - '<yellow>類型：<aqua>{type}'
+    - '<yellow>價錢：<aqua>{price}'
+    - '<yellow>貨品：<aqua>{item}'
+    - '<yellow>座標：<aqua>{location}'
+  header: '<yellow>你有幾間同樣叫「<green>{0}</green>」嘅舖頭，揀一個再繼續：'
   entry-normal: ' <yellow>- <aqua>{0} <light_purple>{1}'
   entry-cooperation: ' <yellow>- <red>[co] <aqua>{0} <light_purple>{1}'
-3rd-plugin-build-check-failed-admin: '<gray>(AdminOnly) <light_purple>{0}<dark_gray> denied the permission checks. If this not expected, try adding <light_purple>{1} <gray>to the listener blacklist. Configuration Guide:https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
-average-price-nearby: '<green>Nearby average price: <yellow>{0}'
-inventory-check-global-alert: "<red>[Inventory Check] <gray>Warning! Found a QuickShop display item <gold>{2}</gold> in inventory at <aqua>{0}</aqua> <dark_gray>[{1}]</dark_gray>, which it shouldn't happened, This usually means that someone is maliciously exploiting the exploit to duplicating the display item."
-digits-reach-the-limit: <red>你己經去到價錢裡面小數點嘅上限。
+3rd-plugin-build-check-failed-admin: '<gray>（只限管理員）<light_purple>{0}<dark_gray>拒絕咗權限檢查。如果係意料之外，試吓加<light_purple>{1}<gray>入監聽器黑名單。設定指引：https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
+average-price-nearby: '<green>附近嘅平均價：<yellow>{0}'
+inventory-check-global-alert: "<red>[庫存檢查]<gray>警告！揾到有件 QuickShop 懸浮顯示貨品<gold>{2}</gold>喺<aqua>{0}</aqua><dark_gray>[{1}]</dark_gray>，呢個情況唔應該出現，通常都代表住有人惡意利用漏洞去複製件貨品。"
+digits-reach-the-limit: <red>你已經去到價錢裡面小數點嘅上限。
 currency-unset: <green>已成功移除舖頭嘅貨幣。而家用緊預設設定。
 you-cant-create-shop-in-there: <red>你唔可以喺呢個位起舖頭。
-no-pending-action: <red>You do not have any pending actions
+no-pending-action: <red>你無任何等緊處理嘅操作
 refill-success: <green>補貨成功
 failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（更多詳情請睇Console）
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
-shop-name-invalid: <red>The shop name <yellow>{0} <red>is invalid. Pick another one!
+shop-name-invalid: <red>舖頭名<yellow> {0} </yellow>無效。揀過另一個啦！
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
 exceeded-maximum: <red>呢個數值超出咗Java容許嘅最大值。
 unlimited-shop-owner-keeped: '<yellow>Attention: The shop owner still is unlimited shop owner, you need re-set new shop owner by yourself.'
@@ -87,7 +87,7 @@ shop-has-changed: <red>The shop you tried to use has changed since you clicked i
 flush-finished: <green>Successfully flushed the messages.
 no-price-given: <red>Please give a valid price.
 shop-already-owned: <red>這裡已經是一家商店了
-backup-success: <green>Backup successfull.
+backup-success: <green>成功 backup 咗。
 not-looking-at-shop: <red>我搵唔到一個箱子商店, 唔該望住個箱, 如果唔係我辨認唔到
 you-cant-afford-a-new-shop: <red>創建新的箱子商店的成本為 {0}。
 success-created-shop: <red>Shop created.
@@ -99,11 +99,11 @@ reloading-status:
   success: <green>Reload completed without any errors.
   scheduled: <green>Reload completed. <gray>(Some changes required a while to affect)
   require-restart: <green>Reload completed. <yellow>(Some changes require server restart to affect)
-  failed: <red>Reload failed, check the server console
+  failed: <red>重載失敗，去 server console 度檢查一吓啲 error 吖
 player-bought-from-your-store-tax: <green>{0} 喺你舖頭度買咗 {1} 個 {2}，你賺咗 {3} 蚊（{4} 蚊稅）。
-not-enough-space: <red>You only have room for {0} more!
-shop-name-success: <green>Successfully set the shop name to <yellow>{0}<green>.
-shop-staff-added: <green>Successfully added {0} as a staff member for your shop.
+not-enough-space: <red>你淨係夠位裝多 <yellow>{0}<red> 件嘢咋！
+shop-name-success: <green>成功改咗你間舖頭名做 <yellow>{0}<green>。
+shop-staff-added: <green>成功加咗 <yellow>{0}<green> 做你舖頭員工。
 shop-staff-empty: <yellow>呢間舖無店員。
 shops-recovering: 喺備份度還原緊店舖⋯⋯
 virtual-player-component-hover: "<gray>呢位係一位虛擬玩家。\n<gray>同一位同名嘅系統帳戶有關。</gray>\n<green>UUID：<yellow>{0}</yellow></green>\n<green>帳號名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>"
@@ -118,7 +118,7 @@ tags:
     watch: "<yellow>Toggle watch on looked-at shop."
     avoid: "<yellow>Toggle avoid on looked-at shop."
   general:
-    database-error: "<red>An error occurred while executing a tag operation."
+    database-error: "<red>"
     list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>View all shops with this tag\">View Shops</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove</hover></click>]</red>"
     invalid: "<red>無效嘅標籤。只可以用文字、減號（-）同埋底線（_）。最長：<yellow>{0}</yellow>字"
   avoid:
@@ -149,20 +149,20 @@ tags:
     shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>View all tags on this shop\">View {10} tags</hover></click>]</light_purple>"
     entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove Tag</hover></click>]</red>"
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>瞬移到呢間舖頭\">瞬移</hover></click>]</light_purple>"
-    added: "<green>加咗<aqua>{0}</aqua>標籤落呢間舖頭。"
-    duplicate: "<red>呢間舖頭已經有<aqua>{0}</aqua>標籤。"
-    failed-add: "<red>加<aqua>{0}</aqua>標籤落呢間舖頭嘅時候有錯誤出現。"
-    failed-remove: "<red>移除<aqua>{0}</aqua>標籤出呢間舖頭嘅時候有錯誤出現。"
-    removed: "<green>移除咗<aqua>{0}</aqua>標籤出呢間舖頭。"
-    does-not-exist: "<red>呢間舖頭無一個叫<aqua>{0}</aqua>嘅標籤。"
+    added: "<green>加咗 <aqua>{0}</aqua> 標籤落呢間舖頭。"
+    duplicate: "<red>呢間舖頭已經有 <aqua>{0}</aqua> 標籤。"
+    failed-add: "<red>加 <aqua>{0}</aqua> 標籤落呢間舖頭嘅時候出現 error。"
+    failed-remove: "<red>移除 <aqua>{0}</aqua> 標籤出呢間舖頭嘅時候出現 error。"
+    removed: "<green>移除咗 <aqua>{0}</aqua> 標籤出呢間舖頭。"
+    does-not-exist: "<red>呢間舖頭無一個叫 <aqua>{0}</aqua> 嘅標籤。"
     cleared: "<green>呢間舖頭嘅所有標籤已被清除。"
     cleared-all: "<green>所有舖頭嘅所有標籤已被清除。"
-    cleared-tag: "<green>已喺所有有<aqua>{0}</aqua>標籤嘅舖頭度清除呢個標籤。"
+    cleared-tag: "<green>已喺所有有 <aqua>{0}</aqua> 標籤嘅舖頭度清除呢個標籤。"
     no-tags-all: "<red>所有舖頭都無標籤。"
     no-tags: "<red>呢間舖頭無任何標籤。"
     no-tagged-shops-player: "<red>你無落過任何標籤到呢間舖頭。"
     no-tagged-shops: "<red>你無任何有標籤到嘅舖頭。"
-    no-tagged-shops-tag: "<red>你無舖頭係被標籤住<aqua>{0}</aqua>。"
+    no-tagged-shops-tag: "<red>你無舖頭係被標籤住 <aqua>{0}</aqua>。"
 menu:
   sell-tax: <green>You paid <yellow>{0} <green>in taxes.
   owner: '<green>老細：{0}'
@@ -195,7 +195,7 @@ currency-not-exists: <red>揾唔到你想設定嘅貨幣。可能係因為打錯
 no-nearby-shop: <red>No nearby shop matching {0}.
 translation-author: 'Ghost_chu, Andre_601'
 integrations-check-failed-trade: <red>集成 {0} 拒絕了商店交易
-shop-transaction-failed: "<red>唔好意思，處理你單買賣嘅時候出現內部錯誤。單買賣已被取消．其他操作都已被還原。原因：{0}"
+shop-transaction-failed: "<red>唔好意思，處理你單買賣嘅時候出現 error。單買賣已被取消．其他操作都已被還原。原因：{0}"
 success-change-owner-to-server: <green>成功將呢間舖頭嘅老細設定做Server。
 shop-name-not-found: <red>The shop named <yellow>{0} <red>not exists.
 shop-name-too-long: <red>呢個舖頭名太長喇！（最長{0}個字），揀過另一個啦！
@@ -556,7 +556,7 @@ command:
   bulk-size-not-set: '<red>Usage: /quickshop size \<amount>'
   no-type-given: '<red>Usage: /quickshop find \<item>'
   feature-not-enabled: This feature is not enabled in the config file.
-  now-debuging: <green>己成功開咗開發者模式。而家重載緊QuickShop⋯⋯
+  now-debuging: <green>已成功開咗開發者模式。而家重載緊 QuickShop⋯⋯
   no-amount-given: <red>No amount provided. Use <green>/quickshop refill \<amount>
   no-owner-given: <red>No owner provided
   disabled: '<red>This command is disabled: <yellow>{0}'
@@ -565,7 +565,7 @@ command:
     counting: <green>Shop is now always counting container even is unlimited
     not-counting: <green>Shop is now respect if shop is unlimited
   cleaning: <green>Removing shops without any stock...
-  now-nolonger-debuging: <green>己成功停用開發者模式。而家重載緊QuickShop⋯⋯
+  now-nolonger-debuging: <green>已成功停用開發者模式。而家重載緊 QuickShop⋯⋯
   toggle-unlimited:
     limited: <green>Shop is now limited
     unlimited: <green>Shop is now unlimited
