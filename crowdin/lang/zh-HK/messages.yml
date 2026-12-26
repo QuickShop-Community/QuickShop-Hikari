@@ -91,14 +91,14 @@ backup-success: <green>成功 backup 咗。
 not-looking-at-shop: <red>我搵唔到一個箱子商店, 唔該望住個箱, 如果唔係我辨認唔到
 you-cant-afford-a-new-shop: <red>創建新的箱子商店的成本為 {0}。
 success-created-shop: <red>Shop created.
-shop-creation-cancelled: <red>Shop creation cancelled.
-shop-owner-self-trade: <yellow>You trading with yourself shop, so you might won't gain any balance.
+shop-creation-cancelled: <red>已取消建立店舖。
+shop-owner-self-trade: <yellow>你咁樣係左手交右手。<gray>你咁做無錢賺㗎。
 shop-owner-self-trade-denied: <red>你唔可以左手交右手。
-purchase-out-of-space: <red>This shop run out of the space, Contact shop owner or staffs to empty the shop.
+purchase-out-of-space: <red>呢間舖頭無晒位喇！聯絡老細或者工作人員嚟清返啲位啦。
 reloading-status:
-  success: <green>Reload completed without any errors.
-  scheduled: <green>Reload completed. <gray>(Some changes required a while to affect)
-  require-restart: <green>Reload completed. <yellow>(Some changes require server restart to affect)
+  success: <green>Plugin 成功喺無 error 嘅情況下重載。
+  scheduled: <green>重載完成！<gray>（<yellow>有啲改動需要等一陣先啟用<gray>）
+  require-restart: <green>重載完成。<gray>（<yellow>有啲改動需要重開先生效<gray>）
   failed: <red>重載失敗，去 server console 度檢查一吓啲 error 吖
 player-bought-from-your-store-tax: <green>{0} 喺你舖頭度買咗 {1} 個 {2}，你賺咗 {3} 蚊（{4} 蚊稅）。
 not-enough-space: <red>你淨係夠位裝多 <yellow>{0}<red> 件嘢咋！
@@ -114,15 +114,15 @@ pagination:
 tags:
   commands:
     tag: "<yellow>管理你間舖頭嘅標籤。"
-    favorite: "<yellow>Toggle favorite on looked-at shop."
-    watch: "<yellow>Toggle watch on looked-at shop."
-    avoid: "<yellow>Toggle avoid on looked-at shop."
+    favorite: "<yellow>切換眼前舖頭嘅收藏狀態。"
+    watch: "<yellow>切換眼前舖頭嘅觀察狀態。"
+    avoid: "<yellow>切換眼前舖頭嘅隱藏狀態。"
   general:
-    database-error: "<red>"
-    list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>View all shops with this tag\">View Shops</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove</hover></click>]</red>"
-    invalid: "<red>無效嘅標籤。只可以用文字、減號（-）同埋底線（_）。最長：<yellow>{0}</yellow>字"
+    database-error: "<red>進行有關標籤操作嘅時候出現 error。"
+    list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>檢視所有有呢個標籤嘅舖頭\">檢視店舖</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>喺呢間舖頭度移除呢個標籤\">移除</hover></click>]</red>"
+    invalid: "<red>無效標籤。只接受文字、減號（-）同埋底線（_）。最長：<yellow>{0}</yellow> 隻字"
   avoid:
-    added: "<green>Added this shop to your avoid list."
+    added: "<green>加咗呢間舖頭入你嘅隱藏清單。"
     removed: "<green>Removed this shop from your avoid list."
     unable: "<red>Unable to toggle avoid on this shop."
     none: "<red>You have no avoided shops."
