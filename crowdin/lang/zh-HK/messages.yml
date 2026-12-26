@@ -1,14 +1,14 @@
 break-shop-use-supertool: <yellow>你可以用超級工具嚟破壞間舖頭。
-fee-charged-for-price-change: <green>You paid <red>{0}<green> to change the price.
+fee-charged-for-price-change: <green>你畀咗<red>{0}</red>嚟改價錢。
 not-allowed-to-create: <red>你唔可以喺度起舖頭。
 disabled-in-this-world: <red>呢個世界停用咗QuickShop
-how-much-to-trade-for: <green>Enter in chat, how much you wish to trade <yellow>{1}x {0}<green> for.
-client-language-changed: <green>QuickShop detected your client language setting has been changed, we're now using {0} locale for you.
-shops-backingup: Creating Shop-backup from database...
-_comment: Hi translator! If you're editing this on GitHub or through the source code should you go to https://crowdin.com/project/qs-hikari instead.
+how-much-to-trade-for: <green>將你想交易<yellow>{1}x {0}</yellow>嘅金額輸入去對話度。
+client-language-changed: <green>QuickShop偵測到你嘅client呢邊嘅語言有改動，我哋而家為你切換到{0}。
+shops-backingup: 喺資料庫度建立緊店舖backup……
+_comment: 你好呀，翻譯人員！如果你喺GitHub或者原始碼度改緊呢度嘅內容，請移玉步至https://crowdin.com/project/qs-hikari。
 unlimited-shop-owner-changed: <yellow>This unlimited shop owner has been changed to {0}.
 bad-command-usage-detailed: '<red>Bad command arguments! Accepts the following parameters: <gray>{0}'
-thats-not-a-number: <red>無效嘅數字
+thats-not-a-number: <red>無效數字
 shop-name-disallowed: <red>The shop name <yellow>{0} <red>is disallowed. Pick another one!
 console-only-danger: <red>This is a dangerous command, so that only the Console can execute it.
 not-a-number: <red>你只可以入一個數字，而你入咗 {0}。
@@ -74,7 +74,7 @@ failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡�
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
 shop-name-invalid: <red>The shop name <yellow>{0} <red>is invalid. Pick another one!
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
-exceeded-maximum: <red>呢個數值超出咗Java 容許嘅最大值。
+exceeded-maximum: <red>呢個數值超出咗Java容許嘅最大值。
 unlimited-shop-owner-keeped: '<yellow>Attention: The shop owner still is unlimited shop owner, you need re-set new shop owner by yourself.'
 no-enough-money-to-keep-shops: <red>You didn't have enough money to keep your shops! All shops have been removed...
 3rd-plugin-build-check-failed: 第 3 方插件 <bold>{0}<reset><red> 阻止了創建商店，您是否在那裡有權限？
