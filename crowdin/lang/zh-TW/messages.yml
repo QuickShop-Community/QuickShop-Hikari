@@ -141,29 +141,29 @@ tags:
     none: "<red>你沒有在觀察任何商店。"
     label: "<yellow>正在觀察"
   tag:
-    title-avoided-shops: "<green>已屏蔽的商店</green><gray>（共<yellow> {0} </yellow>間）</gray>"
-    title-favorited-shops: "<green>喜愛的商店</green><gray>（共<yellow> {0} </yellow>間）</gray>"
-    title-watched-shops: "<green>觀察中的商店</green><gray>（共<yellow> {0} </yellow>間）</gray>"
-    list-player-shops-title: "<green>你已標籤的商店</green><gray>（<yellow>{0} </yellow>間商店，<yellow>{1} </yellow>個標籤）</gray>"
-    list-player-shop-title: "<green>商店標籤</green><gray>（共<yellow> {0} </yellow>個）</gray>"
-    list-tag-title: "<green>標籤使用次數為<aqua> {0} </aqua>次</green><gray>（<yellow>{1} </yellow>間商店）</gray>"
+    title-avoided-shops: "<green>已屏蔽的商店</green><gray>（共 <yellow>{0}</yellow> 間）</gray>"
+    title-favorited-shops: "<green>喜愛的商店</green><gray>（共 <yellow>{0}</yellow> 間）</gray>"
+    title-watched-shops: "<green>觀察中的商店</green><gray>（共 <yellow>{0}</yellow> 間）</gray>"
+    list-player-shops-title: "<green>你已標籤的商店</green><gray>（<yellow>{0}</yellow> 間商店，<yellow>{1}</yellow> 個標籤）</gray>"
+    list-player-shop-title: "<green>商店標籤</green><gray>（共 <yellow>{0}</yellow> 個）</gray>"
+    list-tag-title: "<green>標籤使用次數為 <aqua>{0}</aqua> 次</green><gray>（<yellow>{1}</yellow> 間商店）</gray>"
     shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>檢視此商店所有標籤\">檢視 {10} 個標籤</hover></click>]</light_purple>"
     entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>價格 <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>從此商店移除此標籤\">移除標籤</hover></click>]</red>"
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>傳送到此商店\">傳送</hover></click>]</light_purple>"
-    added: "<green>已新增標籤<aqua> {0} </aqua>到此商店。"
-    duplicate: "<red>此商店已有標籤<aqua> {0} </aqua>。"
-    failed-add: "<red>新增標籤<aqua> {0} </aqua>到此商店時發生了錯誤。"
-    failed-remove: "<red>從此商店移除標籤<aqua> {0} </aqua>時發生了錯誤。"
-    removed: "<green>已從此商店移除標籤<aqua> {0} </aqua>。"
-    does-not-exist: "<red>此商店沒有標籤<aqua> {0} </aqua>。"
+    added: "<green>已新增標籤 <aqua>{0}</aqua> 到此商店。"
+    duplicate: "<red>此商店已有標籤 <aqua>{0}</aqua>。"
+    failed-add: "<red>新增標籤 <aqua>{0}</aqua> 到此商店時發生了錯誤。"
+    failed-remove: "<red>從此商店移除標籤 <aqua>{0}</aqua> 時發生了錯誤。"
+    removed: "<green>已從此商店移除標籤 <aqua>{0}</aqua>。"
+    does-not-exist: "<red>此商店沒有標籤 <aqua>{0}</aqua>。"
     cleared: "<green>從此商店清除全部標籤。"
     cleared-all: "<green>從所有商店清除全部標籤。"
-    cleared-tag: "<green>已從你所有含標籤<aqua> {0} </aqua>的商店中清除此標籤。"
+    cleared-tag: "<green>已從你所有含標籤 <aqua>{0}</aqua> 的商店中清除此標籤。"
     no-tags-all: "<red>所有商店都沒被加上標籤。"
     no-tags: "<red>此商店沒有任何標籤。"
     no-tagged-shops-player: "<red>你沒有為此商店加上標籤。"
     no-tagged-shops: "<red>你沒有含標籤的商店。"
-    no-tagged-shops-tag: "<red>你沒有含標籤<aqua> {0} </aqua>的商店。"
+    no-tagged-shops-tag: "<red>你沒有含標籤 <aqua>{0}</aqua> 的商店。"
 menu:
   sell-tax: <green>你付了 <yellow>{0}</yellow> 的稅。
   owner: '<green>擁有者：{0}'
@@ -182,7 +182,7 @@ menu:
   this-shop-is-selling: <green>此商店正在<aqua>出售<green>物品。
   this-shop-is-buying: <green>此商店正在<light_purple>收購<green>物品。
   this-shop-is-frozen: <blue>已凍結</blue>
-  this-shop-is-active: <aqua>己啟用</aqua>
+  this-shop-is-active: <aqua>已啟用</aqua>
   this-shop-is-state: <green>此商店目前狀態為 {0}<green>。
   shop-stack: '<green>每份物品的數量：<yellow>{0}'
   space: '<green>空間：<yellow>{0}'
@@ -405,10 +405,10 @@ signs:
 negative-amount: <red>我的天啊，沒想到居然有人想要交易負數的數量。
 display-turn-on: <green>成功地啟用商店懸浮物顯示。
 display-turn-off: <green>成功地關閉商店懸浮物顯示。
-display-turn-on-owned: <green>己成功開啟你所有商店的懸浮物顯示。
-display-turn-off-owned: <green>己成功關閉你所有商店的懸浮物顯示。
-display-turn-on-all: <green>己成功開啟伺服器上所有商店的懸浮物顯示。
-display-turn-off-all: <green>己成功關閉伺服器上所有商店的懸浮物顯示。
+display-turn-on-owned: <green>已成功開啟你所有商店的懸浮物顯示。
+display-turn-off-owned: <green>已成功關閉你所有商店的懸浮物顯示。
+display-turn-on-all: <green>已成功開啟伺服器上所有商店的懸浮物顯示。
+display-turn-off-all: <green>已成功關閉伺服器上所有商店的懸浮物顯示。
 shop-staff-deleted: <green>成功地將員工 {0} 從你的商店移除。
 nearby-shop-header: '<green>附近匹配商店 <aqua>{0}</aqua>：'
 backup-failed: 無法備份商店資料庫，請查看控制台以獲得詳細資訊。
@@ -1697,7 +1697,7 @@ gui:
       display: "<bold><red>刪除商店</red></bold>"
       lore:
         - "<gray>點擊刪除你的商店。</gray>"
-        - "<dark_gray>你也可以破壞告示牌／儲物箱。</dark_gray>"
+        - "<dark_gray>你也可以破壞告示牌 / 儲物箱。</dark_gray>"
   staff:
     title: "<dark_aqua>員工管理</dark_aqua>"
     search:
@@ -1847,7 +1847,7 @@ history:
     gui-title: "查看購買歷史記錄"
     header-icon-multiple-shop: "<white>查詢結果 {0} 商店</white>"
     header-icon-shop-name: '<yellow>商店{0}</yellow>'
-    header-icon-shop-empty-name: '<yellow>在「{0}」世界的商店位於x:{1}，y:{2}，z:{3}</yellow>'
+    header-icon-shop-empty-name: '<yellow>在「{0}」世界的商店位於 x:{1}, y:{2}, z:{3}</yellow>'
     header-icon-description:
       - "<white>類型：<yellow>{0}</yellow></white>"
       - "<white>擁有者：<yellow>{1}</yellow></white>"
