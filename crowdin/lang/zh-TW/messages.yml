@@ -5,7 +5,7 @@ disabled-in-this-world: <red>該世界已停用 QuickShop
 how-much-to-trade-for: <green>請在聊天室中輸入你想買賣 <yellow>{1} 個 {0}</yellow>的價格。
 client-language-changed: <green>QuickShop 偵測到你的用戶端語言已切換，我們現在為你切換為 {0}。
 shops-backingup: 正在把商店資料備份到資料庫……
-_comment: 你好，翻譯者！如果你正透過GitHub或原始碼編輯此內容，你應前往https://crowdin.com/project/qs-hikari。
+_comment: 你好，翻譯者！如果你正透過 GitHub 或原始碼編輯此內容，你應前往 https://crowdin.com/project/qs-hikari。
 unlimited-shop-owner-changed: <yellow>已變更此無限商店擁有者為 {0}。
 bad-command-usage-detailed: '<red>無效指令參數！接受以下參數：<gray>{0}'
 thats-not-a-number: <red>無效的數字
@@ -141,29 +141,29 @@ tags:
     none: "<red>你沒有在觀察任何商店。"
     label: "<yellow>正在觀察"
   tag:
-    title-avoided-shops: "<green>已屏蔽的商店</green><gray>（共<yellow>{0}</yellow>間）</gray>"
-    title-favorited-shops: "<green>喜愛的商店</green><gray>（共<yellow>{0}</yellow>間）</gray>"
-    title-watched-shops: "<green>觀察中的商店</green><gray>（共<yellow>{0}</yellow>間）</gray>"
-    list-player-shops-title: "<green>你已標籤的商店</green><gray>（<yellow>{0}</yellow>間商店，<yellow>{1}</yellow>個標籤）</gray>"
-    list-player-shop-title: "<green>商店標籤</green><gray>（共<yellow>{0}</yellow>個）</gray>"
-    list-tag-title: "<green>標籤使用次數為<aqua>{0}</aqua>次</green><gray>（<yellow>{1}</yellow>間商店）</gray>"
-    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>檢視此商店所有標籤\">檢視{10}個標籤</hover></click>]</light_purple>"
-    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>從此商店移除此標籤\">移除標籤</hover></click>]</red>"
+    title-avoided-shops: "<green>已屏蔽的商店</green><gray>（共<yellow> {0} </yellow>間）</gray>"
+    title-favorited-shops: "<green>喜愛的商店</green><gray>（共<yellow> {0} </yellow>間）</gray>"
+    title-watched-shops: "<green>觀察中的商店</green><gray>（共<yellow> {0} </yellow>間）</gray>"
+    list-player-shops-title: "<green>你已標籤的商店</green><gray>（<yellow>{0} </yellow>間商店，<yellow>{1} </yellow>個標籤）</gray>"
+    list-player-shop-title: "<green>商店標籤</green><gray>（共<yellow> {0} </yellow>個）</gray>"
+    list-tag-title: "<green>標籤使用次數為<aqua> {0} </aqua>次</green><gray>（<yellow>{1} </yellow>間商店）</gray>"
+    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>檢視此商店所有標籤\">檢視 {10} 個標籤</hover></click>]</light_purple>"
+    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>價格 <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>從此商店移除此標籤\">移除標籤</hover></click>]</red>"
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>傳送到此商店\">傳送</hover></click>]</light_purple>"
-    added: "<green>已新增標籤<aqua>{0}</aqua>到此商店。"
-    duplicate: "<red>此商店已有標籤<aqua>{0}</aqua>。"
-    failed-add: "<red>新增標籤<aqua>{0}</aqua>到此商店時發生了錯誤。"
-    failed-remove: "<red>從此商店移除標籤<aqua>{0}</aqua>時發生了錯誤。"
-    removed: "<green>已從此商店移除標籤<aqua>{0}</aqua>。"
-    does-not-exist: "<red>此商店沒有標籤<aqua>{0}</aqua>。"
+    added: "<green>已新增標籤<aqua> {0} </aqua>到此商店。"
+    duplicate: "<red>此商店已有標籤<aqua> {0} </aqua>。"
+    failed-add: "<red>新增標籤<aqua> {0} </aqua>到此商店時發生了錯誤。"
+    failed-remove: "<red>從此商店移除標籤<aqua> {0} </aqua>時發生了錯誤。"
+    removed: "<green>已從此商店移除標籤<aqua> {0} </aqua>。"
+    does-not-exist: "<red>此商店沒有標籤<aqua> {0} </aqua>。"
     cleared: "<green>從此商店清除全部標籤。"
     cleared-all: "<green>從所有商店清除全部標籤。"
-    cleared-tag: "<green>已從你所有含標籤<aqua>{0}</aqua>的商店中清除此標籤。"
+    cleared-tag: "<green>已從你所有含標籤<aqua> {0} </aqua>的商店中清除此標籤。"
     no-tags-all: "<red>所有商店都沒被加上標籤。"
     no-tags: "<red>此商店沒有任何標籤。"
     no-tagged-shops-player: "<red>你沒有為此商店加上標籤。"
     no-tagged-shops: "<red>你沒有含標籤的商店。"
-    no-tagged-shops-tag: "<red>你沒有含標籤<aqua>{0}</aqua>的商店。"
+    no-tagged-shops-tag: "<red>你沒有含標籤<aqua> {0} </aqua>的商店。"
 menu:
   sell-tax: <green>你付了 <yellow>{0}</yellow> 的稅。
   owner: '<green>擁有者：{0}'
@@ -183,7 +183,7 @@ menu:
   this-shop-is-buying: <green>此商店正在<light_purple>收購<green>物品。
   this-shop-is-frozen: <blue>已凍結</blue>
   this-shop-is-active: <aqua>己啟用</aqua>
-  this-shop-is-state: <green>此商店目前狀態為{0}<green>。
+  this-shop-is-state: <green>此商店目前狀態為 {0}<green>。
   shop-stack: '<green>每份物品的數量：<yellow>{0}'
   space: '<green>空間：<yellow>{0}'
   effects: <green>藥水效果
@@ -1528,7 +1528,7 @@ addon:
       無限商店：{6}
       座標：{7}
   bluemap:
-    markerset-title: QuickShop-Hikari商店
+    markerset-title: QuickShop-Hikari 商店
     marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
       名稱：{0}
@@ -1643,7 +1643,7 @@ gui:
       display: "<gold>價格資訊</gold>"
       lore:
         - "<gray>價格：<white>{0}</white></gray>"
-        - "<gray>每：<white>{1}件物品</white></gray>"
+        - "<gray>每：<white>{1} 件物品</white></gray>"
     info-seller:
       display: "<aqua>賣家資訊</aqua>"
       lore:
@@ -1651,10 +1651,10 @@ gui:
     custom-amount:
       display: "<bold><blue>自訂訂單</blue></bold>"
     quantity-button:
-      display-buy: "<green>購買 x{0}個</green>"
-      display-sell: "<gold>出售 x{0}個</gold>"
+      display-buy: "<green>購買 x{0} 個</green>"
+      display-sell: "<gold>出售 x{0} 個</gold>"
       lore:
-        - "<yellow>{0}個</yellow>"
+        - "<yellow>{0} 個</yellow>"
   keeper:
     title: "<dark_aqua>商店管理</dark_aqua>"
     change-price:
@@ -1729,7 +1729,7 @@ gui:
           good: "▲ 高於平均價"
           bad: "▼▼ 價壓得有點低"
           worst: "▼▼ 低於平均價"
-      display: "<yellow>{0}間</yellow>"
+      display: "<yellow>{0} 間</yellow>"
       lore:
         - "<gray>擁有者：<white>{0}</white></gray>"
         - "<gray>類型：{1}</gray>"
@@ -1750,13 +1750,13 @@ gui:
       lore-title:
         - "<gray>商店：<white>{0}</white></gray>"
       lore-selling:
-        - "<green>▼ 出售（{0}間商店）</green>"
+        - "<green>▼ 出售（{0} 間商店）</green>"
         - "<gray>價格：<white>{1} - {2}</white></gray>"
         - "<gray>平均價格：<yellow>{3}</yellow></gray>"
         - "<gray>中位數價格：<gold>{4}</gold></gray>"
         - "<gray>庫存：<aqua>{5}</aqua></gray>"
       lore-buying:
-        - "<#FFA500>▲ 收購（{0}間商店）</#FFA500>"
+        - "<#FFA500>▲ 收購（{0} 間商店）</#FFA500>"
         - "<gray>價格：<white>{1} - {2}</white></gray>"
         - "<gray>平均價格：<yellow>{3}</yellow></gray>"
         - "<gray>中位數價格：<gold>{4}</gold></gray>"
@@ -1799,11 +1799,11 @@ gui:
       display: "<white>返回市場</white>"
   shared:
     previous-page:
-      display: "<white><<上一頁</white>"
+      display: "<white><< 上一頁</white>"
     next-page:
       display: "<white>下一頁 >></white>"
     page-info:
-      display: "<yellow>頁數{0}/{1}</yellow>"
+      display: "<yellow>頁數 {0}/{1}</yellow>"
     back:
       display: "<white>返回</white>"
     close:
@@ -1814,34 +1814,34 @@ gui:
       #Shown when player clicks "Change Price" button
       enter-price: "<yellow>在聊天欄中輸入新價格。</yellow>"
       #Shown when player clicks "Delete Shop" button
-      confirm-delete: "<yellow>在聊天欄中輸入'<white>confirm</white>'刪除你的商店。輸入任何其他內容來取消。</yellow>"
+      confirm-delete: "<yellow>在聊天欄中輸入「<white>confirm</white>」刪除你的商店。輸入任何其他內容來取消。</yellow>"
     #Staff menu messages
     staff:
       #Shown when player left-clicks "Search" button (right-click clears instantly)
-      enter-search: "<yellow>輸入一位玩家名字來搜尋。輸入'<white>clear</white>'來重設，或右鍵點擊搜尋按鈕。</yellow>"
+      enter-search: "<yellow>輸入一位玩家名字來搜尋。輸入「<white>clear</white>」重設，或右鍵點擊搜尋按鈕。</yellow>"
       #Shown when player left-clicks a staff member to remove them
       #{0} = staff member name
-      confirm-remove: "<yellow>輸入'<white>confirm</white>'移除店員<red>{0}</red>。輸入任何其他內容來取消。</yellow>"
+      confirm-remove: "<yellow>輸入「<white>confirm</white>」移除店員<red>{0}</red>。輸入任何其他內容來取消。</yellow>"
       #Shown when player right-clicks a staff member to transfer ownership
       #{0} = staff member name
-      confirm-transfer: "<yellow>輸入'<white>confirm</white>'轉讓所有權給<green>{0}</green>。輸入任何其他內容來取消。</yellow>"
+      confirm-transfer: "<yellow>輸入「<white>confirm</white>」轉讓所有權給<green>{0}</green>。輸入任何其他內容來取消。</yellow>"
     #Trade menu messages
     trade:
       #Shown when player clicks "Custom Order" button (buying)
       #{0} = item amount per purchase
-      enter-buy: "<yellow>輸入你想購買的數量。必須是<white>{0}</white>的倍數。輸入<white>0</white>來取消。</yellow>"
+      enter-buy: "<yellow>輸入你想購買的數量。必須是<white> {0} </white>的倍數。輸入<white> 0 </white>來取消。</yellow>"
       #Shown when player clicks "Custom Order" button (selling)
       #{0} = item amount per purchase
-      enter-sell: "<yellow>輸入你想出售的數量。必須是<white>{0}</white>的倍數。輸入<white>0</white>來取消。</yellow>"
+      enter-sell: "<yellow>輸入你想出售的數量。必須是<white> {0} </white>的倍數。輸入<white> 0 </white>來取消。</yellow>"
       #Shown when player enters invalid quantity (not multiple of item amount)
       #{0} = item amount per purchase
-      invalid-multiple: "<red>無效數量！必須是<white>{0}</white>的倍數。輸入<white>0</white>來取消。</red>"
+      invalid-multiple: "<red>無效數量！必須是<white> {0} </white>的倍數。輸入<white> 0 </white>來取消。</red>"
       #Shown when player enters quantity exceeding stock
-      invalid-stock: "<red>無效數量！庫存量不足。輸入<white>0</white>來取消。</red>"
+      invalid-stock: "<red>無效數量！庫存量不足。輸入<white> 0 </white>來取消。</red>"
     #Browse menu messages
     browse:
       #Shown when player left-clicks "Search" button (right-click clears instantly)
-      enter-search: "<yellow>輸入一項物品名字來搜尋。輸入'<white>clear</white>'來重設，或右鍵點擊搜尋按鈕。</yellow>"
+      enter-search: "<yellow>輸入一項物品名字來搜尋。輸入「<white>clear</white>」重設，或右鍵點擊搜尋按鈕。</yellow>"
 history:
   shop:
     gui-title: "查看購買歷史記錄"
