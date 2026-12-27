@@ -137,7 +137,7 @@ tags:
     added: "<green>你而家𥄫住呢間舖頭。"
     removed: "<green>你而家無再𥄫住呢間舖頭。"
     unable: "<red>Unable to toggle watch on this shop."
-    none: "<red>你而家無𥄫緊邊間舖頭。"
+    none: "<red>You are not watching any shops."
     label: "<yellow>𥄫緊"
   tag:
     title-avoided-shops: "<green>Avoided shops</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
