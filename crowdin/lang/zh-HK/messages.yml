@@ -70,7 +70,7 @@ currency-unset: <green>已成功移除舖頭嘅貨幣。而家用緊預設設定
 you-cant-create-shop-in-there: <red>你唔可以喺呢個位起舖頭。
 no-pending-action: <red>你無任何等緊處理嘅操作
 refill-success: <green>補貨成功
-failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（更多詳情請睇Console）
+failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（詳情請睇Console）
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
 shop-name-invalid: <red>舖頭名<yellow> {0} </yellow>無效。揀過另一個啦！
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
@@ -239,7 +239,7 @@ complete: <green>搞掂！
 translate-not-completed-yet-url: 'The translation of the language {0} was not completed yet by {1}. Do you want to help us improving the translation? Browse: {2}'
 success-removed-shop: <green>舖頭已被移除。
 currency-set: <green>成功設定舖頭嘅貨幣為 {0}。
-shop-purged-start: <green>開始清緊舖頭，更多詳情請睇 console。
+shop-purged-start: <green>開始清緊舖頭，詳情請睇 console。
 economy-transaction-failed: <red>Sorry, but an internal error occurred while processing your transaction. The transaction has been cancelled and any economy operation has been rollback. Please contact the server administrators if it keeping occurred.
 nothing-to-flush: <green>你無新嘅店舖訊息。
 no-price-change: <red>咁樣做唔會郁到個價錢！
@@ -1559,57 +1559,57 @@ addon:
     failed: "<red>Migration progress exited with error, please check the server console."
     modules:
       config:
-        copy-values: "<yellow>Copying values (total {0} entries)..."
-        copying-value: "<gray> - Copying <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        migrate-price-restriction: "<yellow>Migrating price-restriction related settings..."
-        migrate-price-restriction-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        copy-values: "<yellow>複製緊內容（共 {0} 個項目）……"
+        copying-value: "<gray> - 複製緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
+        migrate-price-restriction: "<yellow>遷移緊同價錢限制相關嘅設定……"
+        migrate-price-restriction-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
       shop:
-        start-migrate: "<yellow>Migrating shops (total {0} entries)..."
-        migrate-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        start-migrate: "<yellow>遷移緊店舖（共 {0} 個項目）……"
+        migrate-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
         unloading-reremake: "<gold>Unloading Reremake to avoid data overwrite..."
         register-entry: "<gray> - Registering <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        save-entry: "<gray> - Saving <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        save-entry: "<gray> - 儲存緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
         saving-shops: "<yellow>Saving <gold>{0}</gold> shops, this may need a while™ (the time based on shops amounts)..."
         conflict: "<gray> - CONFLICT > Detects a conflict between a Reremake store and an existing Hikari store location, taking a predefined behavior: <dark_gray>{0}</dark_gray>"
       translation:
-        start-migrate: "<yellow>Migrating translation files...</yellow>"
-        copy-values: "<yellow>Copying values in locale <gold>{0}</gold> (total {1} entries)..."
-        migrate-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        copying-value: "<gray> - Copying <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        start-migrate: "<yellow>遷移緊翻譯檔案……</yellow>"
+        copy-values: "<yellow>複製緊 <gold>{0}</gold> 語言嘅內容（共 {1} 個項目）……"
+        migrate-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
+        copying-value: "<gray> - 複製緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
       shop-logs:
-        start-migrate: "<yellow>Migrating shop logs (details in console), please wait...</yellow>"
-        extract-history-files: "<gray>Please wait for us to unzip and append the history logs..."
-        filter-history-files: "<gray>Please wait for us to filter the history log..."
-        filtered-history-files: "<gray>Filtered {0} lines out of queue."
-        import-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        start-migrate: "<yellow>請等等，遷移緊店舖紀錄（詳情請睇Console）……</yellow>"
+        extract-history-files: "<gray>請等候我哋解壓縮同埋加歷史紀錄……"
+        filter-history-files: "<gray>請等候我哋篩選啲歷史紀錄……"
+        filtered-history-files: "<gray>喺條 queue 度篩走咗 {0} 行。"
+        import-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
 compat:
   advancedchests:
-    created: <green>You're successfully created a shop on AdvancedChests container!
-    permission-denied: <red>Sorry! You don't have the permission to create a shop on a AdvancedChests container!
+    created: <green>你已經成功喺 AdvancedChests 容器度開店喇！
+    permission-denied: <red>唔好意思，你無喺 AdvancedChests 容器度開店嘅權限！
 suite:
   dynmap:
     title: '{0} - {1} - {2}'
     description: |-
-      Item: {0}
-      Owner: {1}
-      Type: {2} {3}
-      Price: {4}
-      Location: {5} {6}, {7}, {8}
-      Space: {9}
-      Stock: {10}
+      物品：{0}
+      老細：{1}
+      類型：{2} {3}
+      價錢：{4}
+      座標：{5} {6}, {7}, {8}
+      空間：{9}
+      庫存：{10}
   limited:
-    command-description: <yellow>Set a limit that restrict the purchase that player can make in period.
-    reach-the-quota-limit: <red>You have reach the purchase limit in this shop ({0}/{1}).
-    quota-reset-countdown: <yellow>The quota in this shop will reset in {0}.
-    quota-reset-player-successfully: <green>The quota for player {0} in this shop has been reset successfully.
-    quota-reset-everybody-successfully: <green>The quota for everyone in this shop has been reset successfully.
-    quota-setup: <green>The purchase restriction now apply to this shop!
-    quota-remove: <green>The purchase restriction now removed from this shop!
+    command-description: <yellow>設定玩家喺一個時段內嘅購買限制。
+    reach-the-quota-limit: <red>你嘅購買數量已經達到購買限制數量（{0}/{1}）。
+    quota-reset-countdown: <yellow>呢間舖頭嘅購買限制會喺 {0} 後重設。
+    quota-reset-player-successfully: <green>成功重設咗玩家 {0} 喺呢間舖頭嘅購買限制。
+    quota-reset-everybody-successfully: <green>成功重設咗每個顧客喺呢間舖頭嘅購買限制。
+    quota-setup: <green>目前已經套用咗購買限制落呢間舖頭喇！
+    quota-remove: <green>目前已經解除咗呢間舖頭嘅購買限制喇！
     subtitles:
-      title: <green>Purchase Success
-      subtitle: <aqua>You can purchase <yellow>{0}</yellow> more in this shop
+      title: <green>購買成功
+      subtitle: <aqua>你可以喺呢間舖頭度買多 <yellow>{0}</yellow> 件
   list:
-    command-description: <yellow>List all shops owned by yourself or another player.
+    command-description: <yellow>列出你或另一位玩家擁有嘅所有店舖。
     table-prefix: <yellow>你喺呢個 server 度總共擁有 <aqua>{0}</aqua> 間舖頭。
     entry-syntax: <aqua>- <yellow>{0}
     entry-syntax-fallback-name: '<yellow>Item:{0} X:{1}, Y:{2}, Z:{3}, World: {4}'
@@ -1627,8 +1627,8 @@ internet-paste-forbidden-privacy-reason: "<red>Failed! According your privacy se
 no-sign-type-given: "<red>You need give a sign material, the sign materials that available on this server: {0}"
 sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材料。"
 delete-controlpanel-button-confirm: "<red>Do you really want remove this shop? Click the <bold>[Remove Shop]</bold> button again in {0} seconds to confirm."
-cannot-suggest-price: "<red>Sorry, For the time being, no more people are trading the same item as you and there is not enough data to generate a suggested price."
-price-suggest: "<green>Based on data from <aqua>{0}</aqua> stores, the highest priced store is priced at <light_purple>{1}</light_purple>, the lowest priced store is priced at <light_purple>{2}</light_purple>, the average price is <light_purple>{3}</light_purple>, and the median price is <light_purple>{4}</light_purple>. <newline><yellow>It's recommended that you set your price around <gold>{5}</gold>.</yellow>"
+cannot-suggest-price: "<red>唔好意思，暫時無更多人賣緊同一樣嘢，所以唔夠數據去產生建議零售價。"
+price-suggest: "<green>根據店舖 <aqua>{0}</aqua> 嘅資訊，賣得最貴嘅價錢為 <light_purple>{1}</light_purple>，賣得最平嘅價錢為 <light_purple>{2}</light_purple>，平均價係 <light_purple>{3}</light_purple>，而中位數就係 <light_purple>{4}</light_purple>。<newline><yellow>建議你開價 <gold>{5}</gold>左右。</yellow>"
 price-suggest-multi: "<green>Suggestion for {0} type.</green>{1}"
 suggest-wait: "<green>請等等，計緊建議零售價。"
 gui:
@@ -1702,8 +1702,8 @@ gui:
     search:
       display: "<yellow>搜尋：{0}</yellow>"
       lore:
-        - "<gray>Left-click to search for players</gray>"
-        - "<gray>Right-click to clear search</gray>"
+        - "<gray>撳左鍵搜尋玩家</gray>"
+        - "<gray>撳右鍵清除搜尋</gray>"
     add-staff:
       display: "<green>增加店員</green>"
       lore:
@@ -1714,20 +1714,20 @@ gui:
   browse:
     title: "<dark_aqua>市集瀏覽器</dark_aqua>"
     shop-list:
-      buying-label: "<#FFA500>Buying</#FFA500>"
+      buying-label: "<#FFA500>收購</#FFA500>"
       selling-label: "<green>賣緊</green>"
       price-indicator:
-        average: "● Average"
+        average: "● 平均價"
         selling:
           great: "▼▼ 超級抵！"
           good: "▼ 抵過平均價"
           bad: "▲▲ 貴"
           worst: "▲ 高過平均價"
         buying:
-          great: "▲▲ Great Price!"
-          good: "▲ Above Avg"
-          bad: "▼▼ Low Offer"
-          worst: "▼▼ Below Avg"
+          great: "▲▲ 好抵喎！"
+          good: "▲ 高過平均價"
+          bad: "▼▼ 唔太抵"
+          worst: "▼▼ 低過平均價"
       display: "<yellow>{0}</yellow>"
       lore:
         - "<gray>老細：<white>{0}</white></gray>"
@@ -1749,13 +1749,13 @@ gui:
       lore-title:
         - "<gray>店舖：<white>{0}</white></gray>"
       lore-selling:
-        - "<green>▼ Selling ({0} shops)</green>"
+        - "<green>▼ 出售（{0} 間舖頭）</green>"
         - "<gray>價錢：<white>{1} - {2}</white></gray>"
         - "<gray>平均：<yellow>{3}</yellow></gray>"
         - "<gray>中位數：<gold>{4}</gold></gray>"
         - "<gray>庫存︰<aqua>{5}</aqua></gray>"
       lore-buying:
-        - "<#FFA500>▲ Buying ({0} shops)</#FFA500>"
+        - "<#FFA500>▲ 收購（{0} 間舖頭）</#FFA500>"
         - "<gray>價錢：<white>{1} - {2}</white></gray>"
         - "<gray>平均價：<yellow>{3}</yellow></gray>"
         - "<gray>中位數：<gold>{4}</gold></gray>"
@@ -1764,8 +1764,8 @@ gui:
     search:
       display: "<yellow>搜尋：{0}</yellow>"
       lore:
-        - "<gray>Left-click to search for items</gray>"
-        - "<gray>Right-click to clear search</gray>"
+        - "<gray>撳左鍵搜尋物品</gray>"
+        - "<gray>撳右鍵清除搜尋</gray>"
     search-item:
       display: "<yellow>{0}</yellow>"
       lore:
@@ -1776,8 +1776,8 @@ gui:
       display: "<green>排序：{0}</green>"
       lore:
         - "<gray>撳呢度切換</gray>"
-      price-asc: "Price ↑"
-      price-desc: "Price ↓"
+      price-asc: "價錢 ↑"
+      price-desc: "價錢 ↓"
       stock: "存貨量"
       name: "名"
     filter:
@@ -1789,7 +1789,7 @@ gui:
       buying: "買緊"
       all-indicator: "<white>全部舖頭</white>"
       selling-indicator: "<green>賣嘢嘅舖頭</green>"
-      buying-indicator: "<#FFA500>Buying Shops</#FFA500>"
+      buying-indicator: "<#FFA500>收購模式嘅舖頭</#FFA500>"
     stock-filter:
       display: "<gold>有現貨：{0}</gold>"
       lore:
@@ -1828,7 +1828,7 @@ gui:
     trade:
       #Shown when player clicks "Custom Order" button (buying)
       #{0} = item amount per purchase
-      enter-buy: "<yellow>輸入你想買嘅數量。一定要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。"
+      enter-buy: "<yellow>輸入你想買嘅數量。一定要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</yellow>"
       #Shown when player clicks "Custom Order" button (selling)
       #{0} = item amount per purchase
       enter-sell: "<yellow>輸入你想賣嘅數量。一定要係<white>{0}</white>嘅倍數。輸入<white>0</white>去取消。</yellow>"
