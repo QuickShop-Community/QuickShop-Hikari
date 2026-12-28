@@ -4,7 +4,7 @@ not-allowed-to-create: <red>你唔可以喺度起舖頭。
 disabled-in-this-world: <red>呢個世界停用咗QuickShop
 how-much-to-trade-for: <green>將你想交易<yellow>{1} 件 {0}</yellow>嘅金額輸入去對話度。
 client-language-changed: <green>QuickShop偵測到你嘅client呢邊嘅語言有改動，我哋而家為你切換到{0}。
-shops-backingup: 喺資料庫度建立緊店舖backup……
+shops-backingup: 喺 database 度建立緊店舖 backup……
 _comment: 你好呀，翻譯人員！如果你喺GitHub或者原始碼度改緊呢度嘅內容，請移玉步至https://crowdin.com/project/qs-hikari。
 unlimited-shop-owner-changed: <yellow>已經轉好咗呢間無限制舖頭畀新老細 {0}。
 bad-command-usage-detailed: '<red>Bad command arguments! Accepts the following parameters: <gray>{0}'
@@ -70,7 +70,7 @@ currency-unset: <green>已成功移除舖頭嘅貨幣。而家用緊預設設定
 you-cant-create-shop-in-there: <red>你唔可以喺呢個位起舖頭。
 no-pending-action: <red>你無任何等緊處理嘅操作
 refill-success: <green>補貨成功
-failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（詳情請睇Console）
+failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（詳情請睇 console）
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
 shop-name-invalid: <red>舖頭名<yellow> {0} </yellow>無效。揀過另一個啦！
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
@@ -282,17 +282,17 @@ updatenotify:
     ore: '[Ore]'
     lts: '[LTS]'
     nbtapi: '[+NBTAPI]'
-    qualityverifyed: '[Quality]'
+    qualityverifyed: '[標準]'
     master: '[Master]'
-    unstable: '[Unstable]'
-    paper: '[+Paper Optimized]'
-    stable: '[Stable]'
+    unstable: '[不穩定]'
+    paper: '[+Paper 最佳化]'
+    stable: '[穩定]'
     spigotmc: '[SpigotMC]'
     papermc: '[PaperMC]'
     bukkitdev: '[BukkitDev]'
     polymart: '[Polymart]'
     modrinth: '[Modrinth]'
-    basic: '[Basic]'
+    basic: '[基本]'
   list:
     - '已推出新版本{0}。你仲用緊{1}！'
     - 勁爆！新更新 {0} 嚟緊喇。快啲更新啦！
@@ -718,9 +718,9 @@ debug:
   hikari-cp-timeout: "<red>HikariCP is timed out while getting a valid connection, please clean up all active queries to release connection resources."
   queries-stopped: "<green>Stopped <white>{0}</white> active queries."
   queries-dumping: "<yellow>Dumping active queries..."
-  restart-database-manager: "<yellow>Restarting SQLManager..."
+  restart-database-manager: "重開緊 SQLManager……"
   restart-database-manager-clear-executors: "<yellow>Clearing executors..."
-  restart-database-manager-unfinished-task: "<yellow>Unfinished task: <white>{0}</white>"
+  restart-database-manager-unfinished-task: "<yellow>未完成事項：<white>{0}</white>"
   restart-database-manager-unfinished-task-history-query: "<yellow>Unfinished task (History Query): <white>{0}</white>"
   restart-database-manager-reconnect: "<yellow>Re-launching SQLManager via initial sequence (via async executor)"
   restart-database-manager-done: "<green>搞掂！"
@@ -736,7 +736,7 @@ database:
   already-scanning: <red>An scan task has been started, please wait until it finished.
   trim-warning: <red><bold>Warning:</bold> <yellow>Backup your database before continuing the Database trim to avoid data loss. Once you're ready, execute <aqua>/quickshop database trim confirm</aqua> to continue.
   status: '<yellow>狀態：{0}'
-  status-good: <green>好
+  status-good: <green>良好
   status-bad: <yellow>Maintenance Required
   isolated: '<yellow>Isolated Data:'
   isolated-data-ids: '<aqua>└<yellow> Data Records: <gold>{0}'
@@ -752,29 +752,29 @@ database:
   trim-start: <green>Database trim started, please wait...
   trim-exception: <red>Database trim failed, an exception raised during database trimming, check the server console.
   generated-at: '<yellow>Generated at: <gold>{0}'
-  purge-date: <red>You must given a date.
+  purge-date: <red>你必須要提供日期。
   purge-warning: <yellow>This operation will purge the history that stored in your database including shop creates/changes/deletes, purchases, transactions and system logs. Delete those data can free the disk space but all history metric will lost, and other plugins that depend on metrics will stop working. To continue execute this operation, execute `/quickshop database purgelogs \<before-days> confirm`
   purge-task-created: <green>Task created! Database are silent purging history records in background.
   purge-done-with-line: <green>Purge task completed, total <gold>{0}</gold> lines purged from database.
   purge-done-with-error: <red>Purge task failed, check the server console for details.
-  purge-players-cache: <yellow>Please wait, purging players caches...
+  purge-players-cache: <green>請等等，清除緊玩家嘅 cache……
   purge-players-completed: |-
     <green>Successfully purged {0} players caches from both memory and database.
     <aqua>Note: You server performance may impact by this operation.
-  purge-players-error: <red>Failed to purge players caches, please check the server console.
+  purge-players-error: <red>玩家嘅 cache 清除失敗，請檢查 server console。
   suggestion:
     trim: <yellow>This database requires a trimming of isolated data. Execute <aqua>/quickshop database trim</aqua> to trim the database.
 always-counting-removal-early-warning: <red>Always Counting feature is scheduled for removal, you shouldn't use it anymore and will stop work in future.
-exporting-database: <green>Exporting database, please wait...
-exporting-failed: <red>Failed to export database, please check the server console.
-exported-database: <green>Database exported to <yellow>{0}</yellow>.
+exporting-database: <green>請等等，匯出緊個 database……
+exporting-failed: <red>Database 匯出失敗，請檢查 server console。
+exported-database: <green>已經匯出咗 database 到 <yellow>{0}</yellow>。
 importing-not-found: <red>The <yellow>{0}</yellow> file not found, please check the file path.
 importing-early-warning: |-
   <red><bold>Warning:</bold> <yellow>The backup will be imported into the current database. Any existing data will be purged and is lost forever unless you have a backup.
   <red>Are you sure to continue the import-procedure?</red> Type <aqua>/quickshop recovery confirm</aqua> to continue.
-importing-database: <green>Importing database from backup, please wait...
-importing-failed: <red>Failed to import database, please check the server console.
-imported-database: <green>Database imported from <yellow>{0}</yellow>.
+importing-database: <green>請等等，喺 backup 度匯入緊個 database……
+importing-failed: <red>Database 匯入失敗，請檢查 server console。
+imported-database: <green>喺 <yellow>{0}</yellow> 度匯入咗個 database。
 transfer-sent: <green>Shops transfer request sent to <yellow>{0}</yellow>.
 transfer-request: <yellow>Player <aqua>{0}</aqua> requested to transfer their shops to you. Did you want accept the transfer?
 transfer-single-request: <yellow>Player <aqua>{0}</aqua> would like to transfer a shop to you. Do you want to accept the request?
@@ -1461,11 +1461,11 @@ addon:
     discount-code-no-permission: <red>You didn't have permission to use any discount code in this shop!
     discount-code-has-been-expired: <red>Your discount has been expired!
     discount-code-config-shop-added: <green>Successfully to add this shop into your discount code allow list.
-    discount-code-config-shop-add-failure: <red>This shop already in your discount code allow list.
-    discount-code-config-shop-removed: <green>Successfully to remove this shop from your discount code allow list.
-    discount-code-config-shop-remove-failure: <red>This shop not exists in your discount code allow list.
-    discount-code-config-expire: <green>Successfully changed your code expire time.
-    discount-code-config-applied: <green>Config the discount code successfully!
+    discount-code-config-shop-add-failure: <red>呢間舖頭已經喺你嘅優惠碼適用名單上。
+    discount-code-config-shop-removed: <green>成功喺你嘅優惠碼適用名單度移除咗呢間舖頭。
+    discount-code-config-shop-remove-failure: <red>呢間舖頭無出現喺你嘅優惠碼適用名單上。
+    discount-code-config-expire: <green>成功改好你嘅優惠碼到期日。
+    discount-code-config-applied: <green>成功設定好優惠碼！
     discount-code-created-successfully: |
       <green>Your discount code <yellow>{0}</yellow> has been successfully created!
       <gold>Scope: <aqua>{1}</aqua></gold>.
@@ -1556,7 +1556,7 @@ addon:
     completed: "<green>Done! Migrate completed, please restart your server and remove QuickShop-Reremake from plugins directory."
     join_blocking_converting: "<red>[QuickShop-Hikari Migrator] This server is performing a data conversion and you cannot join the server at this time, try again later!"
     join_blocking_finished: "<red>[QuickShop-Hikari Migrator] This server has just completed a data conversion and is waiting for a reboot to apply the changes, try again later!"
-    failed: "<red>Migration progress exited with error, please check the server console."
+    failed: "<red>遷移進度出現 error，請檢查 server console。"
     modules:
       config:
         copy-values: "<yellow>複製緊內容（共 {0} 個項目）……"
@@ -1577,7 +1577,7 @@ addon:
         migrate-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
         copying-value: "<gray> - 複製緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
       shop-logs:
-        start-migrate: "<yellow>請等等，遷移緊店舖紀錄（詳情請睇Console）……</yellow>"
+        start-migrate: "<yellow>請等等，遷移緊店舖紀錄（詳情請睇 console）……</yellow>"
         extract-history-files: "<gray>請等候我哋解壓縮同埋加歷史紀錄……"
         filter-history-files: "<gray>請等候我哋篩選啲歷史紀錄……"
         filtered-history-files: "<gray>喺條 queue 度篩走咗 {0} 行。"
@@ -1629,7 +1629,7 @@ sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材料。"
 delete-controlpanel-button-confirm: "<red>你真係想移除呢間舖頭？喺 {0} 秒後再撳多次個<bold>[移除舖頭]</bold>掣嚟確認。"
 cannot-suggest-price: "<red>唔好意思，暫時無更多人賣緊同一樣嘢，所以唔夠數據去產生建議零售價。"
 price-suggest: "<green>根據店舖 <aqua>{0}</aqua> 嘅資訊，賣得最貴嘅價錢為 <light_purple>{1}</light_purple>，賣得最平嘅價錢為 <light_purple>{2}</light_purple>，平均價係 <light_purple>{3}</light_purple>，而中位數就係 <light_purple>{4}</light_purple>。<newline><yellow>建議你開價 <gold>{5}</gold>左右。</yellow>"
-price-suggest-multi: "<green>Suggestion for {0} type.</green>{1}"
+price-suggest-multi: "<green> {0} 嘅建議零售價</green> {1}"
 suggest-wait: "<green>請等等，計緊建議零售價。"
 gui:
   trade:
@@ -1680,8 +1680,8 @@ gui:
     inventory:
       display: "<bold><green>檢視庫存</green></bold>"
       lore:
-        - "<gray>Click to view your</gray>"
-        - "<gray>shop's chest inventory.</gray>"
+        - "<gray>撳呢度檢視你嘅</gray>"
+        - "<gray>店舖儲物箱庫存。</gray>"
     staff:
       display: "<bold><aqua>店員</aqua></bold>"
       lore:
@@ -1769,7 +1769,7 @@ gui:
     search-item:
       display: "<yellow>{0}</yellow>"
       lore:
-        - "<gray>Showing: {0}</gray>"
+        - "<gray>顯示緊：{0}</gray>"
         - "<gray>店舖：<white>{1}</white></gray>"
         - "<gray>平均價：<gold>{2}</gold></gray>"
     sort:
