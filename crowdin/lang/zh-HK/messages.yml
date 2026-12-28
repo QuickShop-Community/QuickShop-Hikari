@@ -22,7 +22,7 @@ tabcomplete:
   range: '[範圍]'
   list: '列表'
   page: '[頁數 #]'
-  shop-id: '[舖頭ID]'
+  shop-id: '[舖頭 ID]'
   currency: '[貨幣名稱]'
   percentage: '[百分比%]'
   add: '增加'
@@ -114,7 +114,7 @@ pagination:
 tags:
   commands:
     tag: "<yellow>管理你間舖頭嘅標籤。"
-    favorite: "<yellow>更新眼前舖頭嘅喜愛狀態。"
+    favorite: "<yellow>切換眼前舖頭嘅喜愛狀態。"
     watch: "<yellow>更新眼前舖頭嘅觀察狀態。"
     avoid: "<yellow>更新眼前舖頭嘅隱藏狀態。"
   general:
@@ -124,19 +124,19 @@ tags:
   avoid:
     added: "<green>加咗呢間舖頭入你嘅隱藏清單。"
     removed: "<green>喺你嘅隱藏清單度移除呢間舖頭。"
-    unable: "<red>更新唔到呢間舖頭嘅隱藏狀態。"
+    unable: "<red>切換唔到呢間舖頭嘅隱藏狀態。"
     none: "<red>你嘅隱藏清單度無舖頭。"
     label: "<yellow>隱藏"
   favorite:
     added: "<green>加呢間舖頭入你嘅喜愛清單。"
     removed: "<green>喺你嘅喜愛清單度移除呢間舖頭。"
-    unable: "<red>更新唔到呢間舖頭嘅喜愛狀態。"
+    unable: "<red>切換唔到呢間舖頭嘅喜愛狀態。"
     none: "<red>你嘅喜愛清單度無舖頭。"
     label: "<yellow>喜愛"
   watch:
     added: "<green>你而家觀察緊呢間舖頭。"
     removed: "<green>你而家無再觀察住呢間舖頭。"
-    unable: "<red>更新唔到呢間舖頭嘅觀察狀態。"
+    unable: "<red>切換唔到呢間舖頭嘅觀察狀態。"
     none: "<red>你而家無觀察緊任何舖頭。"
     label: "<yellow>觀察緊"
   tag:
@@ -1610,7 +1610,7 @@ suite:
       subtitle: <aqua>You can purchase <yellow>{0}</yellow> more in this shop
   list:
     command-description: <yellow>List all shops owned by yourself or another player.
-    table-prefix: <yellow>You owned total <aqua>{0}</aqua> shops on this server.
+    table-prefix: <yellow>你喺呢個 server 度總共擁有 <aqua>{0}</aqua> 間舖頭。
     entry-syntax: <aqua>- <yellow>{0}
     entry-syntax-fallback-name: '<yellow>Item:{0} X:{1}, Y:{2}, Z:{3}, World: {4}'
     hover-text: |-
@@ -1630,89 +1630,89 @@ delete-controlpanel-button-confirm: "<red>Do you really want remove this shop? C
 cannot-suggest-price: "<red>Sorry, For the time being, no more people are trading the same item as you and there is not enough data to generate a suggested price."
 price-suggest: "<green>Based on data from <aqua>{0}</aqua> stores, the highest priced store is priced at <light_purple>{1}</light_purple>, the lowest priced store is priced at <light_purple>{2}</light_purple>, the average price is <light_purple>{3}</light_purple>, and the median price is <light_purple>{4}</light_purple>. <newline><yellow>It's recommended that you set your price around <gold>{5}</gold>.</yellow>"
 price-suggest-multi: "<green>Suggestion for {0} type.</green>{1}"
-suggest-wait: "<green>Please wait... Calculating recommend price."
+suggest-wait: "<green>請等等，計緊建議零售價。"
 gui:
   trade:
-    title: "<dark_aqua>Shop</dark_aqua>"
+    title: "<dark_aqua>店舖</dark_aqua>"
     info-stock:
-      display: "<yellow>Stock Information</yellow>"
+      display: "<yellow>存貨資訊</yellow>"
       lore:
-        - "<gray>Available: <white>{0}</white></gray>"
+        - "<gray>現貨：<white>{0}</white></gray>"
     info-price:
-      display: "<gold>Price Information</gold>"
+      display: "<gold>價錢資訊</gold>"
       lore:
-        - "<gray>Price: <white>{0}</white></gray>"
-        - "<gray>Per: <white>{1} item(s)</white></gray>"
+        - "<gray>價錢：<white>{0}</white></gray>"
+        - "<gray>每：<white>{1} 件物品</white></gray>"
     info-seller:
-      display: "<aqua>Seller Information</aqua>"
+      display: "<aqua>賣家資訊</aqua>"
       lore:
-        - "<gray>Owner: <white>{0}</white></gray>"
+        - "<gray>老細：<white>{0}</white></gray>"
     custom-amount:
-      display: "<bold><blue>Custom Order</blue></bold>"
+      display: "<bold><blue>自訂訂單</blue></bold>"
     quantity-button:
-      display-buy: "<green>Buy x{0}</green>"
-      display-sell: "<gold>Sell x{0}</gold>"
+      display-buy: "<green>買 x{0} 件</green>"
+      display-sell: "<gold>賣 x{0} 件</gold>"
       lore:
         - "<yellow>{0}</yellow>"
   keeper:
-    title: "<dark_aqua>Shop Management</dark_aqua>"
+    title: "<dark_aqua>店舖管理</dark_aqua>"
     change-price:
-      display: "<bold><green>Change Price</green></bold>"
+      display: "<bold><green>更改價錢</green></bold>"
       lore:
-        - "<gray>Current price: <white>{0}</white></gray>"
+        - "<gray>目前價錢：<white>{0}</white></gray>"
         - ""
-        - "<yellow>Click to change price</yellow>"
+        - "<yellow>撳呢度改價錢</yellow>"
     display-toggle:
-      display: "<bold><green>Toggle Preview</green></bold>"
+      display: "<bold><green>切換預覽狀態</green></bold>"
       lore:
-        - "<gray>Toggle item preview in shops</gray>"
-        - "<gray>Status: <white>{0}</white>. Click to toggle.</gray>"
+        - "<gray>切換舖頭嘅物品預覽狀態</gray>"
+        - "<gray>狀態：<white>{0}</white>。撳呢度切換。</gray>"
     freeze-toggle:
-      display: "<bold><green>Toggle Freeze</green></bold>"
+      display: "<bold><green>切換凍結狀態</green></bold>"
       lore:
-        - "<gray>Currently <white>{0}</white></gray>"
-        - "<gray>Click to <white>{1}</white></gray>"
+        - "<gray>目前為<white>{0}</white></gray>"
+        - "<gray>撳呢度<white>{1}</white></gray>"
     mode-toggle:
-      display: "<bold><green>Change Mode</green></bold>"
+      display: "<bold><green>更改模式</green></bold>"
       lore:
-        - "<gray>Current: <white>{0}</white></gray>"
-        - "<gray>Click to change to: <white>{1}</white></gray>"
+        - "<gray>目前：<white>{0}</white></gray>"
+        - "<gray>撳呢度更改為：<white>{1}</white></gray>"
     inventory:
-      display: "<bold><green>View Inventory</green></bold>"
+      display: "<bold><green>檢視庫存</green></bold>"
       lore:
         - "<gray>Click to view your</gray>"
         - "<gray>shop's chest inventory.</gray>"
     staff:
-      display: "<bold><aqua>Shop Staff</aqua></bold>"
+      display: "<bold><aqua>店員</aqua></bold>"
       lore:
-        - "<gray>Click to manage your</gray>"
-        - "<gray>shop's staff members.</gray>"
+        - "<gray>撳呢度管理你啲</gray>"
+        - "<gray>店舖嘅店員。</gray>"
     history:
-      display: "<bold><light_purple>Transaction History</light_purple></bold>"
+      display: "<bold><light_purple>交易紀錄</light_purple></bold>"
       lore:
-        - "<gray>Click to view your</gray>"
-        - "<gray>shop's transaction history.</gray>"
+        - "<gray>撳呢度檢視你啲</gray>"
+        - "<gray>店舖嘅交易紀錄。</gray>"
     remove:
-      display: "<bold><red>Delete Shop</red></bold>"
+      display: "<bold><red>刪除店舖</red></bold>"
       lore:
-        - "<gray>Click to delete your shop.</gray>"
-        - "<dark_gray>You can also break the sign/chest.</dark_gray>"
+        - "<gray>撳呢度刪除你間舖頭。</gray>"
+        - "<dark_gray>你亦可以破壞告示牌/箱。</dark_gray>"
   staff:
-    title: "<dark_aqua>Staff Management</dark_aqua>"
+    title: "<dark_aqua>店員管理</dark_aqua>"
     search:
-      display: "<yellow>Search: {0}</yellow>"
+      display: "<yellow>搜尋：{0}</yellow>"
       lore:
         - "<gray>Left-click to search for players</gray>"
         - "<gray>Right-click to clear search</gray>"
     add-staff:
-      display: "<green>Add Staff Member</green>"
+      display: "<green>增加店員</green>"
       lore:
-        - "<gray>Click to add a new</gray>"
-        - "<gray>staff member to your shop.</gray>"
+        - "<gray>撳呢度增加一個新嘅</gray>"
+        - "<gray>店員到你舖頭度。</gray>"
     back:
-      display: "<white>Back to Shop</white>"
+      display: "<white>返回店舖</white>"
   browse:
-    title: "<dark_aqua>Market Browser</dark_aqua>"
+    title: "<dark_aqua>市集瀏覽器</dark_aqua>"
     shop-list:
       buying-label: "<#FFA500>Buying</#FFA500>"
       selling-label: "<green>賣緊</green>"
@@ -1730,24 +1730,24 @@ gui:
           worst: "▼▼ Below Avg"
       display: "<yellow>{0}</yellow>"
       lore:
-        - "<gray>Owner: <white>{0}</white></gray>"
-        - "<gray>Type: {1}</gray>"
-        - "<gray>Price: {2}</gray>"
+        - "<gray>老細：<white>{0}</white></gray>"
+        - "<gray>類型：{1}</gray>"
+        - "<gray>價錢：{2}</gray>"
         - "<gray><aqua>{3}</aqua></gray>"
-        - "<gray>Location: <white>{4}</white></gray>"
+        - "<gray>座標：<white>{4}</white></gray>"
         - "<dark_gray>{5}</dark_gray>"
-      teleport: "<newline><yellow>Click to teleport</yellow>"
+      teleport: "<newline><yellow>撳呢度傳送</yellow>"
     shop-item:
       lore:
-        - "<green>Owner: </green><yellow>{0}</yellow>"
-        - "<green>Location: </green><yellow>{1}</yellow>"
-        - "<green>Type: </green><yellow>{2}</yellow>"
-        - "<green>Price: </green><yellow>{3}</yellow>"
-        - "<green>Stock: </green><yellow>{4}</yellow>"
+        - "<green>老細：</green><yellow>{0}</yellow>"
+        - "<green>座標：</green><yellow>{1}</yellow>"
+        - "<green>類型：</green><yellow>{2}</yellow>"
+        - "<green>價錢：</green><yellow>{3}</yellow>"
+        - "<green>存貨量：</green><yellow>{4}</yellow>"
     grouped-item:
       display: "<yellow>{0}</yellow>"
       lore-title:
-        - "<gray>Shops: <white>{0}</white></gray>"
+        - "<gray>店舖：<white>{0}</white></gray>"
       lore-selling:
         - "<green>▼ Selling ({0} shops)</green>"
         - "<gray>價錢：<white>{1} - {2}</white></gray>"
@@ -1756,13 +1756,13 @@ gui:
         - "<gray>庫存︰<aqua>{5}</aqua></gray>"
       lore-buying:
         - "<#FFA500>▲ Buying ({0} shops)</#FFA500>"
-        - "<gray> Price: <white>{1} - {2}</white></gray>"
-        - "<gray> Average: <yellow>{3}</yellow></gray>"
-        - "<gray> Median: <gold>{4}</gold></gray>"
+        - "<gray>價錢：<white>{1} - {2}</white></gray>"
+        - "<gray>平均價：<yellow>{3}</yellow></gray>"
+        - "<gray>中位數：<gold>{4}</gold></gray>"
       lore-footer:
-        - "<yellow>Click to view all shops</yellow>"
+        - "<yellow>撳呢度檢視所有舖頭</yellow>"
     search:
-      display: "<yellow>Search: {0}</yellow>"
+      display: "<yellow>搜尋：{0}</yellow>"
       lore:
         - "<gray>Left-click to search for items</gray>"
         - "<gray>Right-click to clear search</gray>"
@@ -1770,20 +1770,20 @@ gui:
       display: "<yellow>{0}</yellow>"
       lore:
         - "<gray>Showing: {0}</gray>"
-        - "<gray>Shops: <white>{1}</white></gray>"
-        - "<gray>Average price: <gold>{2}</gold></gray>"
+        - "<gray>店舖：<white>{1}</white></gray>"
+        - "<gray>平均價：<gold>{2}</gold></gray>"
     sort:
-      display: "<green>Sort: {0}</green>"
+      display: "<green>排序：{0}</green>"
       lore:
-        - "<gray>Click to cycle</gray>"
+        - "<gray>撳呢度切換</gray>"
       price-asc: "Price ↑"
       price-desc: "Price ↓"
-      stock: "Stock"
-      name: "Name"
+      stock: "存貨量"
+      name: "名"
     filter:
-      display: "<aqua>Filter: {0}</aqua>"
+      display: "<aqua>篩選：{0}</aqua>"
       lore:
-        - "<gray>Click to cycle</gray>"
+        - "<gray>撳呢度切換</gray>"
       all: "全部"
       selling: "賣緊"
       buying: "買緊"
@@ -1791,27 +1791,27 @@ gui:
       selling-indicator: "<green>賣嘢嘅舖頭</green>"
       buying-indicator: "<#FFA500>Buying Shops</#FFA500>"
     stock-filter:
-      display: "<gold>In Stock Only: {0}</gold>"
+      display: "<gold>有現貨：{0}</gold>"
       lore:
-        - "<gray>Click to toggle</gray>"
+        - "<gray>撳呢度切換</gray>"
     back:
-      display: "<white>Back to Market</white>"
+      display: "<white>返回市集</white>"
   shared:
     previous-page:
-      display: "<white><< Previous Page</white>"
+      display: "<white><< 上一頁</white>"
     next-page:
-      display: "<white>Next Page >></white>"
+      display: "<white>下一頁 >></white>"
     page-info:
-      display: "<yellow>Page {0}/{1}</yellow>"
+      display: "<yellow>{0}/{1} 頁</yellow>"
     back:
-      display: "<white>Back</white>"
+      display: "<white>返回</white>"
     close:
-      display: "<red>Close</red>"
+      display: "<red>關閉</red>"
   messages:
     #Keeper menu messages
     keeper:
       #Shown when player clicks "Change Price" button
-      enter-price: "<yellow>Enter a new price in chat.</yellow>"
+      enter-price: "<yellow>喺對話欄到輸入新價錢。</yellow>"
       #Shown when player clicks "Delete Shop" button
       confirm-delete: "<yellow>喺對話欄輸入「<white>confirm</white>」刪除舖頭。輸入任何其他內容取消。</yellow>"
     #Staff menu messages
