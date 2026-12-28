@@ -8,7 +8,7 @@ shops-backingup: 喺資料庫度建立緊店舖backup……
 _comment: 你好呀，翻譯人員！如果你喺GitHub或者原始碼度改緊呢度嘅內容，請移玉步至https://crowdin.com/project/qs-hikari。
 unlimited-shop-owner-changed: <yellow>已經轉好咗呢間無限制舖頭畀新老細 {0}。
 bad-command-usage-detailed: '<red>Bad command arguments! Accepts the following parameters: <gray>{0}'
-thats-not-a-number: <red>無效數字
+thats-not-a-number: <red>數字無效
 shop-name-disallowed: <red>唔改得<yellow> {0} </yellow>做舖頭名。揀過另一個啦！
 console-only-danger: <red>This is a dangerous command, so that only the Console can execute it.
 not-a-number: <red>你只可以入一個數字，而你入咗 {0}。
@@ -72,7 +72,7 @@ no-pending-action: <red>你無任何等緊處理嘅操作
 refill-success: <green>補貨成功
 failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（更多詳情請睇Console）
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
-shop-name-invalid: <red>The shop name <yellow>{0} <red>is invalid. Pick another one!
+shop-name-invalid: <red>舖頭名<yellow> {0} </yellow>無效。揀過另一個啦！
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
 exceeded-maximum: <red>呢個數值超出咗Java容許嘅最大值。
 unlimited-shop-owner-keeped: '<yellow>Attention: The shop owner still is unlimited shop owner, you need re-set new shop owner by yourself.'
@@ -120,7 +120,7 @@ tags:
   general:
     database-error: "<red>進行有關標籤操作嘅時候出現 error。"
     list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>檢視所有有呢個標籤嘅舖頭\">檢視店舖</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>喺呢間舖頭度移除呢個標籤\">移除</hover></click>]</red>"
-    invalid: "<red>無效標籤。只接受文字、減號（-）同埋底線（_）。最長：<yellow>{0}</yellow> 隻字"
+    invalid: "<red>標籤無效。只接受文字、減號（-）同埋底線（_）。最長：<yellow>{0}</yellow> 隻字"
   avoid:
     added: "<green>加咗呢間舖頭入你嘅隱藏清單。"
     removed: "<green>喺你嘅隱藏清單度移除呢間舖頭。"
@@ -1448,7 +1448,7 @@ addon:
     invalid-threshold-restriction: <red>The threshold restriction <yellow>{0}</yellow> are invalid.
     invalid-effect-scope: <red>The scope <yellow>{0}</yellow> are invalid.
     invalid-expire-time: <red>You can't specify a time in the past.
-    invalid-discount-rate: <red>The discount rate <yellow>{0}</yellow> are invalid, it can be a fixed number or percentage.
+    invalid-discount-rate: <red>折扣率 <yellow>{0}</yellow> 無效，只接受常數或者百份比。
     discount-code-expired: <red>Ouch! Your discount code <yellow>{0}</yellow> has been expired!
     discount-code-installed: <green>You have installed discount code <gold>{0}</gold>, the discount code will be automatically applied to the available purchase in all the following purchases during this session. To uninstall discount code, execute <aqua>/quickshop discount uninstall {0}</aqua>.
     discount-code-uninstalled: <green>You have uninstalled your discount code.
@@ -1625,7 +1625,7 @@ compatibility:
     soulbound-disallowed: You can't trade item which have EliteMobs Soulbound enchantment.
 internet-paste-forbidden-privacy-reason: "<red>Failed! According your privacy setting, QuickShop-Hikari are not allowed upload your paste to Internet, turn on DIAGNOSTIC permission in privacy setting in config.yml or use <aqua>/quickshop paste --file</aqua> instead."
 no-sign-type-given: "<red>You need give a sign material, the sign materials that available on this server: {0}"
-sign-type-invalid: "<red>The type <yellow>{0}</yellow> not a valid sign material."
+sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材料。"
 delete-controlpanel-button-confirm: "<red>Do you really want remove this shop? Click the <bold>[Remove Shop]</bold> button again in {0} seconds to confirm."
 cannot-suggest-price: "<red>Sorry, For the time being, no more people are trading the same item as you and there is not enough data to generate a suggested price."
 price-suggest: "<green>Based on data from <aqua>{0}</aqua> stores, the highest priced store is priced at <light_purple>{1}</light_purple>, the lowest priced store is priced at <light_purple>{2}</light_purple>, the average price is <light_purple>{3}</light_purple>, and the median price is <light_purple>{4}</light_purple>. <newline><yellow>It's recommended that you set your price around <gold>{5}</gold>.</yellow>"
@@ -1834,13 +1834,13 @@ gui:
       enter-sell: "<yellow>輸入你想賣嘅數量。一定要係<white>{0}</white>嘅倍數。輸入<white>0</white>去取消。</yellow>"
       #Shown when player enters invalid quantity (not multiple of item amount)
       #{0} = item amount per purchase
-      invalid-multiple: "<red>Invalid quantity! Must be a multiple of <white>{0}</white>. Enter <white>0</white> to cancel.</red>"
+      invalid-multiple: "<red>數量無效！一定要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</red>"
       #Shown when player enters quantity exceeding stock
-      invalid-stock: "<red>Invalid quantity! Not enough stock available. Enter <white>0</white> to cancel.</red>"
+      invalid-stock: "<red>數量無效！唔夠存貨。輸入 <white>0</white> 取消。</red>"
     #Browse menu messages
     browse:
       #Shown when player left-clicks "Search" button (right-click clears instantly)
-      enter-search: "<yellow>Enter an item name to search. Type '<white>clear</white>' to reset, or right-click the search button.</yellow>"
+      enter-search: "<yellow>輸入物品名嚟搜尋。 輸入「<white>clear</white>」重設，或者右鍵撳落搜尋掣。</yellow>"
 history:
   shop:
     gui-title: "檢視購買紀錄"
