@@ -72,7 +72,7 @@ no-pending-action: <red>你無任何等緊處理嘅操作
 refill-success: <green>補貨成功
 failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（更多詳情請睇Console）
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
-shop-name-invalid: <red>舖頭名<yellow> {0} </yellow>無效。揀過另一個啦！
+shop-name-invalid: <red>The shop name <yellow>{0} <red>is invalid. Pick another one!
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
 exceeded-maximum: <red>呢個數值超出咗Java容許嘅最大值。
 unlimited-shop-owner-keeped: '<yellow>Attention: The shop owner still is unlimited shop owner, you need re-set new shop owner by yourself.'
