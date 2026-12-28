@@ -265,7 +265,7 @@ shop-display:
   disabled: 停用
 language:
   qa-issues: '<yellow>品質保證問題：<aqua>{0}%'
-  code: '<yellow>Code：<gold>{0}'
+  code: '<yellow>語言代碼：<gold>{0}'
   approval-progress: '<yellow>批准進度：<aqua>{0}%'
   translate-progress: '<yellow>翻譯進度：<aqua>{0}%'
   name: '<yellow>名：<gold>{0}'
@@ -451,7 +451,7 @@ controlpanel:
   item: '<green>Shop Item: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
   unlimited: '<green>Unlimited: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
   unlimited-hover: <yellow>Click to toggle if the shop is unlimited.
-  refill-hover: <yellow>Click to refill the shop.
+  refill-hover: <yellow>撳呢度補貨。
   remove-hover: <yellow>Click to remove this shop.
   toggledisplay-hover: <yellow>Toggle the shop's displayitem status
   refill: '<green>Refill: Refill the items <yellow>[<bold><light_purple>OK</light_purple></bold>]'
@@ -1481,32 +1481,32 @@ addon:
       this-shop: '{0}'
       your-shops-owned: all your shops (owned)
       your-shops-managed: all your shops (managed)
-      server: whole server
+      server: 成個 server
     code-type:
-      SERVER_ALL_SHOPS: All shops on this server
-      PLAYER_ALL_SHOPS: All shops that created by code owner
-      SPECIFIC_SHOPS: Specific shops
+      SERVER_ALL_SHOPS: 喺呢個 server 度嘅所有舖頭
+      PLAYER_ALL_SHOPS: 所有由優惠碼持有人所建立嘅舖頭
+      SPECIFIC_SHOPS: 特定舖頭
     discount-code-details: |-
-      <gold>Code: <yellow>{0}</yellow>
-      Creator: <yellow>{1}</yellow>
-      Applied to: <yellow>{2}</yellow>
-      Remaining usage: <yellow>{3}</yellow>
-      Expired on: <yellow>{4}</yellow>
-      Threshold: <yellow>{5}</yellow>
-      Discount: <yellow>{6}</yellow><br>
+      <gold>優惠碼：<yellow>{0}</yellow>
+      建立人：<yellow>{1}</yellow>
+      適用於：<yellow>{2}</yellow>
+      淨低嘅使用次數：<yellow>{3}</yellow>
+      到期日：<yellow>{4}</yellow>
+      優惠門檻：<yellow>{5}</yellow>
+      折扣：<yellow>{6}</yellow><br>
   list:
     commands:
-      list: <yellow>Listing all shops owned by your or specific player
-    table-prefix: '<yellow><green>{0}</green>''s shops <gray>(Total {1})</gray>: '
-    table-prefix-pageable: '<yellow><green>{0}</green>''s shops <gray>(Page {1}/{2})</gray>: '
-    entry: "<yellow><hover:show_text:'<yellow>{1}</yellow><br><gray>{2} {3},{4},{5}</gray><br><aqua>Price <yellow>{6}</yellow> - <light_purple>x{7}</light_purple> <yellow>{8}</yellow><br><green>{9}<br><green>{10}'>{0}.<aqua>{1}</hover>"
+      list: <yellow>列出緊你或特定玩家擁有嘅所有店舖
+    table-prefix: '<yellow><green>{0}</green> 嘅舖頭 <gray>（共 {1} 間）</gray>： '
+    table-prefix-pageable: '<yellow><green>{0}</green> 嘅舖頭 <gray>（第 {1}/{2} 頁）</gray>： '
+    entry: "<yellow><hover:show_text:'<yellow>{1}</yellow><br><gray>{2} {3},{4},{5}</gray><br><aqua>價錢 <yellow>{6}</yellow> - <light_purple>x{7}</light_purple> <yellow>{8}</yellow><br><green>{9}<br><green>{10}'>{0}.<aqua>{1}</hover>"
   shopitemonly:
     message: <red>You can't put non-shop items into shop container, all non-shop items will dropped at your location.
   limited:
     commands:
       limit: <yellow>Set a limit that restrict the purchase that player can make in period
     titles:
-      title: <green>Purchase Success
+      title: <green>購買成功
       subtitle: <aqua>You can also purchase <gold>{0}</gold> more in this shop
     reach-the-limit: <red>You have reached the limit in this shop. You can also purchase <green>{0}</green> items, but you trying purchase <yellow>{1}</yellow> items.
     success-reset: <green>Reset the restriction of this shop successfully
@@ -1516,27 +1516,27 @@ addon:
     remains-limits: '<gold>Your remaining purchase quota in this shop: <yellow>{0}'
     remains-limits-before-reset-period-note: '<gold>This shop will reset their purchase quota every: <yellow>{0}'
   dynmap:
-    markerset-title: QuickShop-Hikari Shops
+    markerset-title: QuickShop-Hikari 店舖
     marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
-      Name: {0}
-      Owner: {1}
-      Item: {2}
-      Price: {3} for x{4} item(s)
-      Type: {5}
-      Unlimited: {6}
-      Location: {7}
+      名： {0}
+      老細：{1}
+      物品：{2}
+      價錢：{3}（x{4} 件物品）
+      類型：{5}
+      無限制：{6}
+      座標：{7}
   bluemap:
-    markerset-title: QuickShop-Hikari Shops
+    markerset-title: QuickShop-Hikari 店舖
     marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
-      Name: {0}
-      Owner: {1}
-      Item: {2}
-      Price: {3} for x{4} item(s)
-      Type: {5}
-      Unlimited: {6}
-      Location: {7}
+      名： {0}
+      老細：{1}
+      物品：{2}
+      價錢：{3}（x{4} 件物品）
+      類型：{5}
+      無限制：{6}
+      座標：{7}
   chestprotect:
     protection-exists: <red>This region already protected by ChestProtect and you don't have permission to create shops at here.
     shops-exsts: <red>The region that you want to protect contains other player's shops and you don't have permission to access them.
@@ -1612,12 +1612,12 @@ suite:
     command-description: <yellow>列出你或另一位玩家擁有嘅所有店舖。
     table-prefix: <yellow>你喺呢個 server 度總共擁有 <aqua>{0}</aqua> 間舖頭。
     entry-syntax: <aqua>- <yellow>{0}
-    entry-syntax-fallback-name: '<yellow>Item:{0} X:{1}, Y:{2}, Z:{3}, World: {4}'
+    entry-syntax-fallback-name: '<yellow>物品：{0} X:{1} Y:{2} Z:{3}，世界：{4}'
     hover-text: |-
       <yellow>{0}
       <gray>{1} {2}, {3}, {4}
       <aqua>{5} - <yellow>{6}
-      {7} items each stack.
+      {7} 件物品一組。
   shopitemonly:
     message: <red>You can't put non-shop items into shop container, all non-shop items will dropped at your location.
 compatibility:
@@ -1626,7 +1626,7 @@ compatibility:
 internet-paste-forbidden-privacy-reason: "<red>Failed! According your privacy setting, QuickShop-Hikari are not allowed upload your paste to Internet, turn on DIAGNOSTIC permission in privacy setting in config.yml or use <aqua>/quickshop paste --file</aqua> instead."
 no-sign-type-given: "<red>You need give a sign material, the sign materials that available on this server: {0}"
 sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材料。"
-delete-controlpanel-button-confirm: "<red>Do you really want remove this shop? Click the <bold>[Remove Shop]</bold> button again in {0} seconds to confirm."
+delete-controlpanel-button-confirm: "<red>你真係想移除呢間舖頭？喺 {0} 秒後再撳多次個<bold>[移除舖頭]</bold>掣嚟確認。"
 cannot-suggest-price: "<red>唔好意思，暫時無更多人賣緊同一樣嘢，所以唔夠數據去產生建議零售價。"
 price-suggest: "<green>根據店舖 <aqua>{0}</aqua> 嘅資訊，賣得最貴嘅價錢為 <light_purple>{1}</light_purple>，賣得最平嘅價錢為 <light_purple>{2}</light_purple>，平均價係 <light_purple>{3}</light_purple>，而中位數就係 <light_purple>{4}</light_purple>。<newline><yellow>建議你開價 <gold>{5}</gold>左右。</yellow>"
 price-suggest-multi: "<green>Suggestion for {0} type.</green>{1}"
