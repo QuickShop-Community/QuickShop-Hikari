@@ -219,7 +219,7 @@ metric:
   player-hover: |-
     <yellow>{0}
     <gold>UUID：<gray>{1}
-  looking-up: <yellow>等一等，做緊 metric lookup……
+  looking-up: <yellow>請等等，metric lookup 緊……
   tax-hover: <yellow>{0} 稅
   header-global: '<yellow>伺服器{0} {1}交易：'
   na: <gray>N/A
@@ -1517,7 +1517,7 @@ addon:
     remains-limits-before-reset-period-note: '<gold>This shop will reset their purchase quota every: <yellow>{0}'
   dynmap:
     markerset-title: QuickShop-Hikari Shops
-    marker-name: '{0} @ {2} @ {3} for x{4} @ {5}'
+    marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
       Name: {0}
       Owner: {1}
@@ -1528,7 +1528,7 @@ addon:
       Location: {7}
   bluemap:
     markerset-title: QuickShop-Hikari Shops
-    marker-name: '{0} @ {2} @ {3} for x{4} @ {5}'
+    marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
       Name: {0}
       Owner: {1}
@@ -1857,49 +1857,49 @@ history:
     log-icon-description:
       - "<white>Purchaser: <yellow>{0}</yellow></white>"
       - "<white>Item: <yellow>{1} <aqua>x{2}</aqua></yellow></white>"
-      - "<white>Balance: <yellow>{3}</yellow></white>"
-      - "<white>Tax: <yellow>{4}</yellow></white>"
+      - "<white>餘額：<yellow>{3}</yellow></white>"
+      - "<white>稅：<yellow>{4}</yellow></white>"
     log-icon-description-with-store-name:
-      - "<white>Store: <yellow>{0}</yellow></white>"
-      - "<white>Buyer: <yellow>{1}</yellow></white>"
-      - "<white>Item: <yellow>{2} <aqua>x{3}</aqua></yellow></white>"
-      - "<white>Amount: <yellow>{4}</yellow></white>"
-      - "<white>Total: <yellow>{5}</yellow></white>"
-      - "<white>Tax: <yellow>{5}</yellow></white>"
-      - "<white>Net: <yellow>{6}</yellow></white>"
-    query-icon: "<gray>Please wait, querying...</gray>"
-    current-page: "<white>Page {0}</white>"
-    multi-shops-icon-title: "<yellow>Multiple Shops</yellow>"
-    summary-icon-title: "<yellow>Summary</yellow>"
+      - "<white>店舖：<yellow>{0}</yellow></white>"
+      - "<white>買家：<yellow>{1}</yellow></white>"
+      - "<white>物品：<yellow>{2} <aqua>x{3}</aqua></yellow></white>"
+      - "<white>數量：<yellow>{4}</yellow></white>"
+      - "<white>總共：<yellow>{5}</yellow></white>"
+      - "<white>稅：<yellow>{5}</yellow></white>"
+      - "<white>淨賺：<yellow>{6}</yellow></white>"
+    query-icon: "<gray>請等等，查詢緊……</gray>"
+    current-page: "<white>第 {0} 頁</white>"
+    multi-shops-icon-title: "<yellow>多間舖頭</yellow>"
+    summary-icon-title: "<yellow>總結</yellow>"
     summary-icon-description:
-      - "<white>Total unique purchasers: <yellow>{0}</yellow></white>"
-      - "<white>Recent <aqua>{2}</aqua> purchases: <yellow>{3}</yellow></white>"
-      - "<white>Recent <aqua>{4}</aqua> purchases: <yellow>{5}</yellow></white>"
-      - "<white>Recent <aqua>{6}</aqua> purchases: <yellow>{7}</yellow></white>"
-      - "<white>Recent <aqua>{8}</aqua> purchases: <yellow>{9}</yellow></white>"
-      - "<white>Total purchases: <yellow>{10}</yellow></white>"
-      - "<white>Recent <aqua>{11}</aqua> turnover: <yellow>{12}</yellow></white>"
-      - "<white>Recent <aqua>{13}</aqua> turnover: <yellow>{14}</yellow></white>"
-      - "<white>Recent <aqua>{15}</aqua> turnover: <yellow>{16}</yellow></white>"
-      - "<white>Recent <aqua>{17}</aqua> turnover: <yellow>{18}</yellow></white>"
-      - "<white>Total turnover: <yellow>{19}</yellow></white>"
-    total-unique-purchasers: "<white>Total unique purchasers: <yellow>{0}</yellow></white>"
+      - "<white>顧客總數（無重複）：<yellow>{0}</yellow></white>"
+      - "<white>最近<aqua>{2}</aqua>購買：<yellow>{3}</yellow></white>"
+      - "<white>最近<aqua>{4}</aqua>購買：<yellow>{5}</yellow></white>"
+      - "<white>最近<aqua>{6}</aqua>購買：<yellow>{7}</yellow></white>"
+      - "<white>最近<aqua>{8}</aqua>購買：<yellow>{9}</yellow></white>"
+      - "<white>購買總數：<yellow>{10}</yellow></white>"
+      - "<white>最新<aqua>{11}</aqua> 營業額：<yellow>{12}</yellow></white>"
+      - "<white>最新<aqua>{13}</aqua> 營業額：<yellow>{14}</yellow></white>"
+      - "<white>最新<aqua>{15}</aqua> 營業額：<yellow>{16}</yellow></white>"
+      - "<white>最新<aqua>{17}</aqua> 營業額：<yellow>{18}</yellow></white>"
+      - "<white>總營業額：<yellow>{19}</yellow></white>"
+    total-unique-purchasers: "<white>顧客總數（無重複）：<yellow>{0}</yellow></white>"
     top-n-valuable-customers-entry:
       - "<white>- <yellow>{0}</yellow> <aqua>{1}</aqua></white>"
-    top-n-valuable-customers-title: "<gold>Top {0} valuable customers</gold>"
-    no-result: "<white>No result</white>"
+    top-n-valuable-customers-title: "<gold>頭 {0} 位尊貴顧客</gold>"
+    no-result: "<white>無歷史紀錄</white>"
 about:
   text:
     - "<b><aqua>QuickShop <yellow>{0}</yellow></aqua></b>"
-    - "<aqua>Version <yellow>>></yellow> <green>{1}</green></aqua>"
-    - "<aqua>Release <yellow>>></yellow> <green>{2}</green></aqua>"
-    - "<aqua>Developers <yellow>>></yellow> <color:#218bff><hover:show_text:'<yellow>Click to check contributors'><click:open_url:'https://github.com/QuickShop-Community/QuickShop-Hikari/graphs/contributors'>[View contributors on GitHub]</click></hover></color></aqua>"
-    - "<aqua>Localized members <gold>({4})</gold>: <yellow>>></yellow> <green>{5}</green></aqua>"
+    - "<aqua>版本 <yellow>>></yellow> <green>{1}</green></aqua>"
+    - "<aqua>正式版 <yellow>>></yellow> <green>{2}</green></aqua>"
+    - "<aqua>開發者<yellow>>></yellow> <color:#218bff><hover:show_text:'<yellow>撳呢度望吓貢獻者名單'><click:open_url:'https://github.com/QuickShop-Community/QuickShop-Hikari/graphs/contributors'>[喺 GitHub 上檢視貢獻者]</click></hover></color></aqua>"
+    - "<aqua>本地化成員<gold>（{4}）</gold>：<yellow>>></yellow> <green>{5}</green></aqua>"
     - "  <yellow>+ <color:#43A047><hover:show_text:'<yellow>Click to open Crowdin translate page'><click:open_url:'https://crowdin.com/project/qs-hikari'>[Help translate on Crowdin]</click></hover></color></yellow>"
     - "<aqua>Donation Key <yellow>>></yellow> <green>{6}</green></aqua>"
-  valid-donation-key: "<color:#00AFF1>Bound to <color:#F9C23C>{0}</color></color>"
-  invalid-donation-key: "<gray>Invalid donation key</gra>"
-  kofi-thanks: "<gold>Special thanks to those who support QuickShop on Ko-fi :)</gold>"
+  valid-donation-key: "<color:#00AFF1>綁定到 <color:#F9C23C>{0}</color></color>"
+  invalid-donation-key: "<gray>贊助密匙無效</gray>"
+  kofi-thanks: "<gold>特別鳴謝喺 Ko-fi 上支持 QuickShop 嘅人 :)</gold>"
 history-command-leave-blank: "<Leave blank for seeing store>"
 browse-command-leave-blank: "<Leave blank for seeing all stores in server>"
-shop-information-not-shown-due-an-internal-error: "<red>An internal error occurred. The store information panel may be displayed incompletely, please contact the server administrator."
+shop-information-not-shown-due-an-internal-error: "<red>出現 internal error。店舖資訊可能會顯示得唔完整，請聯絡 server 管理員。"
