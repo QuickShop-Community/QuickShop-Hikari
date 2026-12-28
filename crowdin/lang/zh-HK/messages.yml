@@ -2,7 +2,7 @@ break-shop-use-supertool: <yellow>你可以用超級工具嚟破壞間舖頭。
 fee-charged-for-price-change: <green>你畀咗<red>{0}</red>嚟改價錢。
 not-allowed-to-create: <red>你唔可以喺度起舖頭。
 disabled-in-this-world: <red>呢個世界停用咗QuickShop
-how-much-to-trade-for: <green>將你想交易<yellow>{1}x {0}</yellow>嘅金額輸入去對話度。
+how-much-to-trade-for: <green>將你想交易<yellow>{1} 件 {0}</yellow>嘅金額輸入去對話度。
 client-language-changed: <green>QuickShop偵測到你嘅client呢邊嘅語言有改動，我哋而家為你切換到{0}。
 shops-backingup: 喺資料庫度建立緊店舖backup……
 _comment: 你好呀，翻譯人員！如果你喺GitHub或者原始碼度改緊呢度嘅內容，請移玉步至https://crowdin.com/project/qs-hikari。
@@ -175,7 +175,7 @@ menu:
   item-name-and-price: <yellow>{0} {1} <green>for <yellow>{2}
   item-name-and-price-tax: <yellow>{0} 個{1}<green>盛惠 </green>{2}<gray>(<green>{3}</green> 稅)
   successful-purchase: '<green>你成功買咗：'
-  price-per-stack: <green>每<yellow>{2} 組x {0} 嘅價錢 - {1}
+  price-per-stack: <green>每<yellow>{2} 組 {0} 嘅價錢 - {1}
   stored-enchants: <dark_purple>已儲存嘅附魔
   item-holochat-error: <red>[錯誤]
   this-shop-is-selling: <green>This shop is <aqua>SELLING<green> items.
@@ -214,7 +214,7 @@ metric:
     PURCHASE_SELLING_SHOP: <yellow>玩家喺一間賣嘢嘅舖頭度買咗啲嘢
     PURCHASE: <yellow>喺一間舖頭度買咗嘢
   query-argument: '查詢參數：{0}'
-  amount-hover: <yellow>{0}x
+  amount-hover: <yellow>{0} 件
   header-shop: '<yellow>舖頭 {0} 嘅 {1} {2} 交易：'
   player-hover: |-
     <yellow>{0}
@@ -232,7 +232,7 @@ metric:
     <gold>物品：<gray>{7}
     <gold>價錢：<gray>{8}
   time-hover: '<yellow>時間：{0}'
-  amount-stack-hover: <yellow>{0}x 組
+  amount-stack-hover: <yellow>{0} 組
 permission-denied-3rd-party: '<red>Permission denied: 3rd Party Plugin [{0}].'
 you-dont-have-that-many-items: <red>你淨係得{0}個{1}。
 complete: <green>搞掂！
@@ -384,7 +384,7 @@ signs:
   out-of-space: 唔夠位
   unlimited: 無限制
   stack-selling: 賣緊{0}
-  stack-price: '{0} per {1}x {2}'
+  stack-price: '{0} 每 {1} 件 {2}'
   status-unavailable: <red>
   out-of-stock: 賣晒
   stack-buying: 買緊{0}
@@ -419,10 +419,10 @@ shop-out-of-stock: <dark_purple>你喺{0}、{1}、{2}嗰幾間舖頭無晒{3}喇
 how-many-buy: <green>Enter in chat, how many you wish to <aqua>BUY<green>. You can buy <yellow>{0}<green>. Enter <aqua>{1}<green> to buy them all.
 language-info-panel:
   help: '幫助我哋： '
-  code: 'Code: '
+  code: '語言代碼： '
   name: '語言： '
   progress: '進度： '
-  translate-on-crowdin: '[Translate on Crowdin]'
+  translate-on-crowdin: '[喺 Crowdin 上翻譯]'
 item-not-exist: <red>The item <yellow>{0} <red>does not exist, please check your spelling.
 shop-creation-failed: <red>Shop creation failed, please contact with server administrator.
 inventory-space-full: <red>Your inventory space remains can only put <green>{1}x <red>items into it, try empty the your inventory!
@@ -431,99 +431,99 @@ booleanformat:
   success: <green>✔
   failed: <red>✘
 controlpanel:
-  stack: '<green>Per bulk amount: <aqua>{0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  price-hover: <yellow>Click to set a new price for the item.
+  stack: '<green>每組數量：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  price-hover: <yellow>撳呢度設定新嘅物品售價。
   remove: <bold><red>[移除舖頭]
-  mode-buying-hover: <yellow>Click to change the shop to SELL mode.
-  empty: '<green>Empty: Remove all items <yellow>[<bold><light_purple>OK</light_purple></bold>]'
+  mode-buying-hover: <yellow>撳呢度將店舖改成出售模式。
+  empty: '<green>清空：移除所有物品<yellow>[<bold><light_purple>確認</light_purple></bold>]'
   stack-hover: <yellow>Click to set the amount of item per bulk. Set to 1 for normal behaviour.
   alwayscounting-hover: <yellow>Click to toggle if the shop is always counting container.
   alwayscounting: '<green>Always counting: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  setowner: '<green>Owner: <aqua>{0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  freeze: '<green>Freeze mode: <aqua>{0} <yellow>[<bold><light_purple>Toggle</light_purple></bold>]'
-  price: '<green>Price: <aqua>{0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  currency-hover: <yellow>Click to set or remove the currency that this shop is using
-  lock: '<yellow>Shop lock: <aqua>{0} <yellow>[<bold><light_purple>Toggle</light_purple></bold>]'
+  setowner: '<green>老細：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  freeze: '<green>凍結模式：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
+  price: '<green>價錢：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  currency-hover: <yellow>撳呢度設定或者移除呢間舖頭用緊嘅貨幣
+  lock: '<yellow>店舖防盜鎖：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
   mode-selling: '<green>舖頭模式：<aqua>賣嘢<yellow>[<bold><light_purple>更改</light_purple></bold>]'
-  currency: '<green>Currency: <aqua>{0} <yellow>[<bold><light_purple>Set</light_purple></bold>]'
-  setowner-hover: <yellow>Click to switch owner.
-  mode-buying: '<green>Shop mode: <aqua>Buying <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  item: '<green>Shop Item: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  unlimited: '<green>Unlimited: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  unlimited-hover: <yellow>Click to toggle if the shop is unlimited.
+  currency: '<green>貨幣：<aqua>{0} <yellow>[<bold><light_purple>設定</light_purple></bold>]'
+  setowner-hover: <yellow>撳呢度轉手畀人。
+  mode-buying: '<green>店舖模式：<aqua>收購<yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  item: '<green>店舖物品：{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  unlimited: '<green>無限制：{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  unlimited-hover: <yellow>如果舖頭係無限制，可以撳呢度切換。
   refill-hover: <yellow>撳呢度補貨。
-  remove-hover: <yellow>Click to remove this shop.
+  remove-hover: <yellow>撳呢度移除呢間舖頭。
   toggledisplay-hover: <yellow>Toggle the shop's displayitem status
-  refill: '<green>Refill: Refill the items <yellow>[<bold><light_purple>OK</light_purple></bold>]'
-  inventory: '<green>Inventory: </green><yellow>[<bold><light_purple>View Inventory</light_purple></bold>]'
-  inventory-hover: <yellow>Open the shop's inventory.
-  freeze-hover: <yellow>Toggle the shop's freeze status.
-  lock-hover: <yellow>Enable/Disable the shop's lock protection.
+  refill: '<green>補貨：<yellow>[<bold><light_purple>確認</light_purple></bold>]'
+  inventory: '<green>庫存：</green><yellow>[<bold><light_purple>檢視庫存</light_purple></bold>]'
+  inventory-hover: <yellow>開啟店舖庫存
+  freeze-hover: <yellow>切換舖頭嘅凍結狀態。
+  lock-hover: <yellow>啟用 / 停用店舖防盜鎖保護。
   item-hover: <yellow>Click to change shop Item
   infomation: '<green>Shop Control panel:'
-  mode-selling-hover: <yellow>Click to change the shop to BUY mode.
-  empty-hover: <yellow>Click to clear the inventory of the shop.
-  toggledisplay: '<green>Display-Item: <aqua>{0} <yellow>[<bold><light_purple>Toggle</light_purple></bold>]'
-  history: '<green>History: <yellow>[<bold><light_purple>View</light_purple></bold>]</yellow>'
-  history-hover: <yellow>Click to view shop history logs
+  mode-selling-hover: <yellow>撳呢度將店舖改成收購模式。
+  empty-hover: <yellow>撳呢度清空舖頭嘅庫存。
+  toggledisplay: '<green>店舖懸浮物顯示：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
+  history: '<green>歷史紀錄：<yellow>[<bold><light_purple>檢視</light_purple></bold>]</yellow>'
+  history-hover: <yellow>撳呢度檢視店舖歷史紀錄
 timeunit:
-  behind: behind
-  week: "{0} week"
-  weeks: "{0} weeks"
-  year: "{0} year"
-  before: before
-  scheduled: scheduled
-  years: "{0} years"
-  scheduled-in: scheduled in {0}
-  second: "{0} second"
-  std-past-format: '{5}{4}{3}{2}{1}{0}ago'
+  behind: 慢
+  week: "{0} 星期"
+  weeks: "{0} 星期"
+  year: "{0} 年"
+  before: 前
+  scheduled: 安排咗
+  years: "{0} 年"
+  scheduled-in: 安排咗喺 {0}
+  second: "{0} 秒"
+  std-past-format: '{5}{4}{3}{2}{1}{0} 前'
   std-time-format: HH:mm:ss
-  seconds: "{0} seconds"
-  hour: "{0} hour"
-  scheduled-at: scheduled at {0}
-  after: after
-  day: "{0} day"
-  recent: recent
-  between: between
-  hours: "{0} hours"
-  months: "{0} months"
-  longtimeago: long time ago
-  between-format: between {0} and {1}
-  minutes: "{0} minutes"
-  justnow: just now
-  minute: "{0} minute"
-  std-format: MM/dd/yyyy HH:mm:ss
-  future-plain-text: future
-  month: "{0} month"
-  future: in {0}
-  days: "{0} days"
+  seconds: "{0} 秒"
+  hour: "{0} 小時"
+  scheduled-at: 安排咗喺 {0}
+  after: 之後
+  day: "{0} 日"
+  recent: 最近
+  between: 之間
+  hours: "{0} 小時"
+  months: "{0} 月"
+  longtimeago: 好耐之前
+  between-format: 由 {0} 至 {1} 期間
+  minutes: "{0} 分鐘"
+  justnow: 啱啱
+  minute: "{0} 分鐘"
+  std-format: yyyy/MM/dd HH:mm:ss
+  future-plain-text: 未來
+  month: "{0} 月"
+  future: '{0} 後'
+  days: "{0} 日"
 command:
   reloading: '<green>Configuration reloaded. <yellow>Some changes may require reboot to affect. <newline><gray>(Notice: Reloading behavior has been changed after 4.0.9.10, we now only reload configuration but not whole plugin to ensure the server won''t crashed.)'
   description:
     buy: <yellow>Changes a shop to <light_purple>BUY<yellow> mode
-    about: <yellow>Shows QuickShop info
-    language: <yellow>Change the currently used language
+    about: <yellow>顯示 QuickShop 資訊
+    language: <yellow>更改目前用緊嘅語言
     purge: <yellow>Start the shop purge task in background
-    paste: <yellow>Uploads server data to Pastebin
-    title: <green>QuickShop help
-    remove: <yellow>Removes the shop you're looking at
+    paste: <yellow>上載緊 server 數據上 Pastebin
+    title: <green>QuickShop 幫助
+    remove: <yellow>移除你望緊嘅舖頭
     ban: <yellow>Bans a player from the shop
-    empty: <yellow>Removes all items from a shop
+    empty: <yellow>移除一間舖頭嘅所有物品
     alwayscounting: <yellow>Set if shop always counting container even is unlimited
-    setowner: <yellow>Changes the ownership of a shop.
-    reload: <yellow>Reloads the config.yml of QuickShop
-    freeze: <yellow>Disable or Enable shop trading
-    price: <yellow>Changes the buy/sell price of a shop
-    find: <yellow>Locates the nearest shop of a specific type.
+    setowner: <yellow>轉讓一間舖頭嘅擁有權。
+    reload: <yellow>重載 QuickShop 嘅 config.yml
+    freeze: <yellow>停用或者啟用店舖交易功能
+    price: <yellow>更改一間舖頭嘅售價或者收購價
+    find: <yellow>定位最近嘅一個指定類型嘅舖頭。
     create: <yellow>Creates a new shop from the targeted chest
-    lock: <yellow>Switch the shop's lock status
-    currency: <yellow>Set or remove the currency setting of the shop
-    removeworld: <yellow>Remove ALL shops in a specified world
-    info: <yellow>Show QuickShop statistics
-    owner: <yellow>Changes the ownership of a shop.
+    lock: <yellow>切換店舖嘅上鎖狀態
+    currency: <yellow>設定或者移除舖頭嘅貨幣設定
+    removeworld: <yellow>移除喺指定世界裡面嘅所有舖頭
+    info: <yellow>顯示 QuickShop 統計數據
+    owner: <yellow>轉讓一間舖頭嘅擁有權。
     amount: <yellow>To set item amount (Useful when having chat issues)
-    item: <yellow>Change shop item of a shop
-    debug: <yellow>Enables Developer mode
+    item: <yellow>更改一間舖頭嘅貨品
+    debug: <yellow>啟用開發者模式
     unlimited: <yellow>Gives a shop unlimited stock.
     sell: <yellow>Changes a shop to <aqua>SELL<yellow> mode
     fetchmessage: <yellow>Show unread shop messages
@@ -560,7 +560,7 @@ command:
   no-amount-given: <red>No amount provided. Use <green>/quickshop refill \<amount>
   no-owner-given: <red>No owner provided
   disabled: '<red>This command is disabled: <yellow>{0}'
-  bulk-size-now: <green>Now trading <yellow>{0}x {1}
+  bulk-size-now: <green>而家交易緊 <yellow>{0} 件 {1}
   toggle-always-counting:
     counting: <green>Shop is now always counting container even is unlimited
     not-counting: <green>Shop is now respect if shop is unlimited
@@ -579,7 +579,7 @@ command:
   now-buying: <green>Now <light_purple>BUYING <yellow>{0}
   now-selling: <green>Now <aqua>SELLING <yellow>{0}
   cleaned: <green>Removed <yellow>{0}<green> shops.
-  trade-item-now: <green>Now trading <yellow>{0}x {1}
+  trade-item-now: <green>而家交易緊 <yellow>{0} 件 {1}
   no-world-given: <red>Please specify a world name
   format-disabled: <red>/{0} {1} <gray>- {2}
   invalid-bulk-amount: <red>The given value {0} is larger than max stack size or lower than one
@@ -607,7 +607,7 @@ permission:
   header: <green>Shop Permission Details
   header-player: <green>Shop Permission Details for {0}
   header-group: <green>Shop Permission Details for group {0}
-  table: <gold><bold>{0}</bold>:</gold> <gray>{1}
+  table: <gold><bold>{0}</bold>：</gold> <gray>{1}
   item:
     purchase: <yellow>Permission to allow users who have this to purchase the shop. (including buying and selling)
     show-information: <yellow>Permission to allow users who have this to see the shop information. (open shop info panel)
@@ -723,7 +723,7 @@ debug:
   restart-database-manager-unfinished-task: "<yellow>Unfinished task: <white>{0}</white>"
   restart-database-manager-unfinished-task-history-query: "<yellow>Unfinished task (History Query): <white>{0}</white>"
   restart-database-manager-reconnect: "<yellow>Re-launching SQLManager via initial sequence (via async executor)"
-  restart-database-manager-done: "<green>Done!"
+  restart-database-manager-done: "<green>搞掂！"
   property-incorrect: "<yellow>You must enter a (and only one) property key=value set. E.g   aaa=bbb"
   property-security-block: "<red>Request was rejected, for security reason, you can only change the property that startsWith <aqua>com.ghostchu.quickshop</aqua> or <aqua>quickshop</aqua>."
   property-removed: "<green>Removed property key <white>{0}</white>"
@@ -735,8 +735,8 @@ database:
   scanning-async: <yellow>Scanning the isolated data in QuickShop databases on async task thread, the database load may increase in scan progress, this might need a while, try again later.
   already-scanning: <red>An scan task has been started, please wait until it finished.
   trim-warning: <red><bold>Warning:</bold> <yellow>Backup your database before continuing the Database trim to avoid data loss. Once you're ready, execute <aqua>/quickshop database trim confirm</aqua> to continue.
-  status: '<yellow>Status: {0}'
-  status-good: <green>Good
+  status: '<yellow>狀態：{0}'
+  status-good: <green>好
   status-bad: <yellow>Maintenance Required
   isolated: '<yellow>Isolated Data:'
   isolated-data-ids: '<aqua>└<yellow> Data Records: <gold>{0}'
@@ -1397,13 +1397,13 @@ addon:
             }
         }
     field:
-      player: Player
-      item: Item
-      amount: Amount
-      balance: Balance
-      balance-after-tax: Balance (after tax)
+      player: 玩家
+      item: 物品
+      amount: 數量
+      balance: 餘額
+      balance-after-tax: 餘額（稅後）
       account: Your account balance
-      taxes: Taxes
+      taxes: 稅
       cost: Cost
   discount:
     commands:
@@ -1453,7 +1453,7 @@ addon:
     discount-code-installed: <green>You have installed discount code <gold>{0}</gold>, the discount code will be automatically applied to the available purchase in all the following purchases during this session. To uninstall discount code, execute <aqua>/quickshop discount uninstall {0}</aqua>.
     discount-code-uninstalled: <green>You have uninstalled your discount code.
     discount-code-query-nothing: <red>You hadn't install a discount code yet!
-    discount-code-query: '<green>You are using discount code: <yellow>{0}</yellow>.'
+    discount-code-query: '<green>你用緊優惠碼：<yellow>{0}</yellow>。'
     discount-code-applicable: '<#bcef26>Your discount code <bold><yellow>{0}</yellow></bold> are <bold>applicable</bold> in this shop!'
     discount-code-applicable-with-threshold: '<#bcef26>Your discount code <bold><yellow>{0}</yellow></bold> are <bold>applicable</bold> in this shop, but only your purchase cost over <yellow>{1}</yellow> in single transaction.'
     discount-code-not-applicable: <red>Your discount code <bold><yellow>{0}</yellow></bold> are <bold>not applicable</bold> in this shop!
@@ -1475,17 +1475,17 @@ addon:
     discount-code-under-threshold: <red>The discount not applied to your purchase because the total value under the discount code threshold <yellow>{0}</yellow>.
     percentage-off: '<bold><#bcef26>-{0}%'
     fixed-off: '<bold><#bcef26>-{0}'
-    discount-code-list: '<gold>Listing your discount codes:'
-    discount-code-applied-in-purchase: '<#bcef26>Your discount code <yellow>{0}</yellow> has been applied to this purchase and you saved <gold>{1}</gold>!'
+    discount-code-list: '<gold>列出你嘅優惠碼：'
+    discount-code-applied-in-purchase: '<#bcef26>已經喺呢張單度套用咗你個優惠碼 <yellow>{0}</yellow>，你慳咗 <gold>{1}</gold>喇！'
     scope:
       this-shop: '{0}'
-      your-shops-owned: all your shops (owned)
-      your-shops-managed: all your shops (managed)
+      your-shops-owned: 你所有嘅舖頭（擁有）
+      your-shops-managed: 你所有嘅舖頭（管理）
       server: 成個 server
     code-type:
       SERVER_ALL_SHOPS: 喺呢個 server 度嘅所有舖頭
       PLAYER_ALL_SHOPS: 所有由優惠碼持有人所建立嘅舖頭
-      SPECIFIC_SHOPS: 特定舖頭
+      SPECIFIC_SHOPS: 指定店舖
     discount-code-details: |-
       <gold>優惠碼：<yellow>{0}</yellow>
       建立人：<yellow>{1}</yellow>
@@ -1496,7 +1496,7 @@ addon:
       折扣：<yellow>{6}</yellow><br>
   list:
     commands:
-      list: <yellow>列出緊你或特定玩家擁有嘅所有店舖
+      list: <yellow>列出緊你或指定玩家擁有嘅所有店舖
     table-prefix: '<yellow><green>{0}</green> 嘅舖頭 <gray>（共 {1} 間）</gray>： '
     table-prefix-pageable: '<yellow><green>{0}</green> 嘅舖頭 <gray>（第 {1}/{2} 頁）</gray>： '
     entry: "<yellow><hover:show_text:'<yellow>{1}</yellow><br><gray>{2} {3},{4},{5}</gray><br><aqua>價錢 <yellow>{6}</yellow> - <light_purple>x{7}</light_purple> <yellow>{8}</yellow><br><green>{9}<br><green>{10}'>{0}.<aqua>{1}</hover>"
@@ -1507,10 +1507,10 @@ addon:
       limit: <yellow>Set a limit that restrict the purchase that player can make in period
     titles:
       title: <green>購買成功
-      subtitle: <aqua>You can also purchase <gold>{0}</gold> more in this shop
+      subtitle: <aqua>你可以喺呢間舖頭度買多 <gold>{0}</gold> 件
     reach-the-limit: <red>You have reached the limit in this shop. You can also purchase <green>{0}</green> items, but you trying purchase <yellow>{1}</yellow> items.
-    success-reset: <green>Reset the restriction of this shop successfully
-    success-remove: <green>Successfully remove the all restriction of this shop
+    success-reset: <green>成功重設咗呢間舖頭嘅限制
+    success-remove: <green>成功解除晒呢間舖頭嘅所有限制
     success-setup: <green>Restriction settings for this shop were saved successfully
     trade-limit-reached-cancel-reason: <red>Reached the restriction of this shop
     remains-limits: '<gold>Your remaining purchase quota in this shop: <yellow>{0}'
