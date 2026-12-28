@@ -296,21 +296,21 @@ updatenotify:
   list:
     - '已推出新版本{0}。你仲用緊{1}！'
     - 勁爆！新更新 {0} 嚟緊喇。快啲更新啦！
-    - Surprise! {0} came out. You are on {1}
-    - Looks like you need to update. {0} was released!
-    - Ooops! {0} was now released. You are on {1}!
+    - 估唔到呢！推出咗 {0} 喇，但你仲用緊 {1}
+    - 睇嚟你需要與時並進。推出咗 {0} 喇！
+    - 噢！推出咗 {0} 喇喎。但你仲用緊 {1}！
     - 我發誓，QS已經更新到{0}。點解你仲未更新㗎？
-    - Fixing and re... Sorry, but {0} was released!
-    - Err! Nope. This is not an error. {0} has been released!
+    - 修復緊……唔好意思，但係推出咗 {0} 喇喎！
+    - Err！無事。呢個唔係一個 error。已經推出咗 {0} 喇！
     - OMG！{0}推出咗喇！你做咩仲用緊{1}㗎？
     - '今日新聞：QuickShop已經更新到{0}喇！'
-    - Plugin k.i.a. You should update to {0}!
-    - Update {0} ignited. Save update!
-    - There is an update available Commander. {0} has just came out!
-    - Look my style---{0} updated. You're still using {1}
-    - Ahhhhhhh! New update {0}! Update!
-    - What do you think? {0} has been released! Update!
-    - Doctor, QuickShop has a new update {0}! You should update~
+    - 唔再支援舊版本插件，你應該要更新到 {0}！
+    - 最新版本 {0} 等住你拯救呀！
+    - 指揮管，我哋有嘢想 update 你。版本 {0} 啱啱推出咗喇！
+    - 你睇吓我幾潮——因為我更新咗做 {0}。你仲用緊 {1} 嘅
+    - 呀——！有新版本 {0} 呀！更新啦！
+    - 你仲諗緊啲咩呀？推出咗 {0} 喇！更新啦！
+    - 博士，Quickshop 出咗新版本 {0} 呀！我覺得你應該要更新吓~
     - Ko~ko~da~yo~ QuickShop has a new update {0} ~
     - Paimon want told you the QuickShop have new update {0}!
   remote-disable-warning: '<red>This version of QuickShop is marked as disabled by the remote server, which means this version may have serious problem, get details from our SpigotMC page: {0}. This warning will continue to appear until you switch to a stable version, but it will not affect your server''s performance.'
@@ -456,7 +456,7 @@ controlpanel:
   toggledisplay-hover: <yellow>Toggle the shop's displayitem status
   refill: '<green>補貨：<yellow>[<bold><light_purple>確認</light_purple></bold>]'
   inventory: '<green>庫存：</green><yellow>[<bold><light_purple>檢視庫存</light_purple></bold>]'
-  inventory-hover: <yellow>開啟店舖庫存
+  inventory-hover: <yellow>開啟店舖庫存。
   freeze-hover: <yellow>切換舖頭嘅凍結狀態。
   lock-hover: <yellow>啟用 / 停用店舖防盜鎖保護。
   item-hover: <yellow>Click to change shop Item
@@ -718,7 +718,7 @@ debug:
   hikari-cp-timeout: "<red>HikariCP is timed out while getting a valid connection, please clean up all active queries to release connection resources."
   queries-stopped: "<green>Stopped <white>{0}</white> active queries."
   queries-dumping: "<yellow>Dumping active queries..."
-  restart-database-manager: "重開緊 SQLManager……"
+  restart-database-manager: "<yellow>重開緊 SQLManager……"
   restart-database-manager-clear-executors: "<yellow>Clearing executors..."
   restart-database-manager-unfinished-task: "<yellow>未完成事項：<white>{0}</white>"
   restart-database-manager-unfinished-task-history-query: "<yellow>Unfinished task (History Query): <white>{0}</white>"
@@ -757,7 +757,7 @@ database:
   purge-task-created: <green>Task created! Database are silent purging history records in background.
   purge-done-with-line: <green>Purge task completed, total <gold>{0}</gold> lines purged from database.
   purge-done-with-error: <red>Purge task failed, check the server console for details.
-  purge-players-cache: <green>請等等，清除緊玩家嘅 cache……
+  purge-players-cache: <yellow>請等等，清除緊玩家嘅 cache……
   purge-players-completed: |-
     <green>Successfully purged {0} players caches from both memory and database.
     <aqua>Note: You server performance may impact by this operation.
