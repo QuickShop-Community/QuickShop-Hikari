@@ -1843,20 +1843,20 @@ gui:
       enter-search: "<yellow>Enter an item name to search. Type '<white>clear</white>' to reset, or right-click the search button.</yellow>"
 history:
   shop:
-    gui-title: "View purchase history"
-    header-icon-multiple-shop: "<white>The query result across {0} shops</white>"
-    header-icon-shop-name: '<yellow>Shop {0}</yellow>'
-    header-icon-shop-empty-name: '<yellow>Shop in world ''{0}'' at x: {1}, y: {2}, z: {3}</yellow>'
+    gui-title: "檢視購買紀錄"
+    header-icon-multiple-shop: "<white>{0} 間舖頭嘅查詢結果</white>"
+    header-icon-shop-name: '<yellow>店舖 {0}</yellow>'
+    header-icon-shop-empty-name: '<yellow>喺「{0}」世界 x: {1}, y: {2}, z: {3} 嘅舖頭</yellow>'
     header-icon-description:
-      - "<white>Type: <yellow>{0}</yellow></white>"
-      - "<white>Owner: <yellow>{1}</yellow></white>"
-      - "<white>Item: <yellow>{2}</yellow></white>"
-      - "<white>Price: <yellow>{3} <aqua>x{4}</aqua></yellow></white>"
-      - "<white>Location: <yellow>{5}</yellow></white>"
-    log-icon-title: "<reset><green>Time: {0}</green>"
+      - "<white>類型：<yellow>{0}</yellow></white>"
+      - "<white>老細：<yellow>{1}</yellow></white>"
+      - "<white>物品：<yellow>{2}</yellow></white>"
+      - "<white>價錢：<yellow>{3} <aqua>x{4}</aqua></yellow></white>"
+      - "<white>座標：<yellow>{5}</yellow></white>"
+    log-icon-title: "<reset><green>時間：{0}</green>"
     log-icon-description:
-      - "<white>Purchaser: <yellow>{0}</yellow></white>"
-      - "<white>Item: <yellow>{1} <aqua>x{2}</aqua></yellow></white>"
+      - "<white>買家：<yellow>{0}</yellow></white>"
+      - "<white>物品：<yellow>{1} <aqua>x{2}</aqua></yellow></white>"
       - "<white>餘額：<yellow>{3}</yellow></white>"
       - "<white>稅：<yellow>{4}</yellow></white>"
     log-icon-description-with-store-name:
