@@ -338,10 +338,10 @@ price-too-cheap: <red>價格必須大於<yellow>${0}
 shop-not-exist: <red>嗰度無舖頭。
 bad-command-usage: <red>指令參數唔啱呀！
 cleanghost-warning: <yellow>呢行指令會清除<red>所有</red> 資料受損、起喺唔允許嘅世界度、買賣緊禁止交易物品，或者<bold><red>出現喺已卸載世界</red></bold>嘅舖頭。記得喺輸入 <aqua>/quickshop cleanghost confirm</aqua> 去下個步驟前，幫你間舖頭起份完整 backup 先。
-cleanghost-starting: <green>Starting to check for ghost shops (missing container blocks). All non-existing shops will be removed...
-cleanghost-deleting: <yellow>Found a corrupted shop <aqua>{0}</aqua> because {1}, mark it to delete...
+cleanghost-starting: <green>開始揾緊孤魂舖頭（無容器方塊）。所有唔存在嘅舖頭會被移除……
+cleanghost-deleting: <yellow>揾到一間損毀咗嘅舖頭 <aqua>{0}</aqua>，原因係 {1} ，標記佢做將刪除……
 cleanghost-deleted: <green>總共有<yellow>{0}</yellow>間舖頭已被刪除。
-shop-purchase-cancelled: <red>Shop purchase cancelled.
+shop-purchase-cancelled: <red>取消咗購買操作。
 bypassing-lock: <red>繞過緊 QuickShop 防盜鎖！
 bungee-cross-server-msg: '<yellow>QuickShop 跨服通訊：<green>{0}'
 saved-to-path: 備份已被儲存到{0}。
@@ -515,7 +515,7 @@ command:
     freeze: <yellow>停用或者啟用店舖交易功能
     price: <yellow>更改一間舖頭嘅售價或者收購價
     find: <yellow>定位最近嘅一個指定類型嘅舖頭。
-    create: <yellow>Creates a new shop from the targeted chest
+    create: <yellow>喺目標儲物箱度起間新舖頭
     lock: <yellow>切換店舖嘅上鎖狀態
     currency: <yellow>設定或者移除舖頭嘅貨幣設定
     removeworld: <yellow>移除喺指定世界裡面嘅所有舖頭
@@ -524,7 +524,7 @@ command:
     amount: <yellow>To set item amount (Useful when having chat issues)
     item: <yellow>更改一間舖頭嘅貨品
     debug: <yellow>啟用開發者模式
-    unlimited: <yellow>Gives a shop unlimited stock.
+    unlimited: <yellow>設定一間舖頭為無限庫存。
     sell: <yellow>Changes a shop to <aqua>SELL<yellow> mode
     fetchmessage: <yellow>顯示舖頭嘅未讀訊息
     staff: <yellow>管理你舖頭嘅店員
@@ -542,9 +542,9 @@ command:
     taxaccount: <yellow>Set the tax account that shop using
     name: <yellow>Naming a shop to specific name
     toggledisplay: <yellow>Toggle the shop display item status
-    toggledisplayall: <yellow>Toggle all shop display items you own, or for the server.
+    toggledisplayall: <yellow>切換做你所有舖頭都顯示你擁有嘅懸浮顯示貨品，或者喺 server 上所有舖頭都顯示。
     permission: <yellow>Shop permission management
-    lookup: <yellow>Manage lookup-able items table
+    lookup: <yellow>管理可以對照物品嘅表格
     database: <yellow>View and maintain QuickShop database
     benefit: <yellow>Settings of divide benefits between shop owner and other players
     benefitall: <yellow>Settings of divide benefits between shop owner and other players for all shops you own.
@@ -553,25 +553,25 @@ command:
     suggestprice: <yellow>Suggest a recommend price for looking shop, based on other shops
     history: <yellow>View the history transactions of a shop
     sign: <yellow>Change the sign material of a shop
-  bulk-size-not-set: '<red>Usage: /quickshop size \<amount>'
-  no-type-given: '<red>Usage: /quickshop find \<item>'
+  bulk-size-not-set: '<red>用法：/quickshop size \<amount>'
+  no-type-given: '<red>用法：/quickshop find \<item>'
   feature-not-enabled: This feature is not enabled in the config file.
   now-debuging: <green>已成功開咗開發者模式。而家重載緊 QuickShop⋯⋯
-  no-amount-given: <red>No amount provided. Use <green>/quickshop refill \<amount>
-  no-owner-given: <red>No owner provided
-  disabled: '<red>This command is disabled: <yellow>{0}'
+  no-amount-given: <red>無提供到數量。用 <green>/quickshop refill \<amount>
+  no-owner-given: <red>無提供到老細
+  disabled: '<red>呢個指令停用咗：<yellow>{0}'
   bulk-size-now: <green>而家交易緊 <yellow>{0} 件 {1}
   toggle-always-counting:
     counting: <green>Shop is now always counting container even is unlimited
     not-counting: <green>Shop is now respect if shop is unlimited
-  cleaning: <green>Removing shops without any stock...
+  cleaning: <green>移除緊無任何庫存嘅舖頭……
   now-nolonger-debuging: <green>已成功停用開發者模式。而家重載緊 QuickShop⋯⋯
   toggle-unlimited:
-    limited: <green>Shop is now limited
-    unlimited: <green>Shop is now unlimited
+    limited: <green>舖頭目前為有限制
+    unlimited: <green>舖頭目前為無限制
   transfer-success-other: <green>Transferred <yellow>{0} {1}<green>'s shop(s) to <yellow>{2}
   no-trade-item: <green>Please hold a trade item to change in main hand
-  wrong-args: <red>Invalid argument. Use <bold>/quickshop help</bold> to see a list of commands.
+  wrong-args: <red>參數無效。用 <bold>/quickshop help</bold> 去睇睇指令清單。
   some-shops-removed: 移除咗 <yellow>{0}<green> 間舖頭
   new-owner: '<green>新老細：<yellow>{0}'
   format: <green>/{0} {1} <yellow>- {2}
@@ -580,7 +580,7 @@ command:
   now-selling: <green>Now <aqua>SELLING <yellow>{0}
   cleaned: <green>Removed <yellow>{0}<green> shops.
   trade-item-now: <green>而家交易緊 <yellow>{0} 件 {1}
-  no-world-given: <red>Please specify a world name
+  no-world-given: <red>請提供一個世界嘅名
   format-disabled: <red>/{0} {1} <gray>- {2}
   invalid-bulk-amount: <red>The given value {0} is larger than max stack size or lower than one
 currency-not-support: <red>The economy plugin doesn't support the multi-economy feature.
@@ -592,21 +592,21 @@ inventory-error: |-
   Information: Exception={0}, InventoryWrapper={1}, WrapperType={2}, WrapperProvider={3}, SymbolLink={4}. Please contact the server administrators.
 integrations-check-failed-create: <red>集成{0} 拒絕了店鋪創建
 shop-out-of-space: <dark_purple>Your shop at {0}, {1}, {2} is now full.
-admin-shop: AdminShop
+admin-shop: 系統店舖
 no-anythings-in-your-hand: <red> 你隻手都冇嘢
 no-permission: <red>你冇權啊
 chest-was-removed: <red>箱子被移除了
-you-cant-afford-to-buy: <red>It costs {0}, but you only have {1}
+you-cant-afford-to-buy: <red>呢件物品值 {0}，但係你只有 {1}
 shops-removed-in-world: <yellow>Total <aqua>{0}<yellow> shops has been deleted in world <aqua>{1}<yellow>.
 client-language-unsupported: <yellow>QuickShop doesn't support your client language, we're fallback to {0} locale now.
 language-version: '63'
 not-managed-shop: <red>您不是這個商店的創建人或者OP管理員
-shop-cannot-trade-when-freezing: <red>You cannot trade with this shop because it is frozen.
+shop-cannot-trade-when-freezing: <red>呢間舖頭凍結咗，所以你唔可以同佢交易。
 invalid-container: <red>Invalid container, You can only create the shop on block who have inventory.
 permission:
-  header: <green>Shop Permission Details
-  header-player: <green>Shop Permission Details for {0}
-  header-group: <green>Shop Permission Details for group {0}
+  header: <green>舖頭權限詳請
+  header-player: <green>玩家 {0} 嘅舖頭權限詳請
+  header-group: <green>組別 {0} 嘅舖頭權限詳請
   table: <gold><bold>{0}</bold>：</gold> <gray>{1}
   item:
     purchase: <yellow>Permission to allow users who have this to purchase the shop. (including buying and selling)
@@ -625,17 +625,17 @@ permission:
     set-stack-amount: <yellow>允許用户設定貨品每組數量嘅權限。
     set-currency: <yellow>允許用户設定貨幣嘅權限。
     set-name: <yellow>允許用户設定舖頭名嘅權限。
-    set-sign-type: <yellow>Change the sign material that attached on the shop.
+    set-sign-type: <yellow>更改呢間舖頭嘅告示牌材質。
     view-purchase-logs: <yellow>檢視店舖購買紀錄嘅權限。
   group:
     everyone: <yellow>Default group for all users excepted shop owner.
     staff: <yellow>System group for shop staffs.
     administrator: <red>System group for administrators, the users in this group will have permissions almost same with shop owner.
-invalid-group: <red>Invalid group name.
+invalid-group: <red>組別名無效。
 invalid-permission: <red>操作無效。
 invalid-operation: <red>操作無效，只允許 {0}。
-player-no-group: <yellow>Player {0} not in any group in this shop.
-player-in-group: <green>Player {0} is in group <aqua>{1}</aqua> in this shop.
+player-no-group: <yellow>玩家 {0} 唔喺呢間舖頭嘅任何組別裡面。
+player-in-group: <green>玩家 {0} 喺呢間舖頭嘅組別 <aqua>{1}</aqua> 裡面。
 permission-required: <red>你喺呢間舖頭無 {0} 權限去做呢樣嘢。
 no-permission-detailed: <red>你無 <yellow>{0}</yellow> 權限去做呢樣嘢。
 paste-notice: "<yellow>Note: If you are creating a Paste for troubleshooting purposes, be sure to reproduce the error before creating the Paste as quickly as possible; we need the logs retained briefly in the buffer to troubleshoot. If you create a Paste too slowly or without first reproducing the error or restarted server, the Paste will record nothing and useless."
@@ -651,30 +651,30 @@ paste-451: |-
 paste-upload-failed: <red>Failed to upload paste to {0}, trying other pastebin provider...
 paste-upload-failed-local: <red>Failed to upload paste, trying generate local paste...
 command-incorrect: '<red>指令用法唔正確，輸入 /quickshop help 去睇睇幫助概要。用法：{0}。'
-successfully-set-player-group: <green>Successfully set player {0} group to <aqua>{1}</aqua>.
+successfully-set-player-group: <green>成功設定咗玩家 {0} 組別到 <aqua>{1}</aqua>。
 successfully-unset-player-group: <green>Successfully remove player group in this shop.
 successfully-set-player-permission: <green>成功設定咗玩家 {0} 喺店舖 <aqua>{2}</aqua> 嘅 <aqua>{1}</aqua> 權限。
-lookup-item-created: <green>An item named <aqua>{0}</aqua> has been created in the lookup table. You can refer this item in configurations now.
-lookup-item-exists: <red>An item named <yellow>{0}</yellow> already exists in the lookup table, delete it or pick another name.
+lookup-item-created: <green>喺對照表建立咗一件叫 <aqua>{0}</aqua> 嘅物品。你而家可以喺設定度見到佢喇。
+lookup-item-exists: <red>有件物品 <yellow>{0}</yellow> 已經存在喺對照表上，刪咗佢或揀過另一個啦。
 lookup-item-not-found: <red>An item named <yellow>{0}</yellow> not exists.
 lookup-item-name-illegal: <red>Item name illegal. Only alphanumeric characters and underscores are allowed.
-lookup-item-name-regex: '<red>The name must match this regex: <aqua>{0}</aqua>.'
-lookup-item-test-not-found: '<gold>Test: <yellow>The item in your hand not registered in lookup table.'
-lookup-item-test-found: '<gold>Test: <green>The item in your hand was registered as name <aqua>{0}</aqua> in lookup table.'
-lookup-item-removed: <green>The specified item <aqua>{0}</aqua> has been successfully removed from lookup table.
+lookup-item-name-regex: '<red>物品名必須符合呢個 regular expression：<aqua>{0}</aqua>。'
+lookup-item-test-not-found: '<gold>測試：<yellow>你手上嘅物品無喺對照表上註冊 。'
+lookup-item-test-found: '<gold>測試：<green>你手上嘅物品已經喺對照表上註冊為 <aqua>{0}</aqua>。'
+lookup-item-removed: <green>已經喺對照表上成功移除咗指定物品 <aqua>{0}</aqua>。
 internal-error: <red>出現咗 internal error，請聯絡 server 管理員。
 argument-cannot-be: <red>參數 <aqua>{0}</aqua> 唔可以係 <yellow>{1}</yellow>。
 argument-must-between: <red>參數 <aqua>{0}</aqua> 數值必須介乎 <yellow>{1}</yellow> 至 <yellow>{2} 之間
 invalid-percentage: <red>百份比無效，你必須喺數字後加「%」。
 display-fallback: |-
-  <red>Due to an internal failure, a fallback message is being displayed.
-  The value of this item may not be localized or processed correctly.
-  Please contact the server administrator.
+  由於出現內部故障，有段預設訊息顯示咗出嚟。
+  呢件物品嘅內容可能無妥善咁譯好或者處理好。
+  請聯絡 server 管理員。
 not-a-valid-time: |-
-  <red>The string <yellow>{0}</yellow> not a valid timestamp, please enter a <aqua>Zulu Time (ISO 8601)</aqua> or <aqua>Unix Epoch Time in seconds</aqua>.
-  <gold>Valid timestamp example: (for Sat, 17 Dec 2022 10:31:37 GMT)</gold><br><aqua>- <yellow>2022-12-17T10:31:37Z</yellow> <gray>(Zulu Time)</gray>
-  - <yellow>1671273097</yellow> <gray>(Unix Epoch Time in seconds)</gray><br>
-invalid-past-time: <red>You can't specify a time in the past.
+  <red>呢段字串 <yellow>{0}</yellow> 唔係一個有效嘅時間戳，請輸入一個 <aqua>Zulu 時間（ISO 8601）</aqua>或者<aqua> Unix 時間戳（秒）</aqua>。
+  <gold>有效時間戳例子：（假設係 2022年12月17日 星期六 10:31:37 UTC）</gold><br><aqua>- <yellow>2022-12-17T10:31:37Z</yellow> <gray>（Zulu 時間）</gray>
+  - <yellow>1671273097</yellow> <gray>（Unix 時間戳（秒））</gray><br>
+invalid-past-time: <red>只接受今日或者未來嘅日子。
 debug:
   arguments-invalid: <red>Provided arguments <yellow>{0}</yellow> invalid.
   sign-located: '<green>Sign valid: <yellow>{0}</yellow>.'
@@ -687,33 +687,33 @@ debug:
   warning-sql-confirm: <yellow>To confirm this dangerous action, type <aqua>/quickshop debug database sql confirm {0}</aqua> in the next 60 seconds.
   warning-sql-confirm-hover: <yellow>Click to confirm this dangerous operation.
   sql-confirm-not-found: <yellow>Didn't found the operation that you given, it may invalid or expired.
-  sql-executing: '<yellow>Executing SQL statement: <aqua>{0}'
+  sql-executing: '<yellow>執行緊 SQL 指令：<aqua>{0}'
   sql-completed: <green>Completed, {0} rows affected.
   sql-exception: <red>An error occurred while executing the SQL query, check the Console for details!
   sql-disabled: '<red>For security reason, SQL queries are disabled in this server, If you really need this feature, you can add the following flag to startup arguments: <aqua>{0}</aqua> with `true` value to enable it.'
-  force-shop-reload: <yellow>Forcing reload all loaded shops...
-  force-shop-reload-complete: <green>Forced <aqua>{0}</aqua> shops to be reloaded.
-  force-shop-loader-reload: <yellow>Forcing shop-loader reloading...
-  force-shop-loader-reload-unloading-shops: <yellow>Unloading <aqua>{0}</aqua> loaded shops...
-  force-shop-loader-reload-unloading-shops-from-memory: <yellow>Removing <aqua>{0}</aqua> shops from memory...
+  force-shop-reload: <yellow>強制重載所有載入咗嘅舖頭……
+  force-shop-reload-complete: <green>強制重載咗 <aqua>{0}</aqua> 間舖頭。
+  force-shop-loader-reload: <yellow>強制緊 shop-loader 重載……
+  force-shop-loader-reload-unloading-shops: <yellow>卸載緊 <aqua>{0}</aqua> 間載入咗嘅舖頭……
+  force-shop-loader-reload-unloading-shops-from-memory: <yellow>喺記憶體度移除緊 <aqua>{0}</aqua> 間舖頭……
   force-shop-loader-reload-reloading-shop-loader: <yellow>Re-calling shop-loader for reloading all shops from database...
-  force-shop-loader-reload-complete: <green>Shop-loader has been reloaded all shops!
-  toggle-shop-loaded-status: <aqua>Toggle this shop loaded status to <gold>{0}
-  shop-internal-data: '<yellow>The internal data of this shop: </yellow>{0}'
+  force-shop-loader-reload-complete: <green>Shop-loader 已經重載咗所有舖頭喇！
+  toggle-shop-loaded-status: <aqua>切換呢間舖頭嘅載入狀態做 <gold>{0}
+  shop-internal-data: '<yellow>呢間舖頭嘅內部數據：</yellow>{0}'
   handler-list-not-valid-bukkit-event-class: <red>The provided class <yellow>{0}</yellow> is not a valid Bukkit event class.
-  update-player-shops-signs-no-username-given: <red>You must provide a valid player username.
+  update-player-shops-signs-no-username-given: <red>你必須提供一個有效玩家用戶名。
   update-player-shops-signs-create-async-task: <yellow>Creating async tasks for force updating signs...
-  update-player-shops-player-selected: '<yellow>Player selected: <gold>{0}'
-  update-player-shops-player-shops: <yellow>Total <gold>{0}</gold> shops waiting for updates.
+  update-player-shops-player-selected: '<yellow>選擇咗嘅玩家：<gold>{0}'
+  update-player-shops-player-shops: <yellow>總共有 <gold>{0}</gold> 間舖頭等緊更新。
   update-player-shops-per-tick-threshold: '<yellow>Max shops can be update per tick: <gold>{0}'
-  update-player-shops-complete: <green>Task completed, Used <yellow>{0}ms</yellow> for updating.
-  update-player-shops-task-started: <gold>The tasks has been started, please wait for it to complete.
-  item-info-store-as-string: "<green>The store you looking at: <gold>{0}</gold> Hash: <white>{1}</white>"
-  item-info-hand-as-string: "<green>The item in your hand: <gold>{0}</gold> Hash: <white>{1}</white>"
+  update-player-shops-complete: <green>項目完成，用咗 <yellow>{0}ms</yellow> 嚟更新
+  update-player-shops-task-started: <gold>已經開始咗項目，請稍候片刻。
+  item-info-store-as-string: "<green>你望緊嘅舖頭：<gold>{0}</gold> Hash：<white>{1}</white>"
+  item-info-hand-as-string: "<green>你手上嘅物品：<gold>{0}</gold> Hash：<white>{1}</white>"
   item-matching-result: "<green>Hand2Store: <aqua>{0}</aqua>, Store2Hand: <aqua>{1}</aqua>"
   hikari-cp-size-tweak: "<green>HikariCP MaximumPoolSize and MinimumIdle was set to <white>{0}</white>"
-  hikari-cp-testing: "<green>Please wait, testing HikariCP connection..."
-  hikari-cp-working: "<green>Pass! HikariCP working well!"
+  hikari-cp-testing: "<green>請等等，測試緊 HikariCP 連線……"
+  hikari-cp-working: "<green>過關！HikariCP 運作正常！"
   hikari-cp-not-working: "<red>Failed! The connection that returned by HikariCP is dead! (Not passed test in 1 second)"
   hikari-cp-timeout: "<red>HikariCP is timed out while getting a valid connection, please clean up all active queries to release connection resources."
   queries-stopped: "<green>Stopped <white>{0}</white> active queries."
@@ -721,7 +721,7 @@ debug:
   restart-database-manager: "<yellow>重開緊 SQLManager……"
   restart-database-manager-clear-executors: "<yellow>Clearing executors..."
   restart-database-manager-unfinished-task: "<yellow>未完成事項：<white>{0}</white>"
-  restart-database-manager-unfinished-task-history-query: "<yellow>Unfinished task (History Query): <white>{0}</white>"
+  restart-database-manager-unfinished-task-history-query: "<yellow>未完成項目（查詢紀錄）：<white>{0}</white>"
   restart-database-manager-reconnect: "<yellow>Re-launching SQLManager via initial sequence (via async executor)"
   restart-database-manager-done: "<green>搞掂！"
   property-incorrect: "<yellow>You must enter a (and only one) property key=value set. E.g   aaa=bbb"
@@ -825,7 +825,7 @@ addon:
     plot-type-disallowed: <red>你唔可以喺呢塊地皮上起城鎮 / 國家店舖。
     flags:
       own: <red>You can only create shops at your owned shop type towny plot.
-      modify: <red>You didn't have build permission on this towny plot.
+      modify: <red>你無喺呢塊城鎮嘅地皮上起嘢嘅權限。
       shop-type: <red>You must create shop on a shop type towny plot.
   residence:
     creation-flag-denied: <red>You don't have permission to create shops in this residence.
@@ -845,10 +845,10 @@ addon:
     creation-denied: <red>You don't have permission to create shops in this Dominion area.
     trade-denied: <red>The shop must be within a Dominion to trade with it.
   plotsquared:
-    no-plot-whitelist-creation: <red>You cannot create shop outside of Plot.
-    no-plot-whitelist-trade: <red>You cannot purchase shop outside of Plot.
-    creation-denied: <red>You don't have permission to create shops in this Plot.
-    trade-denied: <red>You don't have permission to purchase shops in this Plot.
+    no-plot-whitelist-creation: <red>你唔可以喺呢塊地皮外起舖頭。
+    no-plot-whitelist-trade: <red>你唔可以喺呢塊地皮外買舖頭。
+    creation-denied: <red>你無喺呢塊地皮上起舖頭嘅權限。
+    trade-denied: <red>你無喺呢塊地皮上買舖頭嘅權限。
     flag:
       create: 建立 QuickShop-Hikari 店舖
       trade: 購買 QuickShop-Hikari 店舖
@@ -1620,8 +1620,8 @@ compatibility:
   elitemobs:
     soulbound-disallowed: You can't trade item which have EliteMobs Soulbound enchantment.
 internet-paste-forbidden-privacy-reason: "<red>Failed! According your privacy setting, QuickShop-Hikari are not allowed upload your paste to Internet, turn on DIAGNOSTIC permission in privacy setting in config.yml or use <aqua>/quickshop paste --file</aqua> instead."
-no-sign-type-given: "<red>You need give a sign material, the sign materials that available on this server: {0}"
-sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材料。"
+no-sign-type-given: "<red>你要提供告示牌材質，喺呢個 server 上可用嘅材質為：{0}"
+sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材質。"
 delete-controlpanel-button-confirm: "<red>你真係想移除呢間舖頭？喺 {0} 秒後再撳多次個<bold>[移除舖頭]</bold>掣嚟確認。"
 cannot-suggest-price: "<red>唔好意思，暫時無更多人賣緊同一樣嘢，所以唔夠數據去產生建議零售價。"
 price-suggest: "<green>根據店舖 <aqua>{0}</aqua> 嘅資訊，賣得最貴嘅價錢為 <light_purple>{1}</light_purple>，賣得最平嘅價錢為 <light_purple>{2}</light_purple>，平均價係 <light_purple>{3}</light_purple>，而中位數就係 <light_purple>{4}</light_purple>。<newline><yellow>建議你開價 <gold>{5}</gold>左右。</yellow>"
