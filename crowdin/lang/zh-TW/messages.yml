@@ -543,7 +543,7 @@ command:
     taxaccount: <yellow>設定商店使用的稅金帳戶
     name: <yellow>命名商店一個專有名稱
     toggledisplay: <yellow>切換商店顯示物品狀態
-    toggledisplayall: <yellow>切換成你所有商店都顯示你擁有的物品，或在伺服器上所有商店中顯示。
+    toggledisplayall: <yellow>切換成你所有商店都顯示你擁有的懸浮顯示物品，或在伺服器上所有商店中顯示。
     permission: <yellow>商店權限管理
     lookup: <yellow>管理物品索引表
     database: <yellow>查看和維護 QuickShop 資料庫
