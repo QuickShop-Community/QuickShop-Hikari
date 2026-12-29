@@ -336,7 +336,7 @@ translation-version: '支援版本：Hikari'
 no-double-chests: <red>您無法創建大箱子商店。
 price-too-cheap: <red>價格必須大於<yellow>${0}
 shop-not-exist: <red>嗰度無舖頭。
-bad-command-usage: <red>指令嘅 argument 唔啱呀！
+bad-command-usage: <red>指令參數唔啱呀！
 cleanghost-warning: <yellow>呢行指令會清除<red>所有</red> 資料受損、喺唔允許嘅世界度建立、買賣緊禁止交易物品，或者<bold><red>出現喺已卸載世界</red></bold>嘅舖頭。記得喺輸入 <aqua>/quickshop cleanghost confirm</aqua> 去下個步驟前，幫你間舖頭建立份完整 backup 先。
 cleanghost-starting: <green>Starting to check for ghost shops (missing container blocks). All non-existing shops will be removed...
 cleanghost-deleting: <yellow>Found a corrupted shop <aqua>{0}</aqua> because {1}, mark it to delete...
@@ -406,11 +406,11 @@ display-turn-on: <green>Successfully turn on the shop display.
 display-turn-off: <green>Successfully turn off the shop display.
 display-turn-on-owned: <green>Successfully turned on shop display for all owned shops.
 display-turn-off-owned: <green>Successfully turned off shop display for all owned shops.
-display-turn-on-all: <green>Successfully turned on shop display for all server shops.
-display-turn-off-all: <green>Successfully turned off shop display for all server shops.
+display-turn-on-all: <green>成功為所有 server 上嘅舖頭開咗店舖懸浮物顯示。
+display-turn-off-all: <green>成功為所有 server 上嘅舖頭閂咗店舖懸浮物顯示。
 shop-staff-deleted: <green>Successfully removed {0} as a staff member for your shop.
 nearby-shop-header: '<green>Nearby Shop matching <aqua>{0}<green>:'
-backup-failed: Cannot backup the database. Check the console for details.
+backup-failed: Backup 唔到個 database。詳情請睇 console。
 shop-staff-cleared: <green>已成功移除晒你舖頭店員。
 price-too-high: <red>The shop price is too high! You cannot create one with a price higher than {0}.
 plugin-cancelled: '<red>Operation cancelled, Reason: {0}'
@@ -460,7 +460,7 @@ controlpanel:
   freeze-hover: <yellow>切換舖頭嘅凍結狀態。
   lock-hover: <yellow>啟用 / 停用店舖防盜鎖保護。
   item-hover: <yellow>Click to change shop Item
-  infomation: '<green>Shop Control panel:'
+  infomation: '<green>舖頭控制面板：'
   mode-selling-hover: <yellow>撳呢度將店舖改成收購模式。
   empty-hover: <yellow>撳呢度清空舖頭嘅庫存。
   toggledisplay: '<green>店舖懸浮物顯示：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
@@ -526,19 +526,19 @@ command:
     debug: <yellow>啟用開發者模式
     unlimited: <yellow>Gives a shop unlimited stock.
     sell: <yellow>Changes a shop to <aqua>SELL<yellow> mode
-    fetchmessage: <yellow>Show unread shop messages
-    staff: <yellow>Manage your shop staff
-    staffall: <yellow>Manage your shop staff of all shops you own.
-    clean: <yellow>Removes all (loaded) shops without any stock
-    refill: <yellow>Adds a given number of items to a shop
+    fetchmessage: <yellow>顯示舖頭嘅未讀訊息
+    staff: <yellow>管理你舖頭嘅店員
+    staffall: <yellow>管理你所有舖頭嘅店員。
+    clean: <yellow>移除所有無任何庫存（已載入）嘅舖頭
+    refill: <yellow>補充指定數量嘅貨品入店舖
     help: <yellow>Shows QuickShop help
-    removeall: <yellow>Remove ALL shops of a specified player
+    removeall: <yellow>移除指定玩家嘅所有店舖
     unban: <yellow>Unbans a player from the shop
     transfer: <yellow>Transfer someone's ALL shops to other
     transferall: <yellow>Transfer someone's ALL shops to other
-    transferownership: <yellow>Transfer the shop you're looking at to someone else
+    transferownership: <yellow>轉讓你眼前嘅舖頭畀其他人
     size: <yellow>Change per bulk amount of a shop
-    supercreate: <yellow>Create a shop while bypassing all protection checks
+    supercreate: <yellow>喺繞過所有保護檢查下起間舖頭
     taxaccount: <yellow>Set the tax account that shop using
     name: <yellow>Naming a shop to specific name
     toggledisplay: <yellow>Toggle the shop display item status
@@ -610,34 +610,34 @@ permission:
   table: <gold><bold>{0}</bold>：</gold> <gray>{1}
   item:
     purchase: <yellow>Permission to allow users who have this to purchase the shop. (including buying and selling)
-    show-information: <yellow>Permission to allow users who have this to see the shop information. (open shop info panel)
-    preview-shop: <yellow>Permission to allow users who have this to preview the shop. (preview item)
+    show-information: <yellow>允許用户睇到舖頭資訊嘅權限。（打開舖頭資訊面板）
+    preview-shop: <yellow>允許用户檢視舖頭嘅權限。（檢視物品）
     search: <yellow>Permission to allow users who have this to search the target shop. (remove permission will hide shop from search result)
-    delete: <yellow>Permission to allow users who have this to delete the shop.
+    delete: <yellow>允許用户刪除舖頭嘅權限。
     receive-alert: <yellow>Permission to allow users who have this to receive alert message (e.g out-of-stock or new trade).
-    access-inventory: <yellow>Permission to allow users who have this to access the shop inventory.
-    ownership-transfer: <yellow>Permission to allow users who have this to transfer the shop ownership.
+    access-inventory: <yellow>允許用户存取舖頭庫存嘅權限。
+    ownership-transfer: <yellow>允許用戶轉讓舖頭嘅權限。
     management-permission: <yellow>Permission to allow users who have this to manage the groups permissions and edit user's group.
-    toggle-display: <yellow>Permission to allow users who have this to toggle the shop display item.
+    toggle-display: <yellow>允許用户切換店舖懸浮物顯示嘅權限。
     set-shoptype: <yellow>Permission to allow users who have this to set the shop type (switch buying or selling).
-    set-price: <yellow>Permission to allow users who have this to set the shop price.
-    set-item: <yellow>Permission to allow users who have this to set the shop item.
-    set-stack-amount: <yellow>Permission to allow users who have this to set the shop stack amount.
-    set-currency: <yellow>Permission to allow users who have this to set the shop currency.
-    set-name: <yellow>Permission to allow users who have this to set the shop name.
+    set-price: <yellow>允許用户定價嘅權限。
+    set-item: <yellow>允許用户設定貨品嘅權限。
+    set-stack-amount: <yellow>允許用户設定貨品每組數量嘅權限。
+    set-currency: <yellow>允許用户設定貨幣嘅權限。
+    set-name: <yellow>允許用户設定舖頭名嘅權限。
     set-sign-type: <yellow>Change the sign material that attached on the shop.
-    view-purchase-logs: <yellow>Permission to view shop purchase logs.
+    view-purchase-logs: <yellow>檢視店舖購買紀錄嘅權限。
   group:
     everyone: <yellow>Default group for all users excepted shop owner.
     staff: <yellow>System group for shop staffs.
     administrator: <red>System group for administrators, the users in this group will have permissions almost same with shop owner.
 invalid-group: <red>Invalid group name.
-invalid-permission: <red>Invalid permission.
-invalid-operation: <red>Invalid operation, only {0} are allowed.
+invalid-permission: <red>操作無效。
+invalid-operation: <red>操作無效，只允許 {0}。
 player-no-group: <yellow>Player {0} not in any group in this shop.
 player-in-group: <green>Player {0} is in group <aqua>{1}</aqua> in this shop.
-permission-required: <red>You don't have permission {0} in this shop to do this.
-no-permission-detailed: <red>You don't have permission <yellow>{0}</yellow> to do this.
+permission-required: <red>你喺呢間舖頭無 {0} 權限去做呢樣嘢。
+no-permission-detailed: <red>你無 <yellow>{0}</yellow> 權限去做呢樣嘢。
 paste-notice: "<yellow>Note: If you are creating a Paste for troubleshooting purposes, be sure to reproduce the error before creating the Paste as quickly as possible; we need the logs retained briefly in the buffer to troubleshoot. If you create a Paste too slowly or without first reproducing the error or restarted server, the Paste will record nothing and useless."
 paste-uploading: <aqua>Please wait... Uploading the paste to pastebin......
 paste-created: '<green>Paste created, click to open in browser: <yellow>{0}</yellow><br><red>Warning: <gray>Never send pastea to people you don''t trust.'
@@ -650,10 +650,10 @@ paste-451: |-
   If the subsequent operation fails, try adding the --file argument to generate a local Paste: <dark_gray>/quickshop paste --file
 paste-upload-failed: <red>Failed to upload paste to {0}, trying other pastebin provider...
 paste-upload-failed-local: <red>Failed to upload paste, trying generate local paste...
-command-incorrect: '<red>Command usage incorrect, type /quickshop help to check help. Usage: {0}.'
+command-incorrect: '<red>指令用法唔正確，輸入 /quickshop help 去睇睇幫助概要。用法：{0}。'
 successfully-set-player-group: <green>Successfully set player {0} group to <aqua>{1}</aqua>.
 successfully-unset-player-group: <green>Successfully remove player group in this shop.
-successfully-set-player-permission: <green>Successfully set player {0} permission <aqua>{1}</aqua> in shop <aqua>{2}</aqua>.
+successfully-set-player-permission: <green>成功設定咗玩家 {0} 喺店舖 <aqua>{2}</aqua> 嘅 <aqua>{1}</aqua> 權限。
 lookup-item-created: <green>An item named <aqua>{0}</aqua> has been created in the lookup table. You can refer this item in configurations now.
 lookup-item-exists: <red>An item named <yellow>{0}</yellow> already exists in the lookup table, delete it or pick another name.
 lookup-item-not-found: <red>An item named <yellow>{0}</yellow> not exists.
@@ -662,10 +662,10 @@ lookup-item-name-regex: '<red>The name must match this regex: <aqua>{0}</aqua>.'
 lookup-item-test-not-found: '<gold>Test: <yellow>The item in your hand not registered in lookup table.'
 lookup-item-test-found: '<gold>Test: <green>The item in your hand was registered as name <aqua>{0}</aqua> in lookup table.'
 lookup-item-removed: <green>The specified item <aqua>{0}</aqua> has been successfully removed from lookup table.
-internal-error: <red>An internal error occurred, please contact the server administrator.
-argument-cannot-be: <red>The argument <aqua>{0}</aqua> cannot be <yellow>{1}</yellow>.
-argument-must-between: <red>The argument <aqua>{0}</aqua> value must between <yellow>{1}</yellow> and <yellow>{2}
-invalid-percentage: <red>Percentage invalid, you must add '%' after the number of percentage.
+internal-error: <red>出現咗 internal error，請聯絡 server 管理員。
+argument-cannot-be: <red>參數 <aqua>{0}</aqua> 唔可以係 <yellow>{1}</yellow>。
+argument-must-between: <red>參數 <aqua>{0}</aqua> 數值必須介乎 <yellow>{1}</yellow> 至 <yellow>{2} 之間
+invalid-percentage: <red>百份比無效，你必須喺數字後加「%」。
 display-fallback: |-
   <red>Due to an internal failure, a fallback message is being displayed.
   The value of this item may not be localized or processed correctly.
@@ -1584,8 +1584,8 @@ addon:
         import-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
 compat:
   advancedchests:
-    created: <green>你已經成功喺 AdvancedChests 容器度開店喇！
-    permission-denied: <red>唔好意思，你無喺 AdvancedChests 容器度開店嘅權限！
+    created: <green>你已經成功喺 AdvancedChests 容器度起間舖頭喇！
+    permission-denied: <red>唔好意思，你無喺 AdvancedChests 容器度起間舖頭嘅權限！
 suite:
   dynmap:
     title: '{0} - {1} - {2}'
