@@ -271,8 +271,8 @@ language:
   name: '<yellow>名：<gold>{0}'
   help-us: <green>[嚟幫我哋改善翻譯質素]
 warn-to-paste: |-
-  <yellow>Collecting data and uploading to Pastebin. This may take a while...
-  <red><bold>Warning:</bold> The data is kept public for one week! It may leak your server configuration and other sensitive information. Make sure you only send it to <bold>trusted staff/developers.
+  <yellow>收集兼上載緊數據上 Pastebin，可能要等一陣……
+  <red><bold>警告：</bold> 呢啲數據會維持一個星期嘅公開狀態！裡面可能會有你嘅 server 設定同埋其他敏感資料。請確保你只將數據 send 畀<bold>信得過嘅工作人員 / 開發人員。
 how-many-sell-stack: <green>Enter in chat, how many bulk you wish to <light_purple>SELL<green>. There are <yellow>{0}<green> items per bulk and you can sell <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to sell all.
 updatenotify:
   buttontitle: '[立即更新]'
@@ -311,16 +311,16 @@ updatenotify:
     - 呀——！有新版本 {0} 呀！更新啦！
     - 你仲諗緊啲咩呀？推出咗 {0} 喇！更新啦！
     - 博士，Quickshop 出咗新版本 {0} 呀！我覺得你應該要更新吓~
-    - Ko~ko~da~yo~ QuickShop has a new update {0} ~
-    - Paimon want told you the QuickShop have new update {0}!
+    - Ko~ko~da~yo~ QuickShop 有新更新 {0} 呀 ~
+    - 派蒙想話你知 QuickShop 有新更新 {0} 呀！
   remote-disable-warning: '<red>This version of QuickShop is marked as disabled by the remote server, which means this version may have serious problem, get details from our SpigotMC page: {0}. This warning will continue to appear until you switch to a stable version, but it will not affect your server''s performance.'
 purchase-out-of-stock: <red>This shop run out of the stock, Contact shop owner or staffs to refill the stock.
-nearby-shop-entry: '<green>- Info: {0} Price: <aqua>{1} <green>X: <aqua>{2} <green>Y: <aqua>{3} <green>Z: <aqua>{4} <green>Distance: <aqua>{5} <green>block(s)'
+nearby-shop-entry: '<green>- 資訊：{0} 價錢：<aqua>{1} <green>X：<aqua>{2} <green>Y：<aqua>{3} <green>Z：<aqua>{4} <green>距離：<aqua>{5} <green>格'
 chest-title: QuickShop店舖
 console-only: <red>This command can only be executed by Console.
 failed-to-put-sign: <red>舖頭附近唔夠位放資料牌。
 shop-name-unset: <red>This shop's name now removed
-shop-nolonger-freezed: <green>You unfroze the shop. It's back to normal now!
+shop-nolonger-freezed: <green>你解凍咗間舖頭。而家嘅狀態回復正常喇！
 no-permission-build: <red>你唔可以喺度起間舖頭。
 tableformat:
   left_half_line: <dark_purple>+--------------------
@@ -331,7 +331,7 @@ quickshop-gui-preview: QuickShop GUI物品預覽
 translate-not-completed-yet-click: The translation of the language {0} was not completed yet by {1}. Do you want to help us improving the translation? Click here!
 taxaccount-invalid: <red>Target account not invalid, please enter a valid player name or uuid(with dashes).
 player-bought-from-your-store: <red>{0} purchased {1} {2} from your shop, and you earned {3}.
-reached-maximum-can-create: <red>You already created a maximum of {0}/{1} shops!
+reached-maximum-can-create: <red>你建立嘅店舖數量已經達到上限 {0}/{1}！
 translation-version: '支援版本：Hikari'
 no-double-chests: <red>您無法創建大箱子商店。
 price-too-cheap: <red>價格必須大於<yellow>${0}
@@ -342,8 +342,8 @@ cleanghost-starting: <green>Starting to check for ghost shops (missing container
 cleanghost-deleting: <yellow>Found a corrupted shop <aqua>{0}</aqua> because {1}, mark it to delete...
 cleanghost-deleted: <green>總共有<yellow>{0}</yellow>間舖頭已被刪除。
 shop-purchase-cancelled: <red>Shop purchase cancelled.
-bypassing-lock: <red>Bypassing a QuickShop lock!
-bungee-cross-server-msg: '<yellow>QuickShop CSM: <green>{0}'
+bypassing-lock: <red>繞過緊 QuickShop 防盜鎖！
+bungee-cross-server-msg: '<yellow>QuickShop 跨服通訊：<green>{0}'
 saved-to-path: 備份已被儲存到{0}。
 shop-now-freezed: <green>你已經凍結咗間舖。而家無人可以同呢間舖交易喇！
 price-is-now: <green>呢間舖嘅新價錢為<yellow>{0}
@@ -399,8 +399,8 @@ signs:
   item-left: ''
   item-duration: '時長：{0}'
   item-level: '等級：{0}'
-  splash-potion: "Splash"
-  linger-potion: "Lingering"
+  splash-potion: "飛濺"
+  linger-potion: "滯留"
 negative-amount: <red>你唔用得負數嘅金額去交易
 display-turn-on: <green>Successfully turn on the shop display.
 display-turn-off: <green>Successfully turn off the shop display.
@@ -1599,7 +1599,7 @@ suite:
       庫存：{10}
   limited:
     command-description: <yellow>設定玩家喺一個時段內嘅購買限制。
-    reach-the-quota-limit: <red>你嘅購買數量已經達到購買限制數量（{0}/{1}）。
+    reach-the-quota-limit: <red>你嘅購買數量已經達到上限（{0}/{1}）。
     quota-reset-countdown: <yellow>呢間舖頭嘅購買限制會喺 {0} 後重設。
     quota-reset-player-successfully: <green>成功重設咗玩家 {0} 喺呢間舖頭嘅購買限制。
     quota-reset-everybody-successfully: <green>成功重設咗每個顧客喺呢間舖頭嘅購買限制。
