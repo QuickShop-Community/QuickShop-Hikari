@@ -336,8 +336,8 @@ translation-version: '支援版本：Hikari'
 no-double-chests: <red>您無法創建大箱子商店。
 price-too-cheap: <red>價格必須大於<yellow>${0}
 shop-not-exist: <red>嗰度無舖頭。
-bad-command-usage: <red>Bad command arguments!
-cleanghost-warning: <yellow>This command will purge <red>all</red> shops if the shop is corrupted, was created in not allowed worlds, is selling/buying not allowed items or <bold><red>EXISTS IN A UNLOADED WORLD</red></bold>. Make sure to create a full backup of your shop data first and use <aqua>/quickshop cleanghost confirm</aqua> to continue.
+bad-command-usage: <red>指令嘅 argument 唔啱呀！
+cleanghost-warning: <yellow>呢行指令會清除<red>所有</red> 資料受損、喺唔允許嘅世界度建立、買賣緊禁止交易物品，或者<bold><red>出現喺已卸載世界</red></bold>嘅舖頭。記得喺輸入 <aqua>/quickshop cleanghost confirm</aqua> 去下個步驟前，幫你間舖頭建立份完整 backup 先。
 cleanghost-starting: <green>Starting to check for ghost shops (missing container blocks). All non-existing shops will be removed...
 cleanghost-deleting: <yellow>Found a corrupted shop <aqua>{0}</aqua> because {1}, mark it to delete...
 cleanghost-deleted: <green>總共有<yellow>{0}</yellow>間舖頭已被刪除。
