@@ -404,8 +404,8 @@ signs:
 negative-amount: <red>你唔用得負數嘅金額去交易
 display-turn-on: <green>Successfully turn on the shop display.
 display-turn-off: <green>Successfully turn off the shop display.
-display-turn-on-owned: <green>Successfully turned on shop display for all owned shops.
-display-turn-off-owned: <green>Successfully turned off shop display for all owned shops.
+display-turn-on-owned: <green>成功開咗你所有舖頭嘅懸浮物顯示。
+display-turn-off-owned: <green>成功閂咗你所有舖頭嘅懸浮物顯示。
 display-turn-on-all: <green>成功為所有 server 上嘅舖頭開咗店舖懸浮物顯示。
 display-turn-off-all: <green>成功為所有 server 上嘅舖頭閂咗店舖懸浮物顯示。
 shop-staff-deleted: <green>Successfully removed {0} as a staff member for your shop.
@@ -729,7 +729,7 @@ debug:
   property-removed: "<green>Removed property key <white>{0}</white>"
   property-changed: "<green>Property key <white>{0}</white> was changed from <white>{1}</white> to <white>{2}</white>"
   marked-as-dirty: "<green>Marked all stores as dirty status, they will be force save in next auto-save task. (Restart the server to force execute store saving task)"
-  display-removed: "<green>Successfully removed <yellow>{0}</yellow> QuickShop display items/entities from the worlds."
+  display-removed: "<green>成功喺世界度移除咗 <yellow>{0}</yellow> 個 QuickShop 顯示懸浮物 / 實體。"
 database:
   scanning: <green>Scanning the isolated data in QuickShop databases, the database load may increase in scan progress, this might need a while...
   scanning-async: <yellow>Scanning the isolated data in QuickShop databases on async task thread, the database load may increase in scan progress, this might need a while, try again later.
@@ -738,7 +738,7 @@ database:
   status: '<yellow>狀態：{0}'
   status-good: <green>良好
   status-bad: <yellow>Maintenance Required
-  isolated: '<yellow>'
+  isolated: '<yellow>隔離咗嘅數據：'
   isolated-data-ids: '<aqua>└<yellow> Data Records: <gold>{0}'
   isolated-shop-ids: '<aqua>└<yellow> Shop Indexes: <gold>{0}'
   isolated-logs: '<aqua>└<yellow> Logs: <gold>{0}'
@@ -759,8 +759,8 @@ database:
   purge-done-with-error: <red>Purge task failed, check the server console for details.
   purge-players-cache: <yellow>請等等，清除緊玩家嘅 cache……
   purge-players-completed: |-
-    <green>Successfully purged {0} players caches from both memory and database.
-    <aqua>Note: You server performance may impact by this operation.
+    <green>成功喺記憶體同埋 database 度清除 {0} 位玩家嘅 cache。
+    <aqua>備註：你個 server 嘅效能可能會因此而有影響。
   purge-players-error: <red>玩家嘅 cache 清除失敗，請檢查 server console。
   suggestion:
     trim: <yellow>This database requires a trimming of isolated data. Execute <aqua>/quickshop database trim</aqua> to trim the database.
@@ -850,8 +850,8 @@ addon:
     creation-denied: <red>You don't have permission to create shops in this Plot.
     trade-denied: <red>You don't have permission to purchase shops in this Plot.
     flag:
-      create: Create QuickShop-Hikari shops
-      trade: Purchase QuickShop-Hikari shops
+      create: 建立 QuickShop-Hikari 店舖
+      trade: 購買 QuickShop-Hikari 店舖
   superiorskyblock:
     owner-create-only: <red>Only island owner can create shop there.
     owner-member-create-only: <red>Only island owner or member can create shop there.
@@ -859,31 +859,31 @@ addon:
     owner-create-only: <red>Only island owner can create shop there.
     owner-member-create-only: <red>Only island owner or member can create shop there.
   worldguard:
-    creation-flag-test-failed: <red>You don't have permission create shop in this WorldGuard area.
-    trade-flag-test-failed: <red>You don't have permission trade shop in this WorldGuard area.
-    reached-per-region-amount-limit: "<red>You have reached the maximum amount of shops in this region."
+    creation-flag-test-failed: <red>你無喺呢個 WorldGuard 區域度起舖頭嘅權限。
+    trade-flag-test-failed: <red>你無喺呢個 WorldGuard 區域度同店舖交易嘅權限。
+    reached-per-region-amount-limit: "<red>你擁有嘅舖頭數量已經達到呢個區域嘅數量上限。"
   discord:
     __to_translators: 'To translators: `addon.discord.discord-messages` use a special variable in strings, %%LANG_KEY%% instead of QuickShop''s style {LANG_INDEX}, do not translate anything inside double ''%'' section. BUT for any other section texts, it respect the normal QuickShop Text System syntax ({0},{1} etc.) This may be difficult to understand because two different variable forms are used in the same program at the same time, but trust me, it is reasonable. (you don''t need translate this string, it''s a comment)'
     __to_users: Like the QuickShop Text System, Discord addon will also auto-detect user language and use user's language to send Discord message, it following the QuickShop-Hikari's language system settings.
-    __to_message_designer: 'Design your Discord message with GUI: https://glitchii.github.io/embedbuilder/, then copy the JSON code and paste it into the translation and here we go!'
-    discord-enabled: <aqua>Successfully <green>enabled</green> your QuickShop discord messages, now you can receive the shop messages from Discord.
-    discord-disabled: <aqua>Successfully <red>disabled</red> your QuickShop discord messages, now you won't receive the shop messages from Discord anymore.
-    discord-not-integrated: <red>You hadn't link your Discord yet! Please link your Discord account first!
-    feature-enabled-for-user: <aqua>You have <green>enabled</green> <gold>{0}</gold> notification.
-    feature-disabled-for-user: <aqua>You have <red>disabled</red> <gold>{0}</gold> notification.
-    link-help: <yellow>This server using <gold>{0}</gold> for Discord driver, please use <green>{0}</green> to link your Discord account.
-    save-notifaction-exception: <red>An error occurred while saving your Discord notifaction settings, please contact the server administrator.
-    feature-status-changed: <green>Successfully set the notifaction <aqua>{0}</aqua> status to <gold>{1}
+    __to_message_designer: '透過 GUI 去設計你嘅 Discord 訊息：https://glitchii.github.io/embedbuilder/，然後複製段 JSON 再喺翻譯檔案度貼上就搞掂喇！'
+    discord-enabled: <aqua>成功 <green>啟用咗</green> 你嘅 QuickShop discord 訊息，你而家會喺 Discord 度收到有關舖頭嘅訊息㗎喇。
+    discord-disabled: <aqua>成功 <red>停用咗</red> 你嘅 QuickShop discord 訊息，你而家唔會再喺 Discord 度收到有關舖頭嘅訊息喇。
+    discord-not-integrated: <red>你仲未連接你嘅 Discord 帳號呀！請你連咗先啦！
+    feature-enabled-for-user: <aqua>你已經<green>啟用咗</green> <gold>{0}</gold> 通知。
+    feature-disabled-for-user: <aqua>你已經<red>停用咗</red> <gold>{0}</gold> 通知。
+    link-help: <yellow>呢個 server 用緊<gold>{0}</gold> 嚟做 Discord driver，請使用 <green>{0}</green> 去連接你嘅 Discord 帳號。
+    save-notifaction-exception: <red>儲存緊你嘅 Discord 通知設定時出現 error，請聯絡 server 管理員。
+    feature-status-changed: <green>成功將個通知 <aqua>{0}</aqua> 狀態改成 <gold>{1}
     commands:
       discord:
-        description: <yellow>Managing your QuickShop Discord settings
+        description: <yellow>管理你嘅 QuickShop Discord 設定
     discord-messages:
       sold-to-your-shop: |
         {
          "embed":
            {
-             "title": ":inbox_tray: Somebody sold items to your shop",
-             "description": "The player %%purchase.name%% sold x%%purchase.amount%% %%shop.item.name%% to your shop.",
+             "title": ":inbox_tray: 有人賣咗嘢畀你間舖頭",
+             "description": "玩家 %%purchase.name%% 賣咗　%%purchase.amount%% 件　%%shop.item.name%% 畀你間舖頭。",
              "color": 52084,
              "author": {
                "name": "QuickShop-Hikari",
@@ -896,37 +896,37 @@ addon:
                "url": ""
              },
              "footer": {
-               "text": "QuickShop-Hikari Discord Notification",
+               "text": "QuickShop-Hikari Discord 通知",
                "icon_url": ""
              },
              "fields": [
                {
-                 "name": "Shop",
+                 "name": "舖頭",
                  "value": "%%shop.display-name%%",
                  "inline": false
                },
                {
-                 "name": "Purchaser",
+                 "name": "買家",
                  "value": "%%purchase.name%%",
                  "inline": true
                },
                {
-                 "name": "Item",
+                 "name": "貨品",
                  "value": "%%shop.item.name%%",
                  "inline": true
                },
                {
-                 "name": "Amount",
+                 "name": "數量",
                  "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
                  "inline": true
                },
                {
-                 "name": "Your paid",
+                 "name": "你畀咗",
                  "value": "%%purchase.balance-formatted%%",
                  "inline": true
                },
                {
-                 "name": "Taxes",
+                 "name": "稅",
                  "value": "%%purchase.taxes-formatted%%",
                  "inline": true
                }
@@ -937,8 +937,8 @@ addon:
         {
            "embed":
              {
-               "title": ":outbox_tray: Somebody bought items from shop",
-               "description": "The player %%purchase.name%% bought x%%purchase.amount%% %%shop.item.name%% from your shop.",
+               "title": ":outbox_tray: 有人喺舖頭度買咗嘢",
+               "description": "玩家 %%purchase.name%% 喺你間舖頭度買咗　%%purchase.amount%% 個　%%shop.item.name%%。",
                "color": 52084,
                "author": {
                    "name": "QuickShop-Hikari",
@@ -951,37 +951,37 @@ addon:
                    "url": ""
                },
                "footer": {
-                   "text": "QuickShop-Hikari Discord Notification",
+                   "text": "QuickShop-Hikari Discord 通知",
                    "icon_url": ""
                },
                "fields": [
                    {
-                       "name": "Shop",
+                       "name": "舖頭",
                        "value": "%%shop.display-name%%",
                        "inline": false
                    },
                    {
-                       "name": "Purchaser",
+                       "name": "買家",
                        "value": "%%purchase.name%%",
                        "inline": true
                    },
                    {
-                       "name": "Item",
+                       "name": "貨品",
                        "value": "%%shop.item.name%%",
                        "inline": true
                    },
                    {
-                       "name": "Amount",
+                       "name": "數量",
                        "value": "%%purchase.amount%%(x%%shop.stacking-amount%%)",
                        "inline": true
                    },
                    {
-                       "name": "Your earn",
+                       "name": "你賺咗",
                        "value": "%%purchase.balance-formatted%%",
                        "inline": true
                    },
                    {
-                       "name": "Taxes",
+                       "name": "稅",
                        "value": "%%purchase.taxes-formatted%%",
                        "inline": true
                    }
@@ -992,8 +992,8 @@ addon:
         {
         "embed":
           {
-              "title": ":dollar: Somebody purchased in a shop",
-              "description": "The player %%purchase.name%% purchase x%%purchase.amount%% %%shop.item.name%% from the shop.",
+              "title": ":dollar: 有人喺舖頭度買咗嘢",
+              "description": "玩家 %%purchase.name%% 喺舖頭度買咗 %%purchase.amount%% 個 %%shop.item.name%%。",
               "color": 6061450,
               "author": {
                   "name": "QuickShop-Hikari",
@@ -1006,37 +1006,37 @@ addon:
                   "url": ""
               },
               "footer": {
-                  "text": "QuickShop-Hikari Discord Notification",
+                  "text": "QuickShop-Hikari Discord 通知",
                   "icon_url": ""
               },
               "fields": [
                   {
-                      "name": "Shop",
+                      "name": "舖頭",
                       "value": "%%shop.display-name%%",
                       "inline": false
                   },
                   {
-                      "name": "Purchaser",
+                      "name": "買家",
                       "value": "%%purchase.name%%",
                       "inline": true
                   },
                   {
-                      "name": "Item",
+                      "name": "貨品",
                       "value": "%%shop.item.name%%",
                       "inline": true
                   },
                   {
-                      "name": "Amount",
+                      "name": "數量",
                       "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
                       "inline": true
                   },
                   {
-                      "name": "Balance",
+                      "name": "餘額",
                       "value": "%%purchase.balance-formatted%%",
                       "inline": true
                   },
                   {
-                      "name": "Taxes",
+                      "name": "稅",
                       "value": "%%purchase.taxes-formatted%%",
                       "inline": true
                   }
@@ -1047,8 +1047,8 @@ addon:
         {
         "embed":
           {
-              "title": ":mailbox_with_mail: Your shop has run out of space",
-              "description": "Your shop inventory is full of items!\\nYou need empty your shop container to free the space then you can continue to accept new items.",
+              "title": ":mailbox_with_mail: 你間舖頭無位喇",
+              "description": "你間舖頭嘅庫存滿咗喇！\\n你要清空你個店舖容器先有位俾你繼續接受新貨品。",
               "color": 16065893,
               "author": {
                   "name": "QuickShop-Hikari",
@@ -1061,12 +1061,12 @@ addon:
                   "url": ""
               },
               "footer": {
-                  "text": "QuickShop-Hikari Discord Notification",
+                  "text": "QuickShop-Hikari Discord 通知",
                   "icon_url": ""
               },
               "fields": [
                   {
-                      "name": "Shop",
+                      "name": "舖頭",
                       "value": "%%shop.display-name%%",
                       "inline": false
                   }
@@ -1077,8 +1077,8 @@ addon:
         {
             "embed":
                 {
-                    "title": ":mailbox_with_no_mail: Your shop has run out of stock",
-                    "description": "Your shop inventory is empty now!\\nYou need to refill the shop container with items to continue selling items!",
+                    "title": ":mailbox_with_no_mail: 你間舖頭無貨喇",
+                    "description": "你間舖頭無貨喇！\\n你要喺店舖容器度補返啲貨先可以繼續賣嘢呀！",
                     "color": 16065893,
                     "author": {
                         "name": "QuickShop-Hikari",
@@ -1091,12 +1091,12 @@ addon:
                         "url": ""
                     },
                     "footer": {
-                        "text": "QuickShop-Hikari Discord Notification",
+                        "text": "QuickShop-Hikari Discord 通知",
                         "icon_url": ""
                     },
                     "fields": [
                         {
-                            "name": "Shop",
+                            "name": "舖頭",
                             "value": "%%shop.display-name%%",
                             "inline": false
                         }
@@ -1106,8 +1106,8 @@ addon:
       mod-shop-created: |
         {
           "embed": {
-            "title": ":classical_building: A new shop has been created",
-            "description": "Player created a new shop on your server!",
+            "title": ":classical_building: 有新嘅舖頭起咗",
+            "description": "有位玩家喺你嘅 server 上起咗間舖頭！",
             "color": 6061450,
             "author": {
               "name": "QuickShop-Hikari",
@@ -1120,32 +1120,32 @@ addon:
               "url": ""
             },
             "footer": {
-              "text": "QuickShop-Hikari Discord Notification",
+              "text": "QuickShop-Hikari Discord 通知",
               "icon_url": ""
             },
             "fields": [
               {
-                "name": "Shop",
+                "name": "舖頭",
                 "value": "%%shop.display-name%%",
                 "inline": false
               },
               {
-                "name": "Owner",
+                "name": "老細",
                 "value": "%%shop.owner.name%%",
                 "inline": true
               },
               {
-                "name": "Item",
+                "name": "貨品",
                 "value": "%%shop.item.name%%",
                 "inline": true
               },
               {
-                "name": "Amount",
+                "name": "每組數量",
                 "value": "%%shop.stacking-amount%%",
                 "inline": true
               },
               {
-                "name": "Type",
+                "name": "類型",
                 "value": "%%shop.type%%",
                 "inline": true
               }
@@ -1155,8 +1155,8 @@ addon:
       mod-remove-shop: |
         {
             "embed": {
-                "title": ":recycle: A shop was removed from this server",
-                "description": "A shop was removed from this server.",
+                "title": ":recycle: 有間舖頭喺呢個 server 上被移除",
+                "description": "有間舖頭喺呢個 server 上被移除。",
                 "color": 6061450,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1169,17 +1169,17 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "Reason",
+                        "name": "原因",
                         "value": "%%delete.reason%%",
                         "inline": false
                     }
@@ -1189,8 +1189,8 @@ addon:
       shop-transfer-to-you: |
         {
             "embed": {
-                "title": ":placard: A shop was transfer to you",
-                "description": "A shop transfer to you from another player.",
+                "title": ":placard: 有間舖頭轉讓咗畀你",
+                "description": "有位玩家轉讓咗間舖頭畀你",
                 "color": 16172079,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1203,17 +1203,17 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "From",
+                        "name": "轉讓人",
                         "value": "%%transfer.from%%",
                         "inline": false
                     }
@@ -1223,8 +1223,8 @@ addon:
       mod-shop-transfer: |
         {
             "embed": {
-                "title": ":placard: A shop was transferred",
-                "description": "A shop transfer to a player from another player.",
+                "title": ":placard: 有間舖頭轉讓咗",
+                "description": "有位玩家轉讓咗間舖頭畀另一位玩家。",
                 "color": 6061450,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1237,22 +1237,22 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "From",
+                        "name": "轉讓人",
                         "value": "%%transfer.from%%",
                         "inline": true
                     },
                     {
-                        "name": "To",
+                        "name": "轉讓咗畀",
                         "value": "%%transfer.to%%",
                         "inline": true
                     }
@@ -1262,8 +1262,8 @@ addon:
       shop-price-changed: |
         {
             "embed": {
-                "title": ":money_with_wings: Your shop price was changed",
-                "description": "You or your shop staff changed your shop price.",
+                "title": ":money_with_wings: 你間舖頭嘅價錢改咗",
+                "description": "你或者你嘅店員改咗你舖頭嘅價錢。",
                 "color": 16172079,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1276,22 +1276,22 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "From",
+                        "name": "舊價",
                         "value": "%%change-price.from%%",
                         "inline": true
                     },
                     {
-                        "name": "To",
+                        "name": "新價",
                         "value": "%%change-price.to%%",
                         "inline": true
                     }
@@ -1301,8 +1301,8 @@ addon:
       mod-shop-price-changed: |
         {
             "embed": {
-                "title": ":money_with_wings: A shop price has been changed",
-                "description": "A shop changed its price settings.",
+                "title": ":money_with_wings: 改咗舖頭價錢",
+                "description": "有間舖頭改咗價錢設定。",
                 "color": 6061450,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1315,17 +1315,17 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "店舖",
                         "value": "%%shop.display-name%%",
                         "inline": true
                     },
                     {
-                        "name": "Owner",
+                        "name": "老細",
                         "value": "%%shop.owner.name%%",
                         "inline": true
                     },
@@ -1335,12 +1335,12 @@ addon:
                         "inline": true
                     },
                     {
-                        "name": "From",
+                        "name": "舊價",
                         "value": "%%change-price.from%%",
                         "inline": true
                     },
                     {
-                        "name": "To",
+                        "name": "新價",
                         "value": "%%change-price.to%%",
                         "inline": true
                     }
@@ -1350,8 +1350,8 @@ addon:
       shop-permission-changed: |
         {
             "embed": {
-                "title": ":closed_lock_with_key: Your shop permission settings has been changed",
-                "description": "One of your shop's permission setting has been changed.",
+                "title": ":closed_lock_with_key: 你間舖頭嘅權限設定已被更改",
+                "description": "你其中一間舖頭嘅權限設定已被更改。",
                 "color": 15879747,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1364,22 +1364,22 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "店舖",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "Player",
+                        "name": "玩家",
                         "value": "%%change-permission.player%%",
                         "inline": true
                     },
                     {
-                        "name": "Assign to group",
+                        "name": "分配畀組別",
                         "value": "%%change-permission.to-group%%",
                         "inline": true
                     },
@@ -1389,7 +1389,7 @@ addon:
                         "inline": true
                     },
                     {
-                        "name": "Permission granted (Inherit from group)",
+                        "name": "畀咗嘅權限（喺組別度繼承）",
                         "value": "```\\n%%change-permission.perms-list%%\\n```",
                         "inline": false
                     }
@@ -1402,13 +1402,13 @@ addon:
       amount: 數量
       balance: 餘額
       balance-after-tax: 餘額（稅後）
-      account: Your account balance
+      account: 你嘅帳號餘額
       taxes: 稅
-      cost: Cost
+      cost: 花費
   discount:
     commands:
       discount:
-        description: <yellow>Apply a discount code or manage your discount codes.
+        description: <yellow>套用一組優惠碼或者管理優惠碼。
     tab-complete:
       discount:
         general:
@@ -1501,7 +1501,7 @@ addon:
     message: <red>你唔可以放非交易物品落店舖容器度，所有非交易物品會跌落喺你腳邊。
   limited:
     commands:
-      limit: <yellow>設定玩家喺一個時段內嘅購買限制。
+      limit: <yellow>設定玩家喺一個時段內嘅購買限制
     titles:
       title: <green>購買成功
       subtitle: <aqua>你可以喺呢間舖頭度買多 <gold>{0}</gold> 件
