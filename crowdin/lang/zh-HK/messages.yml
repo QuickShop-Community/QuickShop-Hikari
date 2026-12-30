@@ -245,8 +245,9 @@ nothing-to-flush: <green>你無新嘅店舖訊息。
 no-price-change: <red>咁樣做唔會郁到個價錢！
 edition-confilct: QuicShop-Hikari with QuickShop-Reremake installed may conflict each other, uninstall one of them.
 inventory-unavailable: |-
-  <red>Non-existant or invalid InventoryWrapper. Do you use an Addon to re-bind the Shop Inventory?
-  Information: InventoryWrapper={0}, WrapperProvider={1}, SymbolLink={2}. Please contact the Server administrators.
+  <red>InventoryWrapper 唔存在或無效。你係咪用緊擴充元件嚟重新綁定店舖庫存？
+  資訊：InventoryWrapper={0}, WrapperProvider={1}, SymbolLink={2}.
+  請聯絡 server 管理員。
 file-test: 一個係一個測試嘅檔案,我哋用呢個嚟測試message.json檔案係咪壞嘅,呢個檔案入邊你鍾意寫乜都得:)
 unknown-player: <red>Target player doesn't exist, please check the username you typed.
 player-offline: <red>The target player currently is offline.
@@ -362,8 +363,9 @@ support-disable-reason:
   hot-reload: <yellow>Unsupported hot reloaded, restart the server and check again.
   outdated: <yellow>This version of QuickShop already outdated, up-to-date before requesting support!
   bad-hosts: |-
-    <yellow>The server's HOSTS have been modified and certain QuickShop-functions require a connection to the Mojang API to work. Please fix the HOSTS settings before asking for support.
-    Windows: C:\\windows\\system32\\drivers\\etc\\hosts
+    <yellow>Server 主機有改動，某啲 QuickShop-functions 需要連落 Mojang API 先運作到。請修正咗主機設定，先再揾人協助。
+    Windows:
+    C:\\windows\\system32\\drivers\\etc\\hosts
     Linux: /etc/hosts
   privacy: <yellow>This server running under cracked (offline) mode. If you are running bukkit server under proxy and online-mode=true on proxy, please configure the proxy related settings correctly.
   modified: <yellow>File integrity check failed, this QuickShop build has been modified by others.
@@ -438,7 +440,7 @@ controlpanel:
   empty: '<green>清空：移除所有物品<yellow>[<bold><light_purple>確認</light_purple></bold>]'
   stack-hover: <yellow>Click to set the amount of item per bulk. Set to 1 for normal behaviour.
   alwayscounting-hover: <yellow>Click to toggle if the shop is always counting container.
-  alwayscounting: '<green>Always counting: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
+  alwayscounting: '<green>持續計緊數量：{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
   setowner: '<green>老細：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
   freeze: '<green>凍結模式：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
   price: '<green>價錢：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
@@ -740,10 +742,10 @@ database:
   status-good: <green>良好
   status-bad: <yellow>Maintenance Required
   isolated: '<yellow>孤立資料：'
-  isolated-data-ids: '<aqua>└<yellow> Data Records: <gold>{0}'
-  isolated-shop-ids: '<aqua>└<yellow> Shop Indexes: <gold>{0}'
-  isolated-logs: '<aqua>└<yellow> Logs: <gold>{0}'
-  isolated-external-caches: '<aqua>└<yellow> External Caches: <gold>{0}'
+  isolated-data-ids: '<aqua>└<yellow> 資料紀錄：<gold>{0}'
+  isolated-shop-ids: '<aqua>└<yellow> 店舖索引：<gold>{0}'
+  isolated-logs: '<aqua>└<yellow> 紀錄：<gold>{0}'
+  isolated-external-caches: '<aqua>└<yellow> 外部 Caches：<gold>{0}'
   last-purge-time: <yellow>最後清除時間為 {0}
   report-time: <yellow>最後掃描時間為 {0}
   auto-scan-alert: <yellow>The QuickShop database on this server require a maintenance. Found <gold>{0}</gold> isolated data wait for trimming.
@@ -823,18 +825,18 @@ addon:
     target-shop-not-in-nation-region: <red>目標舖頭唔喺國家裡面。
     item-not-allowed: <red>呢間舖嘅貨品唔可以俾城鎮 / 國家店舖使用，揀過另一個啦！
     operation-disabled-due-shop-status: <red>由於呢間舖頭已經係城鎮 / 國家店舖，佢嘅操作已經被停用。
-    plot-type-disallowed: <red>你唔可以喺呢塊地皮上起城鎮 / 國家店舖。
+    plot-type-disallowed: <red>你唔可以喺呢塊領地上起城鎮 / 國家店舖。
     flags:
-      own: <red>You can only create shops at your owned shop type towny plot.
-      modify: <red>你無喺呢塊城鎮嘅地皮上起嘢嘅權限。
-      shop-type: <red>You must create shop on a shop type towny plot.
+      own: <red>你只可以喺你擁有嘅店舖類型城鎮領地上起舖頭。
+      modify: <red>你無喺呢塊城鎮嘅領地上起嘢嘅權限。
+      shop-type: <red>你必須喺店舖類型嘅城鎮領地上起舖頭。
   residence:
-    creation-flag-denied: <red>You don't have permission to create shops in this residence.
-    trade-flag-denied: <red>You don't have permission to purchase in this residence.
+    creation-flag-denied: <red>你無喺呢個領地上起舖頭嘅權限。
+    trade-flag-denied: <red>你無喺呢個領地上買嘢嘅權限。
     you-cannot-create-shop-in-wildness: <red>你唔可以喺啲荒山野嶺度起舖頭。
   griefprevention:
-    creation-denied: <red>You don't have permission to create shops in this claim.
-    trade-denied: <red>You don't have permission to purchase shops in this claim.
+    creation-denied: <red>你無喺呢個領地上起舖頭嘅權限。
+    trade-denied: <red>你無喺呢個領地上買舖頭嘅權限。
   lands:
     world-not-enabled: <red>你唔可以喺呢個世界起嘢同埋買嘢。
     creation-denied: <red>你無喺呢塊地起舖頭嘅權限。
@@ -843,13 +845,13 @@ addon:
     sell-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以賣嘢畀間舖頭。
     buy-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以喺間舖頭度買嘢。
   dominion:
-    creation-denied: <red>You don't have permission to create shops in this Dominion area.
-    trade-denied: <red>The shop must be within a Dominion to trade with it.
+    creation-denied: <red>你無喺呢個領地上起舖頭嘅權限。
+    trade-denied: <red>舖頭必須要喺領地之內先可以交易
   plotsquared:
-    no-plot-whitelist-creation: <red>你唔可以喺呢塊地皮外起舖頭。
-    no-plot-whitelist-trade: <red>你唔可以喺呢塊地皮外買舖頭。
-    creation-denied: <red>你無喺呢塊地皮上起舖頭嘅權限。
-    trade-denied: <red>你無喺呢塊地皮上買舖頭嘅權限。
+    no-plot-whitelist-creation: <red>你唔可以喺呢塊領地外起舖頭。
+    no-plot-whitelist-trade: <red>你唔可以喺呢塊領地外買舖頭。
+    creation-denied: <red>你無喺呢塊領地上起舖頭嘅權限。
+    trade-denied: <red>你無喺呢塊領地上買舖頭嘅權限。
     flag:
       create: 建立 QuickShop-Hikari 店舖
       trade: 購買 QuickShop-Hikari 店舖
