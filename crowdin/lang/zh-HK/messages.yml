@@ -105,7 +105,7 @@ not-enough-space: <red>你淨係夠位裝多 <yellow>{0}<red> 件嘢咋！
 shop-name-success: <green>成功改咗你間舖頭名做 <yellow>{0}<green>。
 shop-staff-added: <green>成功加咗 <yellow>{0}<green> 做你舖頭店員。
 shop-staff-empty: <yellow>呢間舖無店員。
-shops-recovering: 喺備份度還原緊店舖⋯⋯
+shops-recovering: Recovering shops from backup...
 virtual-player-component-hover: "<gray>呢位係一位虛擬玩家。\n<gray>同一位同名嘅系統帳戶有關。</gray>\n<green>UUID：<yellow>{0}</yellow></green>\n<green>帳號名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>"
 real-player-component-hover: "<gray>呢位係一位真實玩家。\n<green>UUID: <yellow>{0}</yellow></green>\n<green>帳號名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>\n<gray>如果你想用一個同名嘅虛擬系統帳戶，喺帳號名稱嘅左右兩邊加 <dark_gray>\"[]\"</dark_gray>：<dark_gray>[{1}]</dark_gray>。"
 pagination:
@@ -344,7 +344,7 @@ cleanghost-deleted: <green>總共有<yellow>{0}</yellow>間舖頭已被刪除。
 shop-purchase-cancelled: <red>取消咗購買操作。
 bypassing-lock: <red>繞過緊 QuickShop 防盜鎖！
 bungee-cross-server-msg: '<yellow>QuickShop 跨服通訊：<green>{0}'
-saved-to-path: 備份已被儲存到{0}。
+saved-to-path: The Backup was saved to {0}.
 shop-now-freezed: <green>你已經凍結咗間舖。而家無人可以同呢間舖交易喇！
 price-is-now: <green>呢間舖嘅新價錢為<yellow>{0}
 shops-arent-locked: <red>Remember, shops are NOT protected from theft! If you want to stop thieves, lock it with LWC, Lockette, etc!
