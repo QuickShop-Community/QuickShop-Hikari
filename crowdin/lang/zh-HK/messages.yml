@@ -339,7 +339,7 @@ shop-not-exist: <red>嗰度無舖頭。
 bad-command-usage: <red>指令參數唔啱呀！
 cleanghost-warning: <yellow>呢行指令會清除<red>所有</red> 資料受損、起喺唔允許嘅世界度、買賣緊禁止交易物品，或者<bold><red>出現喺已卸載世界</red></bold>嘅舖頭。記得喺輸入 <aqua>/quickshop cleanghost confirm</aqua> 去下個步驟前，幫你間舖頭起份完整 backup 先。
 cleanghost-starting: <green>開始揾緊孤魂舖頭（無容器方塊）。所有唔存在嘅舖頭會被移除……
-cleanghost-deleting: <yellow>揾到一間損毀咗嘅舖頭 <aqua>{0}</aqua>，原因係 {1} ，標記佢做將刪除……
+cleanghost-deleting: <yellow>揾到一間損毀咗嘅舖頭 <aqua>{0}</aqua>，原因係 {1}，標記佢做將刪除……
 cleanghost-deleted: <green>總共有<yellow>{0}</yellow>間舖頭已被刪除。
 shop-purchase-cancelled: <red>取消咗購買操作。
 bypassing-lock: <red>繞過緊 QuickShop 防盜鎖！
@@ -375,10 +375,10 @@ unknown-owner: 未知
 restricted-prices: '<red>Restricted price for {0}: Min {1}, max {2}'
 restricted-price-max: '<red>{0} 嘅最高價格：{1}'
 restricted-price-min: '<red>{0} 嘅最低價格：{1}'
-shop-type-change-price-restricted: '<red>The current price is not valid for a {0} shop. The allowed range is {1} - {2}. Change the price before changing the shop type.'
+shop-type-change-price-restricted: '<red>目前嘅價錢對於 {0} 舖頭為無效。有效嘅範圍為 {1} - {2}。請更改咗價錢先，再更改舖頭類型。'
 nearby-shop-this-way: <green>Shop is {0} blocks away from you.
-owner-bypass-check: <yellow>Bypassed all checks. Trade successful! (You are now the shop owner!)
-april-rick-and-roll-easter-egg: "<hover:show_text:'Click to open in browser for time limited rewards!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><green>Click here to acquire your time limited rewards that provided by QuickShop-Hikari developer!</green></click></hover>"
+owner-bypass-check: <yellow>繞過咗所有檢查。交易成功！（你而家成為咗老細喇！）
+april-rick-and-roll-easter-egg: "<hover:show_text:'Click to open in browser for time limited rewards!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><green>撳呢度嚟攞由 QuickShop-Hikari 開發者送畀你嘅限時獎勵啦！</green></click></hover>"
 signs:
   item-right: ''
   out-of-space: 唔夠位
@@ -543,11 +543,11 @@ command:
     name: <yellow>Naming a shop to specific name
     toggledisplay: <yellow>Toggle the shop display item status
     toggledisplayall: <yellow>切換做你所有舖頭都顯示你擁有嘅懸浮顯示貨品，或者喺 server 上所有舖頭都顯示。
-    permission: <yellow>Shop permission management
+    permission: <yellow>舖頭權限管理
     lookup: <yellow>管理可以對照物品嘅表格
     database: <yellow>View and maintain QuickShop database
-    benefit: <yellow>Settings of divide benefits between shop owner and other players
-    benefitall: <yellow>Settings of divide benefits between shop owner and other players for all shops you own.
+    benefit: <yellow>老細同其他玩家嘅利益分配設定
+    benefitall: <yellow>喺你擁有嘅所有舖頭度，老細同其他玩家嘅利益分配設定。
     browse: <yellow>Browse shops that exist in this server.
     tag: <yellow>Add, remove or query tags of a shop
     suggestprice: <yellow>Suggest a recommend price for looking shop, based on other shops
@@ -639,8 +639,8 @@ player-in-group: <green>玩家 {0} 喺呢間舖頭嘅組別 <aqua>{1}</aqua> 裡
 permission-required: <red>你喺呢間舖頭無 {0} 權限去做呢樣嘢。
 no-permission-detailed: <red>你無 <yellow>{0}</yellow> 權限去做呢樣嘢。
 paste-notice: "<yellow>Note: If you are creating a Paste for troubleshooting purposes, be sure to reproduce the error before creating the Paste as quickly as possible; we need the logs retained briefly in the buffer to troubleshoot. If you create a Paste too slowly or without first reproducing the error or restarted server, the Paste will record nothing and useless."
-paste-uploading: <aqua>Please wait... Uploading the paste to pastebin......
-paste-created: '<green>Paste created, click to open in browser: <yellow>{0}</yellow><br><red>Warning: <gray>Never send pastea to people you don''t trust.'
+paste-uploading: <aqua>請等等……上載緊 paste 上 pastebin……
+paste-created: '<green>建立咗 paste，撳呢度喺瀏覽器度打開：<yellow>{0}</yellow><br><red>警告：<gray>千祈唔好發送 paste 畀信唔過嘅人。'
 paste-created-local: |-
   <green>Paste created and saved to your local disk at {0}
   <red>Warning: <gray>Never send pastes to people you don't trust.
@@ -659,15 +659,15 @@ lookup-item-exists: <red>有件物品 <yellow>{0}</yellow> 已經存在喺對照
 lookup-item-not-found: <red>An item named <yellow>{0}</yellow> not exists.
 lookup-item-name-illegal: <red>Item name illegal. Only alphanumeric characters and underscores are allowed.
 lookup-item-name-regex: '<red>物品名必須符合呢個 regular expression：<aqua>{0}</aqua>。'
-lookup-item-test-not-found: '<gold>測試：<yellow>你手上嘅物品無喺對照表上註冊 。'
-lookup-item-test-found: '<gold>測試：<green>你手上嘅物品已經喺對照表上註冊為 <aqua>{0}</aqua>。'
+lookup-item-test-not-found: '<gold>測試：<yellow>你手上嘅物品無喺對照表上登記。'
+lookup-item-test-found: '<gold>測試：<green>你手上嘅物品已經喺對照表上登記為 <aqua>{0}</aqua>。'
 lookup-item-removed: <green>已經喺對照表上成功移除咗指定物品 <aqua>{0}</aqua>。
 internal-error: <red>出現咗 internal error，請聯絡 server 管理員。
 argument-cannot-be: <red>參數 <aqua>{0}</aqua> 唔可以係 <yellow>{1}</yellow>。
 argument-must-between: <red>參數 <aqua>{0}</aqua> 數值必須介乎 <yellow>{1}</yellow> 至 <yellow>{2} 之間
 invalid-percentage: <red>百份比無效，你必須喺數字後加「%」。
 display-fallback: |-
-  由於出現內部故障，有段預設訊息顯示咗出嚟。
+  <red>由於出現內部故障，有段預設訊息顯示咗出嚟。
   呢件物品嘅內容可能無妥善咁譯好或者處理好。
   請聯絡 server 管理員。
 not-a-valid-time: |-
@@ -706,7 +706,7 @@ debug:
   update-player-shops-player-selected: '<yellow>選擇咗嘅玩家：<gold>{0}'
   update-player-shops-player-shops: <yellow>總共有 <gold>{0}</gold> 間舖頭等緊更新。
   update-player-shops-per-tick-threshold: '<yellow>Max shops can be update per tick: <gold>{0}'
-  update-player-shops-complete: <green>項目完成，用咗 <yellow>{0}ms</yellow> 嚟更新
+  update-player-shops-complete: <green>項目完成，用咗 <yellow>{0}ms</yellow> 嚟更新。
   update-player-shops-task-started: <gold>已經開始咗項目，請稍候片刻。
   item-info-store-as-string: "<green>你望緊嘅舖頭：<gold>{0}</gold> Hash：<white>{1}</white>"
   item-info-hand-as-string: "<green>你手上嘅物品：<gold>{0}</gold> Hash：<white>{1}</white>"
@@ -756,7 +756,7 @@ database:
   purge-warning: <yellow>This operation will purge the history that stored in your database including shop creates/changes/deletes, purchases, transactions and system logs. Delete those data can free the disk space but all history metric will lost, and other plugins that depend on metrics will stop working. To continue execute this operation, execute `/quickshop database purgelogs \<before-days> confirm`
   purge-task-created: <green>Task created! Database are silent purging history records in background.
   purge-done-with-line: <green>Purge task completed, total <gold>{0}</gold> lines purged from database.
-  purge-done-with-error: <red>Purge task failed, check the server console for details.
+  purge-done-with-error: <red>清除項目失敗，詳情請睇 server console。
   purge-players-cache: <yellow>請等等，清除緊玩家嘅 cache……
   purge-players-completed: |-
     <green>成功喺記憶體同埋 database 度清除 {0} 位玩家嘅 cache。
@@ -835,12 +835,12 @@ addon:
     creation-denied: <red>You don't have permission to create shops in this claim.
     trade-denied: <red>You don't have permission to purchase shops in this claim.
   lands:
-    world-not-enabled: <red>You are not allowed to create or purchase in this world.
-    creation-denied: <red>You don't have permission to create shops in this Land area.
+    world-not-enabled: <red>你唔可以喺呢個世界起嘢同埋買嘢。
+    creation-denied: <red>你無喺呢塊地起舖頭嘅權限。
   quests:
-    create-quest-required: <red>You must complete the quest <aqua>{0}</aqua> to create a shop.
-    sell-quest-required: <red>You must complete the quest <aqua>{0}</aqua> to sell items to a shop.
-    buy-quest-required: <red>You must complete the quest <aqua>{0}</aqua> to buy items from a shop.
+    create-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以起舖頭。
+    sell-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以賣嘢畀間舖頭。
+    buy-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以喺間舖頭度買嘢。
   dominion:
     creation-denied: <red>You don't have permission to create shops in this Dominion area.
     trade-denied: <red>The shop must be within a Dominion to trade with it.
@@ -853,11 +853,11 @@ addon:
       create: 建立 QuickShop-Hikari 店舖
       trade: 購買 QuickShop-Hikari 店舖
   superiorskyblock:
-    owner-create-only: <red>Only island owner can create shop there.
-    owner-member-create-only: <red>Only island owner or member can create shop there.
+    owner-create-only: <red>只有島主先可以喺嗰度起舖頭。
+    owner-member-create-only: <red>只有島主或者成員先可以喺嗰度起舖頭。
   fabledskyblock:
-    owner-create-only: <red>Only island owner can create shop there.
-    owner-member-create-only: <red>Only island owner or member can create shop there.
+    owner-create-only: <red>只有島主先可以喺嗰度起舖頭。
+    owner-member-create-only: <red>只有島主或者成員先可以喺嗰度起舖頭。
   worldguard:
     creation-flag-test-failed: <red>你無喺呢個 WorldGuard 區域度起舖頭嘅權限。
     trade-flag-test-failed: <red>你無喺呢個 WorldGuard 區域度同店舖交易嘅權限。
@@ -1546,12 +1546,12 @@ addon:
   reremake-migrator:
     commands:
       migratefromreremake: 遷移 QuickShop-Reremake 嘅數據到 QuickShop-Hikari
-    server-not-empty: "<red>No players are allowed to be online on the server during the conversion progress, please enable server whitelist or maintenance mode."
-    starting-convert-progress: "<gold>Starting the convert progress, <red>DO NOT SHUTDOWN YOUR SERVER!</red>"
-    executing: "<gold>Executing migrate component <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-    completed: "<green>Done! Migrate completed, please restart your server and remove QuickShop-Reremake from plugins directory."
-    join_blocking_converting: "<red>[QuickShop-Hikari Migrator] This server is performing a data conversion and you cannot join the server at this time, try again later!"
-    join_blocking_finished: "<red>[QuickShop-Hikari Migrator] This server has just completed a data conversion and is waiting for a reboot to apply the changes, try again later!"
+    server-not-empty: "<red>轉換緊嘅時候唔允許有任何玩家喺 server 度上線，請啟用 server 白名單或者維護模式。"
+    starting-convert-progress: "<gold>開始緊轉換進度，<red>唔好熄你個 SERVER！</red>"
+    executing: "<gold>行緊遷移組件 <aqua>{0}</aqua><dark_gray>（{1}/{2}）</dark_gray>……"
+    completed: "<green>搞掂！遷移完成，請重開你個 server，再喺插件資料夾度移除 QuickShop-Reremake。"
+    join_blocking_converting: "<red>[QuickShop-Hikari 遷移器] 呢個 server 做緊資料轉換，你而家唔入得 server 住，再試多次吖！"
+    join_blocking_finished: "<red>[QuickShop-Hikari 遷移器] 呢個 server 啱啱搞掂咗資料轉換，而家等緊重開嚟令改動生效，再試多次吖！"
     failed: "<red>遷移進度出現 error，請檢查 server console。"
     modules:
       config:
@@ -1563,9 +1563,9 @@ addon:
         start-migrate: "<yellow>遷移緊店舖（共 {0} 個項目）……"
         migrate-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
         unloading-reremake: "<gold>為咗避免冚咗啲數據，卸載緊Reremake……"
-        register-entry: "<gray> - Registering <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        register-entry: "<gray> - 登記緊 <aqua>{0}</aqua> <dark_gray>（{1}/{2}）</dark_gray>……"
         save-entry: "<gray> - 儲存緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
-        saving-shops: "<yellow>Saving <gold>{0}</gold> shops, this may need a while™ (the time based on shops amounts)..."
+        saving-shops: "<yellow>儲存緊<gold>{0}</gold> 間舖頭，可能要等一陣™（等候時間視乎舖頭數量而定）……"
         conflict: "<gray> - CONFLICT > Detects a conflict between a Reremake store and an existing Hikari store location, taking a predefined behavior: <dark_gray>{0}</dark_gray>"
       translation:
         start-migrate: "<yellow>遷移緊翻譯檔案……</yellow>"
@@ -1615,11 +1615,11 @@ suite:
       <aqua>{5} - <yellow>{6}
       {7} 件物品一組。
   shopitemonly:
-    message: <red>You can't put non-shop items into shop container, all non-shop items will dropped at your location.
+    message: <red>你唔可以放非交易物品落店舖容器度，所有非交易物品會跌落喺你腳邊。
 compatibility:
   elitemobs:
-    soulbound-disallowed: You can't trade item which have EliteMobs Soulbound enchantment.
-internet-paste-forbidden-privacy-reason: "<red>Failed! According your privacy setting, QuickShop-Hikari are not allowed upload your paste to Internet, turn on DIAGNOSTIC permission in privacy setting in config.yml or use <aqua>/quickshop paste --file</aqua> instead."
+    soulbound-disallowed: 你唔可以交易有 EliteMobs 靈魂綁定附魔嘅物品。
+internet-paste-forbidden-privacy-reason: "<red>上載失敗！根據你嘅私隱設定，QuickShop-Hikari 唔可以上載你嘅 paste 上網，喺 config.yml 裡面嘅私隱設定開著 DIAGNOSTIC 權限，或者改用<aqua>/quickshop paste --file</aqua>。"
 no-sign-type-given: "<red>你要提供告示牌材質，喺呢個 server 上可用嘅材質為：{0}"
 sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材質。"
 delete-controlpanel-button-confirm: "<red>你真係想移除呢間舖頭？喺 {0} 秒後再撳多次個<bold>[移除舖頭]</bold>掣嚟確認。"
@@ -1824,13 +1824,13 @@ gui:
     trade:
       #Shown when player clicks "Custom Order" button (buying)
       #{0} = item amount per purchase
-      enter-buy: "<yellow>輸入你想買嘅數量。一定要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</yellow>"
+      enter-buy: "<yellow>輸入你想買嘅數量。必須要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</yellow>"
       #Shown when player clicks "Custom Order" button (selling)
       #{0} = item amount per purchase
-      enter-sell: "<yellow>輸入你想賣嘅數量。一定要係<white>{0}</white>嘅倍數。輸入<white>0</white>去取消。</yellow>"
+      enter-sell: "<yellow>輸入你想賣嘅數量。必須要係<white>{0}</white>嘅倍數。輸入<white>0</white>去取消。</yellow>"
       #Shown when player enters invalid quantity (not multiple of item amount)
       #{0} = item amount per purchase
-      invalid-multiple: "<red>數量無效！一定要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</red>"
+      invalid-multiple: "<red>數量無效！必須要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</red>"
       #Shown when player enters quantity exceeding stock
       invalid-stock: "<red>數量無效！唔夠存貨。輸入 <white>0</white> 取消。</red>"
     #Browse menu messages
