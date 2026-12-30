@@ -376,7 +376,7 @@ unknown-owner: 未知
 restricted-prices: '<red>{0} 是無效的價格：最高 {1}，最低 {2}。'
 restricted-price-max: '<red>{0}的最高價格為：{1}'
 restricted-price-min: '<red>{0}的最低價格為：{1}'
-shop-type-change-price-restricted: '<red>目前價格對於{0}商店為無效。有效範圍為{1} - {2}。請先更改價錢，再更改商店類型。'
+shop-type-change-price-restricted: '<red>目前價格對於{0}商店為無效。有效範圍為 {1} - {2}。請先更改價錢，再更改商店類型。'
 nearby-shop-this-way: <green>商店距離你 {0} 格遠。
 owner-bypass-check: <yellow>繞過所有檢查並完成交易（因為你是商店擁有者！）
 april-rick-and-roll-easter-egg: "<hover:show_text:'Click to open in browser for time limited rewards!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><green>快來點擊此處領取 QuickShop-Hikari 開發人員提供的限時獎勵吧！</green></click></hover>"
