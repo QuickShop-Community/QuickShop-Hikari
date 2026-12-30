@@ -70,7 +70,7 @@ currency-unset: <green>已成功移除舖頭嘅貨幣。而家用緊預設設定
 you-cant-create-shop-in-there: <red>你唔可以喺呢個位起舖頭。
 no-pending-action: <red>你無任何等緊處理嘅操作
 refill-success: <green>補貨成功
-failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（詳情請睇 console）
+failed-to-paste: <red>上載唔到資料上Pastebin。檢查一下你嘅網絡連接然後再試多次。（詳情請睇 console）
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
 shop-name-invalid: <red>舖頭名<yellow> {0} </yellow>無效。揀過另一個啦！
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
@@ -105,7 +105,7 @@ not-enough-space: <red>你淨係夠位裝多 <yellow>{0}<red> 件嘢咋！
 shop-name-success: <green>成功改咗你間舖頭名做 <yellow>{0}<green>。
 shop-staff-added: <green>成功加咗 <yellow>{0}<green> 做你舖頭店員。
 shop-staff-empty: <yellow>呢間舖無店員。
-shops-recovering: Recovering shops from backup...
+shops-recovering: 喺 backup 度還原緊店舖⋯⋯
 virtual-player-component-hover: "<gray>呢位係一位虛擬玩家。\n<gray>同一位同名嘅系統帳戶有關。</gray>\n<green>UUID：<yellow>{0}</yellow></green>\n<green>帳號名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>"
 real-player-component-hover: "<gray>呢位係一位真實玩家。\n<green>UUID: <yellow>{0}</yellow></green>\n<green>帳號名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>\n<gray>如果你想用一個同名嘅虛擬系統帳戶，喺帳號名稱嘅左右兩邊加 <dark_gray>\"[]\"</dark_gray>：<dark_gray>[{1}]</dark_gray>。"
 pagination:
@@ -271,8 +271,8 @@ language:
   name: '<yellow>名：<gold>{0}'
   help-us: <green>[嚟幫我哋改善翻譯質素]
 warn-to-paste: |-
-  <yellow>收集兼上載緊數據上 Pastebin，可能要等一陣……
-  <red><bold>警告：</bold> 呢啲數據會維持一個星期嘅公開狀態！裡面可能會有你嘅 server 設定同埋其他敏感資料。請確保你只將數據 send 畀<bold>信得過嘅工作人員 / 開發人員。
+  <yellow>收集兼上載緊資料上 Pastebin，可能要等一陣……
+  <red><bold>警告：</bold> 呢啲資料會維持一個星期嘅公開狀態！裡面可能會有你嘅 server 設定同埋其他敏感資料。請確保你只將資料 send 畀<bold>信得過嘅工作人員 / 開發人員。
 how-many-sell-stack: <green>Enter in chat, how many bulk you wish to <light_purple>SELL<green>. There are <yellow>{0}<green> items per bulk and you can sell <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to sell all.
 updatenotify:
   buttontitle: '[立即更新]'
@@ -337,14 +337,14 @@ no-double-chests: <red>您無法創建大箱子商店。
 price-too-cheap: <red>價格必須大於<yellow>${0}
 shop-not-exist: <red>嗰度無舖頭。
 bad-command-usage: <red>指令參數唔啱呀！
-cleanghost-warning: <yellow>呢行指令會清除<red>所有</red> 資料受損、起喺唔允許嘅世界度、買賣緊禁止交易物品，或者<bold><red>出現喺已卸載世界</red></bold>嘅舖頭。記得喺輸入 <aqua>/quickshop cleanghost confirm</aqua> 去下個步驟前，幫你間舖頭起份完整 backup 先。
+cleanghost-warning: <yellow>呢行指令會清除<red>所有</red> 資料受損、起喺唔允許嘅世界度、買賣緊禁止交易物品，或者<bold><red>出現喺已卸載世界</red></bold>嘅舖頭。記得喺輸入 <aqua>/quickshop cleanghost confirm</aqua> 繼續下一步前，幫你間舖頭起份完整 backup 先。
 cleanghost-starting: <green>開始揾緊孤魂舖頭（無容器方塊）。所有唔存在嘅舖頭會被移除……
 cleanghost-deleting: <yellow>揾到一間損毀咗嘅舖頭 <aqua>{0}</aqua>，原因係 {1}，標記佢做將刪除……
 cleanghost-deleted: <green>總共有<yellow>{0}</yellow>間舖頭已被刪除。
 shop-purchase-cancelled: <red>取消咗購買操作。
 bypassing-lock: <red>繞過緊 QuickShop 防盜鎖！
 bungee-cross-server-msg: '<yellow>QuickShop 跨服通訊：<green>{0}'
-saved-to-path: The Backup was saved to {0}.
+saved-to-path: 儲存咗份 backup 落 {0}。
 shop-now-freezed: <green>你已經凍結咗間舖。而家無人可以同呢間舖交易喇！
 price-is-now: <green>呢間舖嘅新價錢為<yellow>{0}
 shops-arent-locked: <red>Remember, shops are NOT protected from theft! If you want to stop thieves, lock it with LWC, Lockette, etc!
@@ -504,7 +504,7 @@ command:
     about: <yellow>顯示 QuickShop 資訊
     language: <yellow>更改目前用緊嘅語言
     purge: <yellow>Start the shop purge task in background
-    paste: <yellow>上載緊 server 數據上 Pastebin
+    paste: <yellow>上載緊 server 資料上 Pastebin
     title: <green>QuickShop 幫助
     remove: <yellow>移除你望緊嘅舖頭
     ban: <yellow>Bans a player from the shop
@@ -702,12 +702,12 @@ debug:
   shop-internal-data: '<yellow>呢間舖頭嘅內部數據：</yellow>{0}'
   handler-list-not-valid-bukkit-event-class: <red>The provided class <yellow>{0}</yellow> is not a valid Bukkit event class.
   update-player-shops-signs-no-username-given: <red>你必須提供一個有效玩家用戶名。
-  update-player-shops-signs-create-async-task: <yellow>Creating async tasks for force updating signs...
+  update-player-shops-signs-create-async-task: <yellow>建立緊非同步工作嚟強制更新告示牌……
   update-player-shops-player-selected: '<yellow>選擇咗嘅玩家：<gold>{0}'
   update-player-shops-player-shops: <yellow>總共有 <gold>{0}</gold> 間舖頭等緊更新。
   update-player-shops-per-tick-threshold: '<yellow>Max shops can be update per tick: <gold>{0}'
-  update-player-shops-complete: <green>項目完成，用咗 <yellow>{0}ms</yellow> 嚟更新。
-  update-player-shops-task-started: <gold>已經開始咗項目，請稍候片刻。
+  update-player-shops-complete: <green>工作完成，用咗 <yellow>{0}ms</yellow> 嚟更新。
+  update-player-shops-task-started: <gold>已經開始咗工作，請稍候片刻。
   item-info-store-as-string: "<green>你望緊嘅舖頭：<gold>{0}</gold> Hash：<white>{1}</white>"
   item-info-hand-as-string: "<green>你手上嘅物品：<gold>{0}</gold> Hash：<white>{1}</white>"
   item-matching-result: "<green>Hand2Store: <aqua>{0}</aqua>, Store2Hand: <aqua>{1}</aqua>"
@@ -721,7 +721,7 @@ debug:
   restart-database-manager: "<yellow>重開緊 SQLManager……"
   restart-database-manager-clear-executors: "<yellow>Clearing executors..."
   restart-database-manager-unfinished-task: "<yellow>未完成事項：<white>{0}</white>"
-  restart-database-manager-unfinished-task-history-query: "<yellow>未完成項目（查詢紀錄）：<white>{0}</white>"
+  restart-database-manager-unfinished-task-history-query: "<yellow>未完成事項（查詢紀錄）：<white>{0}</white>"
   restart-database-manager-reconnect: "<yellow>Re-launching SQLManager via initial sequence (via async executor)"
   restart-database-manager-done: "<green>搞掂！"
   property-incorrect: "<yellow>You must enter a (and only one) property key=value set. E.g   aaa=bbb"
@@ -734,11 +734,11 @@ database:
   scanning: <green>Scanning the isolated data in QuickShop databases, the database load may increase in scan progress, this might need a while...
   scanning-async: <yellow>Scanning the isolated data in QuickShop databases on async task thread, the database load may increase in scan progress, this might need a while, try again later.
   already-scanning: <red>An scan task has been started, please wait until it finished.
-  trim-warning: <red><bold>Warning:</bold> <yellow>Backup your database before continuing the Database trim to avoid data loss. Once you're ready, execute <aqua>/quickshop database trim confirm</aqua> to continue.
+  trim-warning: <red><bold>警告：</bold><yellow>Backup 你個 database 嚟防止數據流失先好繼續用 database trim 指令。你準備好嘅話就行 <aqua>/quickshop database trim confirm</aqua> 繼續下一步。
   status: '<yellow>狀態：{0}'
   status-good: <green>良好
   status-bad: <yellow>Maintenance Required
-  isolated: '<yellow>隔離咗嘅數據：'
+  isolated: '<yellow>孤立資料：'
   isolated-data-ids: '<aqua>└<yellow> Data Records: <gold>{0}'
   isolated-shop-ids: '<aqua>└<yellow> Shop Indexes: <gold>{0}'
   isolated-logs: '<aqua>└<yellow> Logs: <gold>{0}'
@@ -754,24 +754,24 @@ database:
   generated-at: '<yellow>Generated at: <gold>{0}'
   purge-date: <red>你必須要提供日期。
   purge-warning: <yellow>This operation will purge the history that stored in your database including shop creates/changes/deletes, purchases, transactions and system logs. Delete those data can free the disk space but all history metric will lost, and other plugins that depend on metrics will stop working. To continue execute this operation, execute `/quickshop database purgelogs \<before-days> confirm`
-  purge-task-created: <green>Task created! Database are silent purging history records in background.
-  purge-done-with-line: <green>Purge task completed, total <gold>{0}</gold> lines purged from database.
-  purge-done-with-error: <red>清除項目失敗，詳情請睇 server console。
+  purge-task-created: <green>建立咗呢項工作！Database 會喺背景靜默清除歷史紀錄。
+  purge-done-with-line: <green>清除工作完成，總共喺 database 度清咗 <gold>{0}</gold> 行。
+  purge-done-with-error: <red>清除工作失敗，詳情請睇 server console。
   purge-players-cache: <yellow>請等等，清除緊玩家嘅 cache……
   purge-players-completed: |-
     <green>成功喺記憶體同埋 database 度清除 {0} 位玩家嘅 cache。
     <aqua>備註：你個 server 嘅效能可能會因此而有影響。
   purge-players-error: <red>玩家嘅 cache 清除失敗，請檢查 server console。
   suggestion:
-    trim: <yellow>This database requires a trimming of isolated data. Execute <aqua>/quickshop database trim</aqua> to trim the database.
+    trim: <yellow>呢個 database 需要清理一下孤立資料。行 <aqua>/quickshop database trim</aqua> 去清一清個 database。
 always-counting-removal-early-warning: <red>Always Counting feature is scheduled for removal, you shouldn't use it anymore and will stop work in future.
 exporting-database: <green>請等等，匯出緊個 database……
 exporting-failed: <red>Database 匯出失敗，請檢查 server console。
 exported-database: <green>已經匯出咗 database 到 <yellow>{0}</yellow>。
 importing-not-found: <red>The <yellow>{0}</yellow> file not found, please check the file path.
 importing-early-warning: |-
-  <red><bold>Warning:</bold> <yellow>The backup will be imported into the current database. Any existing data will be purged and is lost forever unless you have a backup.
-  <red>Are you sure to continue the import-procedure?</red> Type <aqua>/quickshop recovery confirm</aqua> to continue.
+  <red><bold>警告：</bold><yellow>呢份 backup 會被匯入到目前嘅 database。除非你已經 backup 咗已存在嘅數據，否則佢哋會被清除兼永遠消失。
+  <red>你係咪確定要繼續匯入？</red>輸入 <aqua>/quickshop recovery confirm</aqua> 繼續下一步。
 importing-database: <green>請等等，喺 backup 度匯入緊個 database……
 importing-failed: <red>Database 匯入失敗，請檢查 server console。
 imported-database: <green>喺 <yellow>{0}</yellow> 度匯入咗個 database。
@@ -795,13 +795,13 @@ transfer-no-pending-operation: <red>You don't have pending transfer request yet.
 transfer-no-self: <red>你唔可以轉讓自己間舖頭畀自己。
 transfer-no-buy: <red>你唔可以轉讓收購模式嘅舖頭。
 transfer-failed-some: <red>由於有部份舖頭唔符合資格，嗰啲舖頭轉讓失敗。
-benefit-overflow: <red>The sum of all benefits cannot be greater than or equal to 100%.
-benefit-exists: <red>Target player already in benefits list on this shop.
-benefit-removed: <red>Target player has been removed from shop benefits.
-benefit-added: <green>Player <aqua>{0}</aqua> has been added into shop benefits!
-benefit-updated: <green>Player <aqua>{0}</aqua>'s benefits has been updated!
-benefit-query: <green>This shop have <yellow>{0}</yellow> players in benefits list!
-benefit-query-list: <yellow> - </yellow><white>Player <gold>{0}</gold>, Benefit <gold>{1}%
+benefit-overflow: <red>分成嘅總和唔可以大過或等於 100%。
+benefit-exists: <red>目標玩家已經喺呢間舖頭嘅利益分配表上。
+benefit-removed: <red>已經喺舖頭嘅利益分配表上移除咗目標玩家。
+benefit-added: <green>加咗玩家 <aqua>{0}</aqua> 入舖頭嘅利益分配表上！
+benefit-updated: <green>更新咗玩家 <aqua>{0}</aqua> 嘅分成！
+benefit-query: <green>呢間舖頭嘅利益分配表上有 <yellow>{0}</yellow> 位玩家！
+benefit-query-list: <yellow> - </yellow><white>玩家 <gold>{0}</gold>，分成 <gold>{1}%
 batch-operations-based-on-tags-no-failure: <green>成功批次處理咗 <yellow>{0}</yellow> 間舖頭。
 batch-operations-based-on-tags-have-failure: <yellow>批次處理總共搞掂咗 {0} 間舖頭，但有 <red>{1}</red> 個請求失敗。
 batch-operations-based-on-tags-have-failure-with-reason: '<yellow>批次處理總共搞掂咗 {0} 間舖頭，但有 <red>{1}</red> 個請求失敗。原因：<gold>{2}'
@@ -1545,7 +1545,7 @@ addon:
       displaycontrol: <yellow>切換你間 QuickShop 嘅懸浮物顯示
   reremake-migrator:
     commands:
-      migratefromreremake: 遷移 QuickShop-Reremake 嘅數據到 QuickShop-Hikari
+      migratefromreremake: 遷移 QuickShop-Reremake 嘅資料到 QuickShop-Hikari
     server-not-empty: "<red>轉換緊嘅時候唔允許有任何玩家喺 server 度上線，請啟用 server 白名單或者維護模式。"
     starting-convert-progress: "<gold>開始緊轉換進度，<red>唔好熄你個 SERVER！</red>"
     executing: "<gold>行緊遷移組件 <aqua>{0}</aqua><dark_gray>（{1}/{2}）</dark_gray>……"
@@ -1562,11 +1562,11 @@ addon:
       shop:
         start-migrate: "<yellow>遷移緊店舖（共 {0} 個項目）……"
         migrate-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
-        unloading-reremake: "<gold>為咗避免冚咗啲數據，卸載緊Reremake……"
+        unloading-reremake: "<gold>為咗避免冚咗啲資料，卸載緊Reremake……"
         register-entry: "<gray> - 登記緊 <aqua>{0}</aqua> <dark_gray>（{1}/{2}）</dark_gray>……"
         save-entry: "<gray> - 儲存緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
         saving-shops: "<yellow>儲存緊<gold>{0}</gold> 間舖頭，可能要等一陣™（等候時間視乎舖頭數量而定）……"
-        conflict: "<gray> - CONFLICT > Detects a conflict between a Reremake store and an existing Hikari store location, taking a predefined behavior: <dark_gray>{0}</dark_gray>"
+        conflict: "<gray> - CONFLICT > 偵測到一個 Reremake 舖頭同一個已存在嘅 Hikari 舖位有衝突，採用緊預設行為：<dark_gray>{0}</dark_gray>"
       translation:
         start-migrate: "<yellow>遷移緊翻譯檔案……</yellow>"
         copy-values: "<yellow>複製緊 <gold>{0}</gold> 語言嘅內容（共 {1} 個項目）……"
@@ -1623,7 +1623,7 @@ internet-paste-forbidden-privacy-reason: "<red>上載失敗！根據你嘅私隱
 no-sign-type-given: "<red>你要提供告示牌材質，喺呢個 server 上可用嘅材質為：{0}"
 sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材質。"
 delete-controlpanel-button-confirm: "<red>你真係想移除呢間舖頭？喺 {0} 秒後再撳多次個<bold>[移除舖頭]</bold>掣嚟確認。"
-cannot-suggest-price: "<red>唔好意思，暫時無更多人賣緊同一樣嘢，所以唔夠數據去產生建議零售價。"
+cannot-suggest-price: "<red>唔好意思，暫時無更多人賣緊同一樣嘢，所以唔夠資料去產生建議零售價。"
 price-suggest: "<green>根據店舖 <aqua>{0}</aqua> 嘅資訊，賣得最貴嘅價錢為 <light_purple>{1}</light_purple>，賣得最平嘅價錢為 <light_purple>{2}</light_purple>，平均價係 <light_purple>{3}</light_purple>，而中位數就係 <light_purple>{4}</light_purple>。<newline><yellow>建議你開價 <gold>{5}</gold>左右。</yellow>"
 price-suggest-multi: "<green> {0} 嘅建議零售價</green> {1}"
 suggest-wait: "<green>請等等，計緊建議零售價。"
