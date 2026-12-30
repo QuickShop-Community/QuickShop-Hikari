@@ -350,7 +350,7 @@ price-is-now: <green>呢間舖嘅新價錢為<yellow>{0}
 shops-arent-locked: <red>Remember, shops are NOT protected from theft! If you want to stop thieves, lock it with LWC, Lockette, etc!
 that-is-locked: <red>呢間舖頭鎖咗。
 shop-has-no-space: <red>舖頭只夠位放多{0}個{1}。
-safe-mode-admin: <red><bold>WARNING:</bold> The QuickShop version on this server is currently running in safe mode. Features won't work. Please use the <yellow>/quickshop</yellow> command to check for any errors.
+safe-mode-admin: <red><bold>警告：</bold>Server 上嘅 Quickshop 版本目前行緊安全模式。有啲功能會行唔到。請使用 <yellow>/quickshop</yellow> 指令去檢查有無 error。
 shop-stock-too-low: <red>舖頭只剩低{0}件{1}！
 world-not-exists: <red>The world <yellow>{0}<red> doesn't exist
 how-many-sell: <green>Enter in chat, how much you wish to <light_purple>SELL<green>. You can sell <yellow>{0}<green>. Enter <aqua>{1}<green> in chat, to sell all.
@@ -548,14 +548,14 @@ command:
     database: <yellow>View and maintain QuickShop database
     benefit: <yellow>老細同其他玩家嘅利益分配設定
     benefitall: <yellow>喺你擁有嘅所有舖頭度，老細同其他玩家嘅利益分配設定。
-    browse: <yellow>Browse shops that exist in this server.
-    tag: <yellow>Add, remove or query tags of a shop
-    suggestprice: <yellow>Suggest a recommend price for looking shop, based on other shops
-    history: <yellow>View the history transactions of a shop
-    sign: <yellow>Change the sign material of a shop
+    browse: <yellow>瀏覽喺呢個 server 上存在嘅舖頭。
+    tag: <yellow>增加、移除或者查詢一間舖頭嘅標籤
+    suggestprice: <yellow>根據其他舖頭嘅資料，為眼前嘅店舖提供一個建議零售價
+    history: <yellow>檢視店舖嘅交易紀錄
+    sign: <yellow>更改舖頭嘅告示牌材質
   bulk-size-not-set: '<red>用法：/quickshop size \<amount>'
   no-type-given: '<red>用法：/quickshop find \<item>'
-  feature-not-enabled: This feature is not enabled in the config file.
+  feature-not-enabled: 呢個功能無喺設定檔案度啟用。
   now-debuging: <green>已成功開咗開發者模式。而家重載緊 QuickShop⋯⋯
   no-amount-given: <red>無提供到數量。用 <green>/quickshop refill \<amount>
   no-owner-given: <red>無提供到老細
@@ -583,13 +583,14 @@ command:
   no-world-given: <red>請提供一個世界嘅名
   format-disabled: <red>/{0} {1} <gray>- {2}
   invalid-bulk-amount: <red>The given value {0} is larger than max stack size or lower than one
-currency-not-support: <red>The economy plugin doesn't support the multi-economy feature.
+currency-not-support: <red>呢個經濟插件唔支援多種貨幣嘅功能。
 trading-in-creative-mode-is-disabled: <red>处于创造模式时，您不能与该商店进行交易。
 the-owner-cant-afford-to-buy-from-you: <red>This costs {0}, but the shop-owner only has {1}
 you-cant-afford-shop-naming: <red>You can't afford shop naming, it costs {0} to naming.
 inventory-error: |-
-  <red>Failed to process the InventoryWrapper. Do you use an addon to re-bind the shop Inventory?
-  Information: Exception={0}, InventoryWrapper={1}, WrapperType={2}, WrapperProvider={3}, SymbolLink={4}. Please contact the server administrators.
+  <red>處理 InventoryWrapper 時失敗。你係咪用緊擴充元件嚟重新綁定店舖庫存？
+  資訊：Exception={0}, InventoryWrapper={1}, WrapperType={2}, WrapperProvider={3}, SymbolLink={4}.
+  請聯絡 server 管理員。
 integrations-check-failed-create: <red>集成{0} 拒絕了店鋪創建
 shop-out-of-space: <dark_purple>Your shop at {0}, {1}, {2} is now full.
 admin-shop: 系統店舖
@@ -638,16 +639,16 @@ player-no-group: <yellow>玩家 {0} 唔喺呢間舖頭嘅任何組別裡面。
 player-in-group: <green>玩家 {0} 喺呢間舖頭嘅組別 <aqua>{1}</aqua> 裡面。
 permission-required: <red>你喺呢間舖頭無 {0} 權限去做呢樣嘢。
 no-permission-detailed: <red>你無 <yellow>{0}</yellow> 權限去做呢樣嘢。
-paste-notice: "<yellow>Note: If you are creating a Paste for troubleshooting purposes, be sure to reproduce the error before creating the Paste as quickly as possible; we need the logs retained briefly in the buffer to troubleshoot. If you create a Paste too slowly or without first reproducing the error or restarted server, the Paste will record nothing and useless."
+paste-notice: "<yellow>備註：如果你建立緊 Paste 嚟用作 troubleshoot 嘅用途，請你喺建立緊 Paste 之前盡快重現個 error，我哋需要佢仲喺 buffer 裡面嘅紀錄嚟 troubleshoot。如果你個 Paste 建立得太慢或者無先重現 error，又或者重開咗個 server，個 Paste 就紀錄唔到任何嘢，無用㗎喇。"
 paste-uploading: <aqua>請等等……上載緊 paste 上 pastebin……
 paste-created: '<green>建立咗 paste，撳呢度喺瀏覽器度打開：<yellow>{0}</yellow><br><red>警告：<gray>千祈唔好發送 paste 畀信唔過嘅人。'
 paste-created-local: |-
-  <green>Paste created and saved to your local disk at {0}
-  <red>Warning: <gray>Never send pastes to people you don't trust.
-paste-created-local-failed: <red>Failed to save paste to your local disk, please check your disk.
+  <green>建立咗 Paste 兼儲存咗喺你嘅本地磁碟 {0}
+  <red>警告：<gray>千祈唔好發送 paste 畀信唔過嘅人。
+paste-created-local-failed: <red>儲存 paste 落本地磁碟失敗。請檢查你嘅磁碟。
 paste-451: |-
-  <gray><bold>TIPS:</bold> Your current country or region seems to have blocked the CloudFlare Workers service and QuickShop Paste may not be loaded properly.
-  If the subsequent operation fails, try adding the --file argument to generate a local Paste: <dark_gray>/quickshop paste --file
+  <gray><bold>提示：</bold>你目前嘅國家或地區似乎封鎖咗 CloudFlare Worker 服務，QuickShop Paste 可能會無法正常載入。
+  如果之後啲嘢運作唔到，試吓行 paste指令嘅時候加個 --file 參數產生本地 Paste：<dark_gray>/quickshop paste --file
 paste-upload-failed: <red>Failed to upload paste to {0}, trying other pastebin provider...
 paste-upload-failed-local: <red>Failed to upload paste, trying generate local paste...
 command-incorrect: '<red>指令用法唔正確，輸入 /quickshop help 去睇睇幫助概要。用法：{0}。'
@@ -682,9 +683,9 @@ debug:
   operation-invalid: <red>You must specific an valid operation.
   invalid-base64-encoded-sql: <red>The SQL provided must be base64 encoded.
   warning-sql: |-
-    <bold><red>Warning:</red></bold> <yellow>You're executing an SQL statement. This may corrupt your database or destroy any data in the database, even when it belongs to another plugin.
-    <red>Don't confirm this if you don't trust who send you this.
-  warning-sql-confirm: <yellow>To confirm this dangerous action, type <aqua>/quickshop debug database sql confirm {0}</aqua> in the next 60 seconds.
+    <bold><red>警告：</red></bold><yellow>你行緊一條 SQL 指令。佢可能會令你嘅 database 同裡面嘅資料受損，就算佢屬於其他插件，都一樣可能會有危險。
+    <red>如果畀呢條指令你嘅人係信唔過嘅話，唔好確認呢條訊息。
+  warning-sql-confirm: <yellow>喺嚟緊呢 60 秒內輸入 /quickshop debug database sql confirm {0}</aqua> 嚟確認呢項危險操作。
   warning-sql-confirm-hover: <yellow>Click to confirm this dangerous operation.
   sql-confirm-not-found: <yellow>Didn't found the operation that you given, it may invalid or expired.
   sql-executing: '<yellow>執行緊 SQL 指令：<aqua>{0}'
@@ -696,39 +697,39 @@ debug:
   force-shop-loader-reload: <yellow>強制緊 shop-loader 重載……
   force-shop-loader-reload-unloading-shops: <yellow>卸載緊 <aqua>{0}</aqua> 間載入咗嘅舖頭……
   force-shop-loader-reload-unloading-shops-from-memory: <yellow>喺記憶體度移除緊 <aqua>{0}</aqua> 間舖頭……
-  force-shop-loader-reload-reloading-shop-loader: <yellow>Re-calling shop-loader for reloading all shops from database...
+  force-shop-loader-reload-reloading-shop-loader: <yellow>
   force-shop-loader-reload-complete: <green>Shop-loader 已經重載咗所有舖頭喇！
   toggle-shop-loaded-status: <aqua>切換呢間舖頭嘅載入狀態做 <gold>{0}
   shop-internal-data: '<yellow>呢間舖頭嘅內部數據：</yellow>{0}'
-  handler-list-not-valid-bukkit-event-class: <red>The provided class <yellow>{0}</yellow> is not a valid Bukkit event class.
+  handler-list-not-valid-bukkit-event-class: <red>你所提供嘅 class <yellow>{0}</yellow> 唔係一個有效嘅 Bukkit event class。
   update-player-shops-signs-no-username-given: <red>你必須提供一個有效玩家用戶名。
   update-player-shops-signs-create-async-task: <yellow>建立緊非同步工作嚟強制更新告示牌……
   update-player-shops-player-selected: '<yellow>選擇咗嘅玩家：<gold>{0}'
   update-player-shops-player-shops: <yellow>總共有 <gold>{0}</gold> 間舖頭等緊更新。
-  update-player-shops-per-tick-threshold: '<yellow>Max shops can be update per tick: <gold>{0}'
+  update-player-shops-per-tick-threshold: '<yellow> 每個 tick 內可以更新嘅店舖數量上限：'
   update-player-shops-complete: <green>工作完成，用咗 <yellow>{0}ms</yellow> 嚟更新。
   update-player-shops-task-started: <gold>已經開始咗工作，請稍候片刻。
   item-info-store-as-string: "<green>你望緊嘅舖頭：<gold>{0}</gold> Hash：<white>{1}</white>"
   item-info-hand-as-string: "<green>你手上嘅物品：<gold>{0}</gold> Hash：<white>{1}</white>"
   item-matching-result: "<green>Hand2Store: <aqua>{0}</aqua>, Store2Hand: <aqua>{1}</aqua>"
-  hikari-cp-size-tweak: "<green>HikariCP MaximumPoolSize and MinimumIdle was set to <white>{0}</white>"
+  hikari-cp-size-tweak: "<green>設定咗 HikariCP MaximumPoolSize 同埋 MinimumIdle 為 <white>{0}</white>"
   hikari-cp-testing: "<green>請等等，測試緊 HikariCP 連線……"
   hikari-cp-working: "<green>過關！HikariCP 運作正常！"
-  hikari-cp-not-working: "<red>Failed! The connection that returned by HikariCP is dead! (Not passed test in 1 second)"
-  hikari-cp-timeout: "<red>HikariCP is timed out while getting a valid connection, please clean up all active queries to release connection resources."
-  queries-stopped: "<green>Stopped <white>{0}</white> active queries."
-  queries-dumping: "<yellow>Dumping active queries..."
+  hikari-cp-not-working: "<red>失敗！HikariCP 連線中斷！（無法喺 1 秒內通過測試）"
+  hikari-cp-timeout: "<red>HikariCP 喺進行有效連線嘅時候超時，請清理所有行緊嘅查詢，放返啲連線資源出嚟。"
+  queries-stopped: "<green>中止咗 <white>{0}</white> 行緊嘅查詢。"
+  queries-dumping: "<yellow>清除緊行緊嘅查詢……"
   restart-database-manager: "<yellow>重開緊 SQLManager……"
-  restart-database-manager-clear-executors: "<yellow>Clearing executors..."
+  restart-database-manager-clear-executors: "<yellow>清空緊執行器……"
   restart-database-manager-unfinished-task: "<yellow>未完成事項：<white>{0}</white>"
   restart-database-manager-unfinished-task-history-query: "<yellow>未完成事項（查詢紀錄）：<white>{0}</white>"
-  restart-database-manager-reconnect: "<yellow>Re-launching SQLManager via initial sequence (via async executor)"
+  restart-database-manager-reconnect: "<yellow>經由初始化順序重開緊 SQLManager （透過非同步執行器）"
   restart-database-manager-done: "<green>搞掂！"
-  property-incorrect: "<yellow>You must enter a (and only one) property key=value set. E.g   aaa=bbb"
-  property-security-block: "<red>Request was rejected, for security reason, you can only change the property that startsWith <aqua>com.ghostchu.quickshop</aqua> or <aqua>quickshop</aqua>."
-  property-removed: "<green>Removed property key <white>{0}</white>"
-  property-changed: "<green>Property key <white>{0}</white> was changed from <white>{1}</white> to <white>{2}</white>"
-  marked-as-dirty: "<green>Marked all stores as dirty status, they will be force save in next auto-save task. (Restart the server to force execute store saving task)"
+  property-incorrect: "<yellow>你必須輸入一個（只限一個）property key=value 組合。例如 aaa=bbb"
+  property-security-block: "<red>請求被拒，基於安全理由，你只可以更改 <aqua>com.ghostchu.quickshop</aqua> 或者 <aqua>quickshop</aqua> 開頭嘅 property。"
+  property-removed: "<green>移除咗 property key <white>{0}</white>"
+  property-changed: "<green>Property key <white>{0}</white> 嘅數值由 <white>{1}</white> 改咗做 <white>{2}</white>"
+  marked-as-dirty: "<green>標記所有舖頭為污糟狀態（改動未儲存到 database），佢哋嘅改動會喺下一次自動儲存時強制儲存。（重開 server 會強制執行店舖儲存。）"
   display-removed: "<green>成功喺世界度移除咗 <yellow>{0}</yellow> 個 QuickShop 顯示懸浮物 / 實體。"
 database:
   scanning: <green>Scanning the isolated data in QuickShop databases, the database load may increase in scan progress, this might need a while...
@@ -743,17 +744,17 @@ database:
   isolated-shop-ids: '<aqua>└<yellow> Shop Indexes: <gold>{0}'
   isolated-logs: '<aqua>└<yellow> Logs: <gold>{0}'
   isolated-external-caches: '<aqua>└<yellow> External Caches: <gold>{0}'
-  last-purge-time: <yellow>Last time of trim at {0}
-  report-time: <yellow>Last time of scan at {0}
+  last-purge-time: <yellow>最後清除時間為 {0}
+  report-time: <yellow>最後掃描時間為 {0}
   auto-scan-alert: <yellow>The QuickShop database on this server require a maintenance. Found <gold>{0}</gold> isolated data wait for trimming.
   auto-trim: <green>Auto trim has been enabled on this server, no manually trim required.
   trim-complete: <green>Database trim completed, <yellow>{0}</yellow> isolated trimmed.
   auto-trim-started: <green>Auto trim has been started, please wait...
   trim-start: <green>Database trim started, please wait...
   trim-exception: <red>Database trim failed, an exception raised during database trimming, check the server console.
-  generated-at: '<yellow>Generated at: <gold>{0}'
+  generated-at: '<yellow>產生時間：<gold>{0}'
   purge-date: <red>你必須要提供日期。
-  purge-warning: <yellow>This operation will purge the history that stored in your database including shop creates/changes/deletes, purchases, transactions and system logs. Delete those data can free the disk space but all history metric will lost, and other plugins that depend on metrics will stop working. To continue execute this operation, execute `/quickshop database purgelogs \<before-days> confirm`
+  purge-warning: <yellow>呢個操作會清除晒你 database裡面嘅紀錄，包括建立 / 更改 / 刪除店舖、購買、交易同埋系統紀錄。刪除嗰啲資料雖然會清空返儲存空間，但係所有歷史 metric 都會消失，而其他會用到呢啲 metric 嘅插件都會運作唔到。行 `/quickshop database purgelogs \<before-days> confirm` 繼續執行呢個操作。
   purge-task-created: <green>建立咗呢項工作！Database 會喺背景靜默清除歷史紀錄。
   purge-done-with-line: <green>清除工作完成，總共喺 database 度清咗 <gold>{0}</gold> 行。
   purge-done-with-error: <red>清除工作失敗，詳情請睇 server console。
@@ -809,8 +810,8 @@ batch-operations-based-on-tags-have-failure-error-messages-may-appears-above: <g
 addon:
   towny:
     commands:
-      town: <yellow>Set or unset a shop to a Town shop
-      nation: <yellow>Set or unset a shop to a Nation shop
+      town: <yellow>設定或者取消設定舖頭為城鎮店舖
+      nation: <yellow>設定或者取消設定舖頭為國家店舖
     make-shop-owned-by-town: <green>你將間舖頭設定咗由 <yellow>{0}</yellow> 城鎮擁有。
     make-shop-no-longer-owned-by-town: <green>你已經重設咗舖頭擁有權，而家已經轉讓返畀本來個老細喇。
     make-shop-owned-by-nation: <green>你將間舖頭設定咗由 <yellow>{0}</yellow> 國家擁有。
@@ -864,7 +865,7 @@ addon:
     reached-per-region-amount-limit: "<red>你擁有嘅舖頭數量已經達到呢個區域嘅數量上限。"
   discord:
     __to_translators: 'To translators: `addon.discord.discord-messages` use a special variable in strings, %%LANG_KEY%% instead of QuickShop''s style {LANG_INDEX}, do not translate anything inside double ''%'' section. BUT for any other section texts, it respect the normal QuickShop Text System syntax ({0},{1} etc.) This may be difficult to understand because two different variable forms are used in the same program at the same time, but trust me, it is reasonable. (you don''t need translate this string, it''s a comment)'
-    __to_users: Like the QuickShop Text System, Discord addon will also auto-detect user language and use user's language to send Discord message, it following the QuickShop-Hikari's language system settings.
+    __to_users: 就好似 Quickshop 嘅文字系統咁，Discord 嘅擴充元件都會自動偵測用家語言，再用呢個語言嚟發送 Discord 訊息，呢個功能係跟緊 QuickShop-Hikari 嘅語言系統設定。
     __to_message_designer: '透過 GUI 去設計你嘅 Discord 訊息：https://glitchii.github.io/embedbuilder/，然後複製段 JSON 再喺翻譯檔案度貼上就搞掂喇！'
     discord-enabled: <aqua>成功 <green>啟用咗</green> 你嘅 QuickShop discord 訊息，你而家會喺 Discord 度收到有關舖頭嘅訊息㗎喇。
     discord-disabled: <aqua>成功 <red>停用咗</red> 你嘅 QuickShop discord 訊息，你而家唔會再喺 Discord 度收到有關舖頭嘅訊息喇。
