@@ -7,10 +7,10 @@ client-language-changed: <green>QuickShop偵測到你嘅client呢邊嘅語言有
 shops-backingup: 喺 database 度起緊店舖 backup……
 _comment: 你好呀，翻譯人員！如果你喺GitHub或者原始碼度改緊呢度嘅內容，請移玉步至https://crowdin.com/project/qs-hikari。
 unlimited-shop-owner-changed: <yellow>已經轉好咗呢間無限制舖頭畀新老細 {0}。
-bad-command-usage-detailed: '<red>Bad command arguments! Accepts the following parameters: <gray>{0}'
+bad-command-usage-detailed: '<red>指令參數唔啱！只接受以下參數： <gray>{0}'
 thats-not-a-number: <red>數字無效
 shop-name-disallowed: <red>唔改得<yellow> {0} </yellow>做舖頭名。揀過另一個啦！
-console-only-danger: <red>This is a dangerous command, so that only the Console can execute it.
+console-only-danger: <red>呢條係危險嘅指令，所以只有 console 先行得。
 not-a-number: <red>你只可以入一個數字，而你入咗 {0}。
 not-looking-at-valid-shop-block: <red>找不到用來創建商店的箱子，你需正視著一個。
 shop-removed-cause-ongoing-fee: <red>你喺 {0} 嘅舖頭因為唔夠錢維持營運而被移除咗喇！
@@ -61,7 +61,7 @@ quick-fill:
     - '<yellow>座標：<aqua>{location}'
   header: '<yellow>你有幾間同樣叫「<green>{0}</green>」嘅舖頭，揀一個再繼續：'
   entry-normal: ' <yellow>- <aqua>{0} <light_purple>{1}'
-  entry-cooperation: ' <yellow>- <red>[co] <aqua>{0} <light_purple>{1}'
+  entry-cooperation: ' <yellow>- <red>[合資] <aqua>{0} <light_purple>{1}'
 3rd-plugin-build-check-failed-admin: '<gray>（只限管理員）<light_purple>{0}<dark_gray>拒絕咗權限檢查。如果係意料之外，試吓加<light_purple>{1}<gray>入監聽器黑名單。設定指引：https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
 average-price-nearby: '<green>附近嘅平均價：<yellow>{0}'
 inventory-check-global-alert: "<red>[庫存檢查]<gray>警告！揾到有件 QuickShop 懸浮顯示貨品<gold>{2}</gold>喺<aqua>{0}</aqua><dark_gray>[{1}]</dark_gray>，呢個情況唔應該出現，通常都代表住有人惡意利用漏洞去複製件貨品。"
@@ -193,7 +193,7 @@ menu:
   total-value-of-chest: '<green>箱嘅總數：<yellow>{0}'
 currency-not-exists: <red>揾唔到你想設定嘅貨幣。可能係因為打錯字或者呢個世界無得用嗰隻貨幣。
 no-nearby-shop: <red>No nearby shop matching {0}.
-translation-author: 'Ghost_chu, Andre_601'
+translation-author: 'kwava'
 integrations-check-failed-trade: <red>集成 {0} 拒絕了商店交易
 shop-transaction-failed: "<red>唔好意思，處理你單買賣嘅時候出現 internal error。單買賣已被取消．其他操作都已被還原。原因：{0}"
 success-change-owner-to-server: <green>成功將呢間舖頭嘅老細設定做Server。
@@ -236,7 +236,7 @@ metric:
 permission-denied-3rd-party: '<red>Permission denied: 3rd Party Plugin [{0}].'
 you-dont-have-that-many-items: <red>你淨係得{0}個{1}。
 complete: <green>搞掂！
-translate-not-completed-yet-url: 'The translation of the language {0} was not completed yet by {1}. Do you want to help us improving the translation? Browse: {2}'
+translate-not-completed-yet-url: '{1} 未翻譯完 {0} 語言。你想唔想幫我哋改善翻譯品質呀？請瀏覽：{2}'
 success-removed-shop: <green>舖頭已被移除。
 currency-set: <green>成功設定舖頭嘅貨幣為 {0}。
 shop-purged-start: <green>開始清緊舖頭，詳情請睇 console。
@@ -270,7 +270,7 @@ language:
   approval-progress: '<yellow>批准進度：<aqua>{0}%'
   translate-progress: '<yellow>翻譯進度：<aqua>{0}%'
   name: '<yellow>名：<gold>{0}'
-  help-us: <green>[嚟幫我哋改善翻譯質素]
+  help-us: <green>[嚟幫我哋改善翻譯品質]
 warn-to-paste: |-
   <yellow>收集兼上載緊資料上 Pastebin，可能要等一陣……
   <red><bold>警告：</bold> 呢啲資料會維持一個星期嘅公開狀態！裡面可能會有你嘅 server 設定同埋其他敏感資料。請確保你只將資料 send 畀<bold>信得過嘅工作人員 / 開發人員。
@@ -329,9 +329,9 @@ tableformat:
   full_line: <dark_purple>+---------------------------------------------------+
   left_begin: '<dark_purple>| '
 quickshop-gui-preview: QuickShop GUI物品預覽
-translate-not-completed-yet-click: The translation of the language {0} was not completed yet by {1}. Do you want to help us improving the translation? Click here!
+translate-not-completed-yet-click: '{1} 未翻譯完 {0} 語言。你想唔想幫我哋改善翻譯品質呀？撳呢度啦！'
 taxaccount-invalid: <red>Target account not invalid, please enter a valid player name or uuid(with dashes).
-player-bought-from-your-store: <red>{0} purchased {1} {2} from your shop, and you earned {3}.
+player-bought-from-your-store: <green>{0} 喺你間舖頭度買咗 {1} 件 {2}，你賺咗 {3}。
 reached-maximum-can-create: <red>你起嘅店舖數量已經達到上限 {0}/{1}！
 translation-version: '支援版本：Hikari'
 no-double-chests: <red>您無法創建大箱子商店。
@@ -502,7 +502,7 @@ timeunit:
 command:
   reloading: '<green>Configuration reloaded. <yellow>Some changes may require reboot to affect. <newline><gray>(Notice: Reloading behavior has been changed after 4.0.9.10, we now only reload configuration but not whole plugin to ensure the server won''t crashed.)'
   description:
-    buy: <yellow>Changes a shop to <light_purple>BUY<yellow> mode
+    buy: <yellow>更改舖頭模式為<light_purple>收購</light_purple>模式
     about: <yellow>顯示 QuickShop 資訊
     language: <yellow>更改目前用緊嘅語言
     purge: <yellow>Start the shop purge task in background
@@ -527,7 +527,7 @@ command:
     item: <yellow>更改一間舖頭嘅貨品
     debug: <yellow>啟用開發者模式
     unlimited: <yellow>設定一間舖頭為無限庫存。
-    sell: <yellow>Changes a shop to <aqua>SELL<yellow> mode
+    sell: <yellow>更改舖頭模式為<aqua>出售</aqua>模式
     fetchmessage: <yellow>顯示舖頭嘅未讀訊息
     staff: <yellow>管理你舖頭嘅店員
     staffall: <yellow>管理你所有舖頭嘅店員。
@@ -687,7 +687,7 @@ debug:
   warning-sql: |-
     <bold><red>警告：</red></bold><yellow>你行緊一條 SQL 指令。佢可能會令你嘅 database 同裡面嘅資料受損，就算佢屬於其他插件，都一樣可能會有危險。
     <red>如果畀呢條指令你嘅人係信唔過嘅話，唔好確認呢條訊息。
-  warning-sql-confirm: <yellow>喺嚟緊呢 60 秒內輸入 /quickshop debug database sql confirm {0}</aqua> 嚟確認呢項危險操作。
+  warning-sql-confirm: <yellow>喺嚟緊呢 60 秒內輸入 <aqua>/quickshop debug database sql confirm {0}</aqua> 嚟確認呢項危險操作。
   warning-sql-confirm-hover: <yellow>Click to confirm this dangerous operation.
   sql-confirm-not-found: <yellow>Didn't found the operation that you given, it may invalid or expired.
   sql-executing: '<yellow>執行緊 SQL 指令：<aqua>{0}'
@@ -708,7 +708,7 @@ debug:
   update-player-shops-signs-create-async-task: <yellow>建立緊非同步工作嚟強制更新告示牌……
   update-player-shops-player-selected: '<yellow>選擇咗嘅玩家：<gold>{0}'
   update-player-shops-player-shops: <yellow>總共有 <gold>{0}</gold> 間舖頭等緊更新。
-  update-player-shops-per-tick-threshold: '<yellow> 每個 tick 內可以更新嘅店舖數量上限：'
+  update-player-shops-per-tick-threshold: '<yellow> 每個 tick 內可以更新嘅店舖數量上限：<gold>{0}'
   update-player-shops-complete: <green>工作完成，用咗 <yellow>{0}ms</yellow> 嚟更新。
   update-player-shops-task-started: <gold>已經開始咗工作，請稍候片刻。
   item-info-store-as-string: "<green>你望緊嘅舖頭：<gold>{0}</gold> Hash：<white>{1}</white>"
@@ -731,7 +731,7 @@ debug:
   property-security-block: "<red>請求被拒，基於安全理由，你只可以更改 <aqua>com.ghostchu.quickshop</aqua> 或者 <aqua>quickshop</aqua> 開頭嘅 property。"
   property-removed: "<green>移除咗 property key <white>{0}</white>"
   property-changed: "<green>Property key <white>{0}</white> 嘅數值由 <white>{1}</white> 改咗做 <white>{2}</white>"
-  marked-as-dirty: "<green>標記所有舖頭為污糟狀態（改動未儲存到 database），佢哋嘅改動會喺下一次自動儲存時強制儲存。（重開 server 會強制執行店舖儲存。）"
+  marked-as-dirty: "<green>標記所有舖頭為污糟狀態，即指改動未儲存到 database，佢哋嘅改動會喺下一次自動儲存時強制儲存。（重開 server 會強制執行店舖儲存。）"
   display-removed: "<green>成功喺世界度移除咗 <yellow>{0}</yellow> 個 QuickShop 顯示懸浮物 / 實體。"
 database:
   scanning: <green>Scanning the isolated data in QuickShop databases, the database load may increase in scan progress, this might need a while...
@@ -756,7 +756,7 @@ database:
   trim-exception: <red>Database trim failed, an exception raised during database trimming, check the server console.
   generated-at: '<yellow>產生時間：<gold>{0}'
   purge-date: <red>你必須要提供日期。
-  purge-warning: <yellow>呢個操作會清除晒你 database裡面嘅紀錄，包括建立 / 更改 / 刪除店舖、購買、交易同埋系統紀錄。刪除嗰啲資料雖然會清空返儲存空間，但係所有歷史 metric 都會消失，而其他會用到呢啲 metric 嘅插件都會運作唔到。行 `/quickshop database purgelogs \<before-days> confirm` 繼續執行呢個操作。
+  purge-warning: <yellow>呢個操作會清除晒你 database裡面嘅紀錄，包括建立 / 更改 / 刪除店舖、購買、交易同埋系統紀錄。刪除嗰啲資料雖然會清空返儲存空間，但係所有歷史 metric 都會消失，而其他會用到呢啲 metric 嘅插件都會運作唔到。行 `/quickshop database purgelogs \<before-days> confirm` 繼續執行呢個操作
   purge-task-created: <green>建立咗呢項工作！Database 會喺背景靜默清除歷史紀錄。
   purge-done-with-line: <green>清除工作完成，總共喺 database 度清咗 <gold>{0}</gold> 行。
   purge-done-with-error: <red>清除工作失敗，詳情請睇 server console。
@@ -846,7 +846,7 @@ addon:
     buy-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以喺間舖頭度買嘢。
   dominion:
     creation-denied: <red>你無喺呢個領地上起舖頭嘅權限。
-    trade-denied: <red>舖頭必須要喺領地之內先可以交易
+    trade-denied: <red>舖頭必須要喺領地之內先可以交易。
   plotsquared:
     no-plot-whitelist-creation: <red>你唔可以喺呢塊領地外起舖頭。
     no-plot-whitelist-trade: <red>你唔可以喺呢塊領地外買舖頭。
