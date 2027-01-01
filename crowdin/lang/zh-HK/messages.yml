@@ -2,15 +2,15 @@ break-shop-use-supertool: <yellow>你可以用超級工具嚟破壞間舖頭。
 fee-charged-for-price-change: <green>你畀咗<red>{0}</red>嚟改價錢。
 not-allowed-to-create: <red>你唔可以喺度起舖頭。
 disabled-in-this-world: <red>呢個世界停用咗QuickShop
-how-much-to-trade-for: <green>將你想交易<yellow>{1}x {0}</yellow>嘅金額輸入去對話度。
+how-much-to-trade-for: <green>將你想交易<yellow>{1} 件 {0}</yellow>嘅金額輸入去對話度。
 client-language-changed: <green>QuickShop偵測到你嘅client呢邊嘅語言有改動，我哋而家為你切換到{0}。
-shops-backingup: 喺資料庫度建立緊店舖backup……
+shops-backingup: 喺 database 度起緊店舖 backup……
 _comment: 你好呀，翻譯人員！如果你喺GitHub或者原始碼度改緊呢度嘅內容，請移玉步至https://crowdin.com/project/qs-hikari。
-unlimited-shop-owner-changed: <yellow>This unlimited shop owner has been changed to {0}.
-bad-command-usage-detailed: '<red>Bad command arguments! Accepts the following parameters: <gray>{0}'
-thats-not-a-number: <red>無效數字
-shop-name-disallowed: <red>The shop name <yellow>{0} <red>is disallowed. Pick another one!
-console-only-danger: <red>This is a dangerous command, so that only the Console can execute it.
+unlimited-shop-owner-changed: <yellow>已經轉好咗呢間無限制舖頭畀新老細 {0}。
+bad-command-usage-detailed: '<red>指令參數唔啱！只接受以下參數： <gray>{0}'
+thats-not-a-number: <red>數字無效
+shop-name-disallowed: <red>唔改得<yellow> {0} </yellow>做舖頭名。揀過另一個啦！
+console-only-danger: <red>呢條係危險嘅指令，所以只有 console 先行得。
 not-a-number: <red>你只可以入一個數字，而你入咗 {0}。
 not-looking-at-valid-shop-block: <red>找不到用來創建商店的箱子，你需正視著一個。
 shop-removed-cause-ongoing-fee: <red>你喺 {0} 嘅舖頭因為唔夠錢維持營運而被移除咗喇！
@@ -22,7 +22,7 @@ tabcomplete:
   range: '[範圍]'
   list: '列表'
   page: '[頁數 #]'
-  shop-id: '[舖頭ID]'
+  shop-id: '[舖頭 ID]'
   currency: '[貨幣名稱]'
   percentage: '[百分比%]'
   add: '增加'
@@ -35,44 +35,44 @@ tabcomplete:
   tag: '[標籤]'
 taxaccount-unset: <green>This shop's tax account now following server global setting.
 blacklisted-item: <red>You cannot sell this item because it is on the blacklist
-command-type-mismatch: <red>This command only can executed by <aqua>{0}.
+command-type-mismatch: <red>呢個指令只可以由 <aqua>{0}</aqua> 執行。
 server-crash-warning: '<red>警吿：喺伺服器運行途中用 /quickshop reload指令去取代 / 刪除 QuickShop Jar檔可能會令伺服器崩潰。'
-you-cant-afford-to-change-price: <red>您的商店中改价格要 {0}。
-safe-mode: <red>QuickShop now in safe-mode, you cannot open this shop container, please contact with server administrator to fix the errors.
-forbidden-vanilla-behavior: <red>The operation is forbidden due to it not being consisten with vanilla behaviour
+you-cant-afford-to-change-price: <red>你要畀 {0} 去改你舖頭貨品嘅價錢。
+safe-mode: <red>QuickShop 而家行緊安全模式。你唔會開到呢間舖頭嘅容器方塊，請聯絡 Server 管理員嚟修復呢個問題。
+forbidden-vanilla-behavior: <red>呢個操作因為唔符合原版行為而被禁止
 shop-out-of-space-name: <dark_purple>你間舖頭 {0} 滿咗喇！
 paste-disabled: |-
   <red>貼上功能已被停用！你唔可以請求技術支援。原因：{0}
 quick-fill:
-  entry-own: ' <yellow>- <red>[own] <aqua>{0} <light_purple>{1}'
+  entry-own: ' <yellow>- <red>[擁有] <aqua>{0} <light_purple>{1}'
   hover:
-    - '&eName: &b{0}'
-    - '&eOwner: &b{0}'
-    - '&eType: &b{0}'
-    - '&ePrice: &b{0}'
-    - '&eItem: &b{0}'
-    - '&eLocation: &b{0}'
+    - '<yellow>名：<aqua>{0}'
+    - '<yellow>老細：<aqua>{0}'
+    - '<yellow>類型：<aqua>{0}'
+    - '<yellow>價錢：<aqua>{0}'
+    - '<yellow>貨品：<aqua>{0}'
+    - '<yellow>座標：<aqua>{0}'
   hover-arg-filled:
-    - '&eName: &b{name}'
-    - '&eOwner: &b{owner}'
-    - '&eType: &b{type}'
-    - '&ePrice: &b{price}'
-    - '&eItem: &b{item}'
-    - '&eLocation: &b{location}'
-  header: '<yellow>You have multiple shops with name "<green>{0}<yellow>", choose one to continue:'
+    - '<yellow>名：<aqua>{name}'
+    - '<yellow>老細：<aqua>{owner}'
+    - '<yellow>類型：<aqua>{type}'
+    - '<yellow>價錢：<aqua>{price}'
+    - '<yellow>貨品：<aqua>{item}'
+    - '<yellow>座標：<aqua>{location}'
+  header: '<yellow>你有幾間同樣叫「<green>{0}</green>」嘅舖頭，揀一個再繼續：'
   entry-normal: ' <yellow>- <aqua>{0} <light_purple>{1}'
-  entry-cooperation: ' <yellow>- <red>[co] <aqua>{0} <light_purple>{1}'
-3rd-plugin-build-check-failed-admin: '<gray>(AdminOnly) <light_purple>{0}<dark_gray> denied the permission checks. If this not expected, try adding <light_purple>{1} <gray>to the listener blacklist. Configuration Guide:https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
-average-price-nearby: '<green>Nearby average price: <yellow>{0}'
-inventory-check-global-alert: "<red>[Inventory Check] <gray>Warning! Found a QuickShop display item <gold>{2}</gold> in inventory at <aqua>{0}</aqua> <dark_gray>[{1}]</dark_gray>, which it shouldn't happened, This usually means that someone is maliciously exploiting the exploit to duplicating the display item."
-digits-reach-the-limit: <red>你己經去到價錢裡面小數點嘅上限。
+  entry-cooperation: ' <yellow>- <red>[合資] <aqua>{0} <light_purple>{1}'
+3rd-plugin-build-check-failed-admin: '<gray>（只限管理員）<light_purple>{0}<dark_gray>拒絕咗權限檢查。如果係意料之外，試吓加<light_purple>{1}<gray>入監聽器黑名單。設定指引：https://quickshop-community.github.io/QuickShop-Hikari-Documents/docs/modules/shops/protection-checker'
+average-price-nearby: '<green>附近嘅平均價：<yellow>{0}'
+inventory-check-global-alert: "<red>[庫存檢查]<gray>警告！揾到有件 QuickShop 懸浮顯示貨品<gold>{2}</gold>喺<aqua>{0}</aqua><dark_gray>[{1}]</dark_gray>，呢個情況唔應該出現，通常都代表住有人惡意利用漏洞去複製件貨品。"
+digits-reach-the-limit: <red>你已經去到價錢裡面小數點嘅上限。
 currency-unset: <green>已成功移除舖頭嘅貨幣。而家用緊預設設定。
 you-cant-create-shop-in-there: <red>你唔可以喺呢個位起舖頭。
-no-pending-action: <red>You do not have any pending actions
+no-pending-action: <red>你無任何等緊處理嘅操作
 refill-success: <green>補貨成功
-failed-to-paste: <red>上載唔到數據上Pastebin。檢查一下你嘅網絡連接然後再試多次。（更多詳情請睇Console）
+failed-to-paste: <red>上載唔到資料上Pastebin。檢查一下你嘅網絡連接然後再試多次。（詳情請睇 console）
 shop-out-of-stock-name: <dark_purple>你間舖 {0} 無晒 {1}喇！
-shop-name-invalid: <red>The shop name <yellow>{0} <red>is invalid. Pick another one!
+shop-name-invalid: <red>舖頭名<yellow> {0} </yellow>無效。揀過另一個啦！
 how-many-buy-stack: <yellow>Enter in chat, how many bulks you wish to <aqua>BUY<green>. There are <yellow>{0}<green> items in each bulk and you can buy <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to buy all.
 exceeded-maximum: <red>呢個數值超出咗Java容許嘅最大值。
 unlimited-shop-owner-keeped: '<yellow>Attention: The shop owner still is unlimited shop owner, you need re-set new shop owner by yourself.'
@@ -87,25 +87,25 @@ shop-has-changed: <red>The shop you tried to use has changed since you clicked i
 flush-finished: <green>Successfully flushed the messages.
 no-price-given: <red>Please give a valid price.
 shop-already-owned: <red>這裡已經是一家商店了
-backup-success: <green>Backup successfull.
+backup-success: <green>成功 backup 咗。
 not-looking-at-shop: <red>我搵唔到一個箱子商店, 唔該望住個箱, 如果唔係我辨認唔到
 you-cant-afford-a-new-shop: <red>創建新的箱子商店的成本為 {0}。
 success-created-shop: <red>Shop created.
-shop-creation-cancelled: <red>Shop creation cancelled.
-shop-owner-self-trade: <yellow>You trading with yourself shop, so you might won't gain any balance.
+shop-creation-cancelled: <red>已取消建立店舖。
+shop-owner-self-trade: <yellow>你咁樣係左手交右手。<gray>你咁做無錢賺㗎。
 shop-owner-self-trade-denied: <red>你唔可以左手交右手。
-purchase-out-of-space: <red>This shop run out of the space, Contact shop owner or staffs to empty the shop.
+purchase-out-of-space: <red>呢間舖頭無晒位喇！聯絡老細或者店員嚟清返啲位啦。
 reloading-status:
-  success: <green>Reload completed without any errors.
-  scheduled: <green>Reload completed. <gray>(Some changes required a while to affect)
-  require-restart: <green>Reload completed. <yellow>(Some changes require server restart to affect)
-  failed: <red>Reload failed, check the server console
-player-bought-from-your-store-tax: <green>{0} 喺你舖頭度買咗 {1} 個 {2}，你賺咗 {3} 蚊（{4} 蚊稅）。
-not-enough-space: <red>You only have room for {0} more!
-shop-name-success: <green>Successfully set the shop name to <yellow>{0}<green>.
-shop-staff-added: <green>Successfully added {0} as a staff member for your shop.
+  success: <green>Plugin 成功喺無 error 嘅情況下重載。
+  scheduled: <green>重載完成！<gray>（<yellow>有啲改動需要等一陣先啟用<gray>）
+  require-restart: <green>重載完成。<gray>（<yellow>有啲改動需要重開先生效<gray>）
+  failed: <red>重載失敗，去 server console 度檢查一吓啲 error 吖
+player-bought-from-your-store-tax: <green>{0} 喺你舖頭度買咗 {1} 個{2}，你賺咗 {3}（{4} 稅）。
+not-enough-space: <red>你淨係夠位裝多 <yellow>{0}<red> 件嘢咋！
+shop-name-success: <green>成功改咗你間舖頭名做 <yellow>{0}<green>。
+shop-staff-added: <green>成功加咗 <yellow>{0}<green> 做你舖頭店員。
 shop-staff-empty: <yellow>呢間舖無店員。
-shops-recovering: 喺備份度還原緊店舖⋯⋯
+shops-recovering: 喺 backup 度還原緊店舖⋯⋯
 virtual-player-component-hover: "<gray>呢位係一位虛擬玩家。\n<gray>同一位同名嘅系統帳戶有關。</gray>\n<green>UUID：<yellow>{0}</yellow></green>\n<green>帳號名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>"
 real-player-component-hover: "<gray>呢位係一位真實玩家。\n<green>UUID: <yellow>{0}</yellow></green>\n<green>帳號名稱：<yellow>{1}</yellow></green>\n<green>顯示為：<yellow>{2}</yellow></green>\n<gray>如果你想用一個同名嘅虛擬系統帳戶，喺帳號名稱嘅左右兩邊加 <dark_gray>\"[]\"</dark_gray>：<dark_gray>[{1}]</dark_gray>。"
 pagination:
@@ -114,57 +114,57 @@ pagination:
 tags:
   commands:
     tag: "<yellow>管理你間舖頭嘅標籤。"
-    favorite: "<yellow>Toggle favorite on looked-at shop."
-    watch: "<yellow>Toggle watch on looked-at shop."
-    avoid: "<yellow>Toggle avoid on looked-at shop."
+    favorite: "<yellow>切換眼前舖頭嘅喜愛狀態。"
+    watch: "<yellow>更新眼前舖頭嘅觀察狀態。"
+    avoid: "<yellow>更新眼前舖頭嘅隱藏狀態。"
   general:
-    database-error: "<red>An error occurred while executing a tag operation."
-    list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>View all shops with this tag\">View Shops</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove</hover></click>]</red>"
-    invalid: "<red>無效嘅標籤。只可以用文字、減號（-）同埋底線（_）。最長：<yellow>{0}</yellow>字"
+    database-error: "<red>進行有關標籤操作嘅時候出現 error。"
+    list-entry: "<green>{0}.</green> <aqua>{1}</aqua> <light_purple>[<click:run_command:\"{2}\"><hover:show_text:\"<gray>檢視所有有呢個標籤嘅舖頭\">檢視店舖</hover></click>]</light_purple> <red>[<click:run_command:\"{3}\"><hover:show_text:\"<gray>喺呢間舖頭度移除呢個標籤\">移除</hover></click>]</red>"
+    invalid: "<red>標籤無效。只接受文字、減號（-）同埋底線（_）。最長：<yellow>{0}</yellow> 隻字"
   avoid:
-    added: "<green>Added this shop to your avoid list."
-    removed: "<green>Removed this shop from your avoid list."
-    unable: "<red>Unable to toggle avoid on this shop."
-    none: "<red>You have no avoided shops."
-    label: "<yellow>Avoid"
+    added: "<green>加咗呢間舖頭入你嘅隱藏清單。"
+    removed: "<green>喺你嘅隱藏清單度移除呢間舖頭。"
+    unable: "<red>切換唔到呢間舖頭嘅隱藏狀態。"
+    none: "<red>你嘅隱藏清單度無舖頭。"
+    label: "<yellow>隱藏"
   favorite:
-    added: "<green>加呢間舖頭入你嘅最愛清單。"
-    removed: "<green>喺你嘅最愛清單度移除呢間舖頭。"
-    unable: "<red>Unable to toggle favorite on this shop."
-    none: "<red>你嘅最愛清單度無舖頭。"
-    label: "<yellow>最愛"
+    added: "<green>加呢間舖頭入你嘅喜愛清單。"
+    removed: "<green>喺你嘅喜愛清單度移除呢間舖頭。"
+    unable: "<red>切換唔到呢間舖頭嘅喜愛狀態。"
+    none: "<red>你嘅喜愛清單度無舖頭。"
+    label: "<yellow>喜愛"
   watch:
-    added: "<green>你而家𥄫住呢間舖頭。"
-    removed: "<green>你而家無再𥄫住呢間舖頭。"
-    unable: "<red>Unable to toggle watch on this shop."
-    none: "<red>你而家無𥄫緊邊間舖頭。"
-    label: "<yellow>𥄫緊"
+    added: "<green>你而家觀察緊呢間舖頭。"
+    removed: "<green>你而家無再觀察住呢間舖頭。"
+    unable: "<red>切換唔到呢間舖頭嘅觀察狀態。"
+    none: "<red>你而家無觀察緊任何舖頭。"
+    label: "<yellow>觀察緊"
   tag:
-    title-avoided-shops: "<green>Avoided shops</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
-    title-favorited-shops: "<green>Favorited shops</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
-    title-watched-shops: "<green>Watched shops</green> <gray>(Total <yellow>{0}</yellow>)</gray>"
-    list-player-shops-title: "<green>Your tagged shops</green> <gray>(<yellow>{0}</yellow> shops, <yellow>{1}</yellow> tags)</gray>"
+    title-avoided-shops: "<green>隱藏咗嘅舖頭</green> <gray>（共 <yellow>{0}</yellow> 間）</gray>"
+    title-favorited-shops: "<green>喜愛嘅舖頭</green> <gray>（共 <yellow>{0}</yellow> 間）</gray>"
+    title-watched-shops: "<green>觀察緊嘅舖頭</green> <gray>（共 <yellow>{0}</yellow> 間）</gray>"
+    list-player-shops-title: "<green>你標籤咗嘅舖頭</green> <gray>（<yellow>{0}</yellow> 間，<yellow>{1}</yellow> 個標籤）</gray>"
     list-player-shop-title: "<green>舖頭標籤</green><gray>（總共<yellow>{0}</yellow>）</gray>"
-    list-tag-title: "<green>Tag <aqua>{0}</aqua> usage</green> <gray>(<yellow>{1}</yellow> shops)</gray>"
-    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>View all tags on this shop\">View {10} tags</hover></click>]</light_purple>"
-    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>Price <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}. <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>Remove this tag from this shop\">Remove Tag</hover></click>]</red>"
+    list-tag-title: "<green>標籤用咗 <aqua>{0}</aqua> 次</green><gray>（<yellow>{1}</yellow> 間舖頭）</gray>"
+    shops-entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>價錢 <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <light_purple>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>檢視呢間舖頭嘅所有標籤\">檢視 {10} 個標籤</hover></click>]</light_purple>"
+    entry: "<yellow><hover:show_text:\"<yellow>{1}</yellow><br><gray>{2} {3}</gray><br><aqua>價錢 <yellow>{4}</yellow> - <light_purple>x{5}</light_purple> <yellow>{6}</yellow><br><green>{7}<br><green>{8}\">{0}。 <aqua>{1}</hover> <gray>-</gray> <red>[<click:run_command:\"{9}\"><hover:show_text:\"<gray>移除呢間舖頭嘅呢個標籤\">移除標籤</hover></click>]</red>"
     list-tag-shop-entry-tp: "<light_purple>[<click:run_command:\"{0}\"><hover:show_text:\"<gray>瞬移到呢間舖頭\">瞬移</hover></click>]</light_purple>"
-    added: "<green>加咗<aqua>{0}</aqua>標籤落呢間舖頭。"
-    duplicate: "<red>呢間舖頭已經有<aqua>{0}</aqua>標籤。"
-    failed-add: "<red>加<aqua>{0}</aqua>標籤落呢間舖頭嘅時候有錯誤出現。"
-    failed-remove: "<red>移除<aqua>{0}</aqua>標籤出呢間舖頭嘅時候有錯誤出現。"
-    removed: "<green>移除咗<aqua>{0}</aqua>標籤出呢間舖頭。"
-    does-not-exist: "<red>呢間舖頭無一個叫<aqua>{0}</aqua>嘅標籤。"
+    added: "<green>加咗 <aqua>{0}</aqua> 標籤落呢間舖頭。"
+    duplicate: "<red>呢間舖頭已經有 <aqua>{0}</aqua> 標籤。"
+    failed-add: "<red>加 <aqua>{0}</aqua> 標籤落呢間舖頭嘅時候出現 error。"
+    failed-remove: "<red>移除 <aqua>{0}</aqua> 標籤出呢間舖頭嘅時候出現 error。"
+    removed: "<green>移除咗 <aqua>{0}</aqua> 標籤出呢間舖頭。"
+    does-not-exist: "<red>呢間舖頭無一個叫 <aqua>{0}</aqua> 嘅標籤。"
     cleared: "<green>呢間舖頭嘅所有標籤已被清除。"
     cleared-all: "<green>所有舖頭嘅所有標籤已被清除。"
-    cleared-tag: "<green>已喺所有有<aqua>{0}</aqua>標籤嘅舖頭度清除呢個標籤。"
+    cleared-tag: "<green>已喺所有有 <aqua>{0}</aqua> 標籤嘅舖頭度清除呢個標籤。"
     no-tags-all: "<red>所有舖頭都無標籤。"
     no-tags: "<red>呢間舖頭無任何標籤。"
     no-tagged-shops-player: "<red>你無落過任何標籤到呢間舖頭。"
     no-tagged-shops: "<red>你無任何有標籤到嘅舖頭。"
-    no-tagged-shops-tag: "<red>你無舖頭係被標籤住<aqua>{0}</aqua>。"
+    no-tagged-shops-tag: "<red>你無舖頭係被標籤住 <aqua>{0}</aqua>。"
 menu:
-  sell-tax: <green>You paid <yellow>{0} <green>in taxes.
+  sell-tax: <green>你畀咗 <yellow>{0}</yellow> 稅。
   owner: '<green>老細：{0}'
   preview: <aqua>[Item Preview]
   enchants: <dark_purple>附魔
@@ -173,9 +173,9 @@ menu:
   item: '<green>物品：<yellow>{0}'
   price-per: <green>每個<yellow>{0}<green>嘅價錢 - <yellow>{1}
   item-name-and-price: <yellow>{0} {1} <green>for <yellow>{2}
-  item-name-and-price-tax: <yellow>{0}個{1}<green>盛惠</green>{2}<gray>(<green>{3}</green>蚊稅)
+  item-name-and-price-tax: <yellow>{0} 個{1}<green>盛惠 </green>{2}<gray>(<green>{3}</green> 稅)
   successful-purchase: '<green>你成功買咗：'
-  price-per-stack: <green>每<yellow>{2} 組x {0} 嘅價錢 - {1}
+  price-per-stack: <green>每<yellow>{2} 組 {0} 嘅價錢 - {1}
   stored-enchants: <dark_purple>已儲存嘅附魔
   item-holochat-error: <red>[錯誤]
   this-shop-is-selling: <green>This shop is <aqua>SELLING<green> items.
@@ -183,7 +183,7 @@ menu:
   this-shop-is-frozen: <blue>凍結</blue>
   this-shop-is-active: <aqua>活躍</aqua>
   this-shop-is-state: <green>呢間舖現時嘅狀態係{0}<green>。
-  shop-stack: '<green>Amount of bulk: <yellow>{0}'
+  shop-stack: '<green>每組數量：<yellow>{0}'
   space: '<green>空間：<yellow>{0}'
   effects: <green>效果
   damage-percent-remaining: 仲剩<yellow>{0}%<green>。
@@ -193,16 +193,16 @@ menu:
   total-value-of-chest: '<green>箱嘅總數：<yellow>{0}'
 currency-not-exists: <red>揾唔到你想設定嘅貨幣。可能係因為打錯字或者呢個世界無得用嗰隻貨幣。
 no-nearby-shop: <red>No nearby shop matching {0}.
-translation-author: 'Ghost_chu, Andre_601'
+translation-author: 'kwava'
 integrations-check-failed-trade: <red>集成 {0} 拒絕了商店交易
-shop-transaction-failed: "<red>唔好意思，處理你單買賣嘅時候出現內部錯誤。單買賣已被取消．其他操作都已被還原。原因：{0}"
+shop-transaction-failed: "<red>唔好意思，處理你單買賣嘅時候出現 internal error。單買賣已被取消．其他操作都已被還原。原因：{0}"
 success-change-owner-to-server: <green>成功將呢間舖頭嘅老細設定做Server。
 shop-name-not-found: <red>The shop named <yellow>{0} <red>not exists.
 shop-name-too-long: <red>呢個舖頭名太長喇！（最長{0}個字），揀過另一個啦！
 metric:
   header-player: '<yellow>{0}嘅{1} {2}交易：'
   action-hover: <yellow>{0}
-  price-hover: <yellow>總共{0}蚊，包括{1}蚊稅。
+  price-hover: <yellow>總共 {0}，包括 {1} 稅。
   unknown: <gray>（未知）
   undefined: <gray>（無名）
   no-results: <red>揾唔到交易紀錄。
@@ -214,12 +214,12 @@ metric:
     PURCHASE_SELLING_SHOP: <yellow>玩家喺一間賣嘢嘅舖頭度買咗啲嘢
     PURCHASE: <yellow>喺一間舖頭度買咗嘢
   query-argument: '查詢參數：{0}'
-  amount-hover: <yellow>{0}x
-  header-shop: '<yellow>舖頭{0}嘅{1} {2}交易：'
+  amount-hover: <yellow>{0} 件
+  header-shop: '<yellow>舖頭 {0} 嘅 {1} {2} 交易：'
   player-hover: |-
     <yellow>{0}
-    <gold>UUID: <gray>{1}
-  looking-up: <yellow>Performing metric lookup, Please wait...
+    <gold>UUID：<gray>{1}
+  looking-up: <yellow>請等等，metric lookup 緊……
   tax-hover: <yellow>{0} 稅
   header-global: '<yellow>伺服器{0} {1}交易：'
   na: <gray>N/A
@@ -232,21 +232,22 @@ metric:
     <gold>物品：<gray>{7}
     <gold>價錢：<gray>{8}
   time-hover: '<yellow>時間：{0}'
-  amount-stack-hover: <yellow>{0}x 組
+  amount-stack-hover: <yellow>{0} 組
 permission-denied-3rd-party: '<red>Permission denied: 3rd Party Plugin [{0}].'
 you-dont-have-that-many-items: <red>你淨係得{0}個{1}。
 complete: <green>搞掂！
-translate-not-completed-yet-url: 'The translation of the language {0} was not completed yet by {1}. Do you want to help us improving the translation? Browse: {2}'
+translate-not-completed-yet-url: '{1} 未翻譯完 {0} 語言。你想唔想幫我哋改善翻譯品質呀？請瀏覽：{2}'
 success-removed-shop: <green>舖頭已被移除。
 currency-set: <green>成功設定舖頭嘅貨幣為 {0}。
-shop-purged-start: <green>Shop purge started, check the console for details.
+shop-purged-start: <green>開始清緊舖頭，詳情請睇 console。
 economy-transaction-failed: <red>Sorry, but an internal error occurred while processing your transaction. The transaction has been cancelled and any economy operation has been rollback. Please contact the server administrators if it keeping occurred.
 nothing-to-flush: <green>你無新嘅店舖訊息。
-no-price-change: <red>这不能导致价格更改！
+no-price-change: <red>咁樣做唔會郁到個價錢！
 edition-confilct: QuicShop-Hikari with QuickShop-Reremake installed may conflict each other, uninstall one of them.
 inventory-unavailable: |-
-  <red>Non-existant or invalid InventoryWrapper. Do you use an Addon to re-bind the Shop Inventory?
-  Information: InventoryWrapper={0}, WrapperProvider={1}, SymbolLink={2}. Please contact the Server administrators.
+  <red>InventoryWrapper 唔存在或無效。你係咪用緊擴充元件嚟重新綁定店舖庫存？
+  資訊：InventoryWrapper={0}, WrapperProvider={1}, SymbolLink={2}.
+  請聯絡 server 管理員。
 file-test: 一個係一個測試嘅檔案,我哋用呢個嚟測試message.json檔案係咪壞嘅,呢個檔案入邊你鍾意寫乜都得:)
 unknown-player: <red>Target player doesn't exist, please check the username you typed.
 player-offline: <red>The target player currently is offline.
@@ -254,73 +255,73 @@ player-profile-format: <aqua>{0}</aqua><gold>（<yellow>{1}</yellow>）
 shop-type:
   selling: 出售
   buying: 收購
-  frozen: FROZEN
+  frozen: 已凍結
 shop-state:
   frozen: 已凍結
   unfrozen: 已解凍
   freeze: 凍結
   unfreeze: 解凍
 shop-display:
-  enabled: Enabled
+  enabled: 已啟用
   disabled: 停用
 language:
-  qa-issues: '<yellow>Quality assurance issues: <aqua>{0}%'
-  code: '<yellow>Code: <gold>{0}'
-  approval-progress: '<yellow>Approval Progress: <aqua>{0}%'
-  translate-progress: '<yellow>Translation Progress: <aqua>{0}%'
-  name: '<yellow>Name: <gold>{0}'
-  help-us: <green>[Help us improve the translation quality]
+  qa-issues: '<yellow>品質保證問題：<aqua>{0}%'
+  code: '<yellow>語言代碼：<gold>{0}'
+  approval-progress: '<yellow>批准進度：<aqua>{0}%'
+  translate-progress: '<yellow>翻譯進度：<aqua>{0}%'
+  name: '<yellow>名：<gold>{0}'
+  help-us: <green>[嚟幫我哋改善翻譯品質]
 warn-to-paste: |-
-  <yellow>Collecting data and uploading to Pastebin. This may take a while...
-  <red><bold>Warning:</bold> The data is kept public for one week! It may leak your server configuration and other sensitive information. Make sure you only send it to <bold>trusted staff/developers.
+  <yellow>收集兼上載緊資料上 Pastebin，可能要等一陣……
+  <red><bold>警告：</bold> 呢啲資料會維持一個星期嘅公開狀態！裡面可能會有你嘅 server 設定同埋其他敏感資料。請確保你只將資料 send 畀<bold>信得過嘅工作人員 / 開發人員。
 how-many-sell-stack: <green>Enter in chat, how many bulk you wish to <light_purple>SELL<green>. There are <yellow>{0}<green> items per bulk and you can sell <yellow>{1}<green> bulks. Enter <aqua>{2}<green> in chat to sell all.
 updatenotify:
-  buttontitle: '[Update Now]'
-  onekeybuttontitle: '[OneKey Update]'
+  buttontitle: '[立即更新]'
+  onekeybuttontitle: '[一鍵更新]'
   label:
     github: '[GitHub]'
     ore: '[Ore]'
     lts: '[LTS]'
     nbtapi: '[+NBTAPI]'
-    qualityverifyed: '[Quality]'
+    qualityverifyed: '[標準]'
     master: '[Master]'
-    unstable: '[Unstable]'
-    paper: '[+Paper Optimized]'
-    stable: '[Stable]'
+    unstable: '[不穩定]'
+    paper: '[+Paper 最佳化]'
+    stable: '[穩定]'
     spigotmc: '[SpigotMC]'
     papermc: '[PaperMC]'
     bukkitdev: '[BukkitDev]'
     polymart: '[Polymart]'
     modrinth: '[Modrinth]'
-    basic: '[Basic]'
+    basic: '[基本]'
   list:
     - '已推出新版本{0}。你仲用緊{1}！'
-    - 勁爆！有關{0}嘅更新嚟緊喇！
-    - Surprise! {0} came out. You are on {1}
-    - Looks like you need to update. {0} was released!
-    - Ooops! {0} was now released. You are on {1}!
+    - 勁爆！新更新 {0} 嚟緊喇。快啲更新啦！
+    - 估唔到呢！推出咗 {0} 喇，但你仲用緊 {1}
+    - 睇嚟你需要與時並進。推出咗 {0} 喇！
+    - 噢！推出咗 {0} 喇喎。但你仲用緊 {1}！
     - 我發誓，QS已經更新到{0}。點解你仲未更新㗎？
-    - Fixing and re... Sorry, but {0} was released!
-    - Err! Nope. This is not an error. {0} has been released!
+    - 修復緊……唔好意思，但係推出咗 {0} 喇喎！
+    - Err！無事。呢個唔係一個 error。已經推出咗 {0} 喇！
     - OMG！{0}推出咗喇！你做咩仲用緊{1}㗎？
     - '今日新聞：QuickShop已經更新到{0}喇！'
-    - Plugin k.i.a. You should update to {0}!
-    - Update {0} ignited. Save update!
-    - There is an update available Commander. {0} has just came out!
-    - Look my style---{0} updated. You're still using {1}
-    - Ahhhhhhh! New update {0}! Update!
-    - What do you think? {0} has been released! Update!
-    - Doctor, QuickShop has a new update {0}! You should update~
-    - Ko~ko~da~yo~ QuickShop has a new update {0} ~
-    - Paimon want told you the QuickShop have new update {0}!
+    - 唔再支援舊版本插件，你應該要更新到 {0}！
+    - 最新版本 {0} 等住你拯救呀！
+    - 指揮管，我哋有嘢想 update 你。版本 {0} 啱啱推出咗喇！
+    - 你睇吓我幾潮——因為我更新咗做 {0}。你仲用緊 {1} 嘅
+    - 呀——！有新版本 {0} 呀！更新啦！
+    - 你仲諗緊啲咩呀？推出咗 {0} 喇！更新啦！
+    - 博士，Quickshop 出咗新版本 {0} 呀！我覺得你應該要更新吓~
+    - Ko~ko~da~yo~ QuickShop 有新更新 {0} 呀 ~
+    - 派蒙想話你知 QuickShop 有新更新 {0} 呀！
   remote-disable-warning: '<red>This version of QuickShop is marked as disabled by the remote server, which means this version may have serious problem, get details from our SpigotMC page: {0}. This warning will continue to appear until you switch to a stable version, but it will not affect your server''s performance.'
 purchase-out-of-stock: <red>This shop run out of the stock, Contact shop owner or staffs to refill the stock.
-nearby-shop-entry: '<green>- Info: {0} Price: <aqua>{1} <green>X: <aqua>{2} <green>Y: <aqua>{3} <green>Z: <aqua>{4} <green>Distance: <aqua>{5} <green>block(s)'
+nearby-shop-entry: '<green>- 資訊：{0} 價錢：<aqua>{1} <green>X：<aqua>{2} <green>Y：<aqua>{3} <green>Z：<aqua>{4} <green>距離：<aqua>{5} <green>格'
 chest-title: QuickShop店舖
 console-only: <red>This command can only be executed by Console.
 failed-to-put-sign: <red>舖頭附近唔夠位放資料牌。
 shop-name-unset: <red>This shop's name now removed
-shop-nolonger-freezed: <green>You unfroze the shop. It's back to normal now!
+shop-nolonger-freezed: <green>你解凍咗間舖頭。而家嘅狀態回復正常喇！
 no-permission-build: <red>你唔可以喺度起間舖頭。
 tableformat:
   left_half_line: <dark_purple>+--------------------
@@ -328,29 +329,29 @@ tableformat:
   full_line: <dark_purple>+---------------------------------------------------+
   left_begin: '<dark_purple>| '
 quickshop-gui-preview: QuickShop GUI物品預覽
-translate-not-completed-yet-click: The translation of the language {0} was not completed yet by {1}. Do you want to help us improving the translation? Click here!
+translate-not-completed-yet-click: '{1} 未翻譯完 {0} 語言。你想唔想幫我哋改善翻譯品質呀？撳呢度啦！'
 taxaccount-invalid: <red>Target account not invalid, please enter a valid player name or uuid(with dashes).
-player-bought-from-your-store: <red>{0} purchased {1} {2} from your shop, and you earned {3}.
-reached-maximum-can-create: <red>You already created a maximum of {0}/{1} shops!
+player-bought-from-your-store: <green>{0} 喺你間舖頭度買咗 {1} 件 {2}，你賺咗 {3}。
+reached-maximum-can-create: <red>你起嘅店舖數量已經達到上限 {0}/{1}！
 translation-version: '支援版本：Hikari'
 no-double-chests: <red>您無法創建大箱子商店。
 price-too-cheap: <red>價格必須大於<yellow>${0}
 shop-not-exist: <red>嗰度無舖頭。
-bad-command-usage: <red>Bad command arguments!
-cleanghost-warning: <yellow>This command will purge <red>all</red> shops if the shop is corrupted, was created in not allowed worlds, is selling/buying not allowed items or <bold><red>EXISTS IN A UNLOADED WORLD</red></bold>. Make sure to create a full backup of your shop data first and use <aqua>/quickshop cleanghost confirm</aqua> to continue.
-cleanghost-starting: <green>Starting to check for ghost shops (missing container blocks). All non-existing shops will be removed...
-cleanghost-deleting: <yellow>Found a corrupted shop <aqua>{0}</aqua> because {1}, mark it to delete...
+bad-command-usage: <red>指令參數唔啱呀！
+cleanghost-warning: <yellow>呢行指令會清除<red>所有</red> 資料受損、起喺唔允許嘅世界度、買賣緊禁止交易物品，或者<bold><red>出現喺已卸載世界</red></bold>嘅舖頭。記得喺輸入 <aqua>/quickshop cleanghost confirm</aqua> 繼續下一步前，幫你間舖頭起份完整 backup 先。
+cleanghost-starting: <green>開始揾緊孤魂舖頭（無容器方塊）。所有唔存在嘅舖頭會被移除……
+cleanghost-deleting: <yellow>揾到一間損毀咗嘅舖頭 <aqua>{0}</aqua>，原因係 {1}，標記佢做將刪除……
 cleanghost-deleted: <green>總共有<yellow>{0}</yellow>間舖頭已被刪除。
-shop-purchase-cancelled: <red>Shop purchase cancelled.
-bypassing-lock: <red>Bypassing a QuickShop lock!
-bungee-cross-server-msg: '<yellow>QuickShop CSM: <green>{0}'
-saved-to-path: 備份已被儲存到{0}。
+shop-purchase-cancelled: <red>取消咗購買操作。
+bypassing-lock: <red>繞過緊 QuickShop 防盜鎖！
+bungee-cross-server-msg: '<yellow>QuickShop 跨服通訊：<green>{0}'
+saved-to-path: 儲存咗份 backup 落 {0}。
 shop-now-freezed: <green>你已經凍結咗間舖。而家無人可以同呢間舖交易喇！
 price-is-now: <green>呢間舖嘅新價錢為<yellow>{0}
 shops-arent-locked: <red>Remember, shops are NOT protected from theft! If you want to stop thieves, lock it with LWC, Lockette, etc!
 that-is-locked: <red>呢間舖頭鎖咗。
 shop-has-no-space: <red>舖頭只夠位放多{0}個{1}。
-safe-mode-admin: <red><bold>WARNING:</bold> The QuickShop version on this server is currently running in safe mode. Features won't work. Please use the <yellow>/quickshop</yellow> command to check for any errors.
+safe-mode-admin: <red><bold>警告：</bold>Server 上嘅 Quickshop 版本目前行緊安全模式。有啲功能會行唔到。請使用 <yellow>/quickshop</yellow> 指令去檢查有無 error。
 shop-stock-too-low: <red>舖頭只剩低{0}件{1}！
 world-not-exists: <red>The world <yellow>{0}<red> doesn't exist
 how-many-sell: <green>Enter in chat, how much you wish to <light_purple>SELL<green>. You can sell <yellow>{0}<green>. Enter <aqua>{1}<green> in chat, to sell all.
@@ -362,8 +363,9 @@ support-disable-reason:
   hot-reload: <yellow>Unsupported hot reloaded, restart the server and check again.
   outdated: <yellow>This version of QuickShop already outdated, up-to-date before requesting support!
   bad-hosts: |-
-    <yellow>The server's HOSTS have been modified and certain QuickShop-functions require a connection to the Mojang API to work. Please fix the HOSTS settings before asking for support.
-    Windows: C:\\windows\\system32\\drivers\\etc\\hosts
+    <yellow>Server 主機有改動，某啲 QuickShop-functions 需要連落 Mojang API 先運作到。請修正咗主機設定，先再揾人協助。
+    Windows:
+    C:\\windows\\system32\\drivers\\etc\\hosts
     Linux: /etc/hosts
   privacy: <yellow>This server running under cracked (offline) mode. If you are running bukkit server under proxy and online-mode=true on proxy, please configure the proxy related settings correctly.
   modified: <yellow>File integrity check failed, this QuickShop build has been modified by others.
@@ -373,23 +375,23 @@ support-disable-reason:
 supertool-is-disabled: <red>超級工具被禁用，不能破壞任何商店。
 unknown-owner: 未知
 restricted-prices: '<red>Restricted price for {0}: Min {1}, max {2}'
-restricted-price-max: '<red>{0}嘅價格限制：最高{1}蚊'
-restricted-price-min: '<red>{0}嘅價格限制：最低{1}蚊'
-shop-type-change-price-restricted: '<red>The current price is not valid for a {0} shop. The allowed range is {1} - {2}. Change the price before changing the shop type.'
+restricted-price-max: '<red>{0} 嘅最高價格：{1}'
+restricted-price-min: '<red>{0} 嘅最低價格：{1}'
+shop-type-change-price-restricted: '<red>目前嘅價錢對於 {0} 舖頭為無效。有效嘅範圍為 {1} - {2}。請更改咗價錢先，再更改舖頭類型。'
 nearby-shop-this-way: <green>Shop is {0} blocks away from you.
-owner-bypass-check: <yellow>Bypassed all checks. Trade successful! (You are now the shop owner!)
-april-rick-and-roll-easter-egg: "<hover:show_text:'Click to open in browser for time limited rewards!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><green>Click here to acquire your time limited rewards that provided by QuickShop-Hikari developer!</green></click></hover>"
+owner-bypass-check: <yellow>繞過咗所有檢查。交易成功！（你而家成為咗老細喇！）
+april-rick-and-roll-easter-egg: "<hover:show_text:'Click to open in browser for time limited rewards!'><click:open_url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'><green>撳呢度嚟攞由 QuickShop-Hikari 開發者送畀你嘅限時獎勵啦！</green></click></hover>"
 signs:
   item-right: ''
   out-of-space: 唔夠位
   unlimited: 無限制
   stack-selling: 賣緊{0}
-  stack-price: '{0} per {1}x {2}'
+  stack-price: '{0} 每 {1} 件 {2}'
   status-unavailable: <red>
   out-of-stock: 賣晒
   stack-buying: 買緊{0}
   freeze: Trading disabled
-  price: '{0}蚊一件'
+  price: '{0} 一件'
   buying: 買緊{0}
   header: '{1}{0}'
   header-available: <green>{0}
@@ -399,30 +401,30 @@ signs:
   item-left: ''
   item-duration: '時長：{0}'
   item-level: '等級：{0}'
-  splash-potion: "Splash"
-  linger-potion: "Lingering"
+  splash-potion: "飛濺"
+  linger-potion: "滯留"
 negative-amount: <red>你唔用得負數嘅金額去交易
 display-turn-on: <green>Successfully turn on the shop display.
 display-turn-off: <green>Successfully turn off the shop display.
-display-turn-on-owned: <green>Successfully turned on shop display for all owned shops.
-display-turn-off-owned: <green>Successfully turned off shop display for all owned shops.
-display-turn-on-all: <green>Successfully turned on shop display for all server shops.
-display-turn-off-all: <green>Successfully turned off shop display for all server shops.
+display-turn-on-owned: <green>成功開咗你所有舖頭嘅懸浮物顯示。
+display-turn-off-owned: <green>成功閂咗你所有舖頭嘅懸浮物顯示。
+display-turn-on-all: <green>成功為所有 server 上嘅舖頭開咗店舖懸浮物顯示。
+display-turn-off-all: <green>成功為所有 server 上嘅舖頭閂咗店舖懸浮物顯示。
 shop-staff-deleted: <green>Successfully removed {0} as a staff member for your shop.
 nearby-shop-header: '<green>Nearby Shop matching <aqua>{0}<green>:'
-backup-failed: Cannot backup the database. Check the console for details.
-shop-staff-cleared: <green>已成功移除晒你舖頭嘅員工。
+backup-failed: Backup 唔到個 database。詳情請睇 console。
+shop-staff-cleared: <green>已成功移除晒你舖頭店員。
 price-too-high: <red>The shop price is too high! You cannot create one with a price higher than {0}.
 plugin-cancelled: '<red>Operation cancelled, Reason: {0}'
-player-sold-to-your-store: <green>{0}用咗{3}蚊賣咗{1}件{2}去你舖頭。
+player-sold-to-your-store: <green>{0} 用咗 {3} 賣咗 {1} 件{2}去你舖頭。
 shop-out-of-stock: <dark_purple>你喺{0}、{1}、{2}嗰幾間舖頭無晒{3}喇！
 how-many-buy: <green>Enter in chat, how many you wish to <aqua>BUY<green>. You can buy <yellow>{0}<green>. Enter <aqua>{1}<green> to buy them all.
 language-info-panel:
   help: '幫助我哋： '
-  code: 'Code: '
+  code: '語言代碼： '
   name: '語言： '
   progress: '進度： '
-  translate-on-crowdin: '[Translate on Crowdin]'
+  translate-on-crowdin: '[喺 Crowdin 上翻譯]'
 item-not-exist: <red>The item <yellow>{0} <red>does not exist, please check your spelling.
 shop-creation-failed: <red>Shop creation failed, please contact with server administrator.
 inventory-space-full: <red>Your inventory space remains can only put <green>{1}x <red>items into it, try empty the your inventory!
@@ -431,250 +433,251 @@ booleanformat:
   success: <green>✔
   failed: <red>✘
 controlpanel:
-  stack: '<green>Per bulk amount: <aqua>{0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  price-hover: <yellow>Click to set a new price for the item.
+  stack: '<green>每組數量：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  price-hover: <yellow>撳呢度設定新嘅物品售價。
   remove: <bold><red>[移除舖頭]
-  mode-buying-hover: <yellow>Click to change the shop to SELL mode.
-  empty: '<green>Empty: Remove all items <yellow>[<bold><light_purple>OK</light_purple></bold>]'
+  mode-buying-hover: <yellow>撳呢度將店舖改成出售模式。
+  empty: '<green>清空：移除所有物品<yellow>[<bold><light_purple>確認</light_purple></bold>]'
   stack-hover: <yellow>Click to set the amount of item per bulk. Set to 1 for normal behaviour.
   alwayscounting-hover: <yellow>Click to toggle if the shop is always counting container.
-  alwayscounting: '<green>Always counting: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  setowner: '<green>Owner: <aqua>{0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  freeze: '<green>Freeze mode: <aqua>{0} <yellow>[<bold><light_purple>Toggle</light_purple></bold>]'
-  price: '<green>Price: <aqua>{0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  currency-hover: <yellow>Click to set or remove the currency that this shop is using
-  lock: '<yellow>Shop lock: <aqua>{0} <yellow>[<bold><light_purple>Toggle</light_purple></bold>]'
+  alwayscounting: '<green>持續計緊數量：{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  setowner: '<green>老細：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  freeze: '<green>凍結模式：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
+  price: '<green>價錢：<aqua>{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  currency-hover: <yellow>撳呢度設定或者移除呢間舖頭用緊嘅貨幣
+  lock: '<yellow>店舖防盜鎖：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
   mode-selling: '<green>舖頭模式：<aqua>賣嘢<yellow>[<bold><light_purple>更改</light_purple></bold>]'
-  currency: '<green>Currency: <aqua>{0} <yellow>[<bold><light_purple>Set</light_purple></bold>]'
-  setowner-hover: <yellow>Click to switch owner.
-  mode-buying: '<green>Shop mode: <aqua>Buying <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  item: '<green>Shop Item: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  unlimited: '<green>Unlimited: {0} <yellow>[<bold><light_purple>Change</light_purple></bold>]'
-  unlimited-hover: <yellow>Click to toggle if the shop is unlimited.
-  refill-hover: <yellow>Click to refill the shop.
-  remove-hover: <yellow>Click to remove this shop.
+  currency: '<green>貨幣：<aqua>{0} <yellow>[<bold><light_purple>設定</light_purple></bold>]'
+  setowner-hover: <yellow>撳呢度轉手畀人。
+  mode-buying: '<green>店舖模式：<aqua>收購<yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  item: '<green>店舖物品：{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  unlimited: '<green>無限制：{0} <yellow>[<bold><light_purple>更改</light_purple></bold>]'
+  unlimited-hover: <yellow>如果舖頭係無限制，可以撳呢度切換。
+  refill-hover: <yellow>撳呢度補貨。
+  remove-hover: <yellow>撳呢度移除呢間舖頭。
   toggledisplay-hover: <yellow>Toggle the shop's displayitem status
-  refill: '<green>Refill: Refill the items <yellow>[<bold><light_purple>OK</light_purple></bold>]'
-  inventory: '<green>Inventory: </green><yellow>[<bold><light_purple>View Inventory</light_purple></bold>]'
-  inventory-hover: <yellow>Open the shop's inventory.
-  freeze-hover: <yellow>Toggle the shop's freeze status.
-  lock-hover: <yellow>Enable/Disable the shop's lock protection.
+  refill: '<green>補貨：<yellow>[<bold><light_purple>確認</light_purple></bold>]'
+  inventory: '<green>庫存：</green><yellow>[<bold><light_purple>檢視庫存</light_purple></bold>]'
+  inventory-hover: <yellow>開啟店舖庫存。
+  freeze-hover: <yellow>切換舖頭嘅凍結狀態。
+  lock-hover: <yellow>啟用 / 停用店舖防盜鎖保護。
   item-hover: <yellow>Click to change shop Item
-  infomation: '<green>Shop Control panel:'
-  mode-selling-hover: <yellow>Click to change the shop to BUY mode.
-  empty-hover: <yellow>Click to clear the inventory of the shop.
-  toggledisplay: '<green>Display-Item: <aqua>{0} <yellow>[<bold><light_purple>Toggle</light_purple></bold>]'
-  history: '<green>History: <yellow>[<bold><light_purple>View</light_purple></bold>]</yellow>'
-  history-hover: <yellow>Click to view shop history logs
+  infomation: '<green>舖頭控制面板：'
+  mode-selling-hover: <yellow>撳呢度將店舖改成收購模式。
+  empty-hover: <yellow>撳呢度清空舖頭嘅庫存。
+  toggledisplay: '<green>店舖懸浮物顯示：<aqua>{0} <yellow>[<bold><light_purple>切換</light_purple></bold>]'
+  history: '<green>歷史紀錄：<yellow>[<bold><light_purple>檢視</light_purple></bold>]</yellow>'
+  history-hover: <yellow>撳呢度檢視店舖歷史紀錄
 timeunit:
-  behind: behind
-  week: "{0} week"
-  weeks: "{0} weeks"
-  year: "{0} year"
-  before: before
-  scheduled: scheduled
-  years: "{0} years"
-  scheduled-in: scheduled in {0}
-  second: "{0} second"
-  std-past-format: '{5}{4}{3}{2}{1}{0}ago'
+  behind: 慢
+  week: "{0} 星期"
+  weeks: "{0} 星期"
+  year: "{0} 年"
+  before: 前
+  scheduled: 安排咗
+  years: "{0} 年"
+  scheduled-in: 安排咗喺 {0}
+  second: "{0} 秒"
+  std-past-format: '{5}{4}{3}{2}{1}{0} 前'
   std-time-format: HH:mm:ss
-  seconds: "{0} seconds"
-  hour: "{0} hour"
-  scheduled-at: scheduled at {0}
-  after: after
-  day: "{0} day"
-  recent: recent
-  between: between
-  hours: "{0} hours"
-  months: "{0} months"
-  longtimeago: long time ago
-  between-format: between {0} and {1}
-  minutes: "{0} minutes"
-  justnow: just now
-  minute: "{0} minute"
-  std-format: MM/dd/yyyy HH:mm:ss
-  future-plain-text: future
-  month: "{0} month"
-  future: in {0}
-  days: "{0} days"
+  seconds: "{0} 秒"
+  hour: "{0} 小時"
+  scheduled-at: 安排咗喺 {0}
+  after: 之後
+  day: "{0} 日"
+  recent: 最近
+  between: 之間
+  hours: "{0} 小時"
+  months: "{0} 月"
+  longtimeago: 好耐之前
+  between-format: 由 {0} 至 {1} 期間
+  minutes: "{0} 分鐘"
+  justnow: 啱啱
+  minute: "{0} 分鐘"
+  std-format: yyyy/MM/dd HH:mm:ss
+  future-plain-text: 未來
+  month: "{0} 月"
+  future: '{0} 後'
+  days: "{0} 日"
 command:
   reloading: '<green>Configuration reloaded. <yellow>Some changes may require reboot to affect. <newline><gray>(Notice: Reloading behavior has been changed after 4.0.9.10, we now only reload configuration but not whole plugin to ensure the server won''t crashed.)'
   description:
-    buy: <yellow>Changes a shop to <light_purple>BUY<yellow> mode
-    about: <yellow>Shows QuickShop info
-    language: <yellow>Change the currently used language
+    buy: <yellow>更改舖頭模式為<light_purple>收購</light_purple>模式
+    about: <yellow>顯示 QuickShop 資訊
+    language: <yellow>更改目前用緊嘅語言
     purge: <yellow>Start the shop purge task in background
-    paste: <yellow>Uploads server data to Pastebin
-    title: <green>QuickShop help
-    remove: <yellow>Removes the shop you're looking at
+    paste: <yellow>上載緊 server 資料上 Pastebin
+    title: <green>QuickShop 幫助
+    remove: <yellow>移除你望緊嘅舖頭
     ban: <yellow>Bans a player from the shop
-    empty: <yellow>Removes all items from a shop
+    empty: <yellow>移除一間舖頭嘅所有物品
     alwayscounting: <yellow>Set if shop always counting container even is unlimited
-    setowner: <yellow>Changes the ownership of a shop.
-    reload: <yellow>Reloads the config.yml of QuickShop
-    freeze: <yellow>Disable or Enable shop trading
-    price: <yellow>Changes the buy/sell price of a shop
-    find: <yellow>Locates the nearest shop of a specific type.
-    create: <yellow>Creates a new shop from the targeted chest
-    lock: <yellow>Switch the shop's lock status
-    currency: <yellow>Set or remove the currency setting of the shop
-    removeworld: <yellow>Remove ALL shops in a specified world
-    info: <yellow>Show QuickShop statistics
-    owner: <yellow>Changes the ownership of a shop.
+    setowner: <yellow>轉讓一間舖頭嘅擁有權。
+    reload: <yellow>重載 QuickShop 嘅 config.yml
+    freeze: <yellow>停用或者啟用店舖交易功能
+    price: <yellow>更改一間舖頭嘅售價或者收購價
+    find: <yellow>定位最近嘅一個指定類型嘅舖頭。
+    create: <yellow>喺目標儲物箱度起間新舖頭
+    lock: <yellow>切換店舖嘅上鎖狀態
+    currency: <yellow>設定或者移除舖頭嘅貨幣設定
+    removeworld: <yellow>移除喺指定世界裡面嘅所有舖頭
+    info: <yellow>顯示 QuickShop 統計數據
+    owner: <yellow>轉讓一間舖頭嘅擁有權。
     amount: <yellow>To set item amount (Useful when having chat issues)
-    item: <yellow>Change shop item of a shop
-    debug: <yellow>Enables Developer mode
-    unlimited: <yellow>Gives a shop unlimited stock.
-    sell: <yellow>Changes a shop to <aqua>SELL<yellow> mode
-    fetchmessage: <yellow>Show unread shop messages
-    staff: <yellow>Manage your shop staff
-    staffall: <yellow>Manage your shop staff of all shops you own.
-    clean: <yellow>Removes all (loaded) shops without any stock
-    refill: <yellow>Adds a given number of items to a shop
+    item: <yellow>更改一間舖頭嘅貨品
+    debug: <yellow>啟用開發者模式
+    unlimited: <yellow>設定一間舖頭為無限庫存。
+    sell: <yellow>更改舖頭模式為<aqua>出售</aqua>模式
+    fetchmessage: <yellow>顯示舖頭嘅未讀訊息
+    staff: <yellow>管理你舖頭嘅店員
+    staffall: <yellow>管理你所有舖頭嘅店員。
+    clean: <yellow>移除所有無任何庫存（已載入）嘅舖頭
+    refill: <yellow>補充指定數量嘅貨品入店舖
     help: <yellow>Shows QuickShop help
-    removeall: <yellow>Remove ALL shops of a specified player
+    removeall: <yellow>移除指定玩家嘅所有店舖
     unban: <yellow>Unbans a player from the shop
     transfer: <yellow>Transfer someone's ALL shops to other
     transferall: <yellow>Transfer someone's ALL shops to other
-    transferownership: <yellow>Transfer the shop you're looking at to someone else
+    transferownership: <yellow>轉讓你眼前嘅舖頭畀其他人
     size: <yellow>Change per bulk amount of a shop
-    supercreate: <yellow>Create a shop while bypassing all protection checks
+    supercreate: <yellow>喺繞過所有保護檢查下起間舖頭
     taxaccount: <yellow>Set the tax account that shop using
     name: <yellow>Naming a shop to specific name
     toggledisplay: <yellow>Toggle the shop display item status
-    toggledisplayall: <yellow>Toggle all shop display items you own, or for the server.
-    permission: <yellow>Shop permission management
-    lookup: <yellow>Manage lookup-able items table
+    toggledisplayall: <yellow>切換做你所有舖頭都顯示你擁有嘅懸浮顯示貨品，或者喺 server 上所有舖頭都顯示。
+    permission: <yellow>舖頭權限管理
+    lookup: <yellow>管理可以對照物品嘅表格
     database: <yellow>View and maintain QuickShop database
-    benefit: <yellow>Settings of divide benefits between shop owner and other players
-    benefitall: <yellow>Settings of divide benefits between shop owner and other players for all shops you own.
-    browse: <yellow>Browse shops that exist in this server.
-    tag: <yellow>Add, remove or query tags of a shop
-    suggestprice: <yellow>Suggest a recommend price for looking shop, based on other shops
-    history: <yellow>View the history transactions of a shop
-    sign: <yellow>Change the sign material of a shop
-  bulk-size-not-set: '<red>Usage: /quickshop size \<amount>'
-  no-type-given: '<red>Usage: /quickshop find \<item>'
-  feature-not-enabled: This feature is not enabled in the config file.
-  now-debuging: <green>己成功開咗開發者模式。而家重載緊QuickShop⋯⋯
-  no-amount-given: <red>No amount provided. Use <green>/quickshop refill \<amount>
-  no-owner-given: <red>No owner provided
-  disabled: '<red>This command is disabled: <yellow>{0}'
-  bulk-size-now: <green>Now trading <yellow>{0}x {1}
+    benefit: <yellow>老細同其他玩家嘅利益分配設定
+    benefitall: <yellow>喺你擁有嘅所有舖頭度，老細同其他玩家嘅利益分配設定。
+    browse: <yellow>瀏覽喺呢個 server 上存在嘅舖頭。
+    tag: <yellow>增加、移除或者查詢一間舖頭嘅標籤
+    suggestprice: <yellow>根據其他舖頭嘅資料，為眼前嘅店舖提供一個建議零售價
+    history: <yellow>檢視店舖嘅交易紀錄
+    sign: <yellow>更改舖頭嘅告示牌材質
+  bulk-size-not-set: '<red>用法：/quickshop size \<amount>'
+  no-type-given: '<red>用法：/quickshop find \<item>'
+  feature-not-enabled: 呢個功能無喺設定檔案度啟用。
+  now-debuging: <green>已成功開咗開發者模式。而家重載緊 QuickShop⋯⋯
+  no-amount-given: <red>無提供到數量。用 <green>/quickshop refill \<amount>
+  no-owner-given: <red>無提供到老細
+  disabled: '<red>呢個指令停用咗：<yellow>{0}'
+  bulk-size-now: <green>而家交易緊 <yellow>{0} 件 {1}
   toggle-always-counting:
     counting: <green>Shop is now always counting container even is unlimited
     not-counting: <green>Shop is now respect if shop is unlimited
-  cleaning: <green>Removing shops without any stock...
-  now-nolonger-debuging: <green>己成功停用開發者模式。而家重載緊QuickShop⋯⋯
+  cleaning: <green>移除緊無任何庫存嘅舖頭……
+  now-nolonger-debuging: <green>已成功停用開發者模式。而家重載緊 QuickShop⋯⋯
   toggle-unlimited:
-    limited: <green>Shop is now limited
-    unlimited: <green>Shop is now unlimited
+    limited: <green>舖頭目前為有限制
+    unlimited: <green>舖頭目前為無限制
   transfer-success-other: <green>Transferred <yellow>{0} {1}<green>'s shop(s) to <yellow>{2}
   no-trade-item: <green>Please hold a trade item to change in main hand
-  wrong-args: <red>Invalid argument. Use <bold>/quickshop help</bold> to see a list of commands.
-  some-shops-removed: <yellow>{0} <green>間舖頭已被移除
+  wrong-args: <red>參數無效。用 <bold>/quickshop help</bold> 去睇睇指令清單。
+  some-shops-removed: 移除咗 <yellow>{0}<green> 間舖頭
   new-owner: '<green>新老細：<yellow>{0}'
   format: <green>/{0} {1} <yellow>- {2}
   transfer-success: <green>Transferred <yellow>{0} <green>shop(s) to <yellow>{1}
   now-buying: <green>Now <light_purple>BUYING <yellow>{0}
   now-selling: <green>Now <aqua>SELLING <yellow>{0}
   cleaned: <green>Removed <yellow>{0}<green> shops.
-  trade-item-now: <green>Now trading <yellow>{0}x {1}
-  no-world-given: <red>Please specify a world name
+  trade-item-now: <green>而家交易緊 <yellow>{0} 件 {1}
+  no-world-given: <red>請提供一個世界嘅名
   format-disabled: <red>/{0} {1} <gray>- {2}
   invalid-bulk-amount: <red>The given value {0} is larger than max stack size or lower than one
-currency-not-support: <red>The economy plugin doesn't support the multi-economy feature.
+currency-not-support: <red>呢個經濟插件唔支援多種貨幣嘅功能。
 trading-in-creative-mode-is-disabled: <red>处于创造模式时，您不能与该商店进行交易。
 the-owner-cant-afford-to-buy-from-you: <red>This costs {0}, but the shop-owner only has {1}
 you-cant-afford-shop-naming: <red>You can't afford shop naming, it costs {0} to naming.
 inventory-error: |-
-  <red>Failed to process the InventoryWrapper. Do you use an addon to re-bind the shop Inventory?
-  Information: Exception={0}, InventoryWrapper={1}, WrapperType={2}, WrapperProvider={3}, SymbolLink={4}. Please contact the server administrators.
+  <red>處理 InventoryWrapper 時失敗。你係咪用緊擴充元件嚟重新綁定店舖庫存？
+  資訊：Exception={0}, InventoryWrapper={1}, WrapperType={2}, WrapperProvider={3}, SymbolLink={4}.
+  請聯絡 server 管理員。
 integrations-check-failed-create: <red>集成{0} 拒絕了店鋪創建
 shop-out-of-space: <dark_purple>Your shop at {0}, {1}, {2} is now full.
-admin-shop: AdminShop
+admin-shop: 系統店舖
 no-anythings-in-your-hand: <red> 你隻手都冇嘢
 no-permission: <red>你冇權啊
 chest-was-removed: <red>箱子被移除了
-you-cant-afford-to-buy: <red>It costs {0}, but you only have {1}
+you-cant-afford-to-buy: <red>呢件物品值 {0}，但係你只有 {1}
 shops-removed-in-world: <yellow>Total <aqua>{0}<yellow> shops has been deleted in world <aqua>{1}<yellow>.
 client-language-unsupported: <yellow>QuickShop doesn't support your client language, we're fallback to {0} locale now.
 language-version: '63'
 not-managed-shop: <red>您不是這個商店的創建人或者OP管理員
-shop-cannot-trade-when-freezing: <red>You cannot trade with this shop because it is frozen.
+shop-cannot-trade-when-freezing: <red>呢間舖頭凍結咗，所以你唔可以同佢交易。
 invalid-container: <red>Invalid container, You can only create the shop on block who have inventory.
 permission:
-  header: <green>Shop Permission Details
-  header-player: <green>Shop Permission Details for {0}
-  header-group: <green>Shop Permission Details for group {0}
-  table: <gold><bold>{0}</bold>:</gold> <gray>{1}
+  header: <green>舖頭權限詳請
+  header-player: <green>玩家 {0} 嘅舖頭權限詳請
+  header-group: <green>組別 {0} 嘅舖頭權限詳請
+  table: <gold><bold>{0}</bold>：</gold> <gray>{1}
   item:
     purchase: <yellow>Permission to allow users who have this to purchase the shop. (including buying and selling)
-    show-information: <yellow>Permission to allow users who have this to see the shop information. (open shop info panel)
-    preview-shop: <yellow>Permission to allow users who have this to preview the shop. (preview item)
+    show-information: <yellow>允許用户睇到舖頭資訊嘅權限。（打開舖頭資訊面板）
+    preview-shop: <yellow>允許用户檢視舖頭嘅權限。（檢視物品）
     search: <yellow>Permission to allow users who have this to search the target shop. (remove permission will hide shop from search result)
-    delete: <yellow>Permission to allow users who have this to delete the shop.
+    delete: <yellow>允許用户刪除舖頭嘅權限。
     receive-alert: <yellow>Permission to allow users who have this to receive alert message (e.g out-of-stock or new trade).
-    access-inventory: <yellow>Permission to allow users who have this to access the shop inventory.
-    ownership-transfer: <yellow>Permission to allow users who have this to transfer the shop ownership.
+    access-inventory: <yellow>允許用户存取舖頭庫存嘅權限。
+    ownership-transfer: <yellow>允許用戶轉讓舖頭嘅權限。
     management-permission: <yellow>Permission to allow users who have this to manage the groups permissions and edit user's group.
-    toggle-display: <yellow>Permission to allow users who have this to toggle the shop display item.
+    toggle-display: <yellow>允許用户切換店舖懸浮物顯示嘅權限。
     set-shoptype: <yellow>Permission to allow users who have this to set the shop type (switch buying or selling).
-    set-price: <yellow>Permission to allow users who have this to set the shop price.
-    set-item: <yellow>Permission to allow users who have this to set the shop item.
-    set-stack-amount: <yellow>Permission to allow users who have this to set the shop stack amount.
-    set-currency: <yellow>Permission to allow users who have this to set the shop currency.
-    set-name: <yellow>Permission to allow users who have this to set the shop name.
-    set-sign-type: <yellow>Change the sign material that attached on the shop.
-    view-purchase-logs: <yellow>Permission to view shop purchase logs.
+    set-price: <yellow>允許用户定價嘅權限。
+    set-item: <yellow>允許用户設定貨品嘅權限。
+    set-stack-amount: <yellow>允許用户設定貨品每組數量嘅權限。
+    set-currency: <yellow>允許用户設定貨幣嘅權限。
+    set-name: <yellow>允許用户設定舖頭名嘅權限。
+    set-sign-type: <yellow>更改呢間舖頭嘅告示牌材質。
+    view-purchase-logs: <yellow>檢視店舖購買紀錄嘅權限。
   group:
     everyone: <yellow>Default group for all users excepted shop owner.
     staff: <yellow>System group for shop staffs.
     administrator: <red>System group for administrators, the users in this group will have permissions almost same with shop owner.
-invalid-group: <red>Invalid group name.
-invalid-permission: <red>Invalid permission.
-invalid-operation: <red>Invalid operation, only {0} are allowed.
-player-no-group: <yellow>Player {0} not in any group in this shop.
-player-in-group: <green>Player {0} is in group <aqua>{1}</aqua> in this shop.
-permission-required: <red>You don't have permission {0} in this shop to do this.
-no-permission-detailed: <red>You don't have permission <yellow>{0}</yellow> to do this.
-paste-notice: "<yellow>Note: If you are creating a Paste for troubleshooting purposes, be sure to reproduce the error before creating the Paste as quickly as possible; we need the logs retained briefly in the buffer to troubleshoot. If you create a Paste too slowly or without first reproducing the error or restarted server, the Paste will record nothing and useless."
-paste-uploading: <aqua>Please wait... Uploading the paste to pastebin......
-paste-created: '<green>Paste created, click to open in browser: <yellow>{0}</yellow><br><red>Warning: <gray>Never send pastea to people you don''t trust.'
+invalid-group: <red>組別名無效。
+invalid-permission: <red>操作無效。
+invalid-operation: <red>操作無效，只允許 {0}。
+player-no-group: <yellow>玩家 {0} 唔喺呢間舖頭嘅任何組別裡面。
+player-in-group: <green>玩家 {0} 喺呢間舖頭嘅組別 <aqua>{1}</aqua> 裡面。
+permission-required: <red>你喺呢間舖頭無 {0} 權限去做呢樣嘢。
+no-permission-detailed: <red>你無 <yellow>{0}</yellow> 權限去做呢樣嘢。
+paste-notice: "<yellow>備註：如果你建立緊 Paste 嚟用作 troubleshoot 嘅用途，請你喺建立緊 Paste 之前盡快重現個 error，我哋需要佢仲喺 buffer 裡面嘅紀錄嚟 troubleshoot。如果你個 Paste 建立得太慢或者無先重現 error，又或者重開咗個 server，個 Paste 就紀錄唔到任何嘢，無用㗎喇。"
+paste-uploading: <aqua>請等等……上載緊 paste 上 pastebin……
+paste-created: '<green>建立咗 paste，撳呢度喺瀏覽器度打開：<yellow>{0}</yellow><br><red>警告：<gray>千祈唔好發送 paste 畀信唔過嘅人。'
 paste-created-local: |-
-  <green>Paste created and saved to your local disk at {0}
-  <red>Warning: <gray>Never send pastes to people you don't trust.
-paste-created-local-failed: <red>Failed to save paste to your local disk, please check your disk.
+  <green>建立咗 Paste 兼儲存咗喺你嘅本地磁碟 {0}
+  <red>警告：<gray>千祈唔好發送 paste 畀信唔過嘅人。
+paste-created-local-failed: <red>儲存 paste 落本地磁碟失敗。請檢查你嘅磁碟。
 paste-451: |-
-  <gray><bold>TIPS:</bold> Your current country or region seems to have blocked the CloudFlare Workers service and QuickShop Paste may not be loaded properly.
-  If the subsequent operation fails, try adding the --file argument to generate a local Paste: <dark_gray>/quickshop paste --file
+  <gray><bold>提示：</bold>你目前嘅國家或地區似乎封鎖咗 CloudFlare Worker 服務，QuickShop Paste 可能會無法正常載入。
+  如果之後啲嘢運作唔到，試吓行 paste指令嘅時候加個 --file 參數產生本地 Paste：<dark_gray>/quickshop paste --file
 paste-upload-failed: <red>Failed to upload paste to {0}, trying other pastebin provider...
 paste-upload-failed-local: <red>Failed to upload paste, trying generate local paste...
-command-incorrect: '<red>Command usage incorrect, type /quickshop help to check help. Usage: {0}.'
-successfully-set-player-group: <green>Successfully set player {0} group to <aqua>{1}</aqua>.
+command-incorrect: '<red>指令用法唔正確，輸入 /quickshop help 去睇睇幫助概要。用法：{0}。'
+successfully-set-player-group: <green>成功設定咗玩家 {0} 組別到 <aqua>{1}</aqua>。
 successfully-unset-player-group: <green>Successfully remove player group in this shop.
-successfully-set-player-permission: <green>Successfully set player {0} permission <aqua>{1}</aqua> in shop <aqua>{2}</aqua>.
-lookup-item-created: <green>An item named <aqua>{0}</aqua> has been created in the lookup table. You can refer this item in configurations now.
-lookup-item-exists: <red>An item named <yellow>{0}</yellow> already exists in the lookup table, delete it or pick another name.
+successfully-set-player-permission: <green>成功設定咗玩家 {0} 喺店舖 <aqua>{2}</aqua> 嘅 <aqua>{1}</aqua> 權限。
+lookup-item-created: <green>喺對照表建立咗一件叫 <aqua>{0}</aqua> 嘅物品。你而家可以喺設定度見到佢喇。
+lookup-item-exists: <red>有件物品 <yellow>{0}</yellow> 已經存在喺對照表上，刪咗佢或揀過另一個啦。
 lookup-item-not-found: <red>An item named <yellow>{0}</yellow> not exists.
 lookup-item-name-illegal: <red>Item name illegal. Only alphanumeric characters and underscores are allowed.
-lookup-item-name-regex: '<red>The name must match this regex: <aqua>{0}</aqua>.'
-lookup-item-test-not-found: '<gold>Test: <yellow>The item in your hand not registered in lookup table.'
-lookup-item-test-found: '<gold>Test: <green>The item in your hand was registered as name <aqua>{0}</aqua> in lookup table.'
-lookup-item-removed: <green>The specified item <aqua>{0}</aqua> has been successfully removed from lookup table.
-internal-error: <red>An internal error occurred, please contact the server administrator.
-argument-cannot-be: <red>The argument <aqua>{0}</aqua> cannot be <yellow>{1}</yellow>.
-argument-must-between: <red>The argument <aqua>{0}</aqua> value must between <yellow>{1}</yellow> and <yellow>{2}
-invalid-percentage: <red>Percentage invalid, you must add '%' after the number of percentage.
+lookup-item-name-regex: '<red>物品名必須符合呢個 regular expression：<aqua>{0}</aqua>。'
+lookup-item-test-not-found: '<gold>測試：<yellow>你手上嘅物品無喺對照表上登記。'
+lookup-item-test-found: '<gold>測試：<green>你手上嘅物品已經喺對照表上登記為 <aqua>{0}</aqua>。'
+lookup-item-removed: <green>已經喺對照表上成功移除咗指定物品 <aqua>{0}</aqua>。
+internal-error: <red>出現咗 internal error，請聯絡 server 管理員。
+argument-cannot-be: <red>參數 <aqua>{0}</aqua> 唔可以係 <yellow>{1}</yellow>。
+argument-must-between: <red>參數 <aqua>{0}</aqua> 數值必須介乎 <yellow>{1}</yellow> 至 <yellow>{2} 之間
+invalid-percentage: <red>百份比無效，你必須喺數字後加「%」。
 display-fallback: |-
-  <red>Due to an internal failure, a fallback message is being displayed.
-  The value of this item may not be localized or processed correctly.
-  Please contact the server administrator.
+  <red>由於出現內部故障，有段預設訊息顯示咗出嚟。
+  呢件物品嘅內容可能無妥善咁譯好或者處理好。
+  請聯絡 server 管理員。
 not-a-valid-time: |-
-  <red>The string <yellow>{0}</yellow> not a valid timestamp, please enter a <aqua>Zulu Time (ISO 8601)</aqua> or <aqua>Unix Epoch Time in seconds</aqua>.
-  <gold>Valid timestamp example: (for Sat, 17 Dec 2022 10:31:37 GMT)</gold><br><aqua>- <yellow>2022-12-17T10:31:37Z</yellow> <gray>(Zulu Time)</gray>
-  - <yellow>1671273097</yellow> <gray>(Unix Epoch Time in seconds)</gray><br>
-invalid-past-time: <red>You can't specify a time in the past.
+  <red>呢段字串 <yellow>{0}</yellow> 唔係一個有效嘅時間戳，請輸入一個 <aqua>Zulu 時間（ISO 8601）</aqua>或者<aqua> Unix 時間戳（秒）</aqua>。
+  <gold>有效時間戳例子：（假設係 2022年12月17日 星期六 10:31:37 UTC）</gold><br><aqua>- <yellow>2022-12-17T10:31:37Z</yellow> <gray>（Zulu 時間）</gray>
+  - <yellow>1671273097</yellow> <gray>（Unix 時間戳（秒））</gray><br>
+invalid-past-time: <red>只接受今日或者未來嘅日子。
 debug:
   arguments-invalid: <red>Provided arguments <yellow>{0}</yellow> invalid.
   sign-located: '<green>Sign valid: <yellow>{0}</yellow>.'
@@ -682,99 +685,99 @@ debug:
   operation-invalid: <red>You must specific an valid operation.
   invalid-base64-encoded-sql: <red>The SQL provided must be base64 encoded.
   warning-sql: |-
-    <bold><red>Warning:</red></bold> <yellow>You're executing an SQL statement. This may corrupt your database or destroy any data in the database, even when it belongs to another plugin.
-    <red>Don't confirm this if you don't trust who send you this.
-  warning-sql-confirm: <yellow>To confirm this dangerous action, type <aqua>/quickshop debug database sql confirm {0}</aqua> in the next 60 seconds.
+    <bold><red>警告：</red></bold><yellow>你行緊一條 SQL 指令。佢可能會令你嘅 database 同裡面嘅資料受損，就算佢屬於其他插件，都一樣可能會有危險。
+    <red>如果畀呢條指令你嘅人係信唔過嘅話，唔好確認呢條訊息。
+  warning-sql-confirm: <yellow>喺嚟緊呢 60 秒內輸入 <aqua>/quickshop debug database sql confirm {0}</aqua> 嚟確認呢項危險操作。
   warning-sql-confirm-hover: <yellow>Click to confirm this dangerous operation.
   sql-confirm-not-found: <yellow>Didn't found the operation that you given, it may invalid or expired.
-  sql-executing: '<yellow>Executing SQL statement: <aqua>{0}'
+  sql-executing: '<yellow>執行緊 SQL 指令：<aqua>{0}'
   sql-completed: <green>Completed, {0} rows affected.
   sql-exception: <red>An error occurred while executing the SQL query, check the Console for details!
   sql-disabled: '<red>For security reason, SQL queries are disabled in this server, If you really need this feature, you can add the following flag to startup arguments: <aqua>{0}</aqua> with `true` value to enable it.'
-  force-shop-reload: <yellow>Forcing reload all loaded shops...
-  force-shop-reload-complete: <green>Forced <aqua>{0}</aqua> shops to be reloaded.
-  force-shop-loader-reload: <yellow>Forcing shop-loader reloading...
-  force-shop-loader-reload-unloading-shops: <yellow>Unloading <aqua>{0}</aqua> loaded shops...
-  force-shop-loader-reload-unloading-shops-from-memory: <yellow>Removing <aqua>{0}</aqua> shops from memory...
-  force-shop-loader-reload-reloading-shop-loader: <yellow>Re-calling shop-loader for reloading all shops from database...
-  force-shop-loader-reload-complete: <green>Shop-loader has been reloaded all shops!
-  toggle-shop-loaded-status: <aqua>Toggle this shop loaded status to <gold>{0}
-  shop-internal-data: '<yellow>The internal data of this shop: </yellow>{0}'
-  handler-list-not-valid-bukkit-event-class: <red>The provided class <yellow>{0}</yellow> is not a valid Bukkit event class.
-  update-player-shops-signs-no-username-given: <red>You must provide a valid player username.
-  update-player-shops-signs-create-async-task: <yellow>Creating async tasks for force updating signs...
-  update-player-shops-player-selected: '<yellow>Player selected: <gold>{0}'
-  update-player-shops-player-shops: <yellow>Total <gold>{0}</gold> shops waiting for updates.
-  update-player-shops-per-tick-threshold: '<yellow>Max shops can be update per tick: <gold>{0}'
-  update-player-shops-complete: <green>Task completed, Used <yellow>{0}ms</yellow> for updating.
-  update-player-shops-task-started: <gold>The tasks has been started, please wait for it to complete.
-  item-info-store-as-string: "<green>The store you looking at: <gold>{0}</gold> Hash: <white>{1}</white>"
-  item-info-hand-as-string: "<green>The item in your hand: <gold>{0}</gold> Hash: <white>{1}</white>"
+  force-shop-reload: <yellow>強制重載所有載入咗嘅舖頭……
+  force-shop-reload-complete: <green>強制重載咗 <aqua>{0}</aqua> 間舖頭。
+  force-shop-loader-reload: <yellow>強制緊 shop-loader 重載……
+  force-shop-loader-reload-unloading-shops: <yellow>卸載緊 <aqua>{0}</aqua> 間載入咗嘅舖頭……
+  force-shop-loader-reload-unloading-shops-from-memory: <yellow>喺記憶體度移除緊 <aqua>{0}</aqua> 間舖頭……
+  force-shop-loader-reload-reloading-shop-loader: <yellow>叫緊 shop-loader 重載所有喺 database 度嘅舖頭……
+  force-shop-loader-reload-complete: <green>Shop-loader 已經重載咗所有舖頭喇！
+  toggle-shop-loaded-status: <aqua>切換呢間舖頭嘅載入狀態做 <gold>{0}
+  shop-internal-data: '<yellow>呢間舖頭嘅內部數據：</yellow>{0}'
+  handler-list-not-valid-bukkit-event-class: <red>你所提供嘅 class <yellow>{0}</yellow> 唔係一個有效嘅 Bukkit event class。
+  update-player-shops-signs-no-username-given: <red>你必須提供一個有效玩家用戶名。
+  update-player-shops-signs-create-async-task: <yellow>建立緊非同步工作嚟強制更新告示牌……
+  update-player-shops-player-selected: '<yellow>選擇咗嘅玩家：<gold>{0}'
+  update-player-shops-player-shops: <yellow>總共有 <gold>{0}</gold> 間舖頭等緊更新。
+  update-player-shops-per-tick-threshold: '<yellow> 每個 tick 內可以更新嘅店舖數量上限：<gold>{0}'
+  update-player-shops-complete: <green>工作完成，用咗 <yellow>{0}ms</yellow> 嚟更新。
+  update-player-shops-task-started: <gold>已經開始咗工作，請稍候片刻。
+  item-info-store-as-string: "<green>你望緊嘅舖頭：<gold>{0}</gold> Hash：<white>{1}</white>"
+  item-info-hand-as-string: "<green>你手上嘅物品：<gold>{0}</gold> Hash：<white>{1}</white>"
   item-matching-result: "<green>Hand2Store: <aqua>{0}</aqua>, Store2Hand: <aqua>{1}</aqua>"
-  hikari-cp-size-tweak: "<green>HikariCP MaximumPoolSize and MinimumIdle was set to <white>{0}</white>"
-  hikari-cp-testing: "<green>Please wait, testing HikariCP connection..."
-  hikari-cp-working: "<green>Pass! HikariCP working well!"
-  hikari-cp-not-working: "<red>Failed! The connection that returned by HikariCP is dead! (Not passed test in 1 second)"
-  hikari-cp-timeout: "<red>HikariCP is timed out while getting a valid connection, please clean up all active queries to release connection resources."
-  queries-stopped: "<green>Stopped <white>{0}</white> active queries."
-  queries-dumping: "<yellow>Dumping active queries..."
-  restart-database-manager: "<yellow>Restarting SQLManager..."
-  restart-database-manager-clear-executors: "<yellow>Clearing executors..."
-  restart-database-manager-unfinished-task: "<yellow>Unfinished task: <white>{0}</white>"
-  restart-database-manager-unfinished-task-history-query: "<yellow>Unfinished task (History Query): <white>{0}</white>"
-  restart-database-manager-reconnect: "<yellow>Re-launching SQLManager via initial sequence (via async executor)"
-  restart-database-manager-done: "<green>Done!"
-  property-incorrect: "<yellow>You must enter a (and only one) property key=value set. E.g   aaa=bbb"
-  property-security-block: "<red>Request was rejected, for security reason, you can only change the property that startsWith <aqua>com.ghostchu.quickshop</aqua> or <aqua>quickshop</aqua>."
-  property-removed: "<green>Removed property key <white>{0}</white>"
-  property-changed: "<green>Property key <white>{0}</white> was changed from <white>{1}</white> to <white>{2}</white>"
-  marked-as-dirty: "<green>Marked all stores as dirty status, they will be force save in next auto-save task. (Restart the server to force execute store saving task)"
-  display-removed: "<green>Successfully removed <yellow>{0}</yellow> QuickShop display items/entities from the worlds."
+  hikari-cp-size-tweak: "<green>設定咗 HikariCP MaximumPoolSize 同埋 MinimumIdle 為 <white>{0}</white>"
+  hikari-cp-testing: "<green>請等等，測試緊 HikariCP 連線……"
+  hikari-cp-working: "<green>過關！HikariCP 運作正常！"
+  hikari-cp-not-working: "<red>失敗！HikariCP 連線中斷！（無法喺 1 秒內通過測試）"
+  hikari-cp-timeout: "<red>HikariCP 喺進行有效連線嘅時候超時，請清理所有行緊嘅查詢，放返啲連線資源出嚟。"
+  queries-stopped: "<green>中止咗 <white>{0}</white> 行緊嘅查詢。"
+  queries-dumping: "<yellow>清除緊行緊嘅查詢……"
+  restart-database-manager: "<yellow>重開緊 SQLManager……"
+  restart-database-manager-clear-executors: "<yellow>清空緊執行器……"
+  restart-database-manager-unfinished-task: "<yellow>未完成事項：<white>{0}</white>"
+  restart-database-manager-unfinished-task-history-query: "<yellow>未完成事項（查詢紀錄）：<white>{0}</white>"
+  restart-database-manager-reconnect: "<yellow>經由初始化順序重開緊 SQLManager （透過非同步執行器）"
+  restart-database-manager-done: "<green>搞掂！"
+  property-incorrect: "<yellow>你必須輸入一個（只限一個）property key=value 組合。例如 aaa=bbb"
+  property-security-block: "<red>請求被拒，基於安全理由，你只可以更改 <aqua>com.ghostchu.quickshop</aqua> 或者 <aqua>quickshop</aqua> 開頭嘅 property。"
+  property-removed: "<green>移除咗 property key <white>{0}</white>"
+  property-changed: "<green>Property key <white>{0}</white> 嘅數值由 <white>{1}</white> 改咗做 <white>{2}</white>"
+  marked-as-dirty: "<green>標記所有舖頭為污糟狀態，即指改動未儲存到 database，佢哋嘅改動會喺下一次自動儲存時強制儲存。（重開 server 會強制執行店舖儲存。）"
+  display-removed: "<green>成功喺世界度移除咗 <yellow>{0}</yellow> 個 QuickShop 顯示懸浮物 / 實體。"
 database:
   scanning: <green>Scanning the isolated data in QuickShop databases, the database load may increase in scan progress, this might need a while...
   scanning-async: <yellow>Scanning the isolated data in QuickShop databases on async task thread, the database load may increase in scan progress, this might need a while, try again later.
   already-scanning: <red>An scan task has been started, please wait until it finished.
-  trim-warning: <red><bold>Warning:</bold> <yellow>Backup your database before continuing the Database trim to avoid data loss. Once you're ready, execute <aqua>/quickshop database trim confirm</aqua> to continue.
-  status: '<yellow>Status: {0}'
-  status-good: <green>Good
+  trim-warning: <red><bold>警告：</bold><yellow>Backup 你個 database 嚟防止數據流失先好繼續用 database trim 指令。你準備好嘅話就行 <aqua>/quickshop database trim confirm</aqua> 繼續下一步。
+  status: '<yellow>狀態：{0}'
+  status-good: <green>良好
   status-bad: <yellow>Maintenance Required
-  isolated: '<yellow>Isolated Data:'
-  isolated-data-ids: '<aqua>└<yellow> Data Records: <gold>{0}'
-  isolated-shop-ids: '<aqua>└<yellow> Shop Indexes: <gold>{0}'
-  isolated-logs: '<aqua>└<yellow> Logs: <gold>{0}'
-  isolated-external-caches: '<aqua>└<yellow> External Caches: <gold>{0}'
-  last-purge-time: <yellow>Last time of trim at {0}
-  report-time: <yellow>Last time of scan at {0}
+  isolated: '<yellow>孤立資料：'
+  isolated-data-ids: '<aqua>└<yellow> 資料紀錄：<gold>{0}'
+  isolated-shop-ids: '<aqua>└<yellow> 店舖索引：<gold>{0}'
+  isolated-logs: '<aqua>└<yellow> 紀錄：<gold>{0}'
+  isolated-external-caches: '<aqua>└<yellow> 外部 Caches：<gold>{0}'
+  last-purge-time: <yellow>最後清除時間為 {0}
+  report-time: <yellow>最後掃描時間為 {0}
   auto-scan-alert: <yellow>The QuickShop database on this server require a maintenance. Found <gold>{0}</gold> isolated data wait for trimming.
   auto-trim: <green>Auto trim has been enabled on this server, no manually trim required.
   trim-complete: <green>Database trim completed, <yellow>{0}</yellow> isolated trimmed.
   auto-trim-started: <green>Auto trim has been started, please wait...
   trim-start: <green>Database trim started, please wait...
   trim-exception: <red>Database trim failed, an exception raised during database trimming, check the server console.
-  generated-at: '<yellow>Generated at: <gold>{0}'
-  purge-date: <red>You must given a date.
-  purge-warning: <yellow>This operation will purge the history that stored in your database including shop creates/changes/deletes, purchases, transactions and system logs. Delete those data can free the disk space but all history metric will lost, and other plugins that depend on metrics will stop working. To continue execute this operation, execute `/quickshop database purgelogs \<before-days> confirm`
-  purge-task-created: <green>Task created! Database are silent purging history records in background.
-  purge-done-with-line: <green>Purge task completed, total <gold>{0}</gold> lines purged from database.
-  purge-done-with-error: <red>Purge task failed, check the server console for details.
-  purge-players-cache: <yellow>Please wait, purging players caches...
+  generated-at: '<yellow>產生時間：<gold>{0}'
+  purge-date: <red>你必須要提供日期。
+  purge-warning: <yellow>呢個操作會清除晒你 database裡面嘅紀錄，包括建立 / 更改 / 刪除店舖、購買、交易同埋系統紀錄。刪除嗰啲資料雖然會清空返儲存空間，但係所有歷史 metric 都會消失，而其他會用到呢啲 metric 嘅插件都會運作唔到。行 `/quickshop database purgelogs \<before-days> confirm` 繼續執行呢個操作
+  purge-task-created: <green>建立咗呢項工作！Database 會喺背景靜默清除歷史紀錄。
+  purge-done-with-line: <green>清除工作完成，總共喺 database 度清咗 <gold>{0}</gold> 行。
+  purge-done-with-error: <red>清除工作失敗，詳情請睇 server console。
+  purge-players-cache: <yellow>請等等，清除緊玩家嘅 cache……
   purge-players-completed: |-
-    <green>Successfully purged {0} players caches from both memory and database.
-    <aqua>Note: You server performance may impact by this operation.
-  purge-players-error: <red>Failed to purge players caches, please check the server console.
+    <green>成功喺記憶體同埋 database 度清除 {0} 位玩家嘅 cache。
+    <aqua>備註：你個 server 嘅效能可能會因此而有影響。
+  purge-players-error: <red>玩家嘅 cache 清除失敗，請檢查 server console。
   suggestion:
-    trim: <yellow>This database requires a trimming of isolated data. Execute <aqua>/quickshop database trim</aqua> to trim the database.
+    trim: <yellow>呢個 database 需要清理一下孤立資料。行 <aqua>/quickshop database trim</aqua> 去清一清個 database。
 always-counting-removal-early-warning: <red>Always Counting feature is scheduled for removal, you shouldn't use it anymore and will stop work in future.
-exporting-database: <green>Exporting database, please wait...
-exporting-failed: <red>Failed to export database, please check the server console.
-exported-database: <green>Database exported to <yellow>{0}</yellow>.
+exporting-database: <green>請等等，匯出緊個 database……
+exporting-failed: <red>Database 匯出失敗，請檢查 server console。
+exported-database: <green>已經匯出咗 database 到 <yellow>{0}</yellow>。
 importing-not-found: <red>The <yellow>{0}</yellow> file not found, please check the file path.
 importing-early-warning: |-
-  <red><bold>Warning:</bold> <yellow>The backup will be imported into the current database. Any existing data will be purged and is lost forever unless you have a backup.
-  <red>Are you sure to continue the import-procedure?</red> Type <aqua>/quickshop recovery confirm</aqua> to continue.
-importing-database: <green>Importing database from backup, please wait...
-importing-failed: <red>Failed to import database, please check the server console.
-imported-database: <green>Database imported from <yellow>{0}</yellow>.
+  <red><bold>警告：</bold><yellow>呢份 backup 會被匯入到目前嘅 database。除非你已經 backup 咗已存在嘅數據，否則佢哋會被清除兼永遠消失。
+  <red>你係咪確定要繼續匯入？</red>輸入 <aqua>/quickshop recovery confirm</aqua> 繼續下一步。
+importing-database: <green>請等等，喺 backup 度匯入緊個 database……
+importing-failed: <red>Database 匯入失敗，請檢查 server console。
+imported-database: <green>喺 <yellow>{0}</yellow> 度匯入咗個 database。
 transfer-sent: <green>Shops transfer request sent to <yellow>{0}</yellow>.
 transfer-request: <yellow>Player <aqua>{0}</aqua> requested to transfer their shops to you. Did you want accept the transfer?
 transfer-single-request: <yellow>Player <aqua>{0}</aqua> would like to transfer a shop to you. Do you want to accept the request?
@@ -792,98 +795,98 @@ transfer-accepted-toside: <green>You accepted <aqua>{0}</aqua>'s transfer reques
 transfer-rejected-fromside: <red>Player <aqua>{0}</aqua> rejected your shop transfer request.
 transfer-rejected-toside: <red>You rejected <aqua>{0}</aqua>'s shop transfer request.
 transfer-no-pending-operation: <red>You don't have pending transfer request yet.
-transfer-no-self: <red>You can't transfer your shops to yourself.
-transfer-no-buy: <red>You can't transfer shops that are buy shops.
-transfer-failed-some: <red>Failed to transfer some of the shops as they're not eligible.
-benefit-overflow: <red>The sum of all benefits cannot be greater than or equal to 100%.
-benefit-exists: <red>Target player already in benefits list on this shop.
-benefit-removed: <red>Target player has been removed from shop benefits.
-benefit-added: <green>Player <aqua>{0}</aqua> has been added into shop benefits!
-benefit-updated: <green>Player <aqua>{0}</aqua>'s benefits has been updated!
-benefit-query: <green>This shop have <yellow>{0}</yellow> players in benefits list!
-benefit-query-list: <yellow> - </yellow><white>Player <gold>{0}</gold>, Benefit <gold>{1}%
-batch-operations-based-on-tags-no-failure: <green>Successfully batch processed <yellow>{0}</yellow> shops.
-batch-operations-based-on-tags-have-failure: <yellow>Total {0} shops in batch processing successfully completed, but <red>{1}</red> requests not completed.
-batch-operations-based-on-tags-have-failure-with-reason: '<yellow>Total {0} shops in batch processing successfully completed, but <red>{1}</red> requests not completed. Reason: <gold>{2}'
-batch-operations-based-on-tags-have-failure-error-messages-may-appears-above: <gray>The error messages will send to you above this message in the chat.
+transfer-no-self: <red>你唔可以轉讓自己間舖頭畀自己。
+transfer-no-buy: <red>你唔可以轉讓收購模式嘅舖頭。
+transfer-failed-some: <red>由於有部份舖頭唔符合資格，嗰啲舖頭轉讓失敗。
+benefit-overflow: <red>分成嘅總和唔可以大過或等於 100%。
+benefit-exists: <red>目標玩家已經喺呢間舖頭嘅利益分配表上。
+benefit-removed: <red>已經喺舖頭嘅利益分配表上移除咗目標玩家。
+benefit-added: <green>加咗玩家 <aqua>{0}</aqua> 入舖頭嘅利益分配表上！
+benefit-updated: <green>更新咗玩家 <aqua>{0}</aqua> 嘅分成！
+benefit-query: <green>呢間舖頭嘅利益分配表上有 <yellow>{0}</yellow> 位玩家！
+benefit-query-list: <yellow> - </yellow><white>玩家 <gold>{0}</gold>，分成 <gold>{1}%
+batch-operations-based-on-tags-no-failure: <green>成功批次處理咗 <yellow>{0}</yellow> 間舖頭。
+batch-operations-based-on-tags-have-failure: <yellow>批次處理總共搞掂咗 {0} 間舖頭，但有 <red>{1}</red> 個請求失敗。
+batch-operations-based-on-tags-have-failure-with-reason: '<yellow>批次處理總共搞掂咗 {0} 間舖頭，但有 <red>{1}</red> 個請求失敗。原因：<gold>{2}'
+batch-operations-based-on-tags-have-failure-error-messages-may-appears-above: <gray>段 error 會顯示喺對話欄嘅呢條訊息上面。
 addon:
   towny:
     commands:
-      town: <yellow>Set or unset a shop to a Town shop
-      nation: <yellow>Set or unset a shop to a Nation shop
-    make-shop-owned-by-town: <green>You have made the shop owned by town <yellow>{0}</yellow>.
-    make-shop-no-longer-owned-by-town: <green>You have reset shop ownership, it now transfer back to original shop owner.
-    make-shop-owned-by-nation: <green>You have made the shop owned by nation <yellow>{0}</yellow>.
-    make-shop-no-longer-owned-by-nation: <green>You have reset shop ownership, it now transfer back to original shop owner.
-    shop-owning-changing-notice: <gray>This shop now owned by a town/nation, original shop owner has been automatically added into administrator list, modify or add any new owner / staff by using command /quickshop permission
-    target-shop-already-is-town-shop: <red>The target shop is already owned by a town.
-    target-shop-already-is-nation-shop: <red>The target shop is already owned by a nation.
-    target-shop-not-in-town-region: <red>The target shop is not in the town.
-    target-shop-not-in-nation-region: <red>The target shop is not in the nation.
-    item-not-allowed: <red>This shop's item are not allowed used by town/nation shop, pick another one!
-    operation-disabled-due-shop-status: <red>This shop operation has been disabled due this already is a town/nation shop.
-    plot-type-disallowed: <red>You can't create town/nation shop on this type of plot.
+      town: <yellow>設定或者取消設定舖頭為城鎮店舖
+      nation: <yellow>設定或者取消設定舖頭為國家店舖
+    make-shop-owned-by-town: <green>你將間舖頭設定咗由 <yellow>{0}</yellow> 城鎮擁有。
+    make-shop-no-longer-owned-by-town: <green>你已經重設咗舖頭擁有權，而家已經轉讓返畀本來個老細喇。
+    make-shop-owned-by-nation: <green>你將間舖頭設定咗由 <yellow>{0}</yellow> 國家擁有。
+    make-shop-no-longer-owned-by-nation: <green>你已經重設咗舖頭擁有權，而家已經轉讓返畀本來個老細喇。
+    shop-owning-changing-notice: <gray>呢間舖頭而家由一個城鎮 / 國家擁有，本來個老細已經自動加咗入管理員清單，可以利用 /quickshop permission 指令去更改或者增加新嘅老細 / 店員
+    target-shop-already-is-town-shop: <red>目標舖頭已經由一個城鎮擁有。
+    target-shop-already-is-nation-shop: <red>目標舖頭已經由一個國家擁有。
+    target-shop-not-in-town-region: <red>目標舖頭唔喺城鎮裡面。
+    target-shop-not-in-nation-region: <red>目標舖頭唔喺國家裡面。
+    item-not-allowed: <red>呢間舖嘅貨品唔可以俾城鎮 / 國家店舖使用，揀過另一個啦！
+    operation-disabled-due-shop-status: <red>由於呢間舖頭已經係城鎮 / 國家店舖，佢嘅操作已經被停用。
+    plot-type-disallowed: <red>你唔可以喺呢塊領地上起城鎮 / 國家店舖。
     flags:
-      own: <red>You can only create shops at your owned shop type towny plot.
-      modify: <red>You didn't have build permission on this towny plot.
-      shop-type: <red>You must create shop on a shop type towny plot.
+      own: <red>你只可以喺你擁有嘅店舖類型城鎮領地上起舖頭。
+      modify: <red>你無喺呢塊城鎮嘅領地上起嘢嘅權限。
+      shop-type: <red>你必須喺店舖類型嘅城鎮領地上起舖頭。
   residence:
-    creation-flag-denied: <red>You don't have permission to create shops in this residence.
-    trade-flag-denied: <red>You don't have permission to purchase in this residence.
-    you-cannot-create-shop-in-wildness: <red>You can't create shop in wildness.
+    creation-flag-denied: <red>你無喺呢個領地上起舖頭嘅權限。
+    trade-flag-denied: <red>你無喺呢個領地上買嘢嘅權限。
+    you-cannot-create-shop-in-wildness: <red>你唔可以喺啲荒山野嶺度起舖頭。
   griefprevention:
-    creation-denied: <red>You don't have permission to create shops in this claim.
-    trade-denied: <red>You don't have permission to purchase shops in this claim.
+    creation-denied: <red>你無喺呢個領地上起舖頭嘅權限。
+    trade-denied: <red>你無喺呢個領地上買舖頭嘅權限。
   lands:
-    world-not-enabled: <red>You are not allowed to create or purchase in this world.
-    creation-denied: <red>You don't have permission to create shops in this Land area.
+    world-not-enabled: <red>你唔可以喺呢個世界起嘢同埋買嘢。
+    creation-denied: <red>你無喺呢塊地起舖頭嘅權限。
   quests:
-    create-quest-required: <red>You must complete the quest <aqua>{0}</aqua> to create a shop.
-    sell-quest-required: <red>You must complete the quest <aqua>{0}</aqua> to sell items to a shop.
-    buy-quest-required: <red>You must complete the quest <aqua>{0}</aqua> to buy items from a shop.
+    create-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以起舖頭。
+    sell-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以賣嘢畀間舖頭。
+    buy-quest-required: <red>你必須要完成咗任務 <aqua>{0}</aqua> 先可以喺間舖頭度買嘢。
   dominion:
-    creation-denied: <red>You don't have permission to create shops in this Dominion area.
-    trade-denied: <red>The shop must be within a Dominion to trade with it.
+    creation-denied: <red>你無喺呢個領地上起舖頭嘅權限。
+    trade-denied: <red>舖頭必須要喺領地之內先可以交易。
   plotsquared:
-    no-plot-whitelist-creation: <red>You cannot create shop outside of Plot.
-    no-plot-whitelist-trade: <red>You cannot purchase shop outside of Plot.
-    creation-denied: <red>You don't have permission to create shops in this Plot.
-    trade-denied: <red>You don't have permission to purchase shops in this Plot.
+    no-plot-whitelist-creation: <red>你唔可以喺呢塊領地外起舖頭。
+    no-plot-whitelist-trade: <red>你唔可以喺呢塊領地外買舖頭。
+    creation-denied: <red>你無喺呢塊領地上起舖頭嘅權限。
+    trade-denied: <red>你無喺呢塊領地上買舖頭嘅權限。
     flag:
-      create: Create QuickShop-Hikari shops
-      trade: Purchase QuickShop-Hikari shops
+      create: 建立 QuickShop-Hikari 店舖
+      trade: 購買 QuickShop-Hikari 店舖
   superiorskyblock:
-    owner-create-only: <red>Only island owner can create shop there.
-    owner-member-create-only: <red>Only island owner or member can create shop there.
+    owner-create-only: <red>只有島主先可以喺嗰度起舖頭。
+    owner-member-create-only: <red>只有島主或者成員先可以喺嗰度起舖頭。
   fabledskyblock:
-    owner-create-only: <red>Only island owner can create shop there.
-    owner-member-create-only: <red>Only island owner or member can create shop there.
+    owner-create-only: <red>只有島主先可以喺嗰度起舖頭。
+    owner-member-create-only: <red>只有島主或者成員先可以喺嗰度起舖頭。
   worldguard:
-    creation-flag-test-failed: <red>You don't have permission create shop in this WorldGuard area.
-    trade-flag-test-failed: <red>You don't have permission trade shop in this WorldGuard area.
-    reached-per-region-amount-limit: "<red>You have reached the maximum amount of shops in this region."
+    creation-flag-test-failed: <red>你無喺呢個 WorldGuard 區域度起舖頭嘅權限。
+    trade-flag-test-failed: <red>你無喺呢個 WorldGuard 區域度同店舖交易嘅權限。
+    reached-per-region-amount-limit: "<red>你擁有嘅舖頭數量已經達到呢個區域嘅數量上限。"
   discord:
     __to_translators: 'To translators: `addon.discord.discord-messages` use a special variable in strings, %%LANG_KEY%% instead of QuickShop''s style {LANG_INDEX}, do not translate anything inside double ''%'' section. BUT for any other section texts, it respect the normal QuickShop Text System syntax ({0},{1} etc.) This may be difficult to understand because two different variable forms are used in the same program at the same time, but trust me, it is reasonable. (you don''t need translate this string, it''s a comment)'
-    __to_users: Like the QuickShop Text System, Discord addon will also auto-detect user language and use user's language to send Discord message, it following the QuickShop-Hikari's language system settings.
-    __to_message_designer: 'Design your Discord message with GUI: https://glitchii.github.io/embedbuilder/, then copy the JSON code and paste it into the translation and here we go!'
-    discord-enabled: <aqua>Successfully <green>enabled</green> your QuickShop discord messages, now you can receive the shop messages from Discord.
-    discord-disabled: <aqua>Successfully <red>disabled</red> your QuickShop discord messages, now you won't receive the shop messages from Discord anymore.
-    discord-not-integrated: <red>You hadn't link your Discord yet! Please link your Discord account first!
-    feature-enabled-for-user: <aqua>You have <green>enabled</green> <gold>{0}</gold> notification.
-    feature-disabled-for-user: <aqua>You have <red>disabled</red> <gold>{0}</gold> notification.
-    link-help: <yellow>This server using <gold>{0}</gold> for Discord driver, please use <green>{0}</green> to link your Discord account.
-    save-notifaction-exception: <red>An error occurred while saving your Discord notifaction settings, please contact the server administrator.
-    feature-status-changed: <green>Successfully set the notifaction <aqua>{0}</aqua> status to <gold>{1}
+    __to_users: 就好似 Quickshop 嘅文字系統咁，Discord 嘅擴充元件都會自動偵測用家語言，再用呢個語言嚟發送 Discord 訊息，呢個功能係跟緊 QuickShop-Hikari 嘅語言系統設定。
+    __to_message_designer: '透過 GUI 去設計你嘅 Discord 訊息：https://glitchii.github.io/embedbuilder/，然後複製段 JSON 再喺翻譯檔案度貼上就搞掂喇！'
+    discord-enabled: <aqua>成功 <green>啟用咗</green> 你嘅 QuickShop discord 訊息，你而家會喺 Discord 度收到有關舖頭嘅訊息㗎喇。
+    discord-disabled: <aqua>成功 <red>停用咗</red> 你嘅 QuickShop discord 訊息，你而家唔會再喺 Discord 度收到有關舖頭嘅訊息喇。
+    discord-not-integrated: <red>你仲未連接你嘅 Discord 帳號呀！請你連咗先啦！
+    feature-enabled-for-user: <aqua>你已經<green>啟用咗</green> <gold>{0}</gold> 通知。
+    feature-disabled-for-user: <aqua>你已經<red>停用咗</red> <gold>{0}</gold> 通知。
+    link-help: <yellow>呢個 server 用緊<gold>{0}</gold> 嚟做 Discord driver，請使用 <green>{0}</green> 去連接你嘅 Discord 帳號。
+    save-notifaction-exception: <red>儲存緊你嘅 Discord 通知設定時出現 error，請聯絡 server 管理員。
+    feature-status-changed: <green>成功將個通知 <aqua>{0}</aqua> 狀態改成 <gold>{1}
     commands:
       discord:
-        description: <yellow>Managing your QuickShop Discord settings
+        description: <yellow>管理你嘅 QuickShop Discord 設定
     discord-messages:
       sold-to-your-shop: |
         {
          "embed":
            {
-             "title": ":inbox_tray: Somebody sold items to your shop",
-             "description": "The player %%purchase.name%% sold x%%purchase.amount%% %%shop.item.name%% to your shop.",
+             "title": ":inbox_tray: 有人賣咗嘢畀你間舖頭",
+             "description": "玩家 %%purchase.name%% 賣咗　%%purchase.amount%% 件　%%shop.item.name%% 畀你間舖頭。",
              "color": 52084,
              "author": {
                "name": "QuickShop-Hikari",
@@ -896,37 +899,37 @@ addon:
                "url": ""
              },
              "footer": {
-               "text": "QuickShop-Hikari Discord Notification",
+               "text": "QuickShop-Hikari Discord 通知",
                "icon_url": ""
              },
              "fields": [
                {
-                 "name": "Shop",
+                 "name": "舖頭",
                  "value": "%%shop.display-name%%",
                  "inline": false
                },
                {
-                 "name": "Purchaser",
+                 "name": "買家",
                  "value": "%%purchase.name%%",
                  "inline": true
                },
                {
-                 "name": "Item",
+                 "name": "貨品",
                  "value": "%%shop.item.name%%",
                  "inline": true
                },
                {
-                 "name": "Amount",
+                 "name": "數量",
                  "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
                  "inline": true
                },
                {
-                 "name": "Your paid",
+                 "name": "你畀咗",
                  "value": "%%purchase.balance-formatted%%",
                  "inline": true
                },
                {
-                 "name": "Taxes",
+                 "name": "稅",
                  "value": "%%purchase.taxes-formatted%%",
                  "inline": true
                }
@@ -937,8 +940,8 @@ addon:
         {
            "embed":
              {
-               "title": ":outbox_tray: Somebody bought items from shop",
-               "description": "The player %%purchase.name%% bought x%%purchase.amount%% %%shop.item.name%% from your shop.",
+               "title": ":outbox_tray: 有人喺舖頭度買咗嘢",
+               "description": "玩家 %%purchase.name%% 喺你間舖頭度買咗　%%purchase.amount%% 個　%%shop.item.name%%。",
                "color": 52084,
                "author": {
                    "name": "QuickShop-Hikari",
@@ -951,37 +954,37 @@ addon:
                    "url": ""
                },
                "footer": {
-                   "text": "QuickShop-Hikari Discord Notification",
+                   "text": "QuickShop-Hikari Discord 通知",
                    "icon_url": ""
                },
                "fields": [
                    {
-                       "name": "Shop",
+                       "name": "舖頭",
                        "value": "%%shop.display-name%%",
                        "inline": false
                    },
                    {
-                       "name": "Purchaser",
+                       "name": "買家",
                        "value": "%%purchase.name%%",
                        "inline": true
                    },
                    {
-                       "name": "Item",
+                       "name": "貨品",
                        "value": "%%shop.item.name%%",
                        "inline": true
                    },
                    {
-                       "name": "Amount",
+                       "name": "數量",
                        "value": "%%purchase.amount%%(x%%shop.stacking-amount%%)",
                        "inline": true
                    },
                    {
-                       "name": "Your earn",
+                       "name": "你賺咗",
                        "value": "%%purchase.balance-formatted%%",
                        "inline": true
                    },
                    {
-                       "name": "Taxes",
+                       "name": "稅",
                        "value": "%%purchase.taxes-formatted%%",
                        "inline": true
                    }
@@ -992,8 +995,8 @@ addon:
         {
         "embed":
           {
-              "title": ":dollar: Somebody purchased in a shop",
-              "description": "The player %%purchase.name%% purchase x%%purchase.amount%% %%shop.item.name%% from the shop.",
+              "title": ":dollar: 有人喺舖頭度買咗嘢",
+              "description": "玩家 %%purchase.name%% 喺舖頭度買咗 %%purchase.amount%% 個 %%shop.item.name%%。",
               "color": 6061450,
               "author": {
                   "name": "QuickShop-Hikari",
@@ -1006,37 +1009,37 @@ addon:
                   "url": ""
               },
               "footer": {
-                  "text": "QuickShop-Hikari Discord Notification",
+                  "text": "QuickShop-Hikari Discord 通知",
                   "icon_url": ""
               },
               "fields": [
                   {
-                      "name": "Shop",
+                      "name": "舖頭",
                       "value": "%%shop.display-name%%",
                       "inline": false
                   },
                   {
-                      "name": "Purchaser",
+                      "name": "買家",
                       "value": "%%purchase.name%%",
                       "inline": true
                   },
                   {
-                      "name": "Item",
+                      "name": "貨品",
                       "value": "%%shop.item.name%%",
                       "inline": true
                   },
                   {
-                      "name": "Amount",
+                      "name": "數量",
                       "value": "%%purchase.amount%% (x%%shop.stacking-amount%%)",
                       "inline": true
                   },
                   {
-                      "name": "Balance",
+                      "name": "餘額",
                       "value": "%%purchase.balance-formatted%%",
                       "inline": true
                   },
                   {
-                      "name": "Taxes",
+                      "name": "稅",
                       "value": "%%purchase.taxes-formatted%%",
                       "inline": true
                   }
@@ -1047,8 +1050,8 @@ addon:
         {
         "embed":
           {
-              "title": ":mailbox_with_mail: Your shop has run out of space",
-              "description": "Your shop inventory is full of items!\\nYou need empty your shop container to free the space then you can continue to accept new items.",
+              "title": ":mailbox_with_mail: 你間舖頭無位喇",
+              "description": "你間舖頭嘅庫存滿咗喇！\\n你要清空你個店舖容器先有位俾你繼續接受新貨品。",
               "color": 16065893,
               "author": {
                   "name": "QuickShop-Hikari",
@@ -1061,12 +1064,12 @@ addon:
                   "url": ""
               },
               "footer": {
-                  "text": "QuickShop-Hikari Discord Notification",
+                  "text": "QuickShop-Hikari Discord 通知",
                   "icon_url": ""
               },
               "fields": [
                   {
-                      "name": "Shop",
+                      "name": "舖頭",
                       "value": "%%shop.display-name%%",
                       "inline": false
                   }
@@ -1077,8 +1080,8 @@ addon:
         {
             "embed":
                 {
-                    "title": ":mailbox_with_no_mail: Your shop has run out of stock",
-                    "description": "Your shop inventory is empty now!\\nYou need to refill the shop container with items to continue selling items!",
+                    "title": ":mailbox_with_no_mail: 你間舖頭無貨喇",
+                    "description": "你間舖頭無貨喇！\\n你要喺店舖容器度補返啲貨先可以繼續賣嘢呀！",
                     "color": 16065893,
                     "author": {
                         "name": "QuickShop-Hikari",
@@ -1091,12 +1094,12 @@ addon:
                         "url": ""
                     },
                     "footer": {
-                        "text": "QuickShop-Hikari Discord Notification",
+                        "text": "QuickShop-Hikari Discord 通知",
                         "icon_url": ""
                     },
                     "fields": [
                         {
-                            "name": "Shop",
+                            "name": "舖頭",
                             "value": "%%shop.display-name%%",
                             "inline": false
                         }
@@ -1106,8 +1109,8 @@ addon:
       mod-shop-created: |
         {
           "embed": {
-            "title": ":classical_building: A new shop has been created",
-            "description": "Player created a new shop on your server!",
+            "title": ":classical_building: 有新嘅舖頭起咗",
+            "description": "有位玩家喺你嘅 server 上起咗間舖頭！",
             "color": 6061450,
             "author": {
               "name": "QuickShop-Hikari",
@@ -1120,32 +1123,32 @@ addon:
               "url": ""
             },
             "footer": {
-              "text": "QuickShop-Hikari Discord Notification",
+              "text": "QuickShop-Hikari Discord 通知",
               "icon_url": ""
             },
             "fields": [
               {
-                "name": "Shop",
+                "name": "舖頭",
                 "value": "%%shop.display-name%%",
                 "inline": false
               },
               {
-                "name": "Owner",
+                "name": "老細",
                 "value": "%%shop.owner.name%%",
                 "inline": true
               },
               {
-                "name": "Item",
+                "name": "貨品",
                 "value": "%%shop.item.name%%",
                 "inline": true
               },
               {
-                "name": "Amount",
+                "name": "每組數量",
                 "value": "%%shop.stacking-amount%%",
                 "inline": true
               },
               {
-                "name": "Type",
+                "name": "類型",
                 "value": "%%shop.type%%",
                 "inline": true
               }
@@ -1155,8 +1158,8 @@ addon:
       mod-remove-shop: |
         {
             "embed": {
-                "title": ":recycle: A shop was removed from this server",
-                "description": "A shop was removed from this server.",
+                "title": ":recycle: 有間舖頭喺呢個 server 上被移除",
+                "description": "有間舖頭喺呢個 server 上被移除。",
                 "color": 6061450,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1169,17 +1172,17 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "Reason",
+                        "name": "原因",
                         "value": "%%delete.reason%%",
                         "inline": false
                     }
@@ -1189,8 +1192,8 @@ addon:
       shop-transfer-to-you: |
         {
             "embed": {
-                "title": ":placard: A shop was transfer to you",
-                "description": "A shop transfer to you from another player.",
+                "title": ":placard: 有間舖頭轉讓咗畀你",
+                "description": "有位玩家轉讓咗間舖頭畀你",
                 "color": 16172079,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1203,17 +1206,17 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "From",
+                        "name": "轉讓人",
                         "value": "%%transfer.from%%",
                         "inline": false
                     }
@@ -1223,8 +1226,8 @@ addon:
       mod-shop-transfer: |
         {
             "embed": {
-                "title": ":placard: A shop was transferred",
-                "description": "A shop transfer to a player from another player.",
+                "title": ":placard: 有間舖頭轉讓咗",
+                "description": "有位玩家轉讓咗間舖頭畀另一位玩家。",
                 "color": 6061450,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1237,22 +1240,22 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "From",
+                        "name": "轉讓人",
                         "value": "%%transfer.from%%",
                         "inline": true
                     },
                     {
-                        "name": "To",
+                        "name": "轉讓咗畀",
                         "value": "%%transfer.to%%",
                         "inline": true
                     }
@@ -1262,8 +1265,8 @@ addon:
       shop-price-changed: |
         {
             "embed": {
-                "title": ":money_with_wings: Your shop price was changed",
-                "description": "You or your shop staff changed your shop price.",
+                "title": ":money_with_wings: 你間舖頭嘅價錢改咗",
+                "description": "你或者你嘅店員改咗你舖頭嘅價錢。",
                 "color": 16172079,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1276,22 +1279,22 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "舖頭",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "From",
+                        "name": "舊價",
                         "value": "%%change-price.from%%",
                         "inline": true
                     },
                     {
-                        "name": "To",
+                        "name": "新價",
                         "value": "%%change-price.to%%",
                         "inline": true
                     }
@@ -1301,8 +1304,8 @@ addon:
       mod-shop-price-changed: |
         {
             "embed": {
-                "title": ":money_with_wings: A shop price has been changed",
-                "description": "A shop changed its price settings.",
+                "title": ":money_with_wings: 改咗舖頭價錢",
+                "description": "有間舖頭改咗價錢設定。",
                 "color": 6061450,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1315,17 +1318,17 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "店舖",
                         "value": "%%shop.display-name%%",
                         "inline": true
                     },
                     {
-                        "name": "Owner",
+                        "name": "老細",
                         "value": "%%shop.owner.name%%",
                         "inline": true
                     },
@@ -1335,12 +1338,12 @@ addon:
                         "inline": true
                     },
                     {
-                        "name": "From",
+                        "name": "舊價",
                         "value": "%%change-price.from%%",
                         "inline": true
                     },
                     {
-                        "name": "To",
+                        "name": "新價",
                         "value": "%%change-price.to%%",
                         "inline": true
                     }
@@ -1350,8 +1353,8 @@ addon:
       shop-permission-changed: |
         {
             "embed": {
-                "title": ":closed_lock_with_key: Your shop permission settings has been changed",
-                "description": "One of your shop's permission setting has been changed.",
+                "title": ":closed_lock_with_key: 你間舖頭嘅權限設定已被更改",
+                "description": "你其中一間舖頭嘅權限設定已被更改。",
                 "color": 15879747,
                 "author": {
                     "name": "QuickShop-Hikari",
@@ -1364,22 +1367,22 @@ addon:
                     "url": ""
                 },
                 "footer": {
-                    "text": "QuickShop-Hikari Discord Notification",
+                    "text": "QuickShop-Hikari Discord 通知",
                     "icon_url": ""
                 },
                 "fields": [
                     {
-                        "name": "Shop",
+                        "name": "店舖",
                         "value": "%%shop.display-name%%",
                         "inline": false
                     },
                     {
-                        "name": "Player",
+                        "name": "玩家",
                         "value": "%%change-permission.player%%",
                         "inline": true
                     },
                     {
-                        "name": "Assign to group",
+                        "name": "分配畀組別",
                         "value": "%%change-permission.to-group%%",
                         "inline": true
                     },
@@ -1389,7 +1392,7 @@ addon:
                         "inline": true
                     },
                     {
-                        "name": "Permission granted (Inherit from group)",
+                        "name": "畀咗嘅權限（喺組別度繼承）",
                         "value": "```\\n%%change-permission.perms-list%%\\n```",
                         "inline": false
                     }
@@ -1397,509 +1400,505 @@ addon:
             }
         }
     field:
-      player: Player
-      item: Item
-      amount: Amount
-      balance: Balance
-      balance-after-tax: Balance (after tax)
-      account: Your account balance
-      taxes: Taxes
-      cost: Cost
+      player: 玩家
+      item: 物品
+      amount: 數量
+      balance: 餘額
+      balance-after-tax: 餘額（稅後）
+      account: 你嘅帳號餘額
+      taxes: 稅
+      cost: 花費
   discount:
     commands:
       discount:
-        description: <yellow>Apply a discount code or manage your discount codes.
+        description: <yellow>套用一組優惠碼或者管理優惠碼。
     tab-complete:
       discount:
         general:
           code: \<code>
         create:
           rate: |
-            Command Hint:
-            Argument: \<rate>
-            Description: The actual percentage or money you will earn
-            Input `30%` = price * 0.3
-            Input `50` = price - 50
+            指令提示：
+            參數：\<rate>
+            描述：你會賺到嘅實際百份比或者金額
+            輸入 `30%` = 價錢 * 0.3
+            輸入 `50` = 價錢 - 50
           max-usage: |
-            Command Hint:
-            Argument: [max-usage]
-            Description: The times that code can be used
-            `-1` for unlimited.
+            指令提示：
+            參數：[max-usage]
+            描述：優惠碼可使用嘅次數
+            `-1` 為無限制。
           threshold: |
-            Command Hint:
-            Argument: [threshold]
-            Description: The minimum price that code can be applied
-            `-1` for unlimited
+            指令提示：
+            參數：[threshold]
+            描述：優惠碼嘅最低價格門檻
+            `-1` 為無限制
           expired: |
-            Command Hint
-            Argument: [expired]
-            Description: The code expired time.
-            `-1` for unlimited duration.
-            Accept both Zulu time and UNIX timestamp in seconds.
-            Zulu Example: 2022-12-17T10:31:37Z
-            UNIX Example: 1671273097
-    discount-code-already-exists: <red>Sorry, the name of your discount code already in use.
-    invalid-discount-code-regex: '<red>The discount code must matches the regex: <yellow>{0}'
-    invalid-discount-code: <red>This discount code are invalid.
-    discount-code-added: <green>Your discount code <yellow>{0}</yellow> has been added into shop <aqua>{1}
-    discount-code-removed: <green>Your discount code <yellow>{0}</yellow> has been removed from shop <aqua>{1}
-    invalid-code-type: <red>The code type <yellow>{0}</yellow> are invalid.
-    invalid-usage-restriction: <red>The usage restriction <yellow>{0}</yellow> are invalid.
-    invalid-threshold-restriction: <red>The threshold restriction <yellow>{0}</yellow> are invalid.
-    invalid-effect-scope: <red>The scope <yellow>{0}</yellow> are invalid.
-    invalid-expire-time: <red>You can't specify a time in the past.
-    invalid-discount-rate: <red>The discount rate <yellow>{0}</yellow> are invalid, it can be a fixed number or percentage.
-    discount-code-expired: <red>Ouch! Your discount code <yellow>{0}</yellow> has been expired!
-    discount-code-installed: <green>You have installed discount code <gold>{0}</gold>, the discount code will be automatically applied to the available purchase in all the following purchases during this session. To uninstall discount code, execute <aqua>/quickshop discount uninstall {0}</aqua>.
-    discount-code-uninstalled: <green>You have uninstalled your discount code.
-    discount-code-query-nothing: <red>You hadn't install a discount code yet!
-    discount-code-query: '<green>You are using discount code: <yellow>{0}</yellow>.'
-    discount-code-applicable: '<#bcef26>Your discount code <bold><yellow>{0}</yellow></bold> are <bold>applicable</bold> in this shop!'
-    discount-code-applicable-with-threshold: '<#bcef26>Your discount code <bold><yellow>{0}</yellow></bold> are <bold>applicable</bold> in this shop, but only your purchase cost over <yellow>{1}</yellow> in single transaction.'
-    discount-code-not-applicable: <red>Your discount code <bold><yellow>{0}</yellow></bold> are <bold>not applicable</bold> in this shop!
-    discount-code-reach-the-limit: <red>You have reach the usage limit of discount code <bold><yellow>{0}</yellow></bold>, discount are not applied.
-    discount-code-no-permission: <red>You didn't have permission to use any discount code in this shop!
-    discount-code-has-been-expired: <red>Your discount has been expired!
-    discount-code-config-shop-added: <green>Successfully to add this shop into your discount code allow list.
-    discount-code-config-shop-add-failure: <red>This shop already in your discount code allow list.
-    discount-code-config-shop-removed: <green>Successfully to remove this shop from your discount code allow list.
-    discount-code-config-shop-remove-failure: <red>This shop not exists in your discount code allow list.
-    discount-code-config-expire: <green>Successfully changed your code expire time.
-    discount-code-config-applied: <green>Config the discount code successfully!
+            指令提示：
+            參數：[expired]
+            描述：優惠碼嘅到期時間
+            `-1` 為無限時。
+            接受 Zulu 時間或者 UNIX 時間戳（秒）。
+            Zulu 例子：2022-12-17T10:31:37Z
+            UNIX 例子：1671273097
+    discount-code-already-exists: <red>唔好意思，你呢組優惠碼嘅名已經存在。
+    invalid-discount-code-regex: '<red>優惠碼必須符合呢個 regular expression：<yellow>{0}'
+    invalid-discount-code: <red>呢組優惠碼無效。
+    discount-code-added: <green>你嘅優惠碼 <yellow>{0}</yellow> 已經加咗入舖頭 <aqua>{1} 度
+    discount-code-removed: <green>你嘅優惠碼 <yellow>{0}</yellow> 已經喺間舖頭 <aqua>{1} 度移除咗
+    invalid-code-type: <red>優惠碼類型 <yellow>{0}</yellow> 無效。
+    invalid-usage-restriction: <red>優惠碼使用次數限制 <yellow>{0}</yellow> 無效。
+    invalid-threshold-restriction: <red>優惠碼門檻限制 <yellow>{0}</yellow> 無效。
+    invalid-effect-scope: <red>範圍 <yellow>{0}</yellow> 無效。
+    invalid-expire-time: <red>只接受今日或者未來嘅日子。
+    invalid-discount-rate: <red>折扣率 <yellow>{0}</yellow> 無效，只接受常數或者百份比。
+    discount-code-expired: <red>哎呀！你組優惠碼 <yellow>{0}</yellow> 已經過咗期喇！
+    discount-code-installed: <green>你已經裝咗優惠碼 <gold>{0}</gold>，呢組優惠碼會自動套用喺呢個 session 裡面嘅所有可以用嘅交易。要解除安裝嘅話，請行 <aqua>/quickshop discount uninstall {0}</aqua>。
+    discount-code-uninstalled: <green>你已經解除安裝咗你組優惠碼。
+    discount-code-query-nothing: <red>你仲未裝任何優惠碼喎！
+    discount-code-query: '<green>你用緊優惠碼：<yellow>{0}</yellow>。'
+    discount-code-applicable: '<#bcef26>你組優惠碼 <bold><yellow>{0}</yellow></bold><bold>適用於</bold>呢間舖頭！'
+    discount-code-applicable-with-threshold: '<#bcef26>你組優惠碼 <bold><yellow>{0}</yellow></bold><bold>適用於</bold>呢間舖頭，但前提係你單筆消費要買夠 <yellow>{1}</yellow>。'
+    discount-code-not-applicable: <red>你組優惠碼 <bold><yellow>{0}</yellow></bold><bold>唔適用於</bold>呢間舖頭！
+    discount-code-reach-the-limit: <red>你組優惠碼 <bold><yellow>{0}</yellow></bold> 嘅使用次數已經達到上限，因此唔會再有折扣。
+    discount-code-no-permission: <red>你無喺呢間舖頭使用任何優惠碼嘅權限！
+    discount-code-has-been-expired: <red>你組優惠碼已經過咗期喇！
+    discount-code-config-shop-added: <green>成功加咗呢間舖頭落你嘅優惠碼白名單度。
+    discount-code-config-shop-add-failure: <red>呢間舖頭已經喺你嘅優惠碼適用名單上。
+    discount-code-config-shop-removed: <green>成功喺你嘅優惠碼適用名單度移除咗呢間舖頭。
+    discount-code-config-shop-remove-failure: <red>呢間舖頭無出現喺你嘅優惠碼適用名單上。
+    discount-code-config-expire: <green>成功改好你嘅優惠碼到期日。
+    discount-code-config-applied: <green>成功設定好優惠碼！
     discount-code-created-successfully: |
-      <green>Your discount code <yellow>{0}</yellow> has been successfully created!
-      <gold>Scope: <aqua>{1}</aqua></gold>.
-      <gold>Share with others: <#bcef26>{2}</#bcef26></gold>.
-      <yellow>For <gray>Specific Shops</gray> scope only: To add shops to your discount code allow list, please looking an quickshop and execute <aqua>{3}</aqua> command.
-      You can use <aqua>/quickshop discount config {0}</aqua> to edit your discount code anytime.
-    discount-code-under-threshold: <red>The discount not applied to your purchase because the total value under the discount code threshold <yellow>{0}</yellow>.
+      <green>已經成功建立咗優惠碼 <yellow>{0}</yellow>！<gold>範圍：<aqua>{1}</aqua></gold>。<gold>分享畀其他人：<#bcef26>{2}</#bcef26></gold>。
+      <yellow>只適用於<gray>指定舖頭</gray>嘅範圍：想加舖頭落優惠碼白名單度嘅話，請望住一間 quickshop 再行 <aqua>{3}</aqua> 指令。你可以用 <aqua>/quickshop discount config {0}</aqua> 隨時編輯你組優惠碼。
+    discount-code-under-threshold: <red>組優惠碼唔適用於你呢張單，因為總數未過到優惠碼門檻 <yellow>{0}</yellow>。
     percentage-off: '<bold><#bcef26>-{0}%'
     fixed-off: '<bold><#bcef26>-{0}'
-    discount-code-list: '<gold>Listing your discount codes:'
-    discount-code-applied-in-purchase: '<#bcef26>Your discount code <yellow>{0}</yellow> has been applied to this purchase and you saved <gold>{1}</gold>!'
+    discount-code-list: '<gold>列出你嘅優惠碼：'
+    discount-code-applied-in-purchase: '<#bcef26>已經喺呢張單度套用咗你個優惠碼 <yellow>{0}</yellow>，你慳咗 <gold>{1}</gold>喇！'
     scope:
       this-shop: '{0}'
-      your-shops-owned: all your shops (owned)
-      your-shops-managed: all your shops (managed)
-      server: whole server
+      your-shops-owned: 你所有嘅舖頭（擁有）
+      your-shops-managed: 你所有嘅舖頭（管理）
+      server: 成個 server
     code-type:
-      SERVER_ALL_SHOPS: All shops on this server
-      PLAYER_ALL_SHOPS: All shops that created by code owner
-      SPECIFIC_SHOPS: Specific shops
+      SERVER_ALL_SHOPS: 喺呢個 server 度嘅所有舖頭
+      PLAYER_ALL_SHOPS: 所有由優惠碼持有人所起嘅舖頭
+      SPECIFIC_SHOPS: 指定店舖
     discount-code-details: |-
-      <gold>Code: <yellow>{0}</yellow>
-      Creator: <yellow>{1}</yellow>
-      Applied to: <yellow>{2}</yellow>
-      Remaining usage: <yellow>{3}</yellow>
-      Expired on: <yellow>{4}</yellow>
-      Threshold: <yellow>{5}</yellow>
-      Discount: <yellow>{6}</yellow><br>
+      <gold>優惠碼：<yellow>{0}</yellow>
+      建立人：<yellow>{1}</yellow>
+      適用於：<yellow>{2}</yellow>
+      淨低嘅使用次數：<yellow>{3}</yellow>
+      到期日：<yellow>{4}</yellow>
+      優惠門檻：<yellow>{5}</yellow>
+      折扣：<yellow>{6}</yellow><br>
   list:
     commands:
-      list: <yellow>Listing all shops owned by your or specific player
-    table-prefix: '<yellow><green>{0}</green>''s shops <gray>(Total {1})</gray>: '
-    table-prefix-pageable: '<yellow><green>{0}</green>''s shops <gray>(Page {1}/{2})</gray>: '
-    entry: "<yellow><hover:show_text:'<yellow>{1}</yellow><br><gray>{2} {3},{4},{5}</gray><br><aqua>Price <yellow>{6}</yellow> - <light_purple>x{7}</light_purple> <yellow>{8}</yellow><br><green>{9}<br><green>{10}'>{0}.<aqua>{1}</hover>"
+      list: <yellow>列出緊你或指定玩家擁有嘅所有店舖
+    table-prefix: '<yellow><green>{0}</green> 嘅舖頭 <gray>（共 {1} 間）</gray>： '
+    table-prefix-pageable: '<yellow><green>{0}</green> 嘅舖頭 <gray>（第 {1}/{2} 頁）</gray>： '
+    entry: "<yellow><hover:show_text:'<yellow>{1}</yellow><br><gray>{2} {3},{4},{5}</gray><br><aqua>價錢 <yellow>{6}</yellow> - <light_purple>x{7}</light_purple> <yellow>{8}</yellow><br><green>{9}<br><green>{10}'>{0}.<aqua>{1}</hover>"
   shopitemonly:
-    message: <red>You can't put non-shop items into shop container, all non-shop items will dropped at your location.
+    message: <red>你唔可以放非交易物品落店舖容器度，所有非交易物品會跌落喺你腳邊。
   limited:
     commands:
-      limit: <yellow>Set a limit that restrict the purchase that player can make in period
+      limit: <yellow>設定玩家喺一個時段內嘅購買限制
     titles:
-      title: <green>Purchase Success
-      subtitle: <aqua>You can also purchase <gold>{0}</gold> more in this shop
-    reach-the-limit: <red>You have reached the limit in this shop. You can also purchase <green>{0}</green> items, but you trying purchase <yellow>{1}</yellow> items.
-    success-reset: <green>Reset the restriction of this shop successfully
-    success-remove: <green>Successfully remove the all restriction of this shop
-    success-setup: <green>Restriction settings for this shop were saved successfully
-    trade-limit-reached-cancel-reason: <red>Reached the restriction of this shop
-    remains-limits: '<gold>Your remaining purchase quota in this shop: <yellow>{0}'
-    remains-limits-before-reset-period-note: '<gold>This shop will reset their purchase quota every: <yellow>{0}'
+      title: <green>購買成功
+      subtitle: <aqua>你可以喺呢間舖頭度買多 <gold>{0}</gold> 件
+    reach-the-limit: <red>你嘅購買數量已經達到呢間舖頭嘅上限。你仲可以買 <green>{0}</green> 件貨品，不過你嘗試緊買 <yellow>{1}</yellow> 件貨品。
+    success-reset: <green>成功重設咗呢間舖頭嘅限制
+    success-remove: <green>成功解除晒呢間舖頭嘅所有限制
+    success-setup: <green>成功儲存咗呢間舖頭嘅購買限制設定
+    trade-limit-reached-cancel-reason: <red>達到咗呢間舖頭嘅上限
+    remains-limits: '<gold>你喺呢間舖頭嘅購買限額仲有：<yellow>{0} 次'
+    remains-limits-before-reset-period-note: '<gold>呢間舖頭會喺每 <yellow>{0} 重設佢哋嘅購買限額'
   dynmap:
-    markerset-title: QuickShop-Hikari Shops
-    marker-name: '{0} @ {2} @ {3} for x{4} @ {5}'
+    markerset-title: QuickShop-Hikari 店舖
+    marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
-      Name: {0}
-      Owner: {1}
-      Item: {2}
-      Price: {3} for x{4} item(s)
-      Type: {5}
-      Unlimited: {6}
-      Location: {7}
+      名： {0}
+      老細：{1}
+      物品：{2}
+      價錢：{3}（x{4} 件物品）
+      類型：{5}
+      無限制：{6}
+      座標：{7}
   bluemap:
-    markerset-title: QuickShop-Hikari Shops
-    marker-name: '{0} @ {2} @ {3} for x{4} @ {5}'
+    markerset-title: QuickShop-Hikari 店舖
+    marker-name: '{0} @ {2} @ {3} x{4} @ {5}'
     marker-description: |
-      Name: {0}
-      Owner: {1}
-      Item: {2}
-      Price: {3} for x{4} item(s)
-      Type: {5}
-      Unlimited: {6}
-      Location: {7}
+      名： {0}
+      老細：{1}
+      物品：{2}
+      價錢：{3}（x{4} 件物品）
+      類型：{5}
+      無限制：{6}
+      座標：{7}
   chestprotect:
-    protection-exists: <red>This region already protected by ChestProtect and you don't have permission to create shops at here.
-    shops-exsts: <red>The region that you want to protect contains other player's shops and you don't have permission to access them.
+    protection-exists: <red>呢個區域已經受 ChestProtect 保護，所以你唔可以喺度起舖頭。
+    shops-exsts: <red>你想保護嘅呢個區域裡面有其他玩家嘅舖頭，而你無權去訪問佢哋。
   displaycontrol:
     toggle: |-
-      <green>Successfully toggle your QuickShop display showcasing to <aqua>{0}</aqua>.
-      <yellow>You may need re-join to take effect.
-    toggle-exception: <red>Failed to toggle your display showcase settings due an internal error, please contact server administrator.
+      <green>成功切換你間 QuickShop 嘅懸浮物顯示為 <aqua>{0}</aqua>。<yellow>你可能要重新加入嚟令佢生效。
+    toggle-exception: <red>切換你間 QuickShop 嘅懸浮物顯示時出現error 而導致失敗，請聯絡 server 管理員。
     command:
-      displaycontrol: <yellow>Toggle your QuickShop display showcasing
+      displaycontrol: <yellow>切換你間 QuickShop 嘅懸浮物顯示
   reremake-migrator:
     commands:
-      migratefromreremake: Migrate QuickShop-Reremake's data to QuickShop-Hikari
-    server-not-empty: "<red>No players are allowed to be online on the server during the conversion progress, please enable server whitelist or maintenance mode."
-    starting-convert-progress: "<gold>Starting the convert progress, <red>DO NOT SHUTDOWN YOUR SERVER!</red>"
-    executing: "<gold>Executing migrate component <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-    completed: "<green>Done! Migrate completed, please restart your server and remove QuickShop-Reremake from plugins directory."
-    join_blocking_converting: "<red>[QuickShop-Hikari Migrator] This server is performing a data conversion and you cannot join the server at this time, try again later!"
-    join_blocking_finished: "<red>[QuickShop-Hikari Migrator] This server has just completed a data conversion and is waiting for a reboot to apply the changes, try again later!"
-    failed: "<red>Migration progress exited with error, please check the server console."
+      migratefromreremake: 遷移 QuickShop-Reremake 嘅資料到 QuickShop-Hikari
+    server-not-empty: "<red>轉換緊嘅時候唔允許有任何玩家喺 server 度上線，請啟用 server 白名單或者維護模式。"
+    starting-convert-progress: "<gold>開始緊轉換進度，<red>唔好熄你個 SERVER！</red>"
+    executing: "<gold>行緊遷移組件 <aqua>{0}</aqua><dark_gray>（{1}/{2}）</dark_gray>……"
+    completed: "<green>搞掂！遷移完成，請重開你個 server，再喺插件資料夾度移除 QuickShop-Reremake。"
+    join_blocking_converting: "<red>[QuickShop-Hikari 遷移器] 呢個 server 做緊資料轉換，你而家唔入得 server 住，再試多次吖！"
+    join_blocking_finished: "<red>[QuickShop-Hikari 遷移器] 呢個 server 啱啱搞掂咗資料轉換，而家等緊重開嚟令改動生效，再試多次吖！"
+    failed: "<red>遷移進度出現 error，請檢查 server console。"
     modules:
       config:
-        copy-values: "<yellow>Copying values (total {0} entries)..."
-        copying-value: "<gray> - Copying <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        migrate-price-restriction: "<yellow>Migrating price-restriction related settings..."
-        migrate-price-restriction-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        copy-values: "<yellow>複製緊內容（共 {0} 個項目）……"
+        copying-value: "<gray> - 複製緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
+        migrate-price-restriction: "<yellow>遷移緊同價錢限制相關嘅設定……"
+        migrate-price-restriction-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
       shop:
-        start-migrate: "<yellow>Migrating shops (total {0} entries)..."
-        migrate-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        unloading-reremake: "<gold>Unloading Reremake to avoid data overwrite..."
-        register-entry: "<gray> - Registering <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        save-entry: "<gray> - Saving <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        saving-shops: "<yellow>Saving <gold>{0}</gold> shops, this may need a while™ (the time based on shops amounts)..."
-        conflict: "<gray> - CONFLICT > Detects a conflict between a Reremake store and an existing Hikari store location, taking a predefined behavior: <dark_gray>{0}</dark_gray>"
+        start-migrate: "<yellow>遷移緊店舖（共 {0} 個項目）……"
+        migrate-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
+        unloading-reremake: "<gold>為咗避免冚咗啲資料，卸載緊Reremake……"
+        register-entry: "<gray> - 登記緊 <aqua>{0}</aqua> <dark_gray>（{1}/{2}）</dark_gray>……"
+        save-entry: "<gray> - 儲存緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
+        saving-shops: "<yellow>儲存緊<gold>{0}</gold> 間舖頭，可能要等一陣™（等候時間視乎舖頭數量而定）……"
+        conflict: "<gray> - CONFLICT > 偵測到一個 Reremake 舖頭同一個已存在嘅 Hikari 舖位有衝突，採用緊預設行為：<dark_gray>{0}</dark_gray>"
       translation:
-        start-migrate: "<yellow>Migrating translation files...</yellow>"
-        copy-values: "<yellow>Copying values in locale <gold>{0}</gold> (total {1} entries)..."
-        migrate-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
-        copying-value: "<gray> - Copying <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        start-migrate: "<yellow>遷移緊翻譯檔案……</yellow>"
+        copy-values: "<yellow>複製緊 <gold>{0}</gold> 語言嘅內容（共 {1} 個項目）……"
+        migrate-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
+        copying-value: "<gray> - 複製緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
       shop-logs:
-        start-migrate: "<yellow>Migrating shop logs (details in console), please wait...</yellow>"
-        extract-history-files: "<gray>Please wait for us to unzip and append the history logs..."
-        filter-history-files: "<gray>Please wait for us to filter the history log..."
-        filtered-history-files: "<gray>Filtered {0} lines out of queue."
-        import-entry: "<gray> - Migrating <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>..."
+        start-migrate: "<yellow>請等等，遷移緊店舖紀錄（詳情請睇 console）……</yellow>"
+        extract-history-files: "<gray>請等候我哋解壓縮同埋加歷史紀錄……"
+        filter-history-files: "<gray>請等候我哋篩選啲歷史紀錄……"
+        filtered-history-files: "<gray>喺條 queue 度篩走咗 {0} 行。"
+        import-entry: "<gray> - 遷移緊 <aqua>{0}</aqua> <dark_gray>({1}/{2})</dark_gray>……"
 compat:
   advancedchests:
-    created: <green>You're successfully created a shop on AdvancedChests container!
-    permission-denied: <red>Sorry! You don't have the permission to create a shop on a AdvancedChests container!
+    created: <green>你已經成功喺 AdvancedChests 容器度起間舖頭喇！
+    permission-denied: <red>唔好意思，你無喺 AdvancedChests 容器度起間舖頭嘅權限！
 suite:
   dynmap:
     title: '{0} - {1} - {2}'
     description: |-
-      Item: {0}
-      Owner: {1}
-      Type: {2} {3}
-      Price: {4}
-      Location: {5} {6}, {7}, {8}
-      Space: {9}
-      Stock: {10}
+      物品：{0}
+      老細：{1}
+      類型：{2} {3}
+      價錢：{4}
+      座標：{5} {6}, {7}, {8}
+      空間：{9}
+      庫存：{10}
   limited:
-    command-description: <yellow>Set a limit that restrict the purchase that player can make in period.
-    reach-the-quota-limit: <red>You have reach the purchase limit in this shop ({0}/{1}).
-    quota-reset-countdown: <yellow>The quota in this shop will reset in {0}.
-    quota-reset-player-successfully: <green>The quota for player {0} in this shop has been reset successfully.
-    quota-reset-everybody-successfully: <green>The quota for everyone in this shop has been reset successfully.
-    quota-setup: <green>The purchase restriction now apply to this shop!
-    quota-remove: <green>The purchase restriction now removed from this shop!
+    command-description: <yellow>設定玩家喺一個時段內嘅購買限制。
+    reach-the-quota-limit: <red>你嘅購買數量已經達到上限（{0}/{1}）。
+    quota-reset-countdown: <yellow>呢間舖頭嘅購買限制會喺 {0} 後重設。
+    quota-reset-player-successfully: <green>成功重設咗玩家 {0} 喺呢間舖頭嘅購買限制。
+    quota-reset-everybody-successfully: <green>成功重設咗每個顧客喺呢間舖頭嘅購買限制。
+    quota-setup: <green>目前已經套用咗購買限制落呢間舖頭喇！
+    quota-remove: <green>目前已經解除咗呢間舖頭嘅購買限制喇！
     subtitles:
-      title: <green>Purchase Success
-      subtitle: <aqua>You can purchase <yellow>{0}</yellow> more in this shop
+      title: <green>購買成功
+      subtitle: <aqua>你可以喺呢間舖頭度買多 <yellow>{0}</yellow> 件
   list:
-    command-description: <yellow>List all shops owned by yourself or another player.
-    table-prefix: <yellow>You owned total <aqua>{0}</aqua> shops on this server.
+    command-description: <yellow>列出你或另一位玩家擁有嘅所有店舖。
+    table-prefix: <yellow>你喺呢個 server 度總共擁有 <aqua>{0}</aqua> 間舖頭。
     entry-syntax: <aqua>- <yellow>{0}
-    entry-syntax-fallback-name: '<yellow>Item:{0} X:{1}, Y:{2}, Z:{3}, World: {4}'
+    entry-syntax-fallback-name: '<yellow>物品：{0} X:{1} Y:{2} Z:{3}，世界：{4}'
     hover-text: |-
       <yellow>{0}
       <gray>{1} {2}, {3}, {4}
       <aqua>{5} - <yellow>{6}
-      {7} items each stack.
+      {7} 件物品一組。
   shopitemonly:
-    message: <red>You can't put non-shop items into shop container, all non-shop items will dropped at your location.
+    message: <red>你唔可以放非交易物品落店舖容器度，所有非交易物品會跌落喺你腳邊。
 compatibility:
   elitemobs:
-    soulbound-disallowed: You can't trade item which have EliteMobs Soulbound enchantment.
-internet-paste-forbidden-privacy-reason: "<red>Failed! According your privacy setting, QuickShop-Hikari are not allowed upload your paste to Internet, turn on DIAGNOSTIC permission in privacy setting in config.yml or use <aqua>/quickshop paste --file</aqua> instead."
-no-sign-type-given: "<red>You need give a sign material, the sign materials that available on this server: {0}"
-sign-type-invalid: "<red>The type <yellow>{0}</yellow> not a valid sign material."
-delete-controlpanel-button-confirm: "<red>Do you really want remove this shop? Click the <bold>[Remove Shop]</bold> button again in {0} seconds to confirm."
-cannot-suggest-price: "<red>Sorry, For the time being, no more people are trading the same item as you and there is not enough data to generate a suggested price."
-price-suggest: "<green>Based on data from <aqua>{0}</aqua> stores, the highest priced store is priced at <light_purple>{1}</light_purple>, the lowest priced store is priced at <light_purple>{2}</light_purple>, the average price is <light_purple>{3}</light_purple>, and the median price is <light_purple>{4}</light_purple>. <newline><yellow>It's recommended that you set your price around <gold>{5}</gold>.</yellow>"
-price-suggest-multi: "<green>Suggestion for {0} type.</green>{1}"
-suggest-wait: "<green>Please wait... Calculating recommend price."
+    soulbound-disallowed: 你唔可以交易有 EliteMobs 靈魂綁定附魔嘅物品。
+internet-paste-forbidden-privacy-reason: "<red>上載失敗！根據你嘅私隱設定，QuickShop-Hikari 唔可以上載你嘅 paste 上網，喺 config.yml 裡面嘅私隱設定開著 DIAGNOSTIC 權限，或者改用<aqua>/quickshop paste --file</aqua>。"
+no-sign-type-given: "<red>你要提供告示牌材質，喺呢個 server 上可用嘅材質為：{0}"
+sign-type-invalid: "<red><yellow>{0}</yellow> 係無效嘅告示牌材質。"
+delete-controlpanel-button-confirm: "<red>你真係想移除呢間舖頭？喺 {0} 秒後再撳多次個<bold>[移除舖頭]</bold>掣嚟確認。"
+cannot-suggest-price: "<red>唔好意思，暫時無更多人賣緊同一樣嘢，所以唔夠資料去產生建議零售價。"
+price-suggest: "<green>根據店舖 <aqua>{0}</aqua> 嘅資訊，賣得最貴嘅價錢為 <light_purple>{1}</light_purple>，賣得最平嘅價錢為 <light_purple>{2}</light_purple>，平均價係 <light_purple>{3}</light_purple>，而中位數就係 <light_purple>{4}</light_purple>。<newline><yellow>建議你開價 <gold>{5}</gold>左右。</yellow>"
+price-suggest-multi: "<green> {0} 嘅建議零售價</green> {1}"
+suggest-wait: "<green>請等等，計緊建議零售價。"
 gui:
   trade:
-    title: "<dark_aqua>Shop</dark_aqua>"
+    title: "<dark_aqua>店舖</dark_aqua>"
     info-stock:
-      display: "<yellow>Stock Information</yellow>"
+      display: "<yellow>存貨資訊</yellow>"
       lore:
-        - "<gray>Available: <white>{0}</white></gray>"
+        - "<gray>現貨：<white>{0}</white></gray>"
     info-price:
-      display: "<gold>Price Information</gold>"
+      display: "<gold>價錢資訊</gold>"
       lore:
-        - "<gray>Price: <white>{0}</white></gray>"
-        - "<gray>Per: <white>{1} item(s)</white></gray>"
+        - "<gray>價錢：<white>{0}</white></gray>"
+        - "<gray>每：<white>{1} 件物品</white></gray>"
     info-seller:
-      display: "<aqua>Seller Information</aqua>"
+      display: "<aqua>賣家資訊</aqua>"
       lore:
-        - "<gray>Owner: <white>{0}</white></gray>"
+        - "<gray>老細：<white>{0}</white></gray>"
     custom-amount:
-      display: "<bold><blue>Custom Order</blue></bold>"
+      display: "<bold><blue>自訂訂單</blue></bold>"
     quantity-button:
-      display-buy: "<green>Buy x{0}</green>"
-      display-sell: "<gold>Sell x{0}</gold>"
+      display-buy: "<green>買 x{0} 件</green>"
+      display-sell: "<gold>賣 x{0} 件</gold>"
       lore:
         - "<yellow>{0}</yellow>"
   keeper:
-    title: "<dark_aqua>Shop Management</dark_aqua>"
+    title: "<dark_aqua>店舖管理</dark_aqua>"
     change-price:
-      display: "<bold><green>Change Price</green></bold>"
+      display: "<bold><green>更改價錢</green></bold>"
       lore:
-        - "<gray>Current price: <white>{0}</white></gray>"
+        - "<gray>目前價錢：<white>{0}</white></gray>"
         - ""
-        - "<yellow>Click to change price</yellow>"
+        - "<yellow>撳呢度改價錢</yellow>"
     display-toggle:
-      display: "<bold><green>Toggle Preview</green></bold>"
+      display: "<bold><green>切換預覽狀態</green></bold>"
       lore:
-        - "<gray>Toggle item preview in shops</gray>"
-        - "<gray>Status: <white>{0}</white>. Click to toggle.</gray>"
+        - "<gray>切換舖頭嘅物品預覽狀態</gray>"
+        - "<gray>狀態：<white>{0}</white>。撳呢度切換。</gray>"
     freeze-toggle:
-      display: "<bold><green>Toggle Freeze</green></bold>"
+      display: "<bold><green>切換凍結狀態</green></bold>"
       lore:
-        - "<gray>Currently <white>{0}</white></gray>"
-        - "<gray>Click to <white>{1}</white></gray>"
+        - "<gray>目前為<white>{0}</white></gray>"
+        - "<gray>撳呢度<white>{1}</white></gray>"
     mode-toggle:
-      display: "<bold><green>Change Mode</green></bold>"
+      display: "<bold><green>更改模式</green></bold>"
       lore:
-        - "<gray>Current: <white>{0}</white></gray>"
-        - "<gray>Click to change to: <white>{1}</white></gray>"
+        - "<gray>目前：<white>{0}</white></gray>"
+        - "<gray>撳呢度更改為：<white>{1}</white></gray>"
     inventory:
-      display: "<bold><green>View Inventory</green></bold>"
+      display: "<bold><green>檢視庫存</green></bold>"
       lore:
-        - "<gray>Click to view your</gray>"
-        - "<gray>shop's chest inventory.</gray>"
+        - "<gray>撳呢度檢視你嘅</gray>"
+        - "<gray>店舖儲物箱庫存。</gray>"
     staff:
-      display: "<bold><aqua>Shop Staff</aqua></bold>"
+      display: "<bold><aqua>店員</aqua></bold>"
       lore:
-        - "<gray>Click to manage your</gray>"
-        - "<gray>shop's staff members.</gray>"
+        - "<gray>撳呢度管理你啲</gray>"
+        - "<gray>店舖嘅店員。</gray>"
     history:
-      display: "<bold><light_purple>Transaction History</light_purple></bold>"
+      display: "<bold><light_purple>交易紀錄</light_purple></bold>"
       lore:
-        - "<gray>Click to view your</gray>"
-        - "<gray>shop's transaction history.</gray>"
+        - "<gray>撳呢度檢視你啲</gray>"
+        - "<gray>店舖嘅交易紀錄。</gray>"
     remove:
-      display: "<bold><red>Delete Shop</red></bold>"
+      display: "<bold><red>刪除店舖</red></bold>"
       lore:
-        - "<gray>Click to delete your shop.</gray>"
-        - "<dark_gray>You can also break the sign/chest.</dark_gray>"
+        - "<gray>撳呢度刪除你間舖頭。</gray>"
+        - "<dark_gray>你亦可以破壞告示牌/箱。</dark_gray>"
   staff:
-    title: "<dark_aqua>Staff Management</dark_aqua>"
+    title: "<dark_aqua>店員管理</dark_aqua>"
     search:
-      display: "<yellow>Search: {0}</yellow>"
+      display: "<yellow>搜尋：{0}</yellow>"
       lore:
-        - "<gray>Left-click to search for players</gray>"
-        - "<gray>Right-click to clear search</gray>"
+        - "<gray>撳左鍵搜尋玩家</gray>"
+        - "<gray>撳右鍵清除搜尋</gray>"
     add-staff:
-      display: "<green>Add Staff Member</green>"
+      display: "<green>增加店員</green>"
       lore:
-        - "<gray>Click to add a new</gray>"
-        - "<gray>staff member to your shop.</gray>"
+        - "<gray>撳呢度增加一個新嘅</gray>"
+        - "<gray>店員到你舖頭度。</gray>"
     back:
-      display: "<white>Back to Shop</white>"
+      display: "<white>返回店舖</white>"
   browse:
-    title: "<dark_aqua>Market Browser</dark_aqua>"
+    title: "<dark_aqua>市集瀏覽器</dark_aqua>"
     shop-list:
-      buying-label: "<#FFA500>Buying</#FFA500>"
+      buying-label: "<#FFA500>收購</#FFA500>"
       selling-label: "<green>賣緊</green>"
       price-indicator:
-        average: "● Average"
+        average: "● 平均價"
         selling:
           great: "▼▼ 超級抵！"
           good: "▼ 抵過平均價"
           bad: "▲▲ 貴"
           worst: "▲ 高過平均價"
         buying:
-          great: "▲▲ Great Price!"
-          good: "▲ Above Avg"
-          bad: "▼▼ Low Offer"
-          worst: "▼▼ Below Avg"
+          great: "▲▲ 好抵喎！"
+          good: "▲ 高過平均價"
+          bad: "▼▼ 唔太抵"
+          worst: "▼▼ 低過平均價"
       display: "<yellow>{0}</yellow>"
       lore:
-        - "<gray>Owner: <white>{0}</white></gray>"
-        - "<gray>Type: {1}</gray>"
-        - "<gray>Price: {2}</gray>"
+        - "<gray>老細：<white>{0}</white></gray>"
+        - "<gray>類型：{1}</gray>"
+        - "<gray>價錢：{2}</gray>"
         - "<gray><aqua>{3}</aqua></gray>"
-        - "<gray>Location: <white>{4}</white></gray>"
+        - "<gray>座標：<white>{4}</white></gray>"
         - "<dark_gray>{5}</dark_gray>"
-      teleport: "<newline><yellow>Click to teleport</yellow>"
+      teleport: "<newline><yellow>撳呢度傳送</yellow>"
     shop-item:
       lore:
-        - "<green>Owner: </green><yellow>{0}</yellow>"
-        - "<green>Location: </green><yellow>{1}</yellow>"
-        - "<green>Type: </green><yellow>{2}</yellow>"
-        - "<green>Price: </green><yellow>{3}</yellow>"
-        - "<green>Stock: </green><yellow>{4}</yellow>"
+        - "<green>老細：</green><yellow>{0}</yellow>"
+        - "<green>座標：</green><yellow>{1}</yellow>"
+        - "<green>類型：</green><yellow>{2}</yellow>"
+        - "<green>價錢：</green><yellow>{3}</yellow>"
+        - "<green>存貨量：</green><yellow>{4}</yellow>"
     grouped-item:
       display: "<yellow>{0}</yellow>"
       lore-title:
-        - "<gray>Shops: <white>{0}</white></gray>"
+        - "<gray>店舖：<white>{0}</white></gray>"
       lore-selling:
-        - "<green>▼ Selling ({0} shops)</green>"
+        - "<green>▼ 出售（{0} 間舖頭）</green>"
         - "<gray>價錢：<white>{1} - {2}</white></gray>"
         - "<gray>平均：<yellow>{3}</yellow></gray>"
         - "<gray>中位數：<gold>{4}</gold></gray>"
         - "<gray>庫存︰<aqua>{5}</aqua></gray>"
       lore-buying:
-        - "<#FFA500>▲ Buying ({0} shops)</#FFA500>"
-        - "<gray> Price: <white>{1} - {2}</white></gray>"
-        - "<gray> Average: <yellow>{3}</yellow></gray>"
-        - "<gray> Median: <gold>{4}</gold></gray>"
+        - "<#FFA500>▲ 收購（{0} 間舖頭）</#FFA500>"
+        - "<gray>價錢：<white>{1} - {2}</white></gray>"
+        - "<gray>平均價：<yellow>{3}</yellow></gray>"
+        - "<gray>中位數：<gold>{4}</gold></gray>"
       lore-footer:
-        - "<yellow>Click to view all shops</yellow>"
+        - "<yellow>撳呢度檢視所有舖頭</yellow>"
     search:
-      display: "<yellow>Search: {0}</yellow>"
+      display: "<yellow>搜尋：{0}</yellow>"
       lore:
-        - "<gray>Left-click to search for items</gray>"
-        - "<gray>Right-click to clear search</gray>"
+        - "<gray>撳左鍵搜尋物品</gray>"
+        - "<gray>撳右鍵清除搜尋</gray>"
     search-item:
       display: "<yellow>{0}</yellow>"
       lore:
-        - "<gray>Showing: {0}</gray>"
-        - "<gray>Shops: <white>{1}</white></gray>"
-        - "<gray>Average price: <gold>{2}</gold></gray>"
+        - "<gray>顯示緊：{0}</gray>"
+        - "<gray>店舖：<white>{1}</white></gray>"
+        - "<gray>平均價：<gold>{2}</gold></gray>"
     sort:
-      display: "<green>Sort: {0}</green>"
+      display: "<green>排序：{0}</green>"
       lore:
-        - "<gray>Click to cycle</gray>"
-      price-asc: "Price ↑"
-      price-desc: "Price ↓"
-      stock: "Stock"
-      name: "Name"
+        - "<gray>撳呢度切換</gray>"
+      price-asc: "價錢 ↑"
+      price-desc: "價錢 ↓"
+      stock: "存貨量"
+      name: "名"
     filter:
-      display: "<aqua>Filter: {0}</aqua>"
+      display: "<aqua>篩選：{0}</aqua>"
       lore:
-        - "<gray>Click to cycle</gray>"
+        - "<gray>撳呢度切換</gray>"
       all: "全部"
       selling: "賣緊"
       buying: "買緊"
       all-indicator: "<white>全部舖頭</white>"
       selling-indicator: "<green>賣嘢嘅舖頭</green>"
-      buying-indicator: "<#FFA500>Buying Shops</#FFA500>"
+      buying-indicator: "<#FFA500>收購模式嘅舖頭</#FFA500>"
     stock-filter:
-      display: "<gold>In Stock Only: {0}</gold>"
+      display: "<gold>有現貨：{0}</gold>"
       lore:
-        - "<gray>Click to toggle</gray>"
+        - "<gray>撳呢度切換</gray>"
     back:
-      display: "<white>Back to Market</white>"
+      display: "<white>返回市集</white>"
   shared:
     previous-page:
-      display: "<white><< Previous Page</white>"
+      display: "<white><< 上一頁</white>"
     next-page:
-      display: "<white>Next Page >></white>"
+      display: "<white>下一頁 >></white>"
     page-info:
-      display: "<yellow>Page {0}/{1}</yellow>"
+      display: "<yellow>{0}/{1} 頁</yellow>"
     back:
-      display: "<white>Back</white>"
+      display: "<white>返回</white>"
     close:
-      display: "<red>Close</red>"
+      display: "<red>關閉</red>"
   messages:
     #Keeper menu messages
     keeper:
       #Shown when player clicks "Change Price" button
-      enter-price: "<yellow>Enter a new price in chat.</yellow>"
+      enter-price: "<yellow>喺對話欄到輸入新價錢。</yellow>"
       #Shown when player clicks "Delete Shop" button
-      confirm-delete: "<yellow>Type '<white>confirm</white>' in chat to delete your shop. Type anything else to cancel.</yellow>"
+      confirm-delete: "<yellow>喺對話欄輸入「<white>confirm</white>」刪除舖頭。輸入任何其他內容取消。</yellow>"
     #Staff menu messages
     staff:
       #Shown when player left-clicks "Search" button (right-click clears instantly)
-      enter-search: "<yellow>Enter a player name to search. Type '<white>clear</white>' to reset, or right-click the search button.</yellow>"
+      enter-search: "<yellow>輸入玩家名嚟搜尋。輸入「<white>clear</white>」重設，或者右鍵撳落搜尋掣。</yellow>"
       #Shown when player left-clicks a staff member to remove them
       #{0} = staff member name
-      confirm-remove: "<yellow>Type '<white>confirm</white>' to remove <red>{0}</red> as staff. Type anything else to cancel.</yellow>"
+      confirm-remove: "<yellow>輸入「<white>confirm</white>」移除店員 <red>{0}</red>。輸入任何其他內容取消。</yellow>"
       #Shown when player right-clicks a staff member to transfer ownership
       #{0} = staff member name
-      confirm-transfer: "<yellow>Type '<white>confirm</white>' to transfer ownership to <green>{0}</green>. Type anything else to cancel.</yellow>"
+      confirm-transfer: "<yellow>輸入「<white>confirm</white>」將擁有權轉讓畀 <green>{0}</green>。輸入任何其他內容取消。</yellow>"
     #Trade menu messages
     trade:
       #Shown when player clicks "Custom Order" button (buying)
       #{0} = item amount per purchase
-      enter-buy: "<yellow>Enter the quantity you want to buy. Must be a multiple of <white>{0}</white>. Enter <white>0</white> to cancel.</yellow>"
+      enter-buy: "<yellow>輸入你想買嘅數量。必須要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</yellow>"
       #Shown when player clicks "Custom Order" button (selling)
       #{0} = item amount per purchase
-      enter-sell: "<yellow>輸入你想賣嘅數量。一定要係<white>{0}</white>嘅倍數。輸入<white>0</white>去取消。</yellow>"
+      enter-sell: "<yellow>輸入你想賣嘅數量。必須要係<white>{0}</white>嘅倍數。輸入<white>0</white>去取消。</yellow>"
       #Shown when player enters invalid quantity (not multiple of item amount)
       #{0} = item amount per purchase
-      invalid-multiple: "<red>Invalid quantity! Must be a multiple of <white>{0}</white>. Enter <white>0</white> to cancel.</red>"
+      invalid-multiple: "<red>數量無效！必須要係 <white>{0}</white> 嘅倍數。輸入 <white>0</white> 取消。</red>"
       #Shown when player enters quantity exceeding stock
-      invalid-stock: "<red>Invalid quantity! Not enough stock available. Enter <white>0</white> to cancel.</red>"
+      invalid-stock: "<red>數量無效！唔夠存貨。輸入 <white>0</white> 取消。</red>"
     #Browse menu messages
     browse:
       #Shown when player left-clicks "Search" button (right-click clears instantly)
-      enter-search: "<yellow>Enter an item name to search. Type '<white>clear</white>' to reset, or right-click the search button.</yellow>"
+      enter-search: "<yellow>輸入物品名嚟搜尋。 輸入「<white>clear</white>」重設，或者右鍵撳落搜尋掣。</yellow>"
 history:
   shop:
-    gui-title: "View purchase history"
-    header-icon-multiple-shop: "<white>The query result across {0} shops</white>"
-    header-icon-shop-name: '<yellow>Shop {0}</yellow>'
-    header-icon-shop-empty-name: '<yellow>Shop in world ''{0}'' at x: {1}, y: {2}, z: {3}</yellow>'
+    gui-title: "檢視購買紀錄"
+    header-icon-multiple-shop: "<white>{0} 間舖頭嘅查詢結果</white>"
+    header-icon-shop-name: '<yellow>店舖 {0}</yellow>'
+    header-icon-shop-empty-name: '<yellow>喺「{0}」世界 x: {1}, y: {2}, z: {3} 嘅舖頭</yellow>'
     header-icon-description:
-      - "<white>Type: <yellow>{0}</yellow></white>"
-      - "<white>Owner: <yellow>{1}</yellow></white>"
-      - "<white>Item: <yellow>{2}</yellow></white>"
-      - "<white>Price: <yellow>{3} <aqua>x{4}</aqua></yellow></white>"
-      - "<white>Location: <yellow>{5}</yellow></white>"
-    log-icon-title: "<reset><green>Time: {0}</green>"
+      - "<white>類型：<yellow>{0}</yellow></white>"
+      - "<white>老細：<yellow>{1}</yellow></white>"
+      - "<white>物品：<yellow>{2}</yellow></white>"
+      - "<white>價錢：<yellow>{3} <aqua>x{4}</aqua></yellow></white>"
+      - "<white>座標：<yellow>{5}</yellow></white>"
+    log-icon-title: "<reset><green>時間：{0}</green>"
     log-icon-description:
-      - "<white>Purchaser: <yellow>{0}</yellow></white>"
-      - "<white>Item: <yellow>{1} <aqua>x{2}</aqua></yellow></white>"
-      - "<white>Balance: <yellow>{3}</yellow></white>"
-      - "<white>Tax: <yellow>{4}</yellow></white>"
+      - "<white>買家：<yellow>{0}</yellow></white>"
+      - "<white>物品：<yellow>{1} <aqua>x{2}</aqua></yellow></white>"
+      - "<white>餘額：<yellow>{3}</yellow></white>"
+      - "<white>稅：<yellow>{4}</yellow></white>"
     log-icon-description-with-store-name:
-      - "<white>Store: <yellow>{0}</yellow></white>"
-      - "<white>Buyer: <yellow>{1}</yellow></white>"
-      - "<white>Item: <yellow>{2} <aqua>x{3}</aqua></yellow></white>"
-      - "<white>Amount: <yellow>{4}</yellow></white>"
-      - "<white>Total: <yellow>{5}</yellow></white>"
-      - "<white>Tax: <yellow>{5}</yellow></white>"
-      - "<white>Net: <yellow>{6}</yellow></white>"
-    query-icon: "<gray>Please wait, querying...</gray>"
-    current-page: "<white>Page {0}</white>"
-    multi-shops-icon-title: "<yellow>Multiple Shops</yellow>"
-    summary-icon-title: "<yellow>Summary</yellow>"
+      - "<white>店舖：<yellow>{0}</yellow></white>"
+      - "<white>買家：<yellow>{1}</yellow></white>"
+      - "<white>物品：<yellow>{2} <aqua>x{3}</aqua></yellow></white>"
+      - "<white>數量：<yellow>{4}</yellow></white>"
+      - "<white>總共：<yellow>{5}</yellow></white>"
+      - "<white>稅：<yellow>{5}</yellow></white>"
+      - "<white>淨賺：<yellow>{6}</yellow></white>"
+    query-icon: "<gray>請等等，查詢緊……</gray>"
+    current-page: "<white>第 {0} 頁</white>"
+    multi-shops-icon-title: "<yellow>多間舖頭</yellow>"
+    summary-icon-title: "<yellow>總結</yellow>"
     summary-icon-description:
-      - "<white>Total unique purchasers: <yellow>{0}</yellow></white>"
-      - "<white>Recent <aqua>{2}</aqua> purchases: <yellow>{3}</yellow></white>"
-      - "<white>Recent <aqua>{4}</aqua> purchases: <yellow>{5}</yellow></white>"
-      - "<white>Recent <aqua>{6}</aqua> purchases: <yellow>{7}</yellow></white>"
-      - "<white>Recent <aqua>{8}</aqua> purchases: <yellow>{9}</yellow></white>"
-      - "<white>Total purchases: <yellow>{10}</yellow></white>"
-      - "<white>Recent <aqua>{11}</aqua> turnover: <yellow>{12}</yellow></white>"
-      - "<white>Recent <aqua>{13}</aqua> turnover: <yellow>{14}</yellow></white>"
-      - "<white>Recent <aqua>{15}</aqua> turnover: <yellow>{16}</yellow></white>"
-      - "<white>Recent <aqua>{17}</aqua> turnover: <yellow>{18}</yellow></white>"
-      - "<white>Total turnover: <yellow>{19}</yellow></white>"
-    total-unique-purchasers: "<white>Total unique purchasers: <yellow>{0}</yellow></white>"
+      - "<white>顧客總數（無重複）：<yellow>{0}</yellow></white>"
+      - "<white>最近<aqua>{2}</aqua>購買：<yellow>{3}</yellow></white>"
+      - "<white>最近<aqua>{4}</aqua>購買：<yellow>{5}</yellow></white>"
+      - "<white>最近<aqua>{6}</aqua>購買：<yellow>{7}</yellow></white>"
+      - "<white>最近<aqua>{8}</aqua>購買：<yellow>{9}</yellow></white>"
+      - "<white>購買總數：<yellow>{10}</yellow></white>"
+      - "<white>最新<aqua>{11}</aqua> 營業額：<yellow>{12}</yellow></white>"
+      - "<white>最新<aqua>{13}</aqua> 營業額：<yellow>{14}</yellow></white>"
+      - "<white>最新<aqua>{15}</aqua> 營業額：<yellow>{16}</yellow></white>"
+      - "<white>最新<aqua>{17}</aqua> 營業額：<yellow>{18}</yellow></white>"
+      - "<white>總營業額：<yellow>{19}</yellow></white>"
+    total-unique-purchasers: "<white>顧客總數（無重複）：<yellow>{0}</yellow></white>"
     top-n-valuable-customers-entry:
       - "<white>- <yellow>{0}</yellow> <aqua>{1}</aqua></white>"
-    top-n-valuable-customers-title: "<gold>Top {0} valuable customers</gold>"
-    no-result: "<white>No result</white>"
+    top-n-valuable-customers-title: "<gold>頭 {0} 位尊貴顧客</gold>"
+    no-result: "<white>無歷史紀錄</white>"
 about:
   text:
     - "<b><aqua>QuickShop <yellow>{0}</yellow></aqua></b>"
-    - "<aqua>Version <yellow>>></yellow> <green>{1}</green></aqua>"
-    - "<aqua>Release <yellow>>></yellow> <green>{2}</green></aqua>"
-    - "<aqua>Developers <yellow>>></yellow> <color:#218bff><hover:show_text:'<yellow>Click to check contributors'><click:open_url:'https://github.com/QuickShop-Community/QuickShop-Hikari/graphs/contributors'>[View contributors on GitHub]</click></hover></color></aqua>"
-    - "<aqua>Localized members <gold>({4})</gold>: <yellow>>></yellow> <green>{5}</green></aqua>"
+    - "<aqua>版本 <yellow>>></yellow> <green>{1}</green></aqua>"
+    - "<aqua>正式版 <yellow>>></yellow> <green>{2}</green></aqua>"
+    - "<aqua>開發者<yellow>>></yellow> <color:#218bff><hover:show_text:'<yellow>撳呢度望吓貢獻者名單'><click:open_url:'https://github.com/QuickShop-Community/QuickShop-Hikari/graphs/contributors'>[喺 GitHub 上檢視貢獻者]</click></hover></color></aqua>"
+    - "<aqua>本地化成員<gold>（{4}）</gold>：<yellow>>></yellow> <green>{5}</green></aqua>"
     - "  <yellow>+ <color:#43A047><hover:show_text:'<yellow>Click to open Crowdin translate page'><click:open_url:'https://crowdin.com/project/qs-hikari'>[Help translate on Crowdin]</click></hover></color></yellow>"
     - "<aqua>Donation Key <yellow>>></yellow> <green>{6}</green></aqua>"
-  valid-donation-key: "<color:#00AFF1>Bound to <color:#F9C23C>{0}</color></color>"
-  invalid-donation-key: "<gray>Invalid donation key</gra>"
-  kofi-thanks: "<gold>Special thanks to those who support QuickShop on Ko-fi :)</gold>"
+  valid-donation-key: "<color:#00AFF1>綁定到 <color:#F9C23C>{0}</color></color>"
+  invalid-donation-key: "<gray>贊助密匙無效</gray>"
+  kofi-thanks: "<gold>特別鳴謝喺 Ko-fi 上支持 QuickShop 嘅人 :)</gold>"
 history-command-leave-blank: "<Leave blank for seeing store>"
 browse-command-leave-blank: "<Leave blank for seeing all stores in server>"
-shop-information-not-shown-due-an-internal-error: "<red>An internal error occurred. The store information panel may be displayed incompletely, please contact the server administrator."
+shop-information-not-shown-due-an-internal-error: "<red>出現 internal error。店舖資訊可能會顯示得唔完整，請聯絡 server 管理員。"

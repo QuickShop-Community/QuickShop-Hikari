@@ -1,3 +1,3 @@
 example1:
   example2:
-    test: "This is a test file for testing the REST response of Crowdin distribution feature, please ignore this file!"
+    test: "呢個係一個測試 Crowdin 分發功能嘅 REST 返回測試檔案，請忽略呢個檔案！"
