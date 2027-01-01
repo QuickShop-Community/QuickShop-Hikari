@@ -105,8 +105,7 @@ public class VirtualDisplayItem<T> extends AbstractDisplayItem implements Reload
                           .getDouble("shop.text-display.y-offset", 0.8),
                       0));
       this.textMetaPacket =
-          packetFactory.createTextDisplayVisiblePacket(
-              textEntityID, shop, getOriginalItemStack().clone());
+          packetFactory.createTextDisplayVisiblePacket(textEntityID, shop, shop.getItem());
 
       this.velocityPacket = packetFactory.createVelocityPacket(entityID);
       this.destroyPacket = packetFactory.createDestroyPacket(entityID);
